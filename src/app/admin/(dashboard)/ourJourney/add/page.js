@@ -16,6 +16,7 @@ import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
+import { useSearchParams } from "next/navigation";
 const schema = yup.object({
   year: yup.number().required("Year is required"),
   description: yup.string().required("Description is required"),

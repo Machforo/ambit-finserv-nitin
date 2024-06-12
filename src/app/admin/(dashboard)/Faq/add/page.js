@@ -19,6 +19,7 @@ import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
+import { useSearchParams } from "next/navigation";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
