@@ -33,7 +33,7 @@ const schema = yup.object({
   date: yup.string().required("Date is required"),
 });
 
-const Blogs = () => {
+const Add = () => {
   const [isOpenModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editBlogs, setEditBlogs] = useState({});

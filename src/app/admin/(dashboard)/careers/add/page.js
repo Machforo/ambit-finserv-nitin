@@ -19,6 +19,7 @@ import { Loading } from "@/src/components/shared/Loading";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import ImagePicker from "@/src/components/imagePicker";
+import { useSearchParams } from "next/navigation";
 
 const schema = yup.object({
   location: yup.string().required("Location is required"),
