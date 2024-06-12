@@ -1,0 +1,342 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import RangeInput from "../rangeInput";
+import ButtonGroup from "../buttonGroup";
+import Button from "../button";
+import { RiArrowDownSFill } from "react-icons/ri";
+import { useRouter } from "next/navigation";
+import PieChart from "../pieChart";
+import commaNumber from "comma-number";
+import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
+const LoanCard = () => {
+  const [loanAmount, setLoanAmount] = useState(100000);
+  const [loanDuration, setLoanDuration] = useState(1);
+  const [interestRate, setInterestRate] = useState(12);
+  const [monthlyEmi, setMonthlyEmi] = useState(0);
+  const [interestAmount, setInterestAmount] = useState(0);
+  const [payableAmount, setPayableAmount] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState("Vyapar Loan");
+  const [selectedCal, setSelectedCal] = useState("EMI");
+  const [active, setActive] = useState("year");
+  useEffect(() => {
+    if (selectedItem === "Vyapar Loan") {
+      setInterestRate(12);
+    } else if (selectedItem === "Udyam Loan") {
+      setInterestRate(14);
+    } else setInterestRate(10.99);
+  }, []);
+  const minLoanAmount =
+    selectedItem === "Vyapar Loan"
+      ? 100000
+      : selectedItem === "Udyam Loan"
+      ? 100000
+      : 100000;
+  const maxLoanAmount =
+    selectedItem === "Vyapar Loan"
+      ? 30000000
+      : selectedItem === "Udyam Loan"
+      ? 5000000
+      : 3500000;
+  const minLoanTenure =
+    selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
+  const maxLoanTenure =
+    selectedItem === "Vyapar Loan" ? 15 : selectedItem === "Udyam Loan" ? 3 : 6;
+  const minMonLoanTenure =
+    selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
+  const maxMonLoanTenure =
+    selectedItem === "Vyapar Loan"
+      ? 180
+      : selectedItem === "Udyam Loan"
+      ? 36
+      : 72;
+  const minLoanRate =
+    selectedItem === "Vyapar Loan"
+      ? 12
+      : selectedItem === "Udyam Loan"
+      ? 14
+      : 10.99;
+  const maxLoanRate =
+    selectedItem === "Vyapar Loan"
+      ? 28
+      : selectedItem === "Udyam Loan"
+      ? 35
+      : 19;
+  // setLoanAmount(minLoanAmount);
+  // setInterestRate(minLoanRate);
+  // setLoanDuration(minLoanTenure);
+  const handleItemClick = (item) => {
+    if (item === "Vyapar Loan") {
+      setLoanAmount(100000);
+      setLoanDuration(1);
+      setInterestRate(12);
+    }
+    if (item === "Udyam Loan") {
+      setLoanAmount(100000);
+      setLoanDuration(1);
+      setInterestRate(15);
+    }
+    if (item === "Parivahan Loan") {
+      setLoanAmount(100000);
+      setLoanDuration(1);
+      setInterestRate(10.99);
+    }
+    setSelectedItem(item);
+    setIsOpen(false);
+  };
+
+  const router = useRouter();
+
+  useEffect(() => {
+    const amount = parseFloat(loanAmount);
+    const duration = parseInt(loanDuration);
+    const rate = parseFloat(interestRate);
+
+    if (
+      isNaN(amount) ||
+      isNaN(duration) ||
+      isNaN(rate) ||
+      amount <= 0 ||
+      duration <= 0 ||
+      rate <= 0
+    ) {
+      alert(
+        "Please enter valid values for Loan Amount, Loan Duration, and Interest Rate."
+      );
+      return;
+    }
+
+    const monthlyInterestRate = rate / 100 / 12;
+    const numberOfPayments = duration * 12;
+
+    const emi =
+      (amount * monthlyInterestRate) /
+      (1 - Math.pow(1 + monthlyInterestRate, -numberOfPayments));
+    const totalAmountPayable = emi * numberOfPayments;
+    const totalInterestAmount = totalAmountPayable - amount;
+
+    setMonthlyEmi(emi.toFixed(2));
+    setInterestAmount(totalInterestAmount.toFixed(2));
+    setPayableAmount(totalAmountPayable.toFixed(2));
+  }, [loanAmount, loanDuration, interestRate]);
+
+  const onClickSubmit = () => {
+    router.push("/apply");
+  };
+
+  const triangleStyle = {
+    width: 0,
+    height: 0,
+    borderTop: "30px solid transparent",
+    borderRight: "90px solid #999999",
+    borderBottom: "30px solid transparent",
+  };
+  const bg = "./loanBg.jpeg";
+  return (
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      className="relative  z-[2]  md:min-h-screen bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
+      // style={{ backgroundImage: `url(${bg})` }}
+    >
+      <h1 className="font-medium text-2xl text-center mb-4 ">
+        Discover Your Financial Fit
+      </h1>
+      <h2 className="uppercase text-5xl font-bold text-center text-[rgb(0,0,0)] mb-4">
+        <span className="text-[rgb(0,0,0)] font-bold">Loan</span> Calculator
+      </h2>
+      <h1 className="text-2xl font-medium text-center mb-6">
+        At Your Service!
+      </h1>
+      <div className="flex sm:flex-row flex-col space-y-4 sm:space-y-0  justify-center gap-x-5 md:gap-x-32 md:mb-7">
+        <div className="relative cursor-pointer w-fit mx-auto sm:mx-0">
+          <input
+            type="text"
+            value={selectedItem || ""}
+            readOnly
+            className="flex  cursor-pointer mx-auto sm:mx-0 items-center justify-between px-4 py-2 text-gray-700 bg-[#f1f3f2] rounded-md focus:outline-none focus:bg-gray-300 font-semibold"
+            onClick={() => setIsOpen(!isOpen)}
+          />
+          <RiArrowDownSFill
+            onClick={() => setIsOpen(!isOpen)}
+            size={24}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-700"
+          />
+          {isOpen && (
+            <div className="absolute  z-10 right-0  mt-2 w-56 !bg-[#f1f3f2] border border-gray-200 rounded-md shadow-lg font-semibold">
+              <button
+                className="block px-4 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
+                onClick={() => handleItemClick("Vyapar Loan")}
+              >
+                Vyapar Loan
+              </button>
+              <button
+                className="block px-4 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
+                onClick={() => handleItemClick("Udyam Loan")}
+              >
+                Udyam Loan
+              </button>
+              <button
+                className="block px-4 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
+                onClick={() => handleItemClick("Parivahan Loan")}
+              >
+                Parivahan Loan
+              </button>
+            </div>
+          )}
+        </div>
+        <Button
+          onClick={() => setSelectedCal("EMI")}
+          title="EMI Calculator"
+          containerStyle={{ color: "#434343" }}
+          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
+            selectedCal == "EMI" && "!bg-black !text-white"
+          }`}
+        />
+        <Button
+          onClick={() => setSelectedCal("Eligibility")}
+          title="Eligibility Calculator"
+          containerStyle={{ color: "#434343" }}
+          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
+            selectedCal == "Eligibility" && "!bg-black !text-white"
+          }`}
+        />
+      </div>
+      {selectedCal == "EMI" ? (
+        <div className="md:mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] shadow-lg rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
+          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-lg rounded-3xl  ">
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <p className=" text-base sm:text-xl font-semibold text-[#e72831]">
+                  Loan Amount
+                </p>
+                <input
+                  className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                  value={commaNumber(loanAmount)}
+                  onChange={(e) => setLoanAmount(e.target.value)}
+                  min={minLoanAmount}
+                  max={maxLoanAmount}
+                />
+              </div>
+              <RangeInput
+                min={minLoanAmount}
+                max={maxLoanAmount}
+                value={loanAmount}
+                onChange={setLoanAmount}
+                minTitle={<span>₹{commaNumber(minLoanAmount)}</span>}
+                maxTitle={<span>₹{commaNumber(maxLoanAmount)}</span>}
+                style={{ background: "#f68c28" }}
+              />
+            </div>
+            <div className="mt-[30px]">
+              <div className="flex justify-between items-center mb-2">
+                <p className="text-base sm:text-xl font-semibold text-[#e72831]">
+                  Loan Tenure
+                </p>
+                <input
+                  className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                  value={loanDuration}
+                  onChange={(e) => setLoanDuration(e.target.value)}
+                  min={minLoanTenure}
+                  max={maxLoanTenure}
+                />
+                <ButtonGroup active={active} setActive={setActive} />
+              </div>
+              {active === "year" ? (
+                <RangeInput
+                  min={minLoanTenure}
+                  max={maxLoanTenure}
+                  value={loanDuration}
+                  onChange={setLoanDuration}
+                  minTitle={`${minLoanTenure} Years`}
+                  maxTitle={`${maxLoanTenure} Years`}
+                />
+              ) : (
+                <RangeInput
+                  min={minMonLoanTenure}
+                  max={maxMonLoanTenure}
+                  value={loanDuration}
+                  onChange={setLoanDuration}
+                  minTitle={`${minMonLoanTenure} month`}
+                  maxTitle={`${maxMonLoanTenure} month`}
+                />
+              )}
+            </div>
+            <div className="mt-[30px]">
+              <div className="flex justify-between items-center mb-2">
+                <p className="text-base sm:text-xl font-semibold text-[#e72831]">
+                  Interest Rate
+                </p>
+                <input
+                  className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
+                  value={interestRate}
+                  onChange={(e) => setInterestRate(e.target.value)}
+                  min={minLoanRate}
+                  max={maxLoanRate}
+                />
+              </div>
+              <RangeInput
+                min={minLoanRate}
+                max={maxLoanRate}
+                value={interestRate}
+                onChange={setInterestRate}
+                minTitle={`${minLoanRate}% p.a `}
+                maxTitle={`${maxLoanRate}% p.a `}
+              />
+            </div>
+          </div>
+          <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
+            <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">
+              <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
+              <p className="text-[#e72831] font-medium text-xl mt-1">
+                ₹{commaNumber(monthlyEmi)}*
+              </p>
+            </div>
+            {/* <div className="h-[180px] w-[180px]  rounded-full my-10 flex justify-center items-center overflow-hidden ">
+            <div className="h-[150px] w-[150px] bg-[#2d292d] rounded-full relative -rotate-[30deg]">
+              <div className="absolute top-1/2 -translate-y-1/2 left-1/2 border-t-[33px] border-t-transparent border-b-[33px] border-b-transparent border-r-[90px]">
+                <div
+                  style={triangleStyle}
+                  className="absolute top-1/2 -translate-y-1/2 left-[55%]"
+                ></div>
+              </div>
+            </div>
+          </div> */}
+            <div className="md:mb-3 hidden md:inline-flex  ">
+              <PieChart interest={interestAmount} payable={payableAmount} />
+            </div>
+            <div className="flex flex-row-reverse w-full justify-center gap-5 px-10">
+              <div className=" flex items-baseline gap-2">
+                <div className="w-[10px] h-[10px] rounded-full bg-[#9E9E9E]"></div>
+                <div>
+                  <p className="text-md 2xl:xl:text-md  text-black font-semibold">
+                    Total Interest Payable
+                  </p>
+                  <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
+                    ₹{commaNumber(interestAmount)}*
+                  </p>
+                </div>
+              </div>
+              <div className=" flex items-baseline gap-2">
+                <div className="w-[10px] h-[10px] rounded-full bg-black"></div>
+                <div>
+                  <p className="text-md 2xl:text-md text-black font-semibold">
+                    Total Amount Payable
+                  </p>
+                  <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
+                    ₹{commaNumber(payableAmount)}*
+                  </p>
+                </div>
+              </div>
+            </div>
+            <Button onClick={onClickSubmit} />
+          </div>
+        </div>
+      ) : (
+        <EligibilityCalculator selectedItem={selectedItem} />
+      )}
+    </div>
+  );
+};
+
+export default LoanCard;

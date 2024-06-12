@@ -1,0 +1,7 @@
+.swiper-container .swiper-slide {
+  transform: scale(1);
+  width: 350px;
+}
+.swiper-container .swiper-slide-active {
+  transform: scale(1.1);
+}

@@ -1,0 +1,38 @@
+"use client";
+import React, { useState } from "react";
+import "./rangeinput.css";
+
+const RangeInput = ({
+  minTitle = "1 Year",
+  maxTitle = "1 Years",
+  min = 0,
+  max = 100,
+  value = 0,
+  onChange = () => {},
+}) => {
+  const [rangeValue, setRangeValue] = useState(value);
+
+  const handleChange = (e) => {
+    setRangeValue(e.target.value);
+    onChange(e.target.value);
+  };
+
+  return (
+    <div className="">
+      <input
+        onChange={(e) => handleChange(e)}
+        type="range"
+        min={min}
+        max={max}
+        value={rangeValue}
+        className="appearance-none  "
+      />
+      <div className="flex justify-between px-2">
+        <p className="text-[#bbbbbb] font-normal text-base">{minTitle}</p>
+        <p className="text-[#bbbbbb] font-normal text-base">{maxTitle}</p>
+      </div>
+    </div>
+  );
+};
+
+export default RangeInput;

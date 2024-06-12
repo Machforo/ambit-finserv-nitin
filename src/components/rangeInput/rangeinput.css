@@ -1,0 +1,76 @@
+input[type="range"] {
+  -webkit-appearance: none;
+  margin: 10px 0;
+  width: 96%;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 96%;
+  height: 8px;
+  cursor: pointer;
+  box-shadow: 0px 0px 0px #000000, 0px 0px 0px #0d0d0d;
+  background: #999999;
+  border: 0px solid #000101;
+  border-radius: 100px;
+}
+@media (max-width: 640px) {
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px; /* Adjust height for small screens */
+  }
+}
+
+/* Medium screens (tablet) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px; /* Adjust height for medium screens */
+  }
+}
+
+/* Large screens (desktop) */
+@media (min-width: 1025px) {
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px; /* Adjust height for large screens */
+  }
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  box-shadow: 0px 0px 0px #000000, 0px 0px 0px #0d0d0d;
+  border: 0px solid #000000;
+  height: 16px;
+  width: 16px;
+  border-radius: 30%;
+  background: #e61b1f;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -4px;
+  margin-left: 0px;
+}
+@media (max-width: 640px) {
+  input[type="range"]::-webkit-slider-thumb {
+    height: 10px; /* Adjust height for small screens */
+    width: 10px;
+    margin-top: -3px;
+    margin-left: 0px;
+  }
+}
+
+/* Medium screens (tablet) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  input[type="range"]::-webkit-slider-thumb {
+    height: 12px; /* Adjust height for medium screens */
+    width: 12px;
+    margin-top: -4px;
+    margin-left: 0px;
+  }
+}
+
+/* Large screens (desktop) */
+@media (min-width: 1025px) {
+  input[type="range"]::-webkit-slider-thumb {
+    height: 16px; /* Adjust height for large screens */
+    width: 16px;
+    margin-top: -4px;
+    margin-left: 0px;
+  }
+}

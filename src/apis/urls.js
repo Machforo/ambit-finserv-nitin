@@ -1,0 +1,162 @@
+// export const apiBaseUrl = "http://localhost:8000";
+export const apiBaseUrl = "https://3.7.244.206.nip.io";
+
+const apiUrls = {
+  auth: {
+    authLogin: "/api/v1/user/login",
+    updatePassword: "/api/v1/user/changePassword/",
+  },
+  eAuction: {
+    getAuction: "/api/v1/eAuction",
+    postAuction: "/api/v1/eAuction",
+    deleteAuction: (id) => `/api/v1/eAuction/${id}`,
+    updateAuction: (id) => `/api/v1/eAuction/${id}`,
+  },
+  upload: {
+    uploadImage: "/api/v1/upload/uploadImage",
+    uploadDocument: "/api/v1/upload/uploadDocument",
+  },
+  testimonial: {
+    getTestimonials: "/api/v1/testimonial/get",
+    addTestimonial: "/api/v1/testimonial/add",
+    updateTestimonial: "/api/v1/testimonial/update",
+    deleteTestimonial: "/api/v1/testimonial/delete",
+  },
+  leadership: {
+    getLeadership: "/api/v1/leadership/get",
+    addLeadership: "/api/v1/leadership/add",
+    updateLeadership: "/api/v1/leadership/update",
+    deleteLeadership: "/api/v1/leadership/delete",
+  },
+  ourJourney: {
+    getOurJourney: "/api/v1/journey/get",
+    addOurJourney: "/api/v1/journey/add",
+    updateOurJourney: "/api/v1/journey/update",
+    deleteOurJourney: "/api/v1/journey/delete",
+  },
+  policies: {
+    getOurPolicies: "/api/v1/policies/get",
+    addPolicies: "/api/v1/policies/add",
+    updatePolicies: "/api/v1/policies/update",
+    deletePolicies: "/api/v1/policies/delete",
+  },
+  ourValues: {
+    getOurValues: "/api/v1/ourValues/",
+    addOurValues: "/api/v1/ourValues/",
+    updateOurValues: (id) => `/api/v1/ourValues/${id}`,
+    deleteOurValues: (id) => `/api/v1/ourValues/${id}`,
+  },
+  disclosure: {
+    getDisclosure: "/api/v1/disclosure/get",
+    addDisclosure: "/api/v1/disclosure/add",
+    updateDisclosure: "/api/v1/disclosure/update",
+    deleteDisclosure: "/api/v1/disclosure/delete",
+  },
+  loanType: {
+    getLoanType: "/api/v1/loanType/get",
+  },
+  awards: {
+    getAllAwards: "/api/v1/awards",
+    addAwards: "/api/v1/awards",
+    updateAward: (id) => `/api/v1/awards/${id}`,
+    deleteAward: (id) => `/api/v1/awards/${id}`,
+  },
+  blogs: {
+    getAllBlogs: "/api/v1/blogs",
+    addBlogs: "/api/v1/blogs",
+    updateBlog: (id) => `/api/v1/blogs/${id}`,
+    deleteBlog: (id) => `/api/v1/blogs/${id}`,
+  },
+  faq: {
+    addFaq: "/api/v1/faq/",
+    getFaq: "/api/v1/faq/",
+    updateFaq: (id) => `/api/v1/faq/${id}`,
+    deleteFaq: (id) => `/api/v1/faq/${id}`,
+  },
+  news: {
+    addNews: "/api/v1/news/add",
+    getNews: "/api/v1/news/get",
+    updateNews: "/api/v1/news/update",
+    deleteNews: "/api/v1/news/delete",
+  },
+  mediaContact: {
+    addMediaContacts: "/api/v1/media-contacts/add",
+    getMediaContacts: "/api/v1/media-contacts/get",
+    updateMediaContacts: "/api/v1/media-contacts/update",
+    deleteMediaContacts: "/api/v1/media-contacts/delete",
+  },
+  loans: {},
+  address: {
+    addAddress: "/api/v1/address/",
+    getAddress: "/api/v1/address/",
+    updateAddress: (id) => `/api/v1/address/${id}`,
+    deleteAddress: (id) => `/api/v1/address/${id}`,
+  },
+  listingComplience: {
+    addComplience: "/api/v1/compliances/add",
+    getComplience: "/api/v1/compliances/get",
+    updateComplience: "/api/v1/compliances/update",
+    deleteComplience: "/api/v1/compliances/delete",
+  },
+  annualReports: {
+    addAnnualReports: "/api/v1/annual-report/add",
+    getAnnualReports: "/api/v1/annual-report/get",
+    updateAnnualReports: "/api/v1/annual-report/update",
+    deleteAnnualReports: "/api/v1/annual-report/delete",
+  },
+  partnerships: {
+    addPartnerships: "/api/v1/partnerships/",
+    getPartnerships: "/api/v1/partnerships/",
+    updatePartnerships: (id) => `/api/v1/partnerships/${id}`,
+    deletePartnerships: (id) => `/api/v1/partnerships/${id}`,
+  },
+  careers: {
+    addCareer: "/api/v1/career/add",
+    getCareer: "/api/v1/career/get",
+    updateCareer: "/api/v1/career/update",
+    deleteCareer: "/api/v1/career/delete",
+    searchCareer: (search) => `/api/v1/career/search?search=${search}`,
+    uploadCareer: "/api/v1/career/upload",
+    getCareerDetails:"/api/v1/career/getCareerDetails",
+    getJobResume:"/api/v1/resume/get",
+    addJobResume:"/api/v1/resume/add",
+    updateJobResume:"/api/v1/resume/update",
+    deleteJobResume:"/api/v1/resume/delete"
+  },
+  funAtWork: {
+    addFunAtWork: "/api/v1/funAtWork/add",
+    getFunAtWork: "/api/v1/funAtWork/get",
+    updateFunAtWork: "/api/v1/funAtWork/update",
+    updateSingleFunAtWork:"/api/v1/funAtWork/updateSingle",
+    deleteFunAtWork: "/api/v1/funAtWork/delete",
+    deleteSingleImage:"/api/v1/funAtWork/deleteImage",
+    getSingleFunAtWork:"/api/v1/funAtWork/getSingle",
+    addSingleImage:"/api/v1/funAtWork/add"
+  },
+  perks: {
+    addPerks: "/api/v1/perks/add",
+    getPerks: "/api/v1/perks/get",
+    updatePerks: "/api/v1/perks/update",
+    deletePerks: "/api/v1/perks/delete",
+  },
+  branchAddress: {
+    addBranchAddress: "/api/v1/branchAddress/add",
+    getBranchAddress: "/api/v1/branchAddress/get",
+    updateBranchAddress: "/api/v1/branchAddress/update",
+    deleteBranchAddress: "/api/v1/branchAddress/delete",
+  },
+  dashboard: {
+    addDashboardAmmenities: "/api/v1/dashboard-ammenities/add",
+    getDashboardAmmenities: "/api/v1/dashboard-ammenities/get",
+    updateDashboardAmmenities: "/api/v1/dashboard-ammenities/update",
+    deleteDashboardAmmenities: "/api/v1/dashboard-ammenities/delete",
+  },
+  loanApplications:{
+    addLoanApplications:"/api/v1/loanApplications/add",
+    getLoanApplications:"/api/v1/loanApplications/get",
+    updateLoanApplications:"/api/v1/loanApplications/update",
+    deleteLoanApplications:"/api/v1/loanApplications/delete"
+  }
+};
+
+export default apiUrls;

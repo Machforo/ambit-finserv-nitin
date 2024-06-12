@@ -1,0 +1,34 @@
+import Image from "next/image";
+import "./index.css";
+const AwardCard = ({
+  image,
+  description = "Future digital leader",
+  background,
+}) => {
+  return (
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      className="overflow-hidden h-[450px] md:h-auto pt-10   px-8 lg:px-0"
+    >
+      <div
+        className={`group relative h-[380px] md:h-[420px] overflow-hidden  backdrop-blur-3xl  bg-gradient-to-t to-[#ffcc34] from-[#722e3e] flex items-center flex-col p-4 rounded-xl hover:rounded-xl transition-all duration-400 `}
+      >
+        <p className=" font-semibold group-hover:text-[#722e3e] text-center   text-gray-800 mb-6">
+          {description}
+        </p>
+        <div className="relative w-[300px] h-[400px] overflow-hidden rounded-lg shadow-lg  ">
+          <img
+            src={image}
+            layout="fill"
+            objectFit="cover"
+            alt=""
+            className="hover:scale-110 transition-all duration-200 ease-in-out"
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AwardCard;

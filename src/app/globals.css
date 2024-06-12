@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-size: 16px;
+  font-family: "Jost, sans-serif";
+}
+
+@media (max-width: 1024px) {
+  html,
+  body {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 786px) {
+  html,
+  body {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  html,
+  body {
+    font-size: 10px;
+  }
+}
+
+/* .swiper-pagination {
+  top: 83% !important;
+} */
+
+.swiper-button-next,
+.swiper-button-prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ccc;
+  background-color: #f7f7f7;
+  z-index: 10;
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  color: #3b3b3b;
+  font-size: 30px !important;
+}
+
+@layer base {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.btn-4 {
+  overflow: hidden;
+  position: relative;
+
+  span {
+    z-index: 20;
+  }
+
+  &:after {
+    background: #fff;
+
+    content: "";
+    height: 500px;
+    left: 0px;
+    opacity: 0.2;
+    position: absolute;
+    top: -80px;
+    transform: rotate(15deg);
+    width: 80px;
+    z-index: -10;
+
+    animation: slideAnimation 4s linear infinite;
+  }
+}
+
+@keyframes slideAnimation {
+  0% {
+    left: -10px;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+.career-list-item {
+  margin-bottom: 20px; /* Adjust as needed */
+  border: 1px solid #e5e7eb; /* Border style */
+  padding: 10px; /* Adjust padding as needed */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Shadow effect */
+}
+
+.career-list-item .bg-gradient {
+  width: 100%;
+  height: 3px;
+  background-image: linear-gradient(
+    to right,
+    #f68c28,
+    #722e3e
+  ); /* Gradient color */
+}
+
+.career-list-item .flex-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.career-list-item .uppercase {
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.career-list-item .save-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.career-list-item .career-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.career-list-item .career-role {
+  font-weight: 600;
+}
+
+.career-list-item .project-role {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.career-list-item .business-area {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.career-list-item .posted-time {
+  font-size: 12px;
+  font-style: italic;
+  color: #8c8c8c;
+}

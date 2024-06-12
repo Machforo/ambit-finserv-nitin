@@ -1,0 +1,29 @@
+.award {
+  height: 400px;
+  width: 150px;
+  transform: rotate(45deg);
+  position: absolute;
+  top: -150px;
+  left: -60px;
+  z-index: -10;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.3)
+  );
+}
+
+.award2 {
+  height: 400px;
+  width: 150px;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: -150px;
+  right: -60px;
+  z-index: -10;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.1)
+  );
+}

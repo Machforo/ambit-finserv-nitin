@@ -1,0 +1,496 @@
+"use client";
+import React, { useState, useRef, useEffect } from "react";
+import data from "./data.json";
+import { format, parse, differenceInYears } from "date-fns";
+import commaNumber from "comma-number";
+import VyaparEligibility from "./VyaparEligibility";
+const EligibilityCalculator = ({ selectedItem }) => {
+  const [isOpenDropDown, setIsOpenDropDown] = useState(false);
+  const [isOpenDropDown2, setIsOpenDropDown2] = useState(false);
+  const [value, setValue] = useState(60);
+  const [value2, setValue2] = useState("Others");
+  const dropdownRef = useRef(null);
+  const [selectedSalary, setSelectedSalary] = useState(
+    data.netSalary.buttonText
+  );
+  const [selectedEmi, setSelectedEmi] = useState(data.monthlyEMIsRange.num);
+
+  const calculateLoanAmount = () => {
+    const emi = Number(selectedEmi) === 0 ? 100 : Number(selectedEmi);
+
+    console.log(emi, selectedEmi, "setEMMI");
+    const values = (value * Number(selectedSalary) * 100) / emi;
+    return values?.toFixed(2);
+  };
+
+  console.log(calculateLoanAmount());
+
+  const handleSalaryChange = (event) => {
+    setSelectedSalary(event.target.value);
+  };
+
+  const handleEmiChange = (event) => {
+    setSelectedEmi(event.target.value);
+  };
+  const useOutsideClick = (ref, callback) => {
+    useEffect(() => {
+      const handleClickOutside = (event) => {
+        if (ref.current && !ref.current.contains(event.target)) {
+          callback();
+        }
+      };
+
+      document.addEventListener("click", handleClickOutside);
+
+      return () => {
+        document.removeEventListener("click", handleClickOutside);
+      };
+    }, [ref, callback]);
+  };
+
+  const closeDropdown = () => {
+    return setIsOpenDropDown2(false), setIsOpenDropDown(false);
+  };
+
+  useOutsideClick(dropdownRef, closeDropdown);
+  const dropdownHandler = () => {
+    setIsOpenDropDown(!isOpenDropDown);
+  };
+  const dropdownHandler2 = () => {
+    setIsOpenDropDown2(!isOpenDropDown2);
+  };
+  const [formData, setFormData] = useState({
+    dob: "",
+    businessVintage: "",
+    annualTurnover: "",
+    natureOfBusiness: "",
+    avgMonthlyBankBalance: "",
+    existingEmiObligations: "",
+  });
+
+  const [errors, setErrors] = useState({});
+  const [age, setAge] = useState(null);
+  const [eligibility, setEligibility] = useState(null);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    // Validate Date of Birth and compute age
+    if (formData.dob) {
+      const dob = parse(formData.dob, "dd/MM/yyyy", new Date());
+      const currentAge = differenceInYears(new Date(), dob);
+      setAge(currentAge);
+
+      if (currentAge < 23) {
+        newErrors.dob = "The age should not be less than 23 years";
+      }
+    } else {
+      newErrors.dob = "Date of Birth is required";
+    }
+
+    // Validate Business Vintage
+    if (formData.businessVintage < 3) {
+      newErrors.businessVintage =
+        "Business Vintage should not be less than 3 years";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const calculateEligibility = () => {
+    if (!validateForm()) {
+      return;
+    }
+
+    const {
+      annualTurnover,
+      natureOfBusiness,
+      existingEmiObligations,
+      avgMonthlyBankBalance,
+    } = formData;
+    const businessProfitMargins = {
+      servicing: 0.15,
+      manufacturing: 0.1,
+      retailing: 0.08,
+      trading: 0.05,
+    };
+    const profitMargin = businessProfitMargins[natureOfBusiness.toLowerCase()];
+    const FOIR = 0.8;
+
+    const eligibleEMIIncomeBased =
+      (annualTurnover * profitMargin * FOIR) / 12 - existingEmiObligations;
+
+    const monthlyInterestRate = 0.18 / 12;
+    const numberOfMonths = 36;
+
+    const principalIncomeBased =
+      (eligibleEMIIncomeBased *
+        ((1 + monthlyInterestRate) ** numberOfMonths - 1)) /
+      (monthlyInterestRate * (1 + monthlyInterestRate) ** numberOfMonths);
+
+    // Banking based eligibility
+    let loanAmount = 0;
+    if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 1.5) {
+      loanAmount = eligibleEMIIncomeBased / 1.5;
+    } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2) {
+      loanAmount = eligibleEMIIncomeBased / 2;
+    } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2.5) {
+      loanAmount = eligibleEMIIncomeBased / 2.5;
+    } else {
+      loanAmount = eligibleEMIIncomeBased / 3;
+    }
+
+    const principalBankingBased =
+      (loanAmount * ((1 + monthlyInterestRate) ** numberOfMonths - 1)) /
+      (monthlyInterestRate * (1 + monthlyInterestRate) ** numberOfMonths);
+
+    setEligibility(Math.max(principalIncomeBased, principalBankingBased));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    calculateEligibility();
+  };
+  return (
+    <div className=" mt-0 mb-16 mx-auto w-9/12 shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
+      <div className=" border-2 border-solid rounded-2xl mt-5 border-slate-200 p-5 ">
+        <h2 className=" font-bold text-3xl lg:text-4xl mb-5 text-gray-800">
+          {data.header.title}
+          {/* {console.log(data.header.title)} */}
+        </h2>
+        <div className="">
+          <h3 className="font-medium text-xl lg:text-2xl  mb-4 text-gray-700">
+            {data.description.main}
+          </h3>
+          <p className="mb-8 w-[95%] text-start text-md  lg:text-md text-gray-500">
+            {data.description.details}
+          </p>
+        </div>
+        {selectedItem === "Udyam Loan" ? (
+          <div className="flex justify-between flex-col lg:flex-row">
+            <form
+              className="max-w-lg mx-auto p-8 bg-[#f5f5f5] shadow-lg rounded-lg"
+              onSubmit={handleSubmit}
+            >
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Date of Birth (DD/MM/YYYY):
+                  <input
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    type="text"
+                    name="dob"
+                    value={formData.dob}
+                    onChange={handleChange}
+                    placeholder="DD/MM/YYYY"
+                  />
+                </label>
+                {errors.dob && (
+                  <p className="text-red-500 text-xs italic">{errors.dob}</p>
+                )}
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Business Vintage (Years):
+                  <input
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    type="number"
+                    name="businessVintage"
+                    value={formData.businessVintage}
+                    onChange={handleChange}
+                    placeholder="Enter no. of years in the current business"
+                  />
+                </label>
+                {errors.businessVintage && (
+                  <p className="text-red-500 text-xs italic">
+                    {errors.businessVintage}
+                  </p>
+                )}
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Annual Turnover (Rs.):
+                  <input
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    type="number"
+                    name="annualTurnover"
+                    value={formData.annualTurnover}
+                    onChange={handleChange}
+                  />
+                </label>
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Nature of Business:
+                  <select
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    name="natureOfBusiness"
+                    value={formData.natureOfBusiness}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select</option>
+                    <option value="servicing">Servicing</option>
+                    <option value="manufacturing">Manufacturing</option>
+                    <option value="retailing">Retailing</option>
+                    <option value="trading">Trading</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Average Monthly Bank Balance:
+                  <input
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    type="number"
+                    name="avgMonthlyBankBalance"
+                    value={formData.avgMonthlyBankBalance}
+                    onChange={handleChange}
+                  />
+                </label>
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Existing monthly EMI Obligations:
+                  <input
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    type="number"
+                    name="existingEmiObligations"
+                    value={formData.existingEmiObligations}
+                    onChange={handleChange}
+                  />
+                </label>
+              </div>
+
+              <button
+                className="bg-[#f30402] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                type="submit"
+              >
+                Calculate Eligibility
+              </button>
+            </form>
+            <div className="border-r-2 border-black border-dashed h-[auto] w-[10px]"></div>
+            <div className="mb-2 w-[100%] lg:w-[49%] flex flex-col gap-4 justify-center items-center">
+              <div className="bg-[#efefef] max-w-max py-4 px-6 rounded-lg ">
+                <p className="text-xl text-center">
+                  {data.eligibleAmount.title}
+                </p>
+                <p className="text-xl text-center">
+                  {data.eligibleAmount.amountText}
+                </p>
+                <p className="text-2xl font-bold text-center">
+                  ₹ {eligibility?.toFixed(2)}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="text-[22px] font-bold text-center bg-[#f30402] text-white px-8 py-1 mb-6 mt-2 rounded-md shadow-md"
+              >
+                {data.button.applyNow}
+              </button>
+            </div>
+          </div>
+        ) : selectedItem === "Vyapar Loan" ? (
+          <VyaparEligibility />
+        ) : (
+          <div className="flex justify-between flex-col lg:flex-row">
+            <div
+              ref={dropdownRef}
+              className="flex w-[100%] lg:w-[49%] justify-between mb-8 flex-col gap-8 items-center bg-[#f5f5f5] px-4 py-8"
+            >
+              <div className="flex justify-between flex-col lg:flex-row w-[100%] relative">
+                <div className="">
+                  <p className="text-[20px]">{data.dropdown.tenure.label}</p>
+                  <p className="text-[10px]">{data.dropdown.tenure.range}</p>
+                </div>
+                <button
+                  onClick={dropdownHandler}
+                  className={`shadow-lg bg-white lg:w-[267px] w-[100%] py-2 my-1 rounded-lg text-[16px] ${
+                    isOpenDropDown ? "border-2 border-blue-500" : ""
+                  }`}
+                >
+                  {value} Months
+                </button>
+
+                {isOpenDropDown !== false && (
+                  <ul className="shadow-lg lg:w-[269px] w-[100%] absolute right-0 lg:bottom-[-145px] md:bottom-[-139px] sm:bottom-[-135px] bottom-[-132px] z-30 rounded-lg border-[1px] border-gray-500">
+                    {data.dropdown.tenure.options.map((item, index) => {
+                      return (
+                        <li
+                          key={index}
+                          className={`lg:w-[267px] w-[100%] border-gray-200 border-b-[1px] ${
+                            index === 4 && "border-b-[0px]"
+                          }`}
+                        >
+                          <button
+                            className={`items-center bg-white py-1 border1 hover:bg-[#f30402] hover:text-white ${
+                              index === 0 && "rounded-t-lg"
+                            } ${
+                              index === 4 && "rounded-b-lg"
+                            }  lg:w-[267px] text-[14px] w-[100%] `}
+                            onClick={() => {
+                              setIsOpenDropDown(false);
+                              setValue(item);
+                            }}
+                          >
+                            {item}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+              <div className="flex justify-between flex-col lg:flex-row w-[100%] relative">
+                <div className="">
+                  <p className=" text-[20px]">
+                    {data.dropdown.qualification.label}
+                  </p>
+                </div>
+                <button
+                  onClick={dropdownHandler2}
+                  className={`shadow-lg bg-white lg:w-[267px] text-[16px] w-[100%] py-2 my-1 rounded-lg ${
+                    isOpenDropDown2 ? "border-2 border-blue-500" : ""
+                  }`}
+                >
+                  {value2}
+                </button>
+                {isOpenDropDown2 !== false && (
+                  <ul className=" shadow-lg lg:w-[269px] w-[100%] absolute right-0 lg:bottom-[-55px] md:bottom-[-54px] sm:bottom-[-53px] bottom-[-51px] z-30 rounded-lg border-[1px] border-gray-500">
+                    {data.dropdown.qualification.options.map((item, index) => {
+                      return (
+                        <li
+                          key={`a${index}`}
+                          className={`lg:w-[267px] w-[100%] border-gray-200 border-b-[1px] ${
+                            index === 1 && "border-b-[0px]"
+                          }`}
+                        >
+                          <button
+                            className={`items-center bg-white py-1 border1 hover:bg-[#f30402] hover:text-white ${
+                              index === 0 && "rounded-t-lg"
+                            } ${
+                              index === 1 && "rounded-b-lg"
+                            }  lg:w-[267px] text-[14px] w-[100%] `}
+                            onClick={() => {
+                              setIsOpenDropDown2(false);
+                              setValue2(item);
+                            }}
+                          >
+                            {item}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+              <div className="flex justify-between flex-col lg:flex-row w-[100%]">
+                <div className="">
+                  <p className=" text-[20px]">{data.netSalary.title}</p>
+                </div>
+                <input
+                  type={data.netSalaryRange.type1}
+                  value={selectedSalary}
+                  onChange={handleSalaryChange}
+                  className="shadow-lg bg-white lg:w-[267px] text-[16px] w-[100%] py-2 my-1 rounded-lg text-center"
+                />
+              </div>
+              <div className="w-[100%]">
+                <input
+                  type={data.netSalaryRange.type2}
+                  name="salaryRange"
+                  id="salaryRange"
+                  min={data.netSalaryRange.min}
+                  max={data.netSalaryRange.max}
+                  defaultValue={100000}
+                  onChange={handleSalaryChange}
+                  step="1"
+                />
+
+                <div className="flex justify-between ">
+                  <p className="text-[16px]">₹ {data.netSalaryRange.min}</p>
+                  <p className="text-[16px]">₹ {data.netSalaryRange.max}</p>
+                </div>
+              </div>
+              <div className="flex justify-between flex-col lg:flex-row w-[100%]">
+                <div className="">
+                  <p className="text-[20px]">{data.monthlyEMIs.title}</p>
+                </div>
+                <input
+                  type={data.netSalaryRange.type1}
+                  value={selectedEmi}
+                  onChange={handleEmiChange}
+                  className="shadow-lg bg-white lg:w-[267px] text-[16px] w-[100%] py-2 my-1 rounded-lg text-center"
+                />
+              </div>
+              <div className="w-[100%]">
+                <input
+                  type={data.netSalaryRange.type2}
+                  name="monthlyEMI"
+                  id="monthlyEMI"
+                  min={data.monthlyEMIsRange.min}
+                  max={data.monthlyEMIsRange.max}
+                  defaultValue={100000}
+                  onChange={handleEmiChange}
+                />
+                <div className="flex justify-between ">
+                  <p className="text-[16px]">₹ {data.monthlyEMIsRange.min}</p>
+                  <p className="text-[16px]">₹ {data.monthlyEMIsRange.max}</p>
+                </div>
+              </div>
+              <div className="w-[100%] flex justify-center items-center">
+                <button
+                  type="button"
+                  className="text-[16px] shadow-2xl bg-[#f30402] text-white font-bold w-[50%] py-2 rounded-md"
+                >
+                  {data.button.calculate}
+                </button>
+              </div>
+            </div>
+            <div className="border-r-2 border-black border-dashed h-[auto] w-[10px]"></div>
+            <div className="mb-2 w-[100%] lg:w-[49%] flex flex-col gap-4 justify-center items-center">
+              <div className="bg-[#efefef] max-w-max py-4 px-6 rounded-lg ">
+                <p className="text-xl text-center">
+                  {data.eligibleAmount.title}
+                </p>
+                <p className="text-xl text-center">
+                  {data.eligibleAmount.amountText}
+                </p>
+                <p className="text-2xl font-bold text-center">
+                  ₹ {commaNumber(calculateLoanAmount())}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="text-[22px] font-bold text-center bg-[#f30402] text-white px-8 py-1 mb-6 mt-2 rounded-md shadow-md"
+              >
+                {data.button.applyNow}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="my-3">
+          <p className="text-md ">
+            <span className="font-bold">{data.disclaimer.disclaimer} :</span>
+            {data.disclaimer.content}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EligibilityCalculator;

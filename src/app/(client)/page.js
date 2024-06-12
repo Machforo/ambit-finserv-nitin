@@ -1,0 +1,108 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import BlogSection from "@/src/components/bolgs";
+import NewsLetter from "@/src/components/newsLetter";
+import TestimonialSection from "@/src/components/Testimonial";
+import CounterSection from "@/src/components/counterSection";
+import HeroSection from "@/src/components/heroSection";
+import { images } from "@/src/assets/images";
+import LoanCard from "@/src/components/loanCard";
+import Offer from "@/src/components/Offer";
+import AwardsCarousel from "@/src/components/awardsCarousel";
+
+import banner1 from "../../assets/images/banner/H1.png";
+import banner2 from "../../assets/images/banner/h2.png";
+import banner3 from "../../assets/images/banner/H3.png";
+
+import ChatWithUs from "@/src/components/ChatWithUs";
+import BackToTop from "@/src/components/BackToTop";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import apiUrls from "@/src/apis/urls";
+
+export default function Home() {
+  const { getQuery, loading } = useGetQuery();
+  const [data, setData] = useState({});
+
+  const sliderImages = [
+    {
+      image: banner1,
+      heading1: "Achieve Your Milestones",
+      heading2: "with Our Business Loans",
+    },
+    {
+      image: banner2,
+      heading1: "Scale Up Your Business",
+      heading2: "Amplify Your Profit",
+    },
+    {
+      image: banner3,
+      heading1: "Love the ride, love the price!",
+      heading2: "Bring home your dream car now!",
+    },
+  ];
+
+  const fetchDashboard = async () => {
+    await getQuery({
+      url: apiUrls?.dashboard?.getDashboardAmmenities,
+      onSuccess: (result) => {
+        setData(result?.data);
+      },
+      onFail: (err) => {
+        console.log(err);
+      },
+    });
+  };
+
+  useEffect(() => {
+    fetchDashboard();
+  }, []);
+
+  console.log(data, "setHHHGH");
+
+  return (
+    <main className="relative">
+      <BackToTop />
+      <HeroSection sliderImages={sliderImages} />
+      <div
+        // style={{
+        //   backgroundImage: `url('${images.newBG.src}')`,
+        // }}
+        className="bg-no-repeat bg-cover  "
+      >
+        <CounterSection data={data} />
+        <div className="md:max-w-4xl max-w-lg text-lg mt-10 mb-8   m-auto  ">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="700"
+            className="px-8  text-justify"
+          >
+            {data?.[0]?.dashboard_description}
+            {/* <span className="font-medium">Ambit Finvest Pvt. Ltd.</span> is the
+            systemically important Non-Banking Financial Company (NBFC) of the
+            Ambit Group, which has so far helped 68,000+ MSME business owners.
+            Spread across 11 states with 165+ branches, it offers customers
+            business loans for expansion, working capital, Capital Expenditure,
+            and caters to various other business loan requirements, thus being
+            the pragati ke partner. Since inception, Ambit Finvest has disbursed
+            over INR ~6,000 crore worth of loans and currently has an AUM of INR
+            3,800+ crore. */}
+          </div>
+        </div>
+        <div className="max-w-10xl border h-0.1 bg-black mt-8 m-auto"></div>
+
+        <Offer />
+        <div className="max-w-10xl border h-0.1 bg-black mt-0 m-auto"></div>
+        <LoanCard />
+      </div>
+      <TestimonialSection />
+
+      <div className="bg-no-repeat bg-cover">
+        {/* <AwardsSection /> */}
+        <AwardsCarousel />
+        <div className="max-w-2xl border h-0.5 bg-black mt-10 m-auto"></div>
+        <BlogSection />
+        <NewsLetter />
+      </div>
+    </main>
+  );
+}

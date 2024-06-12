@@ -1,0 +1,23 @@
+.chat {
+  width: 12px;
+  height: 40px;
+  transform: rotate(15deg);
+
+  z-index: -10;
+  opacity: 0.4;
+  background-color: white;
+  position: absolute;
+  top: -5px;
+  left: 0px;
+  animation: slideAnimation 4s linear infinite;
+}
+
+@keyframes slideAnimation {
+  0% {
+    left: 0px;
+  }
+
+  100% {
+    left: 100%;
+  }
+}

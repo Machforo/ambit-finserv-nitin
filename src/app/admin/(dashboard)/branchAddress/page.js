@@ -1,0 +1,213 @@
+"use client";
+import apiUrls from "@/src/apis/urls";
+import Button from "@/src/components/button";
+import CommonModal from "@/src/components/commonModal";
+import CommonTable from "@/src/components/commonTable";
+import SimpleInput from "@/src/components/simpleInput";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import usePostQuery from "@/src/hooks/postQuery.hook";
+import usePutQuery from "@/src/hooks/putQuery.hook";
+import React, { useEffect, useState } from "react";
+import { useForm, Controller } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import { toast } from "react-toastify";
+import { Loading } from "@/src/components/shared/Loading";
+import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
+
+import MyTable from "@/src/components/table";
+import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
+import { useRouter } from "next/navigation";
+
+const schema = yup.object({
+  branch_location: yup.string().required("Location is required"),
+  state: yup.string().required("State Name is required"),
+  branch_address: yup.string().required("Address Role is required"),
+});
+const BranchAddress = () => {
+  const [isOpenModal, setOpenModal] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [editNews, setEditNews] = useState({});
+  const [data, setData] = useState([]);
+  const { getQuery } = useGetQuery();
+  const { postQuery, loading: addFormLoading } = usePostQuery();
+  const { putQuery, loading: upDateLoading } = usePutQuery();
+  const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
+  const [toggle, setToggle] = useState(false);
+  const router = useRouter();
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: {
+      branch_location: editNews?.branch_location,
+      state: editNews?.state,
+      branch_address: editNews?.branch_address,
+    },
+  });
+
+  const fetchNews = async () => {
+    setLoading(true);
+    await getQuery({
+      url: apiUrls?.branchAddress?.getBranchAddress,
+      onSuccess: (result) => {
+        setData(result?.data);
+        setLoading(false);
+      },
+      onFail: (err) => {
+        console.log(err);
+        setLoading(false);
+      },
+    });
+  };
+
+  useEffect(() => {
+    fetchNews();
+  }, [toggle]);
+
+  const onSubmit = (values) => {
+    postQuery({
+      url: apiUrls?.branchAddress?.addBranchAddress,
+      postData: { ...values },
+      onSuccess: () => {
+        setToggle(!toggle);
+        setOpenModal(false);
+        reset();
+        toast.success("Branch address added successfully");
+      },
+    });
+  };
+
+  const onClickDelete = (id) => {
+    postQuery({
+      url: apiUrls?.branchAddress?.deleteBranchAddress,
+      postData: {
+        id: id,
+      },
+      onSuccess: () => {
+        setToggle(!toggle);
+        toast.success("Branch address deleted successfully");
+      },
+    });
+  };
+
+  const onUpdate = (values) => {
+    putQuery({
+      url: apiUrls?.branchAddress?.updateBranchAddress,
+      putData: { ...values, _id: editNews?._id },
+      onSuccess: () => {
+        toast.success("Branch Address update successful");
+        setToggle(!toggle);
+        setOpenModal(false);
+        reset();
+        handleClose();
+      },
+    });
+  };
+
+  const columns = [
+    { Header: "Branch Loaction", accessor: "branch_location" },
+    { Header: "State", accessor: "state" },
+    { Header: "Branch Address", accessor: "branch_address" },
+    {
+      Header: "Action",
+      accessor: "actions",
+      render: (row) => (
+        <Flex>
+          <IconButton
+            zIndex={1}
+            icon={<EditIcon />}
+            colorScheme="blue"
+            aria-label="Edit"
+            onClick={() => {
+              router.push(`branchAddress/add?id=${row._id}`);
+              setEditNews(row);
+            }}
+            mr="2"
+          />
+          <IconButton
+            icon={<DeleteIcon />}
+            colorScheme="red"
+            aria-label="Delete"
+            onClick={() => onClickDelete(row._id)}
+          />
+        </Flex>
+      ),
+    },
+  ];
+
+  const getModalContent = () => {
+    return (
+      <form
+        onSubmit={handleSubmit(editNews?._id ? onUpdate : onSubmit)}
+        className="w-[350px]"
+      >
+        <SimpleInput
+          value={editNews?.branch_location}
+          inputProps={register("branch_location")}
+          name="Branch Location"
+          label="Branch Location :"
+          errors={errors?.branch_location?.message}
+        />
+
+        <SimpleInput
+          value={editNews?.state}
+          inputProps={register("state")}
+          name="State"
+          label="State :"
+          errors={errors?.state?.message}
+        />
+        <SimpleInput
+          value={editNews?.branch_address}
+          inputProps={register("branch_address")}
+          name="Branch Address"
+          label="Branch Address :"
+          errors={errors?.branch_address?.message}
+        />
+
+        <div className="flex justify-end mt-5">
+          <Button classNames="!bg-[#2c3e50]" title="Submit" type="submit" />
+        </div>
+      </form>
+    );
+  };
+
+  const handleClose = () => {
+    reset();
+    setEditNews({});
+    setOpenModal(false);
+  };
+
+  if (loading || addFormLoading || upDateLoading || deleteLoading) {
+    return <Loading />;
+  }
+
+  return (
+    <Box background="white">
+      <div className="flex justify-end mb-5">
+        <Button
+          title="Add Branch Address"
+          classNames="!bg-[#2c3e50]"
+          onClick={() => router.push("branchAddress/add")}
+        />
+      </div>
+      <MyTable data={data} columns={columns} />
+      {isOpenModal && (
+        <CommonModal
+          onModalClose={handleClose}
+          Modaltitle="Add Branch Address"
+          renderContent={getModalContent}
+          setOpenModal={setOpenModal}
+          isOpenModal={isOpenModal}
+        />
+      )}
+    </Box>
+  );
+};
+
+export default BranchAddress;

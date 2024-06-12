@@ -1,0 +1,53 @@
+import React from "react";
+
+const Vision = () => {
+  return (
+    <div
+      data-aos="fade-up"
+      data-aos-duration="700"
+      id="vision"
+      className="md:max-w-6xl max-w-xl mx-auto my-8"
+    >
+      <div
+        style={{
+          color: "white",
+          padding: "20px",
+          borderRadius: "50px 50px 0px 0px",
+        }}
+        className="w-full bg-gradient-to-r to-[#f68c28] from-[#722e3e]"
+      >
+        <div className="heading text-center text-4xl font-semibold py-5 uppercase">
+          Vision
+        </div>
+
+        <div className="data leading-9 pb-12 text-xl text-justify ">
+          At Ambit Finvest, our vision is to revolutionize the lending industry
+          by becoming the premier choice for clients seeking quck and
+          hassle-free financial solutions. We envision a future where every
+          client's business growth is characterized by seamless experiences,
+          personalized attention, and unparalleled support. By leveraging
+          cutting-edge technology and a deep understanding of market dynamics,
+          we aspire to set new standards of excellence in customer service,
+          driving sustainable growth for our clients and ourselves.
+        </div>
+      </div>
+      <div className="flex justify-left items-center w-full mx-auto -mt-10">
+        <p className="text-center text-4xl  pl-8 pt-10 md:pt-12 whitespace-nowrap w-[30%]">
+          Our
+          <b>
+            Vision <br />
+            2025
+          </b>
+        </p>
+        <div className="bg-[#f10a0a] h-[100px] skew-x-[30deg] flex justify-center items-center pl-8  md:pl-14 pr-32 relative md:-right-16 !w-[70%] -right-16 ">
+          <p className="md:text-xl text-base text-justify  text-white md:text-center  skew-x-[-30deg]">
+            Be the partner of first choice and create value for all our
+            stakeholders. We are respected, and trusted as market leaders.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Vision;

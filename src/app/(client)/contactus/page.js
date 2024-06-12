@@ -1,0 +1,164 @@
+"use client";
+
+import BackToTop from "@/src/components/BackToTop";
+import BranchLocator from "@/src/components/BranchLocator/BranchLocator";
+import HeroSection from "@/src/components/heroSection";
+import banner from "@/src/assets/images/conatct-us11.png";
+import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
+import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
+import React, { useState, useEffect } from "react";
+import ChatWithUs from "@/src/components/ChatWithUs";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import apiUrls from "@/src/apis/urls";
+import NewsLetter from "@/src/components/newsLetter";
+import CustomersRedressal from "@/src/components/BranchLocator/CustomersRedressal";
+import InvestorsRedressal from "@/src/components/BranchLocator/InvestorsRedressal";
+
+const Contact = () => {
+  const [activeTab, setActiveTab] = useState("a");
+  const [addressData, setAddressData] = useState([]);
+  const [branchAddress, setBranchAddress] = useState([]);
+  const { getQuery, loading } = useGetQuery();
+  const sliderImages = [
+    {
+      image: banner,
+      heading1: "Contact Us",
+      heading2: "",
+    },
+  ];
+  useEffect(() => {
+    getQuery({
+      url: apiUrls?.address?.getAddress,
+      onSuccess: (result) => {
+        setAddressData(result?.data);
+      },
+    });
+
+    getQuery({
+      url: apiUrls?.branchAddress?.getBranchAddress,
+      onSuccess: (result) => {
+        setBranchAddress(result?.data);
+      },
+    });
+  }, []);
+
+  // function convertData(responseData) {
+  //   const result = [];
+  //   const states = {};
+
+  //   responseData.forEach(branch => {
+  //     const { state, branch_location, branch_address } = branch;
+  //     if (!states[state]) {
+  //       states[state] = { state: state, cities: [] };
+  //     }
+  //     states[state].cities.push({ branch_location, branch_address });
+  //   });
+
+  //   for (const key in states) {
+  //     result.push(states[key]);
+  //   }
+
+  //   return result;
+  // }
+
+  // const convertedData = convertData(branchAddress);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+  };
+  const [selected, setSelected] = useState("Address");
+  const items = [
+    {
+      title: "Address",
+      content: {
+        heading: banner.src,
+        paragraph: (
+          <div className="">
+            {addressData.map((item) => (
+              <div
+                key={item}
+                className={`flex flex-col justify-center items-center px-4 py-10 rounded-lg ${"bg-gray-100 mb-2"}`}
+              >
+                <h2 className="text-center text-xl font-medium mb-2">
+                  {item?.address}
+                </h2>
+                <h2 className="text-center text-xl font-medium mb-2 md:mx-14">
+                  {item?.subAddress}
+                </h2>
+                <h4 className="text-center text-xl">{item?.email}</h4>
+                <h4 className="text-center text-xl ">{item?.mobile}</h4>
+              </div>
+            ))}
+          </div>
+        ),
+      },
+      additionalData: "Address Additional Data",
+      onClick: () => setSelected("Address"),
+    },
+
+    {
+      title: "Branch Locator",
+      content: {
+        paragraph: (
+          <>
+            <BranchLocator branchAddress={branchAddress} />
+          </>
+        ),
+      },
+      additionalData: "Branch Locator Additional Data",
+      onClick: () => setSelected("Branch Locator"),
+    },
+
+    {
+      title: "Grievances Redressal",
+      content: {
+        paragraph: (
+          <>
+            <CustomersRedressal
+              activeTab={activeTab}
+              handleTabChange={handleTabChange}
+            />
+            <InvestorsRedressal activeTab={activeTab} />
+          </>
+        ),
+      },
+      additionalData: "Grievances Redressal free no Additional Data",
+      onClick: () => setSelected("Grievances Redressal"),
+    },
+  ];
+  return (
+    <div style={{ backgroundColor: "rgba(255,244,220)" }}>
+      {/* <GoogleMaps /> */}
+      {/* */}
+      <BackToTop />
+      <HeroSection sliderImages={sliderImages} visible={false} />
+      <div className="flex justify-center">
+        <div className="mt-10 flex justify-center items-center gap-2 md:gap-10">
+          {items.map((item) => (
+            <div
+              key={item.title}
+              onClick={item.onClick}
+              title={item.title}
+              className={`!rounded-full text-black px-2 bg-gray-300 ${
+                selected === item.title &&
+                "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
+              }`}
+            >
+              <button className="rounded-md px-5 py-2 font-semibold flex items-center gap-2 text-large">
+                {item.title}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="my-[3.2rem]">
+        <div className="xs:max-w-[62vw] max-w-[95vw] my-0 mx-6   xs:mx-auto">
+          {items.find((item) => item.title === selected)?.content.paragraph}
+        </div>
+      </div>
+      <NewsLetter />
+    </div>
+  );
+};
+
+export default Contact;

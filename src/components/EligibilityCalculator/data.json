@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "Eligibility Calculator"
+  },
+  "description": {
+    "main": "Check out the eligible amount for a Loan",
+    "details": "The Loan eligibility calculator helps you to calculate the maximum Loan you are eligible for. It is also known as a Loan limit calculator or Loan amount checker. Input basic details such as your Qualification, Net Monthly Income (in ₹ ), Monthly EMI (in ₹ ) and your desired tenure (in months) in the calculator. Once you input this information in the Loan amount eligibility calculator, you will get the Loan amount you are eligible for."
+  },
+  "dropdown": {
+    "tenure": {
+      "label": "Tenure",
+      "range": "( 12 months to 60 months )",
+      "options": [60, 48, 36, 24, 12]
+    },
+    "qualification": {
+      "label": "Qualification",
+      "options": ["CA/CS/Doctor", "Others"]
+    }
+  },
+  "netSalary": {
+    "title": "Net Salary (Monthly)",
+    "buttonText": 100000
+  },
+
+  "netSalaryRange": {
+    "type1": "number",
+    "type2": "range",
+    "min": 20000,
+    "max": 5000000
+  },
+  "monthlyEMIs": {
+    "title": "Other Monthly EMIs",
+    "buttonText": 0
+  },
+  "monthlyEMIsRange": {
+    "num": 50000,
+    "min": 0,
+    "max": 1000000
+  },
+  "eligibleAmount": {
+    "title": "You are eligible for",
+    "amountText": "a Loan of up to",
+    "ammount": "20,00,000"
+  },
+
+  "button": {
+    "calculate": "Calculate",
+    "applyNow": "Apply Now"
+  },
+  "disclaimer": {
+    "disclaimer": "disclaimer",
+    "content": "Please note that the above amount computed as per the Loan eligibility calculator is just an indicative amount and should not be construed as the final one as several parameters determine the final eligible loan amount. Ambit Finvest or any of its employees, group entities, agents, or licensors are not responsible for any decision and consequences arising from the use of this information."
+  }
+}
