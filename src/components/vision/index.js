@@ -24,7 +24,7 @@ const Vision = () => {
           At Ambit Finvest, our vision is to revolutionize the lending industry
           by becoming the premier choice for clients seeking quck and
           hassle-free financial solutions. We envision a future where every
-          client's business growth is characterized by seamless experiences,
+          client&#39;s business growth is characterized by seamless experiences,
           personalized attention, and unparalleled support. By leveraging
           cutting-edge technology and a deep understanding of market dynamics,
           we aspire to set new standards of excellence in customer service,
