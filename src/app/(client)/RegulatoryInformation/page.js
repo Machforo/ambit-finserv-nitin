@@ -9,7 +9,7 @@ import {
 import banner from "@/src/assets/images/anual.jpg";
 import banner1 from "@/src/assets/images/Listing.jpg";
 import banner2 from "@/src/assets/images/Disclosure.jpg";
-import banner3 from "@/src/assets/images/poliiesBnr.jpg";
+import banner3 from "@/src/assets/images/Information.png";
 import BackToTop from "@/src/components/BackToTop";
 import HeroSection from "@/src/components/heroSection";
 import NewsLetter from "@/src/components/newsLetter";

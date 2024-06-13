@@ -55,13 +55,13 @@ function HeroSection({ sliderImages = [], visible = true }) {
               //   objectFit: 'contain',
               // }}
               className={`pt-20 sm:pb-10 pb-4  w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && "md:h-80 h-36"
+                !visible && "md:h-96 h-40"
               }`}
             >
               <div className="absolute top-0 left-0 w-full  ">
                 <img
-                  className={` w-screen object-cover ${
-                    !visible && "md:h-80 h-36"
+                  className={` w-screen object-cover  ${
+                    !visible && "md:h-96 h-40 "
                   } `}
                   src={item?.image?.src}
                   alt="image"
