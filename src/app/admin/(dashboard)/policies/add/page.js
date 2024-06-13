@@ -1,7 +1,6 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import CommonModal from "@/src/components/commonModal";
 import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
@@ -11,12 +10,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
-import { Loading } from "@/src/components/shared/Loading";
 import PDFPicker from "@/src/components/documentPicker";
-import { AiOutlineFilePdf } from "react-icons/ai";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useSearchParams } from "next/navigation";
 
 const schema = yup.object({

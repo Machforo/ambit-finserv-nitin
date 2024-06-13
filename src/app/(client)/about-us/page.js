@@ -16,8 +16,8 @@ const VisionPage = () => {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "About Us",
-      heading2: "",
+      heading1: "About Ambit Finvest",
+      heading2: "Trusted | Experts | Quick Solutions",
     },
     // {
     //   image: banner2,
@@ -142,13 +142,14 @@ const VisionPage = () => {
             Inspired by the abacus, our solutions offer valuable insights that
             benefit all our stakeholders. Our business acumen allows us to
             understand the challenges affecting the MSME sector, and through
-            smart loan solutions, we aim to support our clients&#39; profitability,
-            resulting in sustainable growth for both them and ourselves.
+            smart loan solutions, we aim to support our clients&#39;
+            profitability, resulting in sustainable growth for both them and
+            ourselves.
             <br />
             <br />
-            Ambit&#39;s defining value: Our ability to deliver the right solutions
-            on time, ensuring a smooth and hassle-free loan journey with
-            outstanding customer support every step of the way.
+            Ambit&#39;s defining value: Our ability to deliver the right
+            solutions on time, ensuring a smooth and hassle-free loan journey
+            with outstanding customer support every step of the way.
             <br />
             <br />
           </div>

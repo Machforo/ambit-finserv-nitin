@@ -24,7 +24,7 @@ const Vision = () => {
           At Ambit Finvest, our vision is to revolutionize the lending industry
           by becoming the premier choice for clients seeking quck and
           hassle-free financial solutions. We envision a future where every
-          client&#39;s business growth is characterized by seamless experiences,
+          client's business growth is characterized by seamless experiences,
           personalized attention, and unparalleled support. By leveraging
           cutting-edge technology and a deep understanding of market dynamics,
           we aspire to set new standards of excellence in customer service,
@@ -41,8 +41,9 @@ const Vision = () => {
         </p>
         <div className="bg-[#f10a0a] h-[100px] skew-x-[30deg] flex justify-center items-center pl-8  md:pl-14 pr-32 relative md:-right-16 !w-[70%] -right-16 ">
           <p className="md:text-xl text-base text-justify  text-white md:text-center  skew-x-[-30deg]">
-            Be the partner of first choice and create value for all our
-            stakeholders. We are respected, and trusted as market leaders.
+            To be the partner of first choice, driven by trust and efficiency,
+            creating maximum value for all stakeholders. To set new standards
+            through exceptional value and service delivery.
           </p>
         </div>
       </div>
