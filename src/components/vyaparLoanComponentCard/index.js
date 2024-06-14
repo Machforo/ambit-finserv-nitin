@@ -210,9 +210,9 @@ const VyaparLoanComponentCard = () => {
             financial growth.
           </p> */}
             <p className="text-[#434343] text-justify text-xl font-semimedium leading-8">
-              Are you ready to elevate your business? Whether you're an
+              Are you ready to elevate your business? Whether you&#39;re an
               established enterprise or a thriving startup, we recognize the
-              importance of swift and high-value financial assistance. That's
+              importance of swift and high-value financial assistance. That&#39;s
               where Vyapar Loans comes in. Our secured business loans cater to
               your needs, from inventory purchases to working capital boosts and
               operational expansions, enabling you to achieve your business
