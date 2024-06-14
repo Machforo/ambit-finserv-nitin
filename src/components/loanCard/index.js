@@ -16,7 +16,7 @@ const LoanCard = () => {
   const [interestAmount, setInterestAmount] = useState(0);
   const [payableAmount, setPayableAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState("Vyapar Loan");
+  const [selectedItem, setSelectedItem] = useState("");
   const [selectedCal, setSelectedCal] = useState("EMI");
   const [active, setActive] = useState("year");
   const [showSubMenu, setShowSubMenu] = useState(false);
@@ -155,7 +155,7 @@ const LoanCard = () => {
         <div className="relative cursor-pointer w-fit mx-auto sm:mx-0">
           <input
             type="text"
-            value={selectedItem || ""}
+            value={selectedItem || "Loan Type"}
             readOnly
             className="flex  cursor-pointer mx-auto sm:mx-0 items-center justify-between px-4 pr-10 py-2 text-gray-700 bg-[#f1f3f2] rounded-md focus:outline-none focus:bg-gray-300 font-semibold"
             onClick={() => setIsOpen(!isOpen)}

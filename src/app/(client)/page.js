@@ -36,8 +36,8 @@ export default function Home() {
     },
     {
       image: banner3,
-      heading1: "Chase Your Dreams with Confidence",
-      heading2: "",
+      heading1: "Chase Your Dreams ",
+      heading2: "with Confidence",
     },
   ];
 
