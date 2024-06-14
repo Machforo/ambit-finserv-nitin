@@ -169,10 +169,12 @@ const EligibilityCalculator = ({ selectedItem }) => {
         </h2>
         <div className="">
           <h3 className="font-medium text-xl lg:text-2xl  mb-4 text-gray-700">
-            {data.description.main}
+            Find out how much business loan you can get.
           </h3>
           <p className="mb-8 w-[95%] text-start text-md  lg:text-md text-gray-500">
-            {data.description.details}
+            Use the Business Eligibility Calculator to find out your maximum
+            loan amount. Just enter your details, and the calculator will show
+            you your eligible business loan amount.
           </p>
         </div>
         {selectedItem === "Udyam Loan" ? (
@@ -484,8 +486,15 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
         <div className="my-3">
           <p className="text-md ">
-            <span className="font-bold">{data.disclaimer.disclaimer} :</span>
-            {data.disclaimer.content}
+            <span className="font-bold">Disclaimer:</span>
+            The calculator provides indicative results only. Actual loan
+            interest rates will depend on the prevailing rates at the time of
+            loan booking. The results are not certified by Ambit Finvest Private
+            Limited (AFPL) and do not constitute an obligation, assurance,
+            warranty, or financial advice from AFPL. The calculator is a tool to
+            help users explore different scenarios based on their input. Use of
+            the calculator is entirely at the risk of the user; AFPL is not
+            responsible for any errors in the results.
           </p>
         </div>
       </div>
