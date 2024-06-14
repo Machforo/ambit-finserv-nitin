@@ -11,8 +11,8 @@ const LoanPage = () => {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Achieve Your Milestones",
-      heading2: "with Our Business Loans",
+      heading1: "Banner Text- Fuel Your Business",
+      heading2: " Growth with Our Quick Loans",
     },
   ];
 

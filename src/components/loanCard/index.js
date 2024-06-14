@@ -16,9 +16,11 @@ const LoanCard = () => {
   const [interestAmount, setInterestAmount] = useState(0);
   const [payableAmount, setPayableAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState("Vyapar Loan");
+  const [selectedItem, setSelectedItem] = useState("");
   const [selectedCal, setSelectedCal] = useState("EMI");
   const [active, setActive] = useState("year");
+  const [showSubMenu, setShowSubMenu] = useState(false);
+
   useEffect(() => {
     if (selectedItem === "Vyapar Loan") {
       setInterestRate(12);
@@ -83,6 +85,7 @@ const LoanCard = () => {
     }
     setSelectedItem(item);
     setIsOpen(false);
+    setShowSubMenu(false);
   };
 
   const router = useRouter();
@@ -152,9 +155,9 @@ const LoanCard = () => {
         <div className="relative cursor-pointer w-fit mx-auto sm:mx-0">
           <input
             type="text"
-            value={selectedItem || ""}
+            value={selectedItem || "Loan Type"}
             readOnly
-            className="flex  cursor-pointer mx-auto sm:mx-0 items-center justify-between px-4 py-2 text-gray-700 bg-[#f1f3f2] rounded-md focus:outline-none focus:bg-gray-300 font-semibold"
+            className="flex  cursor-pointer mx-auto sm:mx-0 items-center justify-between px-4 pr-10 py-2 text-gray-700 bg-[#f1f3f2] rounded-md focus:outline-none focus:bg-gray-300 font-semibold"
             onClick={() => setIsOpen(!isOpen)}
           />
           <RiArrowDownSFill
@@ -163,7 +166,7 @@ const LoanCard = () => {
             className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-700"
           />
           {isOpen && (
-            <div className="absolute  z-10 right-0  mt-2 w-56 !bg-[#f1f3f2] border border-gray-200 rounded-md shadow-lg font-semibold">
+            <div className="absolute  z-10 right-0  mt-2 w-full !bg-[#f1f3f2] border border-gray-200 rounded-md shadow-lg font-semibold">
               <button
                 className="block px-4 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
                 onClick={() => handleItemClick("Vyapar Loan")}
@@ -177,11 +180,32 @@ const LoanCard = () => {
                 Udyam Loan
               </button>
               <button
-                className="block px-4 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
-                onClick={() => handleItemClick("Parivahan Loan")}
+                className="relative block px-4 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
+                onClick={() => setShowSubMenu(!showSubMenu)}
               >
                 Parivahan Loan
+                <RiArrowDownSFill
+                  onClick={() => setIsOpen(!isOpen)}
+                  size={24}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-700"
+                />
               </button>
+              {showSubMenu && (
+                <div className="absolute left-0 mt-2  bg-[#f1f3f2] border border-gray-200 rounded-md shadow-lg">
+                  <button
+                    className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
+                    onClick={() => handleItemClick("Used car loan")}
+                  >
+                    Used car loan
+                  </button>
+                  <button
+                    className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
+                    onClick={() => handleItemClick("Used commercial vehicle")}
+                  >
+                    Used commercial vehicle
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

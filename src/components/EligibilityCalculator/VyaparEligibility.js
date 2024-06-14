@@ -139,7 +139,7 @@ export default function VyaparEligibility() {
       >
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Date of Birth (DD/MM/YYYY):
+            Date of Birth:
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="text"
@@ -156,7 +156,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Business Vintage (Years):
+            Business Vintage:
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
@@ -175,7 +175,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Annual Turnover (Rs.):
+            Annual Turnover:
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
@@ -204,7 +204,7 @@ export default function VyaparEligibility() {
           </label>
         </div>
 
-        <div className="mb-4">
+        {/* <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Average Monthly Bank Balance:
             <input
@@ -258,7 +258,7 @@ export default function VyaparEligibility() {
               onChange={handleChange}
             />
           </label>
-        </div>
+        </div> */}
 
         <button
           className="bg-[#f30402]  text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
