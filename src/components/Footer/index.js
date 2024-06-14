@@ -168,10 +168,10 @@ export default function Footer() {
                 <FooterItem title={"About Us"} link="/about-us" />
                 <FooterItem
                   title={"Regulatory Information"}
-                  link="RegulatoryInformation"
+                  link="Investors Section"
                 />
                 <FooterItem title={"Teams"} link="/team" />
-                <FooterItem title={"News & Media"} />
+                <FooterItem title={"News"} />
                 <FooterItem title={"Blogs"} link="/blog" />
                 <FooterItem title={"Careers"} link="/career" />
                 {/* <FooterItem title={"Awards"} link="/awards" /> */}

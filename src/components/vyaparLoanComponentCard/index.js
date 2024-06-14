@@ -255,15 +255,13 @@ const VyaparLoanComponentCard = () => {
               />
               <p className=" text-lg font-normal leading-8">
                 Tenure upto <br />
-                180 months
+                15 Years
               </p>
             </div>
             <div className="flex flex-col items-center w-full sm:sm:w-[33.33%] p-5">
               <Image width={100} src={Third} alt="ColabImage" />
               <p className=" text-lg font-normal leading-8 ">
-                Avail maximum loan amount
-                <br />
-                against your property
+                Maximum Loan Against Property
               </p>
             </div>
           </div>
@@ -277,8 +275,7 @@ const VyaparLoanComponentCard = () => {
                 // style={{ filter: "invert(100%)" }}
               />
               <p className=" text-lg font-normal leading-8">
-                Attractive <br />
-                Interest Rate
+                Attractive Rate <br /> of Interest
               </p>
             </div>
             <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
@@ -289,8 +286,7 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-lg font-normal leading-8">
-                Minumum Documentation <br />
-                Maximum Convenience
+                Minimum Documentation
               </p>{" "}
             </div>
             <div className="flex flex-col items-center w-full sm:w-[33.33%]">
@@ -347,7 +343,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-xl font-medium leading-8 text-center">
-                    Applicant must be aged between 23 years and 65 years.
+                    Applicant must be between 23 and 65 years old.
                   </p>
                   <br />
                 </div>
@@ -364,8 +360,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-xl font-medium leading-8 text-center">
-                    The applicant&#39;s business must have a vintage of more
-                    than 3 years.
+                    The business must be older than 3 years.
                   </p>
                   <br />
                 </div>
@@ -381,8 +376,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-xl font-medium leading-8 text-center">
-                    The applicant&#39;s must have a CIBIL score greater than
-                    675.
+                    The CIBIL score must be greater than 675.
                   </p>
                   <br />
                 </div>
@@ -431,7 +425,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Basic KYC information of applicant and the business entity
+                KYC of Applicant
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -446,7 +440,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Proof of ownership of the business
+                Business Ownership Proof
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -461,7 +455,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                6 - 12 months bank statements
+                6-12 Months of Bank Statements
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -475,7 +469,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Financial documents
+                Financial Documents
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -489,7 +483,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Property papers
+                Property Papers
               </p>
             </div>
           </div>
@@ -509,7 +503,7 @@ const VyaparLoanComponentCard = () => {
             <p className="text-white  text-4xl">Get a </p>
             <p className="text-white font-medium text-2xl">
               <span className="font-bold text-5xl capitalize">
-                Secured Business Loan
+                Secured Business Loan!
               </span>
             </p>
           </div>

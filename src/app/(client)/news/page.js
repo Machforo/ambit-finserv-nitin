@@ -63,12 +63,14 @@ const News = () => {
             onClick: () => {
               setSelected("News");
             },
+            classes: "!text-base",
           },
           {
             title: "Press Release",
             onClick: () => {
               setSelected("Press Release");
             },
+            classes: "!text-base",
           },
           // {
           //   title: "Media Contact",

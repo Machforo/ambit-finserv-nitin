@@ -31,13 +31,13 @@ export default function Home() {
     },
     {
       image: banner2,
-      heading1: "Scale Up Your Business",
-      heading2: "Amplify Your Profit",
+      heading1: "Grow Your Business ",
+      heading2: "and Maximize Profits",
     },
     {
       image: banner3,
-      heading1: "Love the ride, love the price!",
-      heading2: "Bring home your dream car now!",
+      heading1: "Chase Your Dreams with Confidence",
+      heading2: "",
     },
   ];
 
