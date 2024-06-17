@@ -14,7 +14,7 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton, Image } from "@chakra-ui/react";
+import { Box, Flex, IconButton, Image, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon, InfoIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 const schema = yup.object({
@@ -40,6 +40,9 @@ const FunAtWork = () => {
 
   const [toggle, setToggle] = useState(false);
   const router = useRouter();
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
+
   const {
     register,
     control,
@@ -221,7 +224,10 @@ const FunAtWork = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
             mr="2"
           />
           <IconButton
@@ -451,6 +457,12 @@ const FunAtWork = () => {
           isOpenModal={isOpenModalTwo}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

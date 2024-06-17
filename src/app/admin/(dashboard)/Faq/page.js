@@ -17,7 +17,7 @@ import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 
@@ -36,6 +36,8 @@ const Faq = () => {
   const { patchQuery, loading: patchQueryLoading } = usePatchQuery();
   const { deleteQuery, loading: deleteQueryLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
 
   const router = useRouter();
 
@@ -135,7 +137,10 @@ const Faq = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -199,6 +204,12 @@ const Faq = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

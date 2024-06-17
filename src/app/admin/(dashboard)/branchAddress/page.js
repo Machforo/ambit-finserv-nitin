@@ -16,9 +16,10 @@ import { Loading } from "@/src/components/shared/Loading";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   branch_location: yup.string().required("Location is required"),
@@ -36,6 +37,9 @@ const BranchAddress = () => {
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
   const router = useRouter();
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
+
   const {
     register,
     control,
@@ -134,7 +138,10 @@ const BranchAddress = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -206,6 +213,12 @@ const BranchAddress = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

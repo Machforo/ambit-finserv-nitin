@@ -2,23 +2,23 @@
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import PDFPicker from "@/src/components/documentPicker";
+import { Loading } from "@/src/components/shared/Loading";
 import SimpleInput from "@/src/components/simpleInput";
+import MyTable from "@/src/components/table";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
-import React, { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { toast } from "react-toastify";
-import { Loading } from "@/src/components/shared/Loading";
-import PDFPicker from "@/src/components/documentPicker";
-import { AiOutlineFilePdf } from "react-icons/ai";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { AiOutlineFilePdf } from "react-icons/ai";
+import { toast } from "react-toastify";
+import * as yup from "yup";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -37,6 +37,8 @@ const AnnualReports = () => {
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const [toggle, setToggle] = useState(false);
   const router = useRouter();
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
   const {
     register,
     control,
@@ -205,7 +207,10 @@ const AnnualReports = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -290,6 +295,12 @@ const AnnualReports = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

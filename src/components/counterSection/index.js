@@ -11,79 +11,81 @@ const CounterSection = ({ data }) => {
   const [employeeCount, setEmployeeCount] = useState(0);
 
   useEffect(() => {
-    const animateNumbers = () => {
-      const targetCustomerCount = Number(data?.statistics?.[0]?.count) || 68000;
-      const targetStateCount = Number(data?.statistics?.[1]?.count) || 11;
-      const targetBranchCount = Number(data?.statistics?.[2]?.count) || 165;
-      const targetEmployeeCount = Number(data?.statistics?.[3]?.count) || 2000;
+    if (data) {
+      const animateNumbers = () => {
+        const targetCustomerCount = data?.[0]?.statistics?.[0]?.count;
+        const targetStateCount = data?.[0]?.statistics?.[1]?.count;
+        const targetBranchCount = data?.[0]?.statistics?.[2]?.count;
+        const targetEmployeeCount = data?.[0]?.statistics?.[3]?.count;
 
-      const durationCustomer = 4000;
-      const durationState = 4000;
-      const durationBranch = 4000;
-      const durationEmployee = 4000;
+        const durationCustomer = 4000;
+        const durationState = 4000;
+        const durationBranch = 4000;
+        const durationEmployee = 4000;
 
-      const incrementCustomer = Math.ceil(
-        targetCustomerCount / (durationCustomer / 100)
-      );
-      const incrementState = Math.ceil(
-        targetStateCount / (durationState / 100)
-      );
-      const incrementBranch = Math.ceil(
-        targetBranchCount / (durationBranch / 100)
-      );
-      const incrementEmployee = Math.ceil(
-        targetEmployeeCount / (durationEmployee / 100)
-      );
+        const incrementCustomer = Math.ceil(
+          targetCustomerCount / (durationCustomer / 100)
+        );
+        const incrementState = Math.ceil(
+          targetStateCount / (durationState / 100)
+        );
+        const incrementBranch = Math.ceil(
+          targetBranchCount / (durationBranch / 100)
+        );
+        const incrementEmployee = Math.ceil(
+          targetEmployeeCount / (durationEmployee / 100)
+        );
 
-      const timerCustomer = setInterval(() => {
-        setCustomerCount((prevCount) => {
-          if (prevCount + incrementCustomer >= targetCustomerCount) {
-            clearInterval(timerCustomer);
-            return targetCustomerCount;
-          } else {
-            return prevCount + incrementCustomer;
-          }
-        });
-      }, 100);
+        const timerCustomer = setInterval(() => {
+          setCustomerCount((prevCount) => {
+            if (prevCount + incrementCustomer >= targetCustomerCount) {
+              clearInterval(timerCustomer);
+              return targetCustomerCount;
+            } else {
+              return prevCount + incrementCustomer;
+            }
+          });
+        }, 100);
 
-      const timerState = setInterval(() => {
-        setStateCount((prevCount) => {
-          if (prevCount + incrementState >= targetStateCount) {
-            clearInterval(timerState);
-            return targetStateCount;
-          } else {
-            return prevCount + incrementState;
-          }
-        });
-      }, 100);
+        const timerState = setInterval(() => {
+          setStateCount((prevCount) => {
+            if (prevCount + incrementState >= targetStateCount) {
+              clearInterval(timerState);
+              return targetStateCount;
+            } else {
+              return prevCount + incrementState;
+            }
+          });
+        }, 100);
 
-      const timerBranch = setInterval(() => {
-        setBranchCount((prevCount) => {
-          if (prevCount + incrementBranch >= targetBranchCount) {
-            clearInterval(timerBranch);
-            return targetBranchCount;
-          } else {
-            return prevCount + incrementBranch;
-          }
-        });
-      }, 100);
+        const timerBranch = setInterval(() => {
+          setBranchCount((prevCount) => {
+            if (prevCount + incrementBranch >= targetBranchCount) {
+              clearInterval(timerBranch);
+              return targetBranchCount;
+            } else {
+              return prevCount + incrementBranch;
+            }
+          });
+        }, 100);
 
-      const timerEmployee = setInterval(() => {
-        setEmployeeCount((prevCount) => {
-          if (prevCount + incrementEmployee >= targetEmployeeCount) {
-            clearInterval(timerEmployee);
-            return targetEmployeeCount;
-          } else {
-            return prevCount + incrementEmployee;
-          }
-        });
-      }, 100);
-    };
+        const timerEmployee = setInterval(() => {
+          setEmployeeCount((prevCount) => {
+            if (prevCount + incrementEmployee >= targetEmployeeCount) {
+              clearInterval(timerEmployee);
+              return targetEmployeeCount;
+            } else {
+              return prevCount + incrementEmployee;
+            }
+          });
+        }, 100);
+      };
 
-    animateNumbers();
+      animateNumbers();
 
-    return () => clearInterval();
-  }, []);
+      return () => clearInterval();
+    }
+  }, [data]);
   return (
     <div className="mt-4 relative uppercase  rounded-md md:space-x-4 space-x-1  flex flex-wrap justify-center items-center z-[1]">
       <div className=" w-[75px] h-14  md:w-72   md:h-32  shadow-2xl flex  justify-center space-x-0.5 md:space-x-4  bg-white rounded-2xl items-center border   ">

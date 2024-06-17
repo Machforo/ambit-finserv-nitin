@@ -15,13 +15,14 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
 // import ReactQuill from 'react-quill';
 import "react-quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
@@ -42,6 +43,8 @@ const Blogs = () => {
   const { patchQuery, loading: upDateLoading } = usePatchQuery();
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
 
   const {
     register,
@@ -207,7 +210,10 @@ const Blogs = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -327,6 +333,12 @@ const Blogs = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

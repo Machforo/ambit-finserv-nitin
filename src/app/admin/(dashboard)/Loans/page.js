@@ -18,9 +18,9 @@ import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import SimpleSelect from "@/src/components/selectInput";
 
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
-
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   title: yup.string().required("Year is required"),
@@ -39,6 +39,8 @@ const Loans = () => {
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
 
   const {
     register,
@@ -80,7 +82,7 @@ const Loans = () => {
       onSuccess: () => {
         setToggle(!toggle);
         setOpenModal(false);
-          reset();
+        reset();
         toast.success("News added successfully");
       },
     });
@@ -107,7 +109,7 @@ const Loans = () => {
         toast.success("News update successful");
         setToggle(!toggle);
         setOpenModal(false);
-          reset();
+        reset();
         handleClose();
       },
     });
@@ -141,12 +143,14 @@ const Loans = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
     },
-    
   ];
 
   const getModalContent = () => {
@@ -155,7 +159,7 @@ const Loans = () => {
         onSubmit={handleSubmit(editNews?._id ? onUpdate : onSubmit)}
         className="w-[350px]"
       >
-          <SimpleInput
+        <SimpleInput
           value={editNews?.title}
           inputProps={register("title")}
           name="title"
@@ -207,9 +211,9 @@ const Loans = () => {
               label="Select News Type"
               value={value}
               options={[
-                { value: 'Udhyam Loan', label: 'Udhyam Loan' },
-                { value: 'Vyapar Loan', label: 'Vyapar Loan' },
-                { value: 'Parivahan Loan', label: 'Parivahan Loan' }
+                { value: "Udhyam Loan", label: "Udhyam Loan" },
+                { value: "Vyapar Loan", label: "Vyapar Loan" },
+                { value: "Parivahan Loan", label: "Parivahan Loan" },
               ]}
               onChange={(e) => onChange(e.target.value)}
               placeholder="Select loan type"
@@ -237,8 +241,7 @@ const Loans = () => {
   }
 
   return (
-        <Box background="white">
-
+    <Box background="white">
       <div className="flex justify-end mb-5">
         <Button
           title="Add Loan"
@@ -256,6 +259,12 @@ const Loans = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

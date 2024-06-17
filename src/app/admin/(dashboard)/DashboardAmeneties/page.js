@@ -16,9 +16,10 @@ import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import usePutQuery from "@/src/hooks/putQuery.hook";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   // address: yup.string().required("address is required"),
@@ -37,7 +38,8 @@ const DashboardAmeneties = () => {
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
-
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
   const {
     register,
     control,
@@ -47,7 +49,7 @@ const DashboardAmeneties = () => {
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      dashboard_description:editDashboard?.dashboard_description
+      dashboard_description: editDashboard?.dashboard_description,
     },
   });
 
@@ -95,31 +97,29 @@ const DashboardAmeneties = () => {
   };
 
   const onUpdate = (values) => {
-
-    
     putQuery({
       url: apiUrls?.dashboard?.updateDashboardAmmenities,
       putData: {
-        _id:editDashboard?._id,
-       dashboard_description: values?.dashboard_description,
-       statistics:[
-        {
-          title:'CUSTOMERS',
-          count:Number(values?.customers_count)
-        },
-        {
-          title:'STATES',
-          count:Number(values?.states_count)
-        },
-        {
-          title:'BRANCHES',
-          count:Number(values?.branches_count)
-        },
-        {
-          title:'EMPLOYEES',
-          count:Number(values?.employees_count)
-        },
-       ]      
+        _id: editDashboard?._id,
+        dashboard_description: values?.dashboard_description,
+        statistics: [
+          {
+            title: "CUSTOMERS",
+            count: Number(values?.customers_count),
+          },
+          {
+            title: "STATES",
+            count: Number(values?.states_count),
+          },
+          {
+            title: "BRANCHES",
+            count: Number(values?.branches_count),
+          },
+          {
+            title: "EMPLOYEES",
+            count: Number(values?.employees_count),
+          },
+        ],
       },
       onSuccess: () => {
         toast.success("Dashboard update successful");
@@ -170,7 +170,10 @@ const DashboardAmeneties = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -308,7 +311,7 @@ const DashboardAmeneties = () => {
         /> */}
       </div>
       <MyTable data={data} columns={columns} />
-      {isOpenModal && (
+      {/* {isOpenModal && (
         <CommonModal
           onModalClose={handleClose}
           Modaltitle="Add Dashboard Amenetties"
@@ -316,7 +319,13 @@ const DashboardAmeneties = () => {
           setOpenModal={setOpenModal}
           isOpenModal={isOpenModal}
         />
-      )}
+      )} */}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

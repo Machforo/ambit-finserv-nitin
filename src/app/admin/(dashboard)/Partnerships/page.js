@@ -18,9 +18,10 @@ import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
 
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   year: yup.number().required("Year is required"),
@@ -32,6 +33,8 @@ const Partnerships = () => {
   const [loading, setLoading] = useState(false);
   const [editPartnership, setEditPartnership] = useState({});
   const [uploadImage, setUploadImage] = useState("");
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
 
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
@@ -215,7 +218,10 @@ const Partnerships = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -331,6 +337,12 @@ const Partnerships = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };
