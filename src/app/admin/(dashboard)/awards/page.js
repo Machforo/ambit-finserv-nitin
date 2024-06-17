@@ -14,11 +14,12 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -37,6 +38,8 @@ const Awards = () => {
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
   const router = useRouter();
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
   const {
     register,
     handleSubmit,
@@ -196,7 +199,10 @@ const Awards = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -274,6 +280,12 @@ const Awards = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

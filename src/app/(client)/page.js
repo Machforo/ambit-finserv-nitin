@@ -21,8 +21,10 @@ import apiUrls from "@/src/apis/urls";
 
 export default function Home() {
   const { getQuery, loading } = useGetQuery();
-  const [data, setData] = useState({});
-
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    console.log(data?.[0]?.statistics, "dshboard");
+  }, [data]);
   const sliderImages = [
     {
       image: banner1,

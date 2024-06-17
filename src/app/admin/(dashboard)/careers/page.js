@@ -9,7 +9,7 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import React, { useEffect, useState } from "react";
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -20,6 +20,7 @@ import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import ImagePicker from "@/src/components/imagePicker";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   location: yup.string().required("Location is required"),
@@ -46,6 +47,8 @@ const Careers = () => {
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const router = useRouter();
   const [toggle, setToggle] = useState(false);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
 
   const {
     register,
@@ -152,7 +155,10 @@ const Careers = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -362,6 +368,12 @@ const Careers = () => {
           isOpenModal={isMassUploadOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };

@@ -41,7 +41,7 @@ const Offer = () => {
       title: "Vyapar Loan",
       subTitle: "Secured Business Loan",
       content:
-        "Expand your business, unlock its true potential. Loans up to ₹3 Cr",
+        "Expand your business and unlock its true potential. Loans up to ₹3 crores",
       navigate: "/apply/vyapar",
       onApplyClick: () => {
         router.push("/apply/vyapar");
@@ -77,7 +77,7 @@ const Offer = () => {
       navigate: "/apply/loan",
 
       content:
-        "Power Your Business. Seize Opportunities. Loans up to ₹ 50 Lakhs",
+        "Power your business and multiply your profits. Loans up to ₹50 lakhs",
 
       onApplyClick: () => {
         router.push("/apply/loan");
@@ -102,8 +102,8 @@ const Offer = () => {
     },
     {
       title: "Parivahan Loan",
-      subTitle: "Used Vehicle Loan",
-      content: "Dream. Upgrade. Rise",
+      subTitle: "(Used Car Loan/Used Commercial Vehicle Loan)",
+      content: "Drive your dream car or expand your fleet with quick loans.",
       navigate: "",
       onApplyClick: () => {
         setOpenModal(true);
@@ -180,8 +180,8 @@ const Offer = () => {
               <SwiperSlide key={index}>
                 <OfferCard
                   key={item.title}
-                  title={item.subTitle}
-                  subTitle={item.title}
+                  title={item.title}
+                  subTitle={item.subTitle}
                   content={item.content}
                   navigate={item.navigate}
                   onloadIcons={item.onloadIcons()}

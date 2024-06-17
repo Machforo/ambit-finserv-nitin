@@ -187,7 +187,7 @@ const VyaparLoanComponentCard = () => {
               {/* {data?.title} */}Secured Business Loan
             </h2>
             <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
-              ({data?.title})
+              (Vyapar Loans)
             </h4>
             {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
             Vyapar loans are tailored for businesses, supporting their financial
@@ -212,13 +212,13 @@ const VyaparLoanComponentCard = () => {
             <p className="text-[#434343] text-justify text-xl font-semimedium leading-8">
               Are you ready to elevate your business? Whether you&#39;re an
               established enterprise or a thriving startup, we recognize the
-              importance of swift and high-value financial assistance. That&#39;s
-              where Vyapar Loans comes in. Our secured business loans cater to
-              your needs, from inventory purchases to working capital boosts and
-              operational expansions, enabling you to achieve your business
-              goals with ease. With simplified applications and competitive
-              rates, Vyapar Loans is your pathway to accelerated growth and
-              profitability.
+              importance of swift and high-value financial assistance.
+              That&#39;s where Vyapar Loans comes in. Our secured business loans
+              cater to your needs, from inventory purchases to working capital
+              boosts and operational expansions, enabling you to achieve your
+              business goals with ease. With simplified applications and
+              competitive rates, Vyapar Loans is your pathway to accelerated
+              growth and profitability.
             </p>
           </div>
         </div>
@@ -235,76 +235,66 @@ const VyaparLoanComponentCard = () => {
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
         }}
-        className="flex items-center justify-center  py-10 text-black"
+        className="flex items-center justify-center py-5 text-black"
       >
-        <div className="w-full md:w-4/5 lg:w-3/4 xl:w-2/3 2xl:w-1/2 p-5 md:p-8 text-center">
-          <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
+        <div className="w-full md:w-4/5 lg:w-3/4 xl:w-2/3 2xl:w-1/2 p-3 md:px-6 md:py-2 text-center">
+          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
             <span className="">features & </span>
             benefits
           </h2>
-          <div className="flex justify-between items-center flex-wrap -mb-5">
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-4 mb-4 z-10 sm:mb-0 w-full sm:w-[33.33%] p-5">
-              <Image
-                width={100}
-                src={First}
-                alt="LoaImage"
-                // style={{ filter: "invert(100%)" }}
-              />
-              <p className=" text-lg font-normal leading-8">
+          <div className="flex justify-between items-center flex-wrap -mb-4">
+            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] p-2 z-10 sm:mb-0 w-full sm:w-[33.33%]">
+              <Image width={100} src={First} alt="LoaImage" />
+              <p className="text-base font-normal leading-6">
                 Loans upto <br />₹ 3 Crores
-              </p>{" "}
+              </p>
             </div>
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-4 mb-4 z-10 sm:mb-0 w-full sm:sm:w-[33.33%] p-5">
+            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-2 mb-2 z-10 sm:mb-0 w-full sm:w-[33.33%] p-3">
               <Image
                 width={100}
                 src={Second}
                 alt="tenureImage"
                 style={{ filter: "invert(100%)" }}
               />
-              <p className=" text-lg font-normal leading-8">
+              <p className="text-base font-normal leading-6">
                 Tenure upto <br />
                 15 Years
               </p>
             </div>
-            <div className="flex flex-col items-center w-full sm:sm:w-[33.33%] p-5">
+            <div className="flex flex-col items-center w-full sm:w-[33.33%] p-3">
               <Image width={100} src={Third} alt="ColabImage" />
-              <p className=" text-lg font-normal leading-8 ">
+              <p className="text-base font-normal leading-6">
                 Maximum Loan Against Property
               </p>
             </div>
           </div>
           <div className="hidden sm:block w-80% h-0.5 z-0 bg-[#4a4d4f5b]"></div>
           <div className="flex justify-between items-center flex-wrap">
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b]  pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
-              <Image
-                width={100}
-                src={Fourth}
-                alt="attractiveImage"
-                // style={{ filter: "invert(100%)" }}
-              />
-              <p className=" text-lg font-normal leading-8">
+            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-2 mb-2 sm:mb-0 w-full sm:w-[33.33%]">
+              <Image width={100} src={Fourth} alt="attractiveImage" />
+              <p className="text-base font-normal leading-6">
                 Attractive Rate <br /> of Interest
               </p>
             </div>
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
+            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-2 mb-2 sm:mb-0 w-full sm:w-[33.33%]">
               <Image
                 width={100}
                 src={Fifth}
                 alt="maxImage"
                 style={{ filter: "invert(100%)" }}
               />
-              <p className="text-lg font-normal leading-8">
+              <p className="text-base font-normal leading-6">
                 Minimum Documentation
-              </p>{" "}
+              </p>
             </div>
-            <div className="flex flex-col items-center w-full sm:w-[33.33%]">
+            <div className="flex flex-col items-center w-full sm:w-[33.33%] p-3">
               <Image
                 width={100}
                 src={Sixth}
                 alt="QuichImage"
                 style={{ filter: "invert(100%)" }}
               />
-              <p className=" text-lg font-normal leading-8 ">
+              <p className="text-base font-normal leading-6">
                 Quick Loan <br />
                 Processing
               </p>
@@ -314,24 +304,21 @@ const VyaparLoanComponentCard = () => {
       </div>
 
       <div
-        // style={{
-        //   backgroundImage: `url('${images.newBG.src}')`,
-        // }}
         data-aos="fade-up"
         data-aos-duration="700"
         id="documents"
-        className="bg-no-repeat bg-cover "
+        className="bg-no-repeat bg-cover"
       >
-        <div className="pt-16">
-          <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
+        <div className="pt-8">
+          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
             <span>
               Easy Eligibility Criteria <br />
-            </span>{" "}
+            </span>
             & Documentation
           </h2>
-          <div className="flex items-center justify-center mb-10 p-8 mt-10">
-            <div className="w-full md:w-[70%] lg:w-[58%] p-5 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)] py-6 md:py-[50px]">
-              <div className="flex uppercase text-4xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-5">
+          <div className="flex items-center justify-center mb-2 p-6 mt-2">
+            <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
+              <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
                   criteria
                   <br />
@@ -344,63 +331,59 @@ const VyaparLoanComponentCard = () => {
 
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-xl font-medium leading-8">
+                  <p className="text-[#373535] text-lg font-medium leading-6">
                     Age
                   </p>
                   <br />
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  <p className="text-[#373535] text-xl font-medium leading-8 text-center">
+                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
                     Applicant must be between 23 and 65 years old.
                   </p>
                   <br />
                 </div>
               </div>
 
-              <div className="w-80% h-1 bg-gradient-to-r  from-[#722e3e] to-[#f68c28]"></div>
+              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
               <br />
               <div className="flex justify-between items-center flex-wrap">
-                <div className="flex flex-col items-center mb-4 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-xl font-medium leading-8">
+                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                  <p className="text-[#373535] text-lg font-medium leading-6">
                     Business Vintage
                   </p>
                   <br />
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  <p className="text-[#373535] text-xl font-medium leading-8 text-center">
+                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
                     The business must be older than 3 years.
                   </p>
                   <br />
                 </div>
               </div>
-              <div className="w-80% h-1 bg-gradient-to-r  from-[#722e3e] to-[#f68c28]"></div>
+              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
               <br />
               <div className="flex justify-between items-center flex-wrap">
-                <div className="flex flex-col items-center mb-4 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-xl font-medium leading-8">
+                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                  <p className="text-[#373535] text-lg font-medium leading-6">
                     CIBIL Score
                   </p>
                   <br />
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  <p className="text-[#373535] text-xl font-medium leading-8 text-center">
+                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
                     The CIBIL score must be greater than 675.
                   </p>
                   <br />
                 </div>
               </div>
-              <div className="w-80% h-1 bg-gradient-to-r  from-[#722e3e] to-[#f68c28]"></div>
+              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
             </div>
           </div>
         </div>
       </div>
 
       {/* hjggcxvhvhvh hgvhvhggv */}
-      <div
-        data-aos="fade-up"
-        data-aos-duration="700"
-        className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row md:h-[400px] "
-      >
+      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row md:h-[400px] ">
         {/* <div className="absolute top-0 h-full w-full flex z-[-10] overflow-hidden">
           <div className="mb-4 md:mb-0 w-full md:w-[45%] h-full  ">
             <img

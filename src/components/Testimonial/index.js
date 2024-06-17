@@ -98,7 +98,7 @@ const TestimonialSection = () => {
             Clients Testimonials
           </h2>
           <p className="text-xl  text-center pl-12 lg:pl-0 mb-10 ">
-            UUnleashing the power of your business! Success stories of our happy
+            Unleashing the power of your business! Success stories of our happy
             clients
           </p>
         </div>

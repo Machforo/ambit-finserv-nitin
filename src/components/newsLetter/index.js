@@ -49,7 +49,7 @@ const NewsLetter = () => {
               <input
                 type="email"
                 className="w-full h-full px-4 py-4 rounded-lg focus:outline-none"
-                placeholder="Email Address"
+                placeholder="Enter Email Address"
               />
               <div className="absolute right-2 top-3 sm:top-1.5 px-2 sm:px-6 py-1 sm:py-3 space-x-2 rounded-lg flex justify-center items-center bg-[#F00402] text-lg sm:text-xl text-white">
                 <CiMail />

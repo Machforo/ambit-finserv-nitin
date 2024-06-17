@@ -16,9 +16,10 @@ import { Loading } from "@/src/components/shared/Loading";
 import PDFPicker from "@/src/components/documentPicker";
 import { AiOutlineFilePdf } from "react-icons/ai";
 import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
+import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -37,6 +38,9 @@ const ListingCompliences = () => {
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const [toggle, setToggle] = useState(false);
   const router = useRouter();
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
+
   const {
     register,
     control,
@@ -205,7 +209,10 @@ const ListingCompliences = () => {
             icon={<DeleteIcon />}
             colorScheme="red"
             aria-label="Delete"
-            onClick={() => onClickDelete(row._id)}
+            onClick={() => {
+              setDeleteId(row._id);
+              onOpen();
+            }}
           />
         </Flex>
       ),
@@ -290,6 +297,12 @@ const ListingCompliences = () => {
           isOpenModal={isOpenModal}
         />
       )}
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
     </Box>
   );
 };
