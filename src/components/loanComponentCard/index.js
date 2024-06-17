@@ -664,7 +664,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant's business must have a vintage more than 3
+                    The applicant&#39;s business must have a vintage more than 3
                     years.
                   </p>
                   <br />
@@ -682,7 +682,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant's business must have a minimum turnover of
+                    The applicant&#39;s business must have a minimum turnover of
                     Rs.50 Lakhs
                   </p>
                   <br />
@@ -699,7 +699,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant's business must have a vintage more than 3
+                    The applicant&#39;s business must have a vintage more than 3
                     years.
                   </p>
                   <br />
