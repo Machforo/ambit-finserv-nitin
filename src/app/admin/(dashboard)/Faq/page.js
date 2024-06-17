@@ -20,6 +20,7 @@ import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),

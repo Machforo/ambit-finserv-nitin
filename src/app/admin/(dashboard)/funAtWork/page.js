@@ -17,6 +17,7 @@ import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton, Image, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon, InfoIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
