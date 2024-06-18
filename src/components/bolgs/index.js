@@ -83,7 +83,7 @@ const BlogSection = () => {
       <div className="mt-10 flex justify-center w-full">
         <Button
           classNames="hover:scale-105 "
-          title="See More/Read More"
+          title="See More"
           onClick={() => {
             router.push("/blog");
           }}
