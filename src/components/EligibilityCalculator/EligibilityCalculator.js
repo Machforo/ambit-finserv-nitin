@@ -454,10 +454,10 @@ const EligibilityCalculator = ({ selectedItem }) => {
               </div>
               <div className="w-[100%] flex justify-center items-center">
                 <button
-                  type="button"
-                  className="text-[16px] shadow-2xl bg-[#f30402] text-white font-bold w-[50%] py-2 rounded-md"
+                  className="bg-[#f30402] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                  onClick={calculateEligibility}
                 >
-                  {data.button.calculate}
+                  Calculate Eligibility
                 </button>
               </div>
             </div>
@@ -471,7 +471,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
                   {data.eligibleAmount.amountText}
                 </p>
                 <p className="text-2xl font-bold text-center">
-                  ₹ {commaNumber(calculateLoanAmount())}
+                  ₹ {Math.abs(eligibility?.toFixed(2))}
                 </p>
               </div>
               <button
