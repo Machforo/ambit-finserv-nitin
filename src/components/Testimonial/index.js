@@ -17,6 +17,9 @@ import "swiper/css/pagination";
 // import required modules
 const TestimonialSection = () => {
   const [updated, setUpdated] = useState([]);
+  useEffect(() => {
+    console.log(updated, "testimonial");
+  }, [updated]);
   const { getQuery } = useGetQuery();
   useEffect(() => {
     const fetchedTestimonial = async () => {
@@ -39,26 +42,6 @@ const TestimonialSection = () => {
     fetchedTestimonial();
   }, []);
 
-  const data = [
-    {
-      image: Avatar,
-      information:
-        "The Ambit Finvest team was very clear and transparent in their communication. They patiently explained to me the various aspects of the loan documents and the Schedule of Charges so that there was no ambiguity at any point.",
-      profile: "Delhi-based customer education sector",
-    },
-    {
-      image: Avatar,
-      information:
-        "Having dealt with other loan providers, what impressed me the most about Ambit Finvest was the personalised attention that the Relationship Manager gave me. They went to great lengths to understand the peculiarities of my business and then structured the loan in a manner that met our specific needs.",
-      profile: "Mumbai-based customer Advertising and Marketing Sector",
-    },
-    {
-      image: Avatar,
-      information:
-        "The entire loan process was very smooth. The Relationship Manager understood our requirements and guided us through the whole process.",
-      profile: "Delhi-based customer Industrial Equipment Sector",
-    },
-  ];
   const worldImage = "/world-1.jpeg";
   const worldImage2 = "/world.jpeg";
   const worldImage3 = "/India.jpeg";
@@ -67,7 +50,7 @@ const TestimonialSection = () => {
   const bg2 = "/OfferingsBg.jpeg";
   return (
     <div
-      className="max-h-screen max-w-screen relative pt-12  pb-4 border bg-no-repeat bg-cover"
+      className="min-h-screen max-w-screen relative pt-12  pb-4 border bg-no-repeat bg-cover"
       style={{
         backgroundImage: `url(${bg2})`,
       }}
@@ -108,7 +91,7 @@ const TestimonialSection = () => {
           autoplay={{ delay: 1500, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           modules={[Autoplay, Pagination]}
-          className="sm:h-[400px] h-[300px] "
+          className="sm:h-[520px] h-[550px] "
           breakpoints={{
             1024: {
               slidesPerView: 3,
@@ -120,7 +103,7 @@ const TestimonialSection = () => {
               <SwiperSlide key={index}>
                 <TestimonialCard
                   image={item.image}
-                  information={item.information}
+                  information={item.description}
                   profile={item.title}
                 />
               </SwiperSlide>

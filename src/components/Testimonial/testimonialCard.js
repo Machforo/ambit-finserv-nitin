@@ -57,7 +57,7 @@ const TestimonialCard = ({
     <div
       data-aos="fade-up"
       data-aos-duration="700"
-      className=" bg-white mx-auto max-w-[370px] h-[250px] md:py-5 md:h-[330px] rounded-3xl overflow-hidden shadow-lg mb-4 py-5"
+      className=" bg-white mx-auto max-w-[370px] h-[250px] md:py-5 md:min-h-[500px] rounded-3xl overflow-hidden shadow-lg mb-4 py-5"
       style={{ zIndex: 1000 }}
     >
       <div className=" flex justify-center items-center ">
@@ -77,7 +77,7 @@ const TestimonialCard = ({
       </div>
       <div className="flex flex-col justify-between h-[80%]">
         <div className="px-10 pb-2 pt-8">
-          <p className="text-gray-700  text-2xl sm:text-xl lg:text-[14px] leading-none  text-left">
+          <p className="text-gray-700  text-2xl sm:text-xl lg:text-base   text-justify">
             {information}
           </p>
         </div>

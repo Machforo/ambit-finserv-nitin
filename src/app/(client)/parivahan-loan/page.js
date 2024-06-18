@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { images } from "@/src/assets/images";
-import banner from "@/src/assets/images/parivahan.jpg";
+import banner from "@/src/assets/images/par.png";
 import LoanSection from "@/src/components/loanComponentCategory";
 import HeroSection from "@/src/components/heroSection";
 import ChatWithUs from "@/src/components/ChatWithUs";

@@ -32,9 +32,10 @@ const Vision = () => {
         </div>
       </div>
       <div className="flex justify-left items-center w-full mx-auto -mt-10">
-        <p className="text-center text-4xl  pl-8 pt-10 md:pt-12 whitespace-nowrap w-[30%]">
+        <p className="text-center text-4xl  pl-8 pt-10 md:pt-12 uppercase whitespace-nowrap w-[30%]">
           Our
           <b>
+            {" "}
             Vision <br />
             2025
           </b>

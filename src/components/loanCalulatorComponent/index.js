@@ -8,7 +8,10 @@ import PieChart from "../pieChart";
 import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
 
-const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
+const LoanCalculatorComponent = ({
+  selectedItem = "Udyam Loan",
+  category = "EMI",
+}) => {
   const [loanAmount, setLoanAmount] = useState(100000);
   const [loanDuration, setLoanDuration] = useState(1);
   const [interestRate, setInterestRate] = useState(12);
@@ -16,15 +19,17 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
   const [interestAmount, setInterestAmount] = useState(0);
   const [payableAmount, setPayableAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedCal, setSelectedCal] = useState("EMI");
+  const [selectedCal, setSelectedCal] = useState(category);
   const [active, setActive] = useState("year");
-
+  useEffect(() => {
+    setSelectedCal(category);
+  }, [category]);
   useEffect(() => {
     if (selectedItem === "Vyapar Loan") {
       setInterestRate(12);
     } else if (selectedItem === "Udyam Loan") {
-      setInterestRate(14);
-    } else setInterestRate(10.99);
+      setInterestRate(16);
+    } else setInterestRate(12);
   }, []);
   const minLoanAmount =
     selectedItem === "Vyapar Loan"
@@ -55,8 +60,8 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
     selectedItem === "Vyapar Loan"
       ? 12
       : selectedItem === "Udyam Loan"
-      ? 14
-      : 10.99;
+      ? 16
+      : 12;
   const maxLoanRate =
     selectedItem === "Vyapar Loan"
       ? 28
@@ -66,25 +71,6 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
   // setLoanAmount(minLoanAmount);
   // setInterestRate(minLoanRate);
   // setLoanDuration(minLoanTenure);
-  const handleItemClick = (item) => {
-    if (item === "Vyapar Loan") {
-      setLoanAmount(100000);
-      setLoanDuration(1);
-      setInterestRate(12);
-    }
-    if (item === "Udyam Loan") {
-      setLoanAmount(100000);
-      setLoanDuration(1);
-      setInterestRate(15);
-    }
-    if (item === "Parivahan Loan") {
-      setLoanAmount(100000);
-      setLoanDuration(1);
-      setInterestRate(10.99);
-    }
-    setSelectedItem(item);
-    setIsOpen(false);
-  };
 
   const router = useRouter();
 
@@ -125,6 +111,24 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
     router.push("/apply");
   };
 
+  const handleChange = (e) => {
+    const value = parseFloat(e.target.value);
+    if (!isNaN(value)) {
+      setInterestRate(value);
+    }
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(triggerChange, 500); // Adjust delay as needed (e.g., 500ms)
+  };
+
+  const triggerChange = () => {
+    if (interestRate < minLoanRate) {
+      setInterestRate(minLoanRate);
+    } else if (interestRate > maxLoanRate) {
+      setInterestRate(maxLoanRate);
+    }
+    // You can perform any other actions here triggered by blur
+  };
+
   const triangleStyle = {
     width: 0,
     height: 0,
@@ -162,8 +166,8 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
         />
       </div>
       {selectedCal == "EMI" ? (
-        <div className="mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] shadow-lg rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
-          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-lg rounded-3xl  ">
+        <div className="mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] border shadow-inner rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
+          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
               <div className="flex justify-between items-center mb-2">
                 <p className="text-xl font-semibold text-[#e72831]">
@@ -172,7 +176,19 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
                   value={commaNumber(loanAmount)}
-                  onChange={(e) => setLoanAmount(e.target.value)}
+                  onChange={(e) => {
+                    const value = Number(e.target.value.replace(/,/g, ""));
+                    if (!isNaN(value)) {
+                      setLoanAmount(value);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (loanAmount < minLoanAmount) {
+                      setLoanAmount(minLoanAmount);
+                    } else if (loanAmount > maxLoanAmount) {
+                      setLoanAmount(maxLoanAmount);
+                    }
+                  }}
                   min={minLoanAmount}
                   max={maxLoanAmount}
                 />
@@ -195,7 +211,19 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
                 <input
                   className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
                   value={loanDuration}
-                  onChange={(e) => setLoanDuration(e.target.value)}
+                  onChange={(e) => {
+                    const value = parseInt(e.target.value);
+                    if (!isNaN(value)) {
+                      setLoanDuration(value);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (loanDuration < minLoanTenure) {
+                      setLoanDuration(minLoanTenure);
+                    } else if (loanDuration > maxLoanTenure) {
+                      setLoanDuration(maxLoanTenure);
+                    }
+                  }}
                   min={minLoanTenure}
                   max={maxLoanTenure}
                 />
@@ -229,7 +257,19 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
                   value={interestRate}
-                  onChange={(e) => setInterestRate(e.target.value)}
+                  onChange={(e) => {
+                    const value = parseFloat(e.target.value);
+                    if (!isNaN(value)) {
+                      setInterestRate(value);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (interestRate < minLoanRate) {
+                      setInterestRate(minLoanRate);
+                    } else if (interestRate > maxLoanRate) {
+                      setInterestRate(maxLoanRate);
+                    }
+                  }}
                   min={minLoanRate}
                   max={maxLoanRate}
                 />
@@ -243,6 +283,11 @@ const LoanCalculatorComponent = ({ selectedItem = "Udyam Loan" }) => {
                 maxTitle={`${maxLoanRate}% p.a `}
               />
             </div>
+            {/* <Button
+              classNames="!mx-auto"
+              title="Calculate"
+              Click={calculate}
+            ></Button> */}
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">

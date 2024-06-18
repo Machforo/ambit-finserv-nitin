@@ -7,8 +7,8 @@ import {
   MdKeyboardArrowRight,
 } from "react-icons/md";
 import banner from "@/src/assets/images/anual.jpg";
-import banner1 from "@/src/assets/images/Listing.jpg";
-import banner2 from "@/src/assets/images/Disclosure.jpg";
+import banner1 from "@/src/assets/images/ListingCompliances.png";
+import banner2 from "@/src/assets/images/Disclosures.png";
 import banner3 from "@/src/assets/images/Information.png";
 import BackToTop from "@/src/components/BackToTop";
 import HeroSection from "@/src/components/heroSection";

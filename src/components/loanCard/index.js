@@ -16,7 +16,7 @@ const LoanCard = () => {
   const [interestAmount, setInterestAmount] = useState(0);
   const [payableAmount, setPayableAmount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState("");
+  const [selectedItem, setSelectedItem] = useState("Loan Type");
   const [selectedCal, setSelectedCal] = useState("EMI");
   const [active, setActive] = useState("year");
   const [showSubMenu, setShowSubMenu] = useState(false);
@@ -25,9 +25,10 @@ const LoanCard = () => {
     if (selectedItem === "Vyapar Loan") {
       setInterestRate(12);
     } else if (selectedItem === "Udyam Loan") {
-      setInterestRate(14);
-    } else setInterestRate(10.99);
+      setInterestRate(16);
+    } else setInterestRate(12);
   }, []);
+
   const minLoanAmount =
     selectedItem === "Vyapar Loan"
       ? 100000
@@ -56,8 +57,8 @@ const LoanCard = () => {
     selectedItem === "Vyapar Loan"
       ? 12
       : selectedItem === "Udyam Loan"
-      ? 14
-      : 10.99;
+      ? 16
+      : 12;
   const maxLoanRate =
     selectedItem === "Vyapar Loan"
       ? 28
@@ -76,12 +77,12 @@ const LoanCard = () => {
     if (item === "Udyam Loan") {
       setLoanAmount(100000);
       setLoanDuration(1);
-      setInterestRate(15);
+      setInterestRate(16);
     }
     if (item === "Parivahan Loan") {
       setLoanAmount(100000);
       setLoanDuration(1);
-      setInterestRate(10.99);
+      setInterestRate(12);
     }
     setSelectedItem(item);
     setIsOpen(false);
@@ -89,7 +90,6 @@ const LoanCard = () => {
   };
 
   const router = useRouter();
-
   useEffect(() => {
     const amount = parseFloat(loanAmount);
     const duration = parseInt(loanDuration);
@@ -155,7 +155,7 @@ const LoanCard = () => {
         <div className="relative cursor-pointer w-fit mx-auto sm:mx-0">
           <input
             type="text"
-            value={selectedItem || "Loan Type"}
+            value={selectedItem}
             readOnly
             className="flex  cursor-pointer mx-auto sm:mx-0 items-center justify-between px-4 pr-10 py-2 text-gray-700 bg-[#f1f3f2] rounded-md focus:outline-none focus:bg-gray-300 font-semibold"
             onClick={() => setIsOpen(!isOpen)}
@@ -218,7 +218,11 @@ const LoanCard = () => {
           }`}
         />
         <Button
-          onClick={() => setSelectedCal("Eligibility")}
+          onClick={() => {
+            if (selectedItem === "Loan Type") {
+              alert("Please select loan type");
+            } else setSelectedCal("Eligibility");
+          }}
           title="Eligibility Calculator"
           containerStyle={{ color: "#434343" }}
           classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
@@ -227,8 +231,8 @@ const LoanCard = () => {
         />
       </div>
       {selectedCal == "EMI" ? (
-        <div className="md:mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] shadow-lg rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
-          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-lg rounded-3xl  ">
+        <div className="md:mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
+          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
               <div className="flex justify-between items-center mb-2">
                 <p className=" text-base sm:text-xl font-semibold text-[#e72831]">
@@ -237,7 +241,19 @@ const LoanCard = () => {
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
                   value={commaNumber(loanAmount)}
-                  onChange={(e) => setLoanAmount(e.target.value)}
+                  onChange={(e) => {
+                    const value = Number(e.target.value.replace(/,/g, ""));
+                    if (!isNaN(value)) {
+                      setLoanAmount(value);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (loanAmount < minLoanAmount) {
+                      setLoanAmount(minLoanAmount);
+                    } else if (loanAmount > maxLoanAmount) {
+                      setLoanAmount(maxLoanAmount);
+                    }
+                  }}
                   min={minLoanAmount}
                   max={maxLoanAmount}
                 />
@@ -260,7 +276,19 @@ const LoanCard = () => {
                 <input
                   className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
                   value={loanDuration}
-                  onChange={(e) => setLoanDuration(e.target.value)}
+                  onChange={(e) => {
+                    const value = parseInt(e.target.value);
+                    if (!isNaN(value)) {
+                      setLoanDuration(value);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (loanDuration < minLoanTenure) {
+                      setLoanDuration(minLoanTenure);
+                    } else if (loanDuration > maxLoanTenure) {
+                      setLoanDuration(maxLoanTenure);
+                    }
+                  }}
                   min={minLoanTenure}
                   max={maxLoanTenure}
                 />
@@ -294,7 +322,19 @@ const LoanCard = () => {
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
                   value={interestRate}
-                  onChange={(e) => setInterestRate(e.target.value)}
+                  onChange={(e) => {
+                    const value = parseFloat(e.target.value);
+                    if (!isNaN(value)) {
+                      setInterestRate(value);
+                    }
+                  }}
+                  onBlur={() => {
+                    if (interestRate < minLoanRate) {
+                      setInterestRate(minLoanRate);
+                    } else if (interestRate > maxLoanRate) {
+                      setInterestRate(maxLoanRate);
+                    }
+                  }}
                   min={minLoanRate}
                   max={maxLoanRate}
                 />
@@ -308,6 +348,11 @@ const LoanCard = () => {
                 maxTitle={`${maxLoanRate}% p.a `}
               />
             </div>
+            {/* <Button
+              classNames="!mx-auto"
+              title="Calculate"
+              onClick={calculate}
+            ></Button> */}
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">
