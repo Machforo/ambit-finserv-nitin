@@ -29,7 +29,7 @@ const LoanCalculatorComponent = ({
       setInterestRate(12);
     } else if (selectedItem === "Udyam Loan") {
       setInterestRate(16);
-    } else setInterestRate(10.99);
+    } else setInterestRate(12);
   }, []);
   const minLoanAmount =
     selectedItem === "Vyapar Loan"
@@ -61,7 +61,7 @@ const LoanCalculatorComponent = ({
       ? 12
       : selectedItem === "Udyam Loan"
       ? 16
-      : 10.99;
+      : 12;
   const maxLoanRate =
     selectedItem === "Vyapar Loan"
       ? 28
@@ -74,7 +74,7 @@ const LoanCalculatorComponent = ({
 
   const router = useRouter();
 
-  const calculate = () => {
+  useEffect(() => {
     const amount = parseFloat(loanAmount);
     const duration = parseInt(loanDuration);
     const rate = parseFloat(interestRate);
@@ -105,10 +105,28 @@ const LoanCalculatorComponent = ({
     setMonthlyEmi(emi.toFixed(2));
     setInterestAmount(totalInterestAmount.toFixed(2));
     setPayableAmount(totalAmountPayable.toFixed(2));
-  };
+  }, [loanAmount, loanDuration, interestRate]);
 
   const onClickSubmit = () => {
     router.push("/apply");
+  };
+
+  const handleChange = (e) => {
+    const value = parseFloat(e.target.value);
+    if (!isNaN(value)) {
+      setInterestRate(value);
+    }
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(triggerChange, 500); // Adjust delay as needed (e.g., 500ms)
+  };
+
+  const triggerChange = () => {
+    if (interestRate < minLoanRate) {
+      setInterestRate(minLoanRate);
+    } else if (interestRate > maxLoanRate) {
+      setInterestRate(maxLoanRate);
+    }
+    // You can perform any other actions here triggered by blur
   };
 
   const triangleStyle = {
@@ -265,11 +283,11 @@ const LoanCalculatorComponent = ({
                 maxTitle={`${maxLoanRate}% p.a `}
               />
             </div>
-            <Button
+            {/* <Button
               classNames="!mx-auto"
               title="Calculate"
               Click={calculate}
-            ></Button>
+            ></Button> */}
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">

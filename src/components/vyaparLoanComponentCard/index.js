@@ -107,7 +107,7 @@ const VyaparLoanComponentCard = () => {
 
                   const Section = document.getElementById("features");
                   if (Section) {
-                    var headerOffset = 150;
+                    var headerOffset = 250;
                     var elementPosition = Section.getBoundingClientRect().top;
                     var offsetPosition =
                       elementPosition + window.pageYOffset - headerOffset;
@@ -164,7 +164,7 @@ const VyaparLoanComponentCard = () => {
 
                   const Section = document.getElementById("documents");
                   if (Section) {
-                    var headerOffset = 170;
+                    var headerOffset = 200;
                     var elementPosition = Section.getBoundingClientRect().top;
                     var offsetPosition =
                       elementPosition + window.pageYOffset - headerOffset;
@@ -222,7 +222,12 @@ const VyaparLoanComponentCard = () => {
             </p>
           </div>
         </div>
-        <LoanCalculatorComponent selectedItem={"Vyapar Loan"} />
+        <LoanCalculatorComponent
+          selectedItem={"Vyapar Loan"}
+          category={`${
+            selected === "Eligibility Calculator" ? "Eligibility" : "EMI"
+          }`}
+        />
       </div>
 
       <div

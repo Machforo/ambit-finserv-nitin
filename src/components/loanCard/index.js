@@ -26,7 +26,7 @@ const LoanCard = () => {
       setInterestRate(12);
     } else if (selectedItem === "Udyam Loan") {
       setInterestRate(16);
-    } else setInterestRate(10.99);
+    } else setInterestRate(12);
   }, []);
 
   const minLoanAmount =
@@ -58,7 +58,7 @@ const LoanCard = () => {
       ? 12
       : selectedItem === "Udyam Loan"
       ? 16
-      : 10.99;
+      : 12;
   const maxLoanRate =
     selectedItem === "Vyapar Loan"
       ? 28
@@ -82,7 +82,7 @@ const LoanCard = () => {
     if (item === "Parivahan Loan") {
       setLoanAmount(100000);
       setLoanDuration(1);
-      setInterestRate(10.99);
+      setInterestRate(12);
     }
     setSelectedItem(item);
     setIsOpen(false);
@@ -90,8 +90,7 @@ const LoanCard = () => {
   };
 
   const router = useRouter();
-
-  const calculate = () => {
+  useEffect(() => {
     const amount = parseFloat(loanAmount);
     const duration = parseInt(loanDuration);
     const rate = parseFloat(interestRate);
@@ -122,7 +121,7 @@ const LoanCard = () => {
     setMonthlyEmi(emi.toFixed(2));
     setInterestAmount(totalInterestAmount.toFixed(2));
     setPayableAmount(totalAmountPayable.toFixed(2));
-  };
+  }, [loanAmount, loanDuration, interestRate]);
 
   const onClickSubmit = () => {
     router.push("/apply");
@@ -349,11 +348,11 @@ const LoanCard = () => {
                 maxTitle={`${maxLoanRate}% p.a `}
               />
             </div>
-            <Button
+            {/* <Button
               classNames="!mx-auto"
               title="Calculate"
               onClick={calculate}
-            ></Button>
+            ></Button> */}
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">

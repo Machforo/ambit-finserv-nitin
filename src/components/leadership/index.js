@@ -380,9 +380,12 @@ export default function LeaderShip() {
   return (
     <div id="leadership" className="w-screen">
       <div className="max-w-6xl mx-auto my-10">
-        <div className="text-center text-3xl font-medium uppercase">
+        {/* <div className="text-center text-3xl font-medium uppercase">
           Our Leadership
-        </div>
+        </div> */}
+        <p className="font-semibold text-4xl uppercase">
+          <span className="font-normal ">Our</span> Leadership
+        </p>
         <div className="mt-4 flex justify-center">
           <div className="md:flex md:flex-row justify-center md:w-[1048.4px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
             <div
