@@ -251,14 +251,14 @@ const BranchLocator = ({ branchAddress }) => {
                   </button>
                 )}
               </div>
-              <div className="absolute bottom-0 right-0">
+              <div className="absolute -bottom-24 -right-4 md:bottom-0 md:right-0">
                 <table className="table-auto border-collapse border border-gray-300">
                   <thead>
                     <tr>
-                      <th className="border border-gray-300 px-2 py-1">
+                      <th className="border border-gray-300 md:px-2 py-1">
                         State
                       </th>
-                      <th className="border border-gray-300 px-2 py-1">
+                      <th className="border border-gray-300 md:px-2 py-1">
                         No. of Branch
                       </th>
                     </tr>
@@ -266,10 +266,10 @@ const BranchLocator = ({ branchAddress }) => {
                   <tbody>
                     {locationList.map((location, index) => (
                       <tr key={index}>
-                        <td className="border border-gray-300 px-2 ">
+                        <td className="border border-gray-300 md:px-2 ">
                           {location.state}
                         </td>
-                        <td className="border border-gray-300 px-2 ">
+                        <td className="border border-gray-300 md:px-2 ">
                           {location.count}
                         </td>
                       </tr>
