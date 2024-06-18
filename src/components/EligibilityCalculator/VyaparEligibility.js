@@ -68,13 +68,7 @@ export default function VyaparEligibility() {
       return;
     }
 
-    const {
-      annualTurnover,
-      natureOfBusiness,
-      existingEmiObligations,
-      avgMonthlyBankBalance,
-      propertyValue,
-    } = formData;
+    const { annualTurnover, natureOfBusiness } = formData;
 
     const businessProfitMargins = {
       servicing: 0.15,
@@ -89,8 +83,7 @@ export default function VyaparEligibility() {
     const FOIR = 0.7;
 
     // Calculate Income based eligibility
-    const eligibleEMIIncomeBased =
-      (annualTurnover * profitMargin * FOIR) / 12 - existingEmiObligations;
+    const eligibleEMIIncomeBased = (annualTurnover * profitMargin * FOIR) / 12;
     console.log(eligibleEMIIncomeBased, "income");
     // Reverse calculate the Principal amount from Eligible EMI for 180 months and 12% interest
     const monthlyInterestRate12 = 0.12 / 12; // 12% annual interest rate
@@ -105,15 +98,9 @@ export default function VyaparEligibility() {
     console.log(principalIncomeBased, "pric");
     // Banking based eligibility
     let loanAmountBanking = 0;
-    if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 1.5) {
-      loanAmountBanking = eligibleEMIIncomeBased / 1.5;
-    } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2) {
-      loanAmountBanking = eligibleEMIIncomeBased / 2;
-    } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2.5) {
-      loanAmountBanking = eligibleEMIIncomeBased / 2.5;
-    } else {
-      loanAmountBanking = eligibleEMIIncomeBased / 3;
-    }
+
+    loanAmountBanking = eligibleEMIIncomeBased / 3;
+
     console.log(loanAmountBanking, "loan");
     const principalBankingBased =
       (loanAmountBanking *
@@ -123,7 +110,7 @@ export default function VyaparEligibility() {
 
     // Calculate the loan eligibility based on property valuation
     const LTV = 0.75; // Assuming Loan to Value ratio of 75%
-    const propertyEligibility = propertyValue * LTV;
+    const propertyEligibility = LTV * Math.floor(10000 + Math.random() * 90000);
 
     // Final eligibility
     const incomeEligibility = Math.max(

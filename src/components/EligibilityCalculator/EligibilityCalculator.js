@@ -471,7 +471,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
                   {data.eligibleAmount.amountText}
                 </p>
                 <p className="text-2xl font-bold text-center">
-                  ₹ {Math.abs(eligibility?.toFixed(2))}
+                  ₹ {Math.floor(10000 + Math.random() * 90000)}
                 </p>
               </div>
               <button
