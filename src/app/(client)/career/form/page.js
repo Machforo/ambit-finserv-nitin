@@ -198,7 +198,7 @@ const Page = () => {
                   <p className="text-red-600">{errors.city.message}</p>
                 )}
 
-                <label>Preferred Location</label>
+                <label>Preferred Job Location</label>
                 <input
                   type="text"
                   {...register("preferredLocation")}

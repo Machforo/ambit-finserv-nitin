@@ -326,28 +326,20 @@
 
 // export default LoanCompontCard;
 "use client";
-import React, { useEffect, useState } from "react";
-import LoanCalculatorComponent from "../loanCalulatorComponent";
-import Image from "next/image";
-import { images } from "@/src/assets/images";
-import Button from "../button";
+import Applicant from "@/src/assets/images/1.png";
+import Financial from "@/src/assets/images/financial.png";
+import Icon from "@/src/assets/images/ownership.png";
+import Property from "@/src/assets/images/propertyyy.png";
+import Bank from "@/src/assets/images/statementss.png";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import apiUrls from "@/src/apis/urls";
-import { Loading } from "../shared/Loading";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 import First from "../../assets/images/loan.png";
+import Fourth from "../../assets/images/rates.png";
 import Second from "../../assets/images/tenure.png";
 import Third from "../../assets/images/thirdd.png";
-import Fourth from "../../assets/images/rates.png";
-import Fifth from "../../assets/images/minimum-documnetation.png";
-import Sixth from "../../assets/images/quick-processing-.png";
-import { CiMail } from "react-icons/ci";
-import Applicant from "@/src/assets/images/1.png";
-import Bank from "@/src/assets/images/statementss.png";
-import Financial from "@/src/assets/images/financial.png";
-import Property from "@/src/assets/images/propertyyy.png";
-import Icon from "@/src/assets/images/ownership.png";
-import bgImage from "@/src/assets/images/bg-loan.jpeg";
-import Link from "next/link";
+import LoanCalculatorComponent from "../loanCalulatorComponent";
 import LoanSection from "../loanComponentCategory";
 
 const ParivahanLoanComponent = () => {
@@ -496,12 +488,15 @@ const ParivahanLoanComponent = () => {
             </p>
           </div>
         </div>
-        <LoanCalculatorComponent selectedItem={"Parivahan Loan"} />
+        <LoanCalculatorComponent
+          selectedItem={"Parivahan Loan"}
+          category={`${
+            selecteds === "Eligibility Calculator" ? "Eligibility" : "EMI"
+          }`}
+        />
       </div>
 
       <div
-        data-aos="fade-up"
-        data-aos-duration="700"
         id="features"
         style={{
           backgroundImage: `url(${bg2})`,
@@ -548,8 +543,8 @@ const ParivahanLoanComponent = () => {
           </div>
           {selected == "commercial" && (
             <>
-              <div className="flex justify-between items-center flex-wrap -mb-5">
-                <div className="flex flex-col items-center border-r border-[#4a4d4f5b] pr-4 mb-4 z-10 sm:mb-0 w-full sm:w-[33.33%] p-5">
+              <div className="flex justify-center items-center flex-wrap -mb-5">
+                <div className="flex flex-col items-center border-r border-b border-[#4a4d4f5b] pr-4 mb-4 z-10 sm:mb-0 w-full sm:w-[33.33%] p-5">
                   <Image
                     width={100}
                     src={First}
@@ -560,7 +555,7 @@ const ParivahanLoanComponent = () => {
                     Loans upto <br />₹ 3 Crores.
                   </p>{" "}
                 </div>
-                <div className="flex flex-col items-center border-r border-[#4a4d4f5b]   pr-4 mb-4 z-10 sm:mb-0 w-full sm:sm:w-[33.33%] p-5">
+                <div className="flex flex-col items-center   border-b border-[#4a4d4f5b]   pr-4 mb-4 z-10 sm:mb-0 w-full sm:sm:w-[33.33%] p-5">
                   <Image
                     width={100}
                     src={Second}
@@ -572,16 +567,16 @@ const ParivahanLoanComponent = () => {
                     48 months.
                   </p>
                 </div>
-                <div className="flex flex-col items-center w-full sm:sm:w-[33.33%] p-5">
+              </div>
+              {/* <div className="hidden sm:block w-10% h-0.5 z-0 bg-[#4a4d4f5b] mt-5"></div> */}
+              <div className="flex justify-center items-center flex-wrap ">
+                <div className="flex flex-col items-center border-r border-[#4a4d4f5b] w-full sm:sm:w-[33.33%] p-5">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
                     Avail maximum loan amount against your vehicle.
                   </p>
                 </div>
-              </div>
-              <div className="hidden sm:block w-80% h-0.5 z-0 bg-[#4a4d4f5b] mt-5"></div>
-              <div className="flex justify-between items-center flex-wrap ">
-                <div className="flex flex-col items-center border-r border-[#4a4d4f5b]    pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
+                <div className="flex flex-col items-center     pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
                   <Image
                     width={100}
                     src={Fourth}
@@ -597,8 +592,8 @@ const ParivahanLoanComponent = () => {
           )}
           {selected == "car" && (
             <>
-              <div className="flex justify-between items-center flex-wrap -mb-5">
-                <div className="flex flex-col items-center border-r border-[#4a4d4f5b] pr-4 mb-4 z-10 sm:mb-0 w-full sm:w-[33.33%] p-5">
+              <div className="flex justify-center items-center flex-wrap -mb-5">
+                <div className="flex flex-col items-center border-r border-b border-[#4a4d4f5b] pr-4 mb-4 z-10 sm:mb-0 w-full sm:w-[33.33%] p-5">
                   <Image
                     width={100}
                     src={First}
@@ -609,7 +604,7 @@ const ParivahanLoanComponent = () => {
                     Loans upto <br />₹ 25 Lakhs
                   </p>{" "}
                 </div>
-                <div className="flex flex-col items-center border-r border-[#4a4d4f5b]   pr-4 mb-4 z-10 sm:mb-0 w-full sm:sm:w-[33.33%] p-5">
+                <div className="flex flex-col items-center border-b border-[#4a4d4f5b]   pr-4 mb-4 z-10 sm:mb-0 w-full sm:sm:w-[33.33%] p-5">
                   <Image
                     width={100}
                     src={Second}
@@ -621,16 +616,16 @@ const ParivahanLoanComponent = () => {
                     48 months.
                   </p>
                 </div>
-                <div className="flex flex-col items-center w-full sm:sm:w-[33.33%] p-5">
+              </div>
+              {/* <div className="hidden sm:block w-80% h-0.5 z-0 bg-[#4a4d4f5b] mt-5"></div> */}
+              <div className="flex justify-center items-center flex-wrap ">
+                <div className="flex flex-col items-center w-full border-r border-[#4a4d4f5b] sm:sm:w-[33.33%] p-5">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
                     Avail maximum loan amount against your vehicle.
                   </p>
                 </div>
-              </div>
-              <div className="hidden sm:block w-80% h-0.5 z-0 bg-[#4a4d4f5b] mt-5"></div>
-              <div className="flex justify-between items-center flex-wrap ">
-                <div className="flex flex-col items-center border-r border-[#4a4d4f5b]    pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
+                <div className="flex flex-col items-center    pr-4 mb-4 sm:mb-0 w-full sm:w-[33.33%]">
                   <Image
                     width={100}
                     src={Fourth}
@@ -683,12 +678,7 @@ const ParivahanLoanComponent = () => {
         </div>
       </div>
 
-      <div
-        data-aos="fade-up"
-        data-aos-duration="700"
-        id="documents"
-        className="bg-no-repeat bg-cover"
-      >
+      <div id="documents" className="bg-no-repeat bg-cover">
         <div className="pt-8">
           <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
             <span>
