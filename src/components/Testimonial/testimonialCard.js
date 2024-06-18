@@ -75,14 +75,14 @@ const TestimonialCard = ({
           alt=""
         />
       </div>
-      <div className="flex flex-col justify-between h-[80%]">
-        <div className="px-10 pb-2 pt-8">
+      <div className="flex flex-col justify-between  h-[80%]">
+        <div className="px-10  pt-4 h-[95%]">
           <p className="text-gray-700  text-2xl sm:text-xl lg:text-base   text-justify">
             {information}
           </p>
         </div>
-        <div className="px-10  pb-8  ">
-          <p className="inline-block  rounded-full py-1 text-md sm:text-sm font-bold text-gray-700 mr-2 mb-2">
+        <div className="px-10  pb-4 ">
+          <p className="inline-block   py-1 text-md sm:text-sm font-bold text-gray-700 mr-2 mb-2">
             {profile}
           </p>
           <div

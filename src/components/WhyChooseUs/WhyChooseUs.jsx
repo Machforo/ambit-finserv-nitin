@@ -14,24 +14,24 @@ const WhyChooseUs = () => {
           </h2>
         </div>
         <div className="flex justify-between w-full   ">
-          <div className="flex">
+          <div className="flex items-center">
             <TbBulb className="text-white text-5xl" />
             <p className="text-white md:text-lg ml-2">
               Unique Credit Evaluation Method
             </p>
           </div>
-          <div className="flex">
+          <div className="flex items-center">
             <LuListTodo className="text-white text-5xl" />
             <p className="text-white md:text-lg ml-2">Minimum Documentation</p>
           </div>
-          <div className="flex">
+          <div className="flex items-center">
             <FaRegClock className="text-white text-5xl" />
             <p className="text-white md:text-lg ml-2">Quick Loan Processing</p>
           </div>
-          <div className="flex">
+          <div className="flex items-center">
             <FaUserAlt className="text-white text-5xl" />
             <p className="text-white md:text-lg ml-2">
-              Dedicated relationship manager
+              Dedicated Relationship Manager
             </p>
           </div>
         </div>
