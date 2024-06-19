@@ -1,18 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import data from "./data.json";
-
 import { format, parse, differenceInYears } from "date-fns";
+
 export default function VyaparEligibility() {
   const [formData, setFormData] = useState({
     dob: "",
     businessVintage: "",
-    annualTurnover: "",
+    annualTurnover: 0,
     natureOfBusiness: "",
-    avgMonthlyBankBalance: "",
-    existingEmiObligations: "",
-    propertyType: "",
-    propertyValue: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -20,7 +16,10 @@ export default function VyaparEligibility() {
   const [eligibilityIncome, setEligibilityIncome] = useState(null);
   const [eligibilityProperty, setEligibilityProperty] = useState(null);
   const [finalEligibility, setFinalEligibility] = useState(null);
-
+  useEffect(() => {
+    console.log(finalEligibility, "eli");
+    console.log(formData);
+  }, [finalEligibility, formData]);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -51,6 +50,15 @@ export default function VyaparEligibility() {
         "Business Vintage should not be less than 3 years";
     }
 
+    // Add more validations if required
+    if (!formData.annualTurnover) {
+      newErrors.annualTurnover = "Annual Turnover is required";
+    }
+
+    if (!formData.natureOfBusiness) {
+      newErrors.natureOfBusiness = "Nature of Business is required";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -60,57 +68,49 @@ export default function VyaparEligibility() {
       return;
     }
 
-    const {
-      annualTurnover,
-      natureOfBusiness,
-      existingEmiObligations,
-      avgMonthlyBankBalance,
-      propertyValue,
-    } = formData;
+    const { annualTurnover, natureOfBusiness } = formData;
+
     const businessProfitMargins = {
       servicing: 0.15,
       manufacturing: 0.1,
       retailing: 0.08,
       trading: 0.05,
     };
-    const profitMargin = businessProfitMargins[natureOfBusiness.toLowerCase()];
+
+    const profitMargin =
+      businessProfitMargins[natureOfBusiness.toLowerCase()] || 0;
+    console.log(profitMargin, "profit");
     const FOIR = 0.7;
 
     // Calculate Income based eligibility
-    const eligibleEMIIncomeBased =
-      (annualTurnover * profitMargin * FOIR) / 12 - existingEmiObligations;
-
+    const eligibleEMIIncomeBased = (annualTurnover * profitMargin * FOIR) / 12;
+    console.log(eligibleEMIIncomeBased, "income");
     // Reverse calculate the Principal amount from Eligible EMI for 180 months and 12% interest
     const monthlyInterestRate12 = 0.12 / 12; // 12% annual interest rate
     const numberOfMonths180 = 180; // 180 months
 
     const principalIncomeBased =
       (eligibleEMIIncomeBased *
-        ((1 + monthlyInterestRate12) ** numberOfMonths180 - 1)) /
+        (Math.pow(1 + monthlyInterestRate12, numberOfMonths180) - 1)) /
       (monthlyInterestRate12 *
-        (1 + monthlyInterestRate12) ** numberOfMonths180);
+        Math.pow(1 + monthlyInterestRate12, numberOfMonths180));
 
+    console.log(principalIncomeBased, "pric");
     // Banking based eligibility
     let loanAmountBanking = 0;
-    if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 1.5) {
-      loanAmountBanking = eligibleEMIIncomeBased / 1.5;
-    } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2) {
-      loanAmountBanking = eligibleEMIIncomeBased / 2;
-    } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2.5) {
-      loanAmountBanking = eligibleEMIIncomeBased / 2.5;
-    } else {
-      loanAmountBanking = eligibleEMIIncomeBased / 3;
-    }
 
+    loanAmountBanking = eligibleEMIIncomeBased / 3;
+
+    console.log(loanAmountBanking, "loan");
     const principalBankingBased =
       (loanAmountBanking *
-        ((1 + monthlyInterestRate12) ** numberOfMonths180 - 1)) /
+        (Math.pow(1 + monthlyInterestRate12, numberOfMonths180) - 1)) /
       (monthlyInterestRate12 *
-        (1 + monthlyInterestRate12) ** numberOfMonths180);
+        Math.pow(1 + monthlyInterestRate12, numberOfMonths180));
 
     // Calculate the loan eligibility based on property valuation
     const LTV = 0.75; // Assuming Loan to Value ratio of 75%
-    const propertyEligibility = propertyValue * LTV;
+    const propertyEligibility = LTV * Math.floor(10000 + Math.random() * 90000);
 
     // Final eligibility
     const incomeEligibility = Math.max(
@@ -121,16 +121,20 @@ export default function VyaparEligibility() {
       incomeEligibility,
       propertyEligibility
     );
+    console.log(finalEligibilityAmount, "amount");
 
     setEligibilityIncome(incomeEligibility);
     setEligibilityProperty(propertyEligibility);
-    setFinalEligibility(finalEligibilityAmount);
+    setFinalEligibility(
+      finalEligibilityAmount < 0 ? 0 : finalEligibilityAmount
+    );
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     calculateEligibility();
   };
+
   return (
     <div className="flex justify-between flex-col lg:flex-row">
       <form
@@ -202,63 +206,12 @@ export default function VyaparEligibility() {
               <option value="trading">Trading</option>
             </select>
           </label>
+          {errors.natureOfBusiness && (
+            <p className="text-red-500 text-xs italic">
+              {errors.natureOfBusiness}
+            </p>
+          )}
         </div>
-
-        {/* <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            Average Monthly Bank Balance:
-            <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
-              name="avgMonthlyBankBalance"
-              value={formData.avgMonthlyBankBalance}
-              onChange={handleChange}
-            />
-          </label>
-        </div>
-
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            Existing monthly EMI Obligations:
-            <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
-              name="existingEmiObligations"
-              value={formData.existingEmiObligations}
-              onChange={handleChange}
-            />
-          </label>
-        </div>
-
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            Property Type:
-            <select
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              name="propertyType"
-              value={formData.propertyType}
-              onChange={handleChange}
-            >
-              <option value="">Select</option>
-              <option value="residential">Residential</option>
-              <option value="commercial">Commercial</option>
-              <option value="industrial">Industrial</option>
-            </select>
-          </label>
-        </div>
-
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            Property Value (Rs.):
-            <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
-              name="propertyValue"
-              value={formData.propertyValue}
-              onChange={handleChange}
-            />
-          </label>
-        </div> */}
 
         <button
           className="bg-[#f30402]  text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"

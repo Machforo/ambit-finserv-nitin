@@ -90,7 +90,7 @@ const LoanCard = () => {
   };
 
   const router = useRouter();
-  useEffect(() => {
+  const calculate = () => {
     const amount = parseFloat(loanAmount);
     const duration = parseInt(loanDuration);
     const rate = parseFloat(interestRate);
@@ -121,7 +121,10 @@ const LoanCard = () => {
     setMonthlyEmi(emi.toFixed(2));
     setInterestAmount(totalInterestAmount.toFixed(2));
     setPayableAmount(totalAmountPayable.toFixed(2));
-  }, [loanAmount, loanDuration, interestRate]);
+  };
+  useEffect(() => {
+    calculate();
+  }, []);
 
   const onClickSubmit = () => {
     router.push("/apply");
@@ -139,19 +142,19 @@ const LoanCard = () => {
     <div
       data-aos="fade-up"
       data-aos-duration="700"
-      className="relative  z-[2]  md:min-h-screen bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
+      className="relative  z-[2]  bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
       // style={{ backgroundImage: `url(${bg})` }}
     >
-      <h1 className="font-medium text-2xl text-center mb-4 ">
+      <h1 className="font-medium text-2xl text-center mb-1 ">
         Discover Your Financial Fit
       </h1>
-      <h2 className="uppercase text-5xl font-bold text-center text-[rgb(0,0,0)] mb-4">
+      <h2 className="uppercase text-5xl font-bold text-center text-[rgb(0,0,0)]">
         <span className="text-[rgb(0,0,0)] font-bold">Loan</span> Calculator
       </h2>
-      <h1 className="text-2xl font-medium text-center mb-6">
+      <h1 className="text-2xl font-medium text-center mb-3">
         At Your Service!
       </h1>
-      <div className="flex sm:flex-row flex-col space-y-4 sm:space-y-0  justify-center gap-x-5 md:gap-x-32 md:mb-7">
+      <div className="flex sm:flex-row flex-col space-y-4 sm:space-y-0  justify-center gap-x-5 md:gap-x-32 md:mb-4">
         <div className="relative cursor-pointer w-fit mx-auto sm:mx-0">
           <input
             type="text"
@@ -231,8 +234,8 @@ const LoanCard = () => {
         />
       </div>
       {selectedCal == "EMI" ? (
-        <div className="md:mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
-          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-inner border rounded-3xl  ">
+        <div className="md:mb-8 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[385px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
+          <div className="w-full md:w-[50%] px-5 pt-4   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
               <div className="flex justify-between items-center mb-2">
                 <p className=" text-base sm:text-xl font-semibold text-[#e72831]">
@@ -268,7 +271,7 @@ const LoanCard = () => {
                 style={{ background: "#f68c28" }}
               />
             </div>
-            <div className="mt-[30px]">
+            <div className="mt-[15px]">
               <div className="flex justify-between items-center mb-2">
                 <p className="text-base sm:text-xl font-semibold text-[#e72831]">
                   Loan Tenure
@@ -314,7 +317,7 @@ const LoanCard = () => {
                 />
               )}
             </div>
-            <div className="mt-[30px]">
+            <div className="mt-[15px]">
               <div className="flex justify-between items-center mb-2">
                 <p className="text-base sm:text-xl font-semibold text-[#e72831]">
                   Interest Rate
@@ -348,14 +351,14 @@ const LoanCard = () => {
                 maxTitle={`${maxLoanRate}% p.a `}
               />
             </div>
-            {/* <Button
+            <Button
               classNames="!mx-auto"
               title="Calculate"
               onClick={calculate}
-            ></Button> */}
+            ></Button>
           </div>
-          <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
-            <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">
+          <div className="w-full   md:w-[50%] flex flex-col space-y-1 pb-2 md:pb-0 items-center  ">
+            <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-1  flex justify-center items-center flex-col">
               <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
               <p className="text-[#e72831] font-medium text-xl mt-1">
                 ₹{commaNumber(monthlyEmi)}*
@@ -371,7 +374,7 @@ const LoanCard = () => {
               </div>
             </div>
           </div> */}
-            <div className="md:mb-3 hidden md:inline-flex  ">
+            <div className=" hidden md:inline-flex  ">
               <PieChart interest={interestAmount} payable={payableAmount} />
             </div>
             <div className="flex flex-row-reverse w-full justify-center gap-5 px-10">

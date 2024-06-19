@@ -150,7 +150,7 @@ const BranchLocator = ({ branchAddress }) => {
                         if (item.state === state) {
                           return (
                             <h4 key={index} className="">
-                              {state}({item.count})
+                              {state}
                             </h4>
                           );
                         }
@@ -250,6 +250,32 @@ const BranchLocator = ({ branchAddress }) => {
                     </a>
                   </button>
                 )}
+              </div>
+              <div className="absolute -bottom-24 -right-4 md:bottom-0 md:right-0">
+                <table className="table-auto border-collapse border border-gray-300">
+                  <thead>
+                    <tr>
+                      <th className="border border-gray-300 md:px-2 py-1">
+                        State
+                      </th>
+                      <th className="border border-gray-300 md:px-2 py-1">
+                        No. of Branch
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {locationList.map((location, index) => (
+                      <tr key={index}>
+                        <td className="border border-gray-300 md:px-2 ">
+                          {location.state}
+                        </td>
+                        <td className="border border-gray-300 md:px-2 ">
+                          {location.count}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

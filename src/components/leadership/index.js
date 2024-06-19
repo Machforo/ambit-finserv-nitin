@@ -383,7 +383,7 @@ export default function LeaderShip() {
         {/* <div className="text-center text-3xl font-medium uppercase">
           Our Leadership
         </div> */}
-        <p className="font-semibold text-4xl uppercase">
+        <p className="font-semibold text-center text-4xl uppercase">
           <span className="font-normal ">Our</span> Leadership
         </p>
         <div className="mt-4 flex justify-center">
