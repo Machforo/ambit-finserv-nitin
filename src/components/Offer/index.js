@@ -38,8 +38,8 @@ const Offer = () => {
   const router = useRouter();
   const card = [
     {
-      title: "Vyapar Loan",
-      subTitle: "Secured Business Loan",
+      title: "Secured Business Loan",
+      subTitle: "Vyapar Loan",
       content:
         "Expand your business and unlock its true potential. Loans up to ₹3 crores",
       navigate: "/apply/vyapar",
@@ -72,8 +72,8 @@ const Offer = () => {
       },
     },
     {
-      title: " Udyam Loan",
-      subTitle: "Unsecured Business Loan",
+      title: "Unsecured Business Loan",
+      subTitle: "Udyam Loan",
       navigate: "/apply/loan",
 
       content:
@@ -101,8 +101,8 @@ const Offer = () => {
       },
     },
     {
-      title: "Parivahan Loan",
-      subTitle: "(Used Car Loan/Used Commercial Vehicle Loan)",
+      title: "Used Car Loan",
+      subTitle: "Parivahan Loan ",
       content: "Drive your dream car or expand your fleet with quick loans.",
       navigate: "",
       onApplyClick: () => {

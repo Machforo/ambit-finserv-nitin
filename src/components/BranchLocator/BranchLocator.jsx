@@ -105,13 +105,13 @@ const BranchLocator = ({ branchAddress }) => {
                 {uniqueStates.map((state, index) => (
                   <div key={index} className="">
                     <button
-                      className={`absolute flex flex-col justify-center items-center ${
+                      className={`absolute  flex flex-col justify-center items-center ${
                         state === "Uttar Pradesh"
-                          ? "md:top-[220px] md:left-[225px] xs:top-[213px] xs:left-[218px] top-[141px] left-[140px] "
+                          ? "md:top-[220px] md:left-[180px] xs:top-[213px] xs:left-[218px] top-[141px] left-[140px] "
                           : state === "Madhya Pradesh"
                           ? "md:top-[384px] md:left-[207px] xs:top-[284px] xs:left-[157px] top-[184px] left-[88px] "
                           : state === "Haryana"
-                          ? "md:top-[205px] md:left-[195px] xs:top-[157px] xs:left-[132px] top-[105px] left-[83px]"
+                          ? "md:top-[205px] md:left-[170px] xs:top-[157px] xs:left-[132px] top-[105px] left-[83px]"
                           : state === "Rajasthan"
                           ? "md:top-[289px] md:left-[120px] xs:top-[209px] xs:left-[70px] top-[134px] left-[56px]"
                           : state === "Delhi"
@@ -121,7 +121,7 @@ const BranchLocator = ({ branchAddress }) => {
                           : state === "Maharashtra"
                           ? "md:top-[480px] md:left-[141px] xs:top-[360px] xs:left-[99px] top-[229px] left-[65px]"
                           : state === "Punjab"
-                          ? "md:top-[162px] md:left-[190px] xs:top-[114px] xs:left-[130px]            top-[79px] left-[83px]"
+                          ? "md:top-[155px] md:left-[190px] xs:top-[114px] xs:left-[130px]            top-[79px] left-[83px]"
                           : state === "Andhra Pradesh"
                           ? "md:top-[588px] md:left-[233px] xs:top-[456px] xs:left-[163px] top-[305px] left-[108px]"
                           : state === "Tamil Nadu"
@@ -143,13 +143,18 @@ const BranchLocator = ({ branchAddress }) => {
                           src="/maplogo.png"
                           alt="Map Logo"
                           srcset=""
-                          className="xs:w-[25px] w-[16px] h-auto"
+                          className={`xs:w-[25px] w-[16px] h-auto `}
                         />
                       </p>
                       {locationList?.map((item, index) => {
                         if (item.state === state) {
                           return (
-                            <h4 key={index} className="">
+                            <h4
+                              key={index}
+                              className={`${
+                                item.state === "Uttar Pradesh" && "ml-20"
+                              } ${item.state === "Haryana" && "mr-12"} -mt-1`}
+                            >
                               {state}
                             </h4>
                           );
