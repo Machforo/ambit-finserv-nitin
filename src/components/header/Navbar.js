@@ -164,7 +164,7 @@ const Navbar = () => {
               <Link href="/loan">Unsecured Business Loan</Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <Link href="/parivahan-loan">Used Car Loan </Link>
+              <Link href="/parivahan-loan">Used Vehicle Loan </Link>
             </div>
           </div>
         </div>
