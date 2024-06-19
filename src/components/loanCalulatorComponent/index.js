@@ -74,7 +74,7 @@ const LoanCalculatorComponent = ({
 
   const router = useRouter();
 
-  useEffect(() => {
+  const calculate = () => {
     const amount = parseFloat(loanAmount);
     const duration = parseInt(loanDuration);
     const rate = parseFloat(interestRate);
@@ -105,7 +105,10 @@ const LoanCalculatorComponent = ({
     setMonthlyEmi(emi.toFixed(2));
     setInterestAmount(totalInterestAmount.toFixed(2));
     setPayableAmount(totalAmountPayable.toFixed(2));
-  }, [loanAmount, loanDuration, interestRate]);
+  };
+  useEffect(() => {
+    calculate();
+  }, []);
 
   const onClickSubmit = () => {
     router.push("/apply");
@@ -167,7 +170,7 @@ const LoanCalculatorComponent = ({
       </div>
       {selectedCal == "EMI" ? (
         <div className="mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] border shadow-inner rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
-          <div className="w-full md:w-[50%] px-5 pt-10   bg-[#ffffff] shadow-inner border rounded-3xl  ">
+          <div className="w-full md:w-[50%] px-5 pt-7   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
               <div className="flex justify-between items-center mb-2">
                 <p className="text-xl font-semibold text-[#e72831]">
@@ -283,11 +286,12 @@ const LoanCalculatorComponent = ({
                 maxTitle={`${maxLoanRate}% p.a `}
               />
             </div>
-            {/* <Button
+            <Button
               classNames="!mx-auto"
               title="Calculate"
+              z
               Click={calculate}
-            ></Button> */}
+            ></Button>
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">

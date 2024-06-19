@@ -28,5 +28,5 @@ export default function PieChart({ interest = 50, payable = 50 }) {
       }
     };
   });
-  return <canvas ref={chartRef} className="h-[150px] w-[150px] " />;
+  return <canvas ref={chartRef} className="h-[180px] w-[180px] " />;
 }
