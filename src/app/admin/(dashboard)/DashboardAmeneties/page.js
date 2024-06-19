@@ -20,6 +20,7 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import { useRouter } from "next/navigation";
 
 const schema = yup.object({
   // address: yup.string().required("address is required"),
@@ -52,6 +53,7 @@ const DashboardAmeneties = () => {
       dashboard_description: editDashboard?.dashboard_description,
     },
   });
+  const router = useRouter();
 
   const fetchDashboard = async () => {
     setLoading(true);

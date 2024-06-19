@@ -41,23 +41,7 @@ const Add = () => {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   console.log(id, "id");
-  const getSingleDetails = (id) => {
-    if (id) {
-      console.log("entered");
-      getQuery({
-        url: `${apiUrls?.dashboard?.getDashboardAmmenities}`,
-        onSuccess: (data) => {
-          console.log(data);
-          // Filter the data array based on the provided id
-          const singleData = data?.data.find((d) => d._id === id);
-          setEditDashboard(singleData);
-        },
-      });
-    }
-  };
-  useEffect(() => {
-    getSingleDetails(id);
-  }, [id]);
+
   const {
     register,
     control,
@@ -81,6 +65,7 @@ const Add = () => {
       onSuccess: (result) => {
         console.log(result?.data, "setLogsss");
         setData(result?.data);
+        setEditDashboard(result?.data.filter((i) => i._id === id));
         setLoading(false);
       },
       onFail: (err) => {
@@ -92,7 +77,10 @@ const Add = () => {
 
   useEffect(() => {
     fetchDashboard();
-  }, [toggle]);
+  }, []);
+  useEffect(() => {
+    console.log(editDashboard, "details");
+  }, [editDashboard]);
 
   const onSubmit = (values) => {
     postQuery({
@@ -170,11 +158,11 @@ const Add = () => {
             render={({ field: { onChange, value } }) => (
               <SimpleSelect
                 label="Loan Type"
-                value={value}
+                value={editDashboard?.[0].loans?.[0].type || value}
                 options={[
-                  { value: "Udhyam-Loan", label: "Udhyam Loan" },
-                  { value: "Vyapar-Loan", label: "Vyapar Loan" },
-                  { value: "Parivahan-Loan", label: "Parivahan Loan" },
+                  { value: "Udhyam Loan", label: "Udhyam Loan" },
+                  { value: "Vyapar Loan", label: "Vyapar Loan" },
+                  { value: "Parivahan Loan", label: "Parivahan Loan" },
                 ]}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Select Loan Type"
@@ -186,7 +174,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-1">
           <SimpleInput
-            value={editDashboard?.LoanTitle}
+            value={editDashboard?.[0].loans?.[0].title}
             inputProps={register("Loan title")}
             name="Loan title"
             label="Loan title :"
@@ -195,7 +183,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-1">
           <SimpleInput
-            value={editDashboard?.LoanImage}
+            value={editDashboard?.[0].loans?.[0].icon}
             inputProps={register("Loan image")}
             name="Loan image"
             label="Loan image :"
@@ -204,7 +192,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-2">
           <SimpleInput
-            value={editDashboard?.LoanDescription}
+            value={editDashboard?.[0].loans?.[0].loan_description}
             inputProps={register("Loan description")}
             name="Loan description"
             label="Loan description :"
@@ -213,7 +201,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-2">
           <SimpleInput
-            value={editDashboard?.Description}
+            value={editDashboard?.[0].dashboard_description}
             inputProps={register("Description")}
             name="Description"
             label="Description :"
