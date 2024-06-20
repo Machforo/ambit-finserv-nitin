@@ -112,7 +112,15 @@ const Page = () => {
                 })}
                 <div className="mt-8 mb-4">
                   <h2 className="text-lg font-medium">Skill Set Required:</h2>
-                  <p>{careerDetails?.skill_set_required}</p>
+                  {careerDetails?.skill_set_required
+                    ?.split(" | ")
+                    ?.map((item, index) => {
+                      return (
+                        <ul key={index} className="list-disc pl-4">
+                          <li>{item}</li>
+                        </ul>
+                      );
+                    })}
                 </div>
                 <a
                   href="/career/form"
