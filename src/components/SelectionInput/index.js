@@ -25,11 +25,11 @@ const SelectionInput = ({
 
   return (
     <div className="w-full my-2">
-      {/* {label && (
+      {label && (
         <label className="text-sm font-normal">
           {label} {required && <span style={{ color: "red" }}>*</span>}
         </label>
-      )} */}
+      )}
       <select
         name={name}
         value={inputValue}

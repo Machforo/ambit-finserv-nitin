@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./apply.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -7,7 +7,11 @@ import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import UdyamLoanApply from "../../../../assets/images/udyamLoanApply.jpg";
+import usePostQuery from "@/src/hooks/postQuery.hook";
+import apiUrls from "@/src/apis/urls";
 const Loans = () => {
+  const { postQuery, loading: addFormLoading } = usePostQuery();
+
   const getFormattedDate = (date) => {
     const year = date.getFullYear();
     let month = date.getMonth() + 1;
@@ -27,9 +31,37 @@ const Loans = () => {
   const [selectedDate, setSelectedDate] = useState(
     getFormattedDate(new Date())
   );
+  const [formData, setFormData] = useState({
+    first_name: "",
+    middle_name: "",
+    last_name: "",
+    email: "",
+    dob: "",
+    mobile_number: "",
+    pan_number: "",
+    aadhar_number: "",
+    dl_number: "",
+    pin_code: "",
+    city_name: "",
+    state_name: "",
+    loan_amount: "",
+    loan_duration: "",
+    resident_ownership: "",
+    customer_profile: "",
+    business_name: "",
+    business_pincode: "",
+    last_twelve_month_sales: "",
+    constitution: "",
+    number_of_years_in_business: "",
+    loan_type: "Used Car Loan",
+  });
+  useEffect(() => {
+    console.log(formData, "used car");
+  }, [formData]);
   const [userInput, setUserInput] = useState({
     firstName: "",
     lastName: "",
+    middleName: "",
     Email: "",
     Mobile: "",
     Address: "",
@@ -40,17 +72,24 @@ const Loans = () => {
     loanAmount: "",
     loanDuration: "",
     otp: "",
+    aadhar: "",
+    residentOwnership: "",
+    profile: "",
+    income: "",
+    driving: "",
     dob: "",
     businessName: "",
     businessPincode: "",
     sales: "",
     constitution: "",
     YearsInBusiness: "",
+    income: "",
   });
 
   const [inputError, setInputError] = useState({
     firstName: "",
     lastName: "",
+    middleName: "",
     Email: "",
     Mobile: "",
     Address: "",
@@ -61,59 +100,67 @@ const Loans = () => {
     loanAmount: "",
     loanDuration: "",
     otp: "",
+    aadhar: "",
+    residentOwnership: "",
+    profile: "",
+    income: "",
+    driving: "",
     dob: "",
     businessName: "",
     businessPincode: "",
     sales: "",
     constitution: "",
     YearsInBusiness: "",
+    income: "",
   });
 
   const InputValue = (e) => {
-    setUserInput({ ...userInput, [e.target.name]: e.target.value });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
   const handleDateChange = (event) => {
+    setFormData({ ...formData, dob: event.target.value });
     setSelectedDate(event.target.value);
     // You can perform any additional actions here based on the updated date
   };
   const validate = () => {
     const errors = {};
 
-    if (!userInput.firstName.trim()) {
+    if (!formData.first_name.trim()) {
       errors.firstName = "First Name is required";
     }
 
-    if (!userInput.lastName.trim()) {
+    if (!formData.last_name.trim()) {
       errors.lastName = "Last Name is required";
     }
 
-    if (!userInput.Email.trim()) {
+    if (!formData.email.trim()) {
       errors.Email = "Email is required";
-    } else if (!isValidEmail(userInput.Email)) {
+    } else if (!isValidEmail(formData.email)) {
       errors.Email = "Invalid Email";
     }
 
-    if (!userInput.Mobile.trim()) {
+    if (!formData.mobile_number.trim()) {
       errors.Mobile = "Mobile Number is required";
-    } else if (!isValidMobile(userInput.Mobile)) {
+    } else if (!isValidMobile(formData.mobile_number)) {
       errors.Mobile = "Invalid Mobile Number";
     }
 
-    if (!userInput.city.trim()) {
+    if (!formData.city_name.trim()) {
       errors.city = "City is required";
     }
 
-    if (!userInput.state.trim()) {
+    if (!formData.state_name.trim()) {
       errors.state = "State is required";
     }
 
-    if (!userInput.pin_code.trim()) {
+    if (!formData.pin_code.trim()) {
       errors.pin_code = "Pin-Code is required";
-    } else if (!isValidPin(userInput.pin_code)) {
+    } else if (!isValidPin(formData.pin_code)) {
       errors.pin_code = "Invalid pin code";
     }
 
     setInputError(errors);
+    console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
   };
 
@@ -136,17 +183,39 @@ const Loans = () => {
     e.preventDefault();
 
     if (validate()) {
-      toast.success("Form submitted successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-      if (page == 1) setPage(2);
+      if (page == 1) {
+        setPage(2);
+      } else {
+        postQuery({
+          url: apiUrls?.loanApplications?.addLoanApplications,
+          postData: formData,
+          onSuccess: () => {
+            toast.success("Loan Application added successfully");
+            toast.success("Form submitted successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+          onFail: () => {
+            toast.success("Form not successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+        });
+      }
     }
   };
   const entityOptions = [
@@ -290,129 +359,230 @@ const Loans = () => {
                       <SimpleInput
                         label="First Name"
                         type="text"
-                        name="firstName"
-                        placeholder="Name*"
-                        value={userInput.firstName}
+                        name="first_name"
+                        placeholder="First Name*"
+                        value={formData.first_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.firstName}</p>
-
                       <SimpleInput
-                        label="Email"
-                        type="email"
-                        name="Email"
-                        placeholder="Email*"
-                        value={userInput.Email}
+                        label="Last Name"
+                        type="text"
+                        name="last_name"
+                        placeholder="Last Name*"
+                        value={formData.last_name}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.Email}</p>
+                      <p className="error">{inputError.lastName}</p>
                     </div>
 
                     <div className="flex-item">
                       <SimpleInput
-                        label="Last Name"
+                        label="Middle Name"
                         type="text"
-                        name="lastName"
-                        placeholder="Last Name*"
-                        value={userInput.lastName}
+                        name="middle_name"
+                        placeholder="Middle Name"
+                        value={formData.middle_name}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.lastName}</p>
+                      <p className="error">{inputError.middleName}</p>
 
                       <SimpleInput
-                        label="Date of Birth"
+                        label="Email"
+                        type="email"
+                        name="email"
+                        placeholder="Email*"
+                        value={formData.email}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.Email}</p>
+                    </div>
+                    <div className="flex-item">
+                      {/* <SimpleInput
+     label="Address"
+     type="text"
+     name="Address"
+     placeholder="Enter your address"
+     value={formData.Company}
+     onChange={InputValue}
+   />
+   <p className="error">{inputError.Address}</p> */}
+                      <SimpleInput
+                        label="Date Of Birth"
                         type="date"
-                        name="Date of Birth"
+                        name="dob"
                         placeholder="DD/MM/YYYY"
                         value={selectedDate}
                         onChange={handleDateChange}
                       />
                       <p className="error">{inputError.dob}</p>
-                    </div>
-                    <div className="flex-item">
-                      <SimpleInput
-                        label="Mobile"
-                        type="number"
-                        name="Mobile"
-                        placeholder="Mobile Number*"
-                        value={userInput.Mobile}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.Mobile}</p>
-
-                      <SimpleInput
-                        label="Personal PAN"
-                        type="text"
-                        name="PAN"
-                        placeholder="PAN"
-                        value={userInput.pan}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.pan}</p>
-                    </div>
-
-                    <div className="flex-item">
                       <SimpleInput
                         label="One Time Password"
                         type="number"
                         name="OTP"
                         placeholder="OTP"
-                        value={userInput.otp}
+                        value={formData.otp}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.otp}</p>
+                    </div>
+
+                    <div className="flex-item">
+                      <SimpleInput
+                        label="Mobile"
+                        type="number"
+                        name="mobile_number"
+                        placeholder="Mobile Number"
+                        value={formData.mobile_number}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.Mobile}</p>
+                      <SimpleInput
+                        label="Personal PAN"
+                        type="text"
+                        name="pan_number"
+                        placeholder="PAN number"
+                        value={formData.pan_number}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.pan}</p>
+                    </div>
+                    <div className="flex-item">
+                      {/* <SimpleInput
+     label="Date Of Birth"
+     type="text"
+     name="Date Of Birth"
+     placeholder="Enter your Date Of Birth"
+     value={formData.dob}
+     onChange={InputValue}
+   />
+   <p className="error">{inputError.dob}</p> */}
+                      <SimpleInput
+                        label="Aadhar Number"
+                        type="number"
+                        name="aadhar_number"
+                        placeholder="Aadhar Number"
+                        value={formData.aadhar_number}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.aadhar}</p>
+
                       <SimpleInput
                         label="Pin.Code"
                         type="number"
                         name="pin_code"
-                        placeholder="Pin Code"
-                        value={userInput.pin_code}
+                        placeholder="Pin code"
+                        value={formData.pin_code}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.pin_code}</p>
                     </div>
                     <div className="flex-item">
                       <SimpleInput
+                        label="Driving License"
+                        type="text"
+                        name="dl_number"
+                        placeholder="Driving License Number"
+                        value={formData.dl_number}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.driving}</p>
+
+                      <SimpleInput
                         label="City"
                         type="text"
-                        name="city"
-                        placeholder="City"
-                        value={userInput.city}
+                        name="city_name"
+                        placeholder="City Name"
+                        value={formData.city_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.city}</p>
-
-                      <SimpleInput
-                        label="Loan Amount"
-                        type="text"
-                        name="Loan Amount"
-                        placeholder="Loan Amount"
-                        value={userInput.loanAmount}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.loanAmount}</p>
                     </div>
                     <div className="flex-item">
                       <SelectionInput
                         label="State"
                         type="text"
-                        name="state"
                         options={indianStates}
-                        placeholder="State"
-                        value={userInput.state}
+                        name="state_name"
+                        placeholder="State name"
+                        value={formData.state_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.state}</p>
                       <SelectionInput
                         label="Loan Duration"
                         type="number"
-                        name="Loan Duration"
+                        name="loan_duration"
                         options={numbers}
-                        placeholder="Loan Duration"
-                        value={userInput.loanDuration}
+                        placeholder="Enter Loan Duration"
+                        value={formData.loan_duration}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.loanDuration}</p>
+                      {/* <SimpleInput
+     label="Personal PAN"
+     type="text"
+     name="PAN"
+     placeholder="Enter your PAN number"
+     value={formData.pan}
+     onChange={InputValue}
+   />
+   <p className="error">{inputError.pan}</p> */}
+                      {/* <SimpleInput
+     label="One Time Password"
+     type="number"
+     name="OTP"
+     placeholder="Enter your OTP"
+     value={formData.otp}
+     onChange={InputValue}
+   />
+   <p className="error">{inputError.otp}</p> */}
+                    </div>
+
+                    <div className="flex-item">
+                      <SimpleInput
+                        label="Loan Amount"
+                        type="text"
+                        name="loan_amount"
+                        placeholder="Enter Loan Amount"
+                        value={formData.loan_amount}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.loanAmount}</p>
+                      {/* <SelectionInput
+                        label="Resident Ownership"
+                        type="text"
+                        name="resident_ownership"
+                        options={ownershipOptions}
+                        placeholder="Resident Ownership"
+                        value={formData.resident_ownership}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.residentOwnership}</p> */}
+                    </div>
+                    <div className="flex-item">
+                      {/* <SelectionInput
+                        label="Customer Profile"
+                        type="text"
+                        name="customer_profile"
+                        options={employmentOptions}
+                        placeholder="Customer Profile"
+                        value={formData.customer_profile}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.profile}</p> */}
+                    </div>
+                    <div className="flex-item">
+                      {/* <SelectionInput
+                        label="Income"
+                        type="number"
+                        name="Income"
+                        options={incomeOptions}
+                        placeholder="Income"
+                        value={formData.income}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.income}</p> */}
                     </div>
                   </form>
                 </>
@@ -432,9 +602,9 @@ const Loans = () => {
                       <SimpleInput
                         label="Business Name"
                         type="text"
-                        name="BusinessName"
+                        name="business_name"
                         placeholder="Business Name"
-                        value={userInput.businessName}
+                        value={formData.business_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.businessName}</p>
@@ -442,9 +612,9 @@ const Loans = () => {
                       <SimpleInput
                         label="Last 12 months sales"
                         type="number"
-                        name="sales"
-                        placeholder="Last 12 months sales"
-                        value={userInput.sales}
+                        name="last_twelve_month_sales"
+                        placeholder="Enter Last 12 months sales"
+                        value={formData.last_twelve_month_sales}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.sales}</p>
@@ -454,9 +624,9 @@ const Loans = () => {
                       <SimpleInput
                         label="Business Pincode"
                         type="number"
-                        name="pincode"
+                        name="business_pincode"
                         placeholder="Business Pincode"
-                        value={userInput.businessPincode}
+                        value={formData.business_pincode}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.businessPincode}</p>
@@ -467,7 +637,7 @@ const Loans = () => {
                         name="constitution"
                         options={entityOptions}
                         placeholder="Select constitution"
-                        value={userInput.constitution}
+                        value={formData.constitution}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.constitution}</p>
@@ -476,10 +646,10 @@ const Loans = () => {
                       <SelectionInput
                         label="Number of Years in Business"
                         type="number"
+                        name="number_of_years_in_business"
                         options={numbers}
-                        name="YearsInBusiness"
                         placeholder="Number of Years in Business"
-                        value={userInput.YearsInBusiness}
+                        value={formData.number_of_years_in_business}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.YearsInBusiness}</p>

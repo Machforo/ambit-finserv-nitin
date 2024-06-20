@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./apply.css";
 
 import { ToastContainer, toast } from "react-toastify";
@@ -9,7 +9,12 @@ import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import SelectionInput from "@/src/components/SelectionInput";
 import ParivahanLoanApply from "@/src/assets/images/ParivahanLoanApply.jpg";
 
+import apiUrls from "@/src/apis/urls";
+import usePostQuery from "@/src/hooks/postQuery.hook";
+
 const UsedCarLoan = () => {
+  const { postQuery, loading: addFormLoading } = usePostQuery();
+
   const getFormattedDate = (date) => {
     const year = date.getFullYear();
     let month = date.getMonth() + 1;
@@ -29,6 +34,33 @@ const UsedCarLoan = () => {
   const [selectedDate, setSelectedDate] = useState(
     getFormattedDate(new Date())
   );
+  const [formData, setFormData] = useState({
+    first_name: "",
+    middle_name: "",
+    last_name: "",
+    email: "",
+    dob: "",
+    mobile_number: "",
+    pan_number: "",
+    aadhar_number: "",
+    dl_number: "",
+    pin_code: "",
+    city_name: "",
+    state_name: "",
+    loan_amount: "",
+    loan_duration: "",
+    resident_ownership: "",
+    customer_profile: "",
+    business_name: "",
+    business_pincode: "",
+    last_twelve_month_sales: "",
+    constitution: "",
+    number_of_years_in_business: "",
+    loan_type: "Used Car Loan",
+  });
+  useEffect(() => {
+    console.log(formData, "used car");
+  }, [formData]);
   const [userInput, setUserInput] = useState({
     firstName: "",
     lastName: "",
@@ -86,46 +118,47 @@ const UsedCarLoan = () => {
   });
 
   const InputValue = (e) => {
-    setUserInput({ ...userInput, [e.target.name]: e.target.value });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
   const handleDateChange = (event) => {
+    setFormData({ ...formData, dob: event.target.value });
     setSelectedDate(event.target.value);
     // You can perform any additional actions here based on the updated date
   };
   const validate = () => {
     const errors = {};
 
-    if (!userInput.firstName.trim()) {
+    if (!formData.first_name.trim()) {
       errors.firstName = "First Name is required";
     }
 
-    if (!userInput.lastName.trim()) {
+    if (!formData.last_name.trim()) {
       errors.lastName = "Last Name is required";
     }
 
-    if (!userInput.Email.trim()) {
+    if (!formData.email.trim()) {
       errors.Email = "Email is required";
-    } else if (!isValidEmail(userInput.Email)) {
+    } else if (!isValidEmail(formData.email)) {
       errors.Email = "Invalid Email";
     }
 
-    if (!userInput.Mobile.trim()) {
+    if (!formData.mobile_number.trim()) {
       errors.Mobile = "Mobile Number is required";
-    } else if (!isValidMobile(userInput.Mobile)) {
+    } else if (!isValidMobile(formData.mobile_number)) {
       errors.Mobile = "Invalid Mobile Number";
     }
 
-    if (!userInput.city.trim()) {
+    if (!formData.city_name.trim()) {
       errors.city = "City is required";
     }
 
-    if (!userInput.state.trim()) {
+    if (!formData.state_name.trim()) {
       errors.state = "State is required";
     }
 
-    if (!userInput.pin_code.trim()) {
+    if (!formData.pin_code.trim()) {
       errors.pin_code = "Pin-Code is required";
-    } else if (!isValidPin(userInput.pin_code)) {
+    } else if (!isValidPin(formData.pin_code)) {
       errors.pin_code = "Invalid pin code";
     }
 
@@ -153,17 +186,39 @@ const UsedCarLoan = () => {
     e.preventDefault();
 
     if (validate()) {
-      toast.success("Form submitted successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-      if (page == 1) setPage(2);
+      if (page == 1) {
+        setPage(2);
+      } else {
+        postQuery({
+          url: apiUrls?.loanApplications?.addLoanApplications,
+          postData: formData,
+          onSuccess: () => {
+            toast.success("Loan Application added successfully");
+            toast.success("Form submitted successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+          onFail: () => {
+            toast.success("Form not successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+        });
+      }
     }
   };
   const entityOptions = [
@@ -333,18 +388,18 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="First Name"
                         type="text"
-                        name="firstName"
+                        name="first_name"
                         placeholder="First Name*"
-                        value={userInput.firstName}
+                        value={formData.first_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.firstName}</p>
                       <SimpleInput
                         label="Last Name"
                         type="text"
-                        name="lastName"
+                        name="last_name"
                         placeholder="Last Name*"
-                        value={userInput.lastName}
+                        value={formData.last_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.lastName}</p>
@@ -354,9 +409,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Middle Name"
                         type="text"
-                        name="middleName"
+                        name="middle_name"
                         placeholder="Middle Name"
-                        value={userInput.middleName}
+                        value={formData.middle_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.middleName}</p>
@@ -364,9 +419,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Email"
                         type="email"
-                        name="Email"
+                        name="email"
                         placeholder="Email*"
-                        value={userInput.Email}
+                        value={formData.email}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.Email}</p>
@@ -377,14 +432,14 @@ const UsedCarLoan = () => {
      type="text"
      name="Address"
      placeholder="Enter your address"
-     value={userInput.Company}
+     value={formData.Company}
      onChange={InputValue}
    />
    <p className="error">{inputError.Address}</p> */}
                       <SimpleInput
                         label="Date Of Birth"
                         type="date"
-                        name="Date Of Birth"
+                        name="dob"
                         placeholder="DD/MM/YYYY"
                         value={selectedDate}
                         onChange={handleDateChange}
@@ -395,7 +450,7 @@ const UsedCarLoan = () => {
                         type="number"
                         name="OTP"
                         placeholder="OTP"
-                        value={userInput.otp}
+                        value={formData.otp}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.otp}</p>
@@ -405,18 +460,18 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Mobile"
                         type="number"
-                        name="Mobile"
+                        name="mobile_number"
                         placeholder="Mobile Number"
-                        value={userInput.Mobile}
+                        value={formData.mobile_number}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.Mobile}</p>
                       <SimpleInput
                         label="Personal PAN"
                         type="text"
-                        name="PAN"
+                        name="pan_number"
                         placeholder="PAN number"
-                        value={userInput.pan}
+                        value={formData.pan_number}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.pan}</p>
@@ -427,16 +482,16 @@ const UsedCarLoan = () => {
      type="text"
      name="Date Of Birth"
      placeholder="Enter your Date Of Birth"
-     value={userInput.dob}
+     value={formData.dob}
      onChange={InputValue}
    />
    <p className="error">{inputError.dob}</p> */}
                       <SimpleInput
                         label="Aadhar Number"
                         type="number"
-                        name="Aadhar Number"
+                        name="aadhar_number"
                         placeholder="Aadhar Number"
-                        value={userInput.aadhar}
+                        value={formData.aadhar_number}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.aadhar}</p>
@@ -446,7 +501,7 @@ const UsedCarLoan = () => {
                         type="number"
                         name="pin_code"
                         placeholder="Pin code"
-                        value={userInput.pin_code}
+                        value={formData.pin_code}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.pin_code}</p>
@@ -455,9 +510,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Driving License"
                         type="text"
-                        name="Driving License"
+                        name="dl_number"
                         placeholder="Driving License Number"
-                        value={userInput.driving}
+                        value={formData.dl_number}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.driving}</p>
@@ -465,9 +520,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="City"
                         type="text"
-                        name="city"
+                        name="city_name"
                         placeholder="City Name"
-                        value={userInput.city}
+                        value={formData.city_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.city}</p>
@@ -477,19 +532,19 @@ const UsedCarLoan = () => {
                         label="State"
                         type="text"
                         options={indianStates}
-                        name="state"
+                        name="state_name"
                         placeholder="State name"
-                        value={userInput.state}
+                        value={formData.state_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.state}</p>
                       <SelectionInput
                         label="Loan Duration"
                         type="number"
-                        name="Loan Duration"
+                        name="loan_duration"
                         options={numbers}
                         placeholder="Enter Loan Duration"
-                        value={userInput.loanDuration}
+                        value={formData.loan_duration}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.loanDuration}</p>
@@ -498,7 +553,7 @@ const UsedCarLoan = () => {
      type="text"
      name="PAN"
      placeholder="Enter your PAN number"
-     value={userInput.pan}
+     value={formData.pan}
      onChange={InputValue}
    />
    <p className="error">{inputError.pan}</p> */}
@@ -507,7 +562,7 @@ const UsedCarLoan = () => {
      type="number"
      name="OTP"
      placeholder="Enter your OTP"
-     value={userInput.otp}
+     value={formData.otp}
      onChange={InputValue}
    />
    <p className="error">{inputError.otp}</p> */}
@@ -517,19 +572,19 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Loan Amount"
                         type="text"
-                        name="Loan Amount"
+                        name="loan_amount"
                         placeholder="Enter Loan Amount"
-                        value={userInput.loanAmount}
+                        value={formData.loan_amount}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.loanAmount}</p>
                       <SelectionInput
                         label="Resident Ownership"
                         type="text"
-                        name="Resident Ownership"
+                        name="resident_ownership"
                         options={ownershipOptions}
                         placeholder="Resident Ownership"
-                        value={userInput.residentOwnership}
+                        value={formData.resident_ownership}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.residentOwnership}</p>
@@ -538,10 +593,10 @@ const UsedCarLoan = () => {
                       <SelectionInput
                         label="Customer Profile"
                         type="text"
-                        name="Profile"
+                        name="customer_profile"
                         options={employmentOptions}
                         placeholder="Customer Profile"
-                        value={userInput.profile}
+                        value={formData.customer_profile}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.profile}</p>
@@ -553,7 +608,7 @@ const UsedCarLoan = () => {
                         name="Income"
                         options={incomeOptions}
                         placeholder="Income"
-                        value={userInput.income}
+                        value={formData.income}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.income}</p>
@@ -576,9 +631,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Business Name"
                         type="text"
-                        name="BusinessName"
+                        name="business_name"
                         placeholder="Business Name"
-                        value={userInput.businessName}
+                        value={formData.business_name}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.businessName}</p>
@@ -586,9 +641,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Last 12 months sales"
                         type="number"
-                        name="sales"
+                        name="last_twelve_month_sales"
                         placeholder="Enter Last 12 months sales"
-                        value={userInput.sales}
+                        value={formData.last_twelve_month_sales}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.sales}</p>
@@ -598,9 +653,9 @@ const UsedCarLoan = () => {
                       <SimpleInput
                         label="Business Pincode"
                         type="number"
-                        name="pincode"
+                        name="business_pincode"
                         placeholder="Business Pincode"
-                        value={userInput.businessPincode}
+                        value={formData.business_pincode}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.businessPincode}</p>
@@ -611,7 +666,7 @@ const UsedCarLoan = () => {
                         name="constitution"
                         options={entityOptions}
                         placeholder="Select constitution"
-                        value={userInput.constitution}
+                        value={formData.constitution}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.constitution}</p>
@@ -620,10 +675,10 @@ const UsedCarLoan = () => {
                       <SelectionInput
                         label="Number of Years in Business"
                         type="number"
-                        name="YearsInBusiness"
+                        name="number_of_years_in_business"
                         options={numbers}
                         placeholder="Number of Years in Business"
-                        value={userInput.YearsInBusiness}
+                        value={formData.number_of_years_in_business}
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.YearsInBusiness}</p>

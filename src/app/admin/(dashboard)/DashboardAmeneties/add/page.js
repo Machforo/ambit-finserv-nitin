@@ -158,7 +158,7 @@ const Add = () => {
             render={({ field: { onChange, value } }) => (
               <SimpleSelect
                 label="Loan Type"
-                value={editDashboard?.[0].loans?.[0].type || value}
+                value={editDashboard?.[0]?.loans?.[0]?.type || value}
                 options={[
                   { value: "Udhyam Loan", label: "Udhyam Loan" },
                   { value: "Vyapar Loan", label: "Vyapar Loan" },
@@ -174,7 +174,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-1">
           <SimpleInput
-            value={editDashboard?.[0].loans?.[0].title}
+            value={editDashboard?.[0]?.loans?.[0]?.title || ""}
             inputProps={register("Loan title")}
             name="Loan title"
             label="Loan title :"
@@ -183,7 +183,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-1">
           <SimpleInput
-            value={editDashboard?.[0].loans?.[0].icon}
+            value={editDashboard?.[0]?.loans?.[0]?.icon || ""}
             inputProps={register("Loan image")}
             name="Loan image"
             label="Loan image :"
@@ -192,7 +192,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-2">
           <SimpleInput
-            value={editDashboard?.[0].loans?.[0].loan_description}
+            value={editDashboard?.[0]?.loans?.[0]?.loan_description || ""}
             inputProps={register("Loan description")}
             name="Loan description"
             label="Loan description :"
@@ -201,7 +201,7 @@ const Add = () => {
         </div>
         <div className="md:col-span-2">
           <SimpleInput
-            value={editDashboard?.[0].dashboard_description}
+            value={editDashboard?.[0]?.dashboard_description || ""}
             inputProps={register("Description")}
             name="Description"
             label="Description :"

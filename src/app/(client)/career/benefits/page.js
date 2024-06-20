@@ -41,7 +41,7 @@ export default function Benefits() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Employee Benefits & Perks",
+      heading1: "Discover Our Competitive Rewards",
       heading2: "",
     },
   ];

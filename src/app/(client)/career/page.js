@@ -113,7 +113,7 @@ export default function CareerPage() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Careers",
+      heading1: "Advance Your Career with Us",
       heading2: "",
     },
   ];

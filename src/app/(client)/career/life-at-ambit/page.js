@@ -38,12 +38,12 @@ export default function FunAtWork() {
   const sliderImages = [
     {
       image: LAA1,
-      heading1: "Life At Ambit",
+      heading1: "Experience Our Dynamic Culture",
       heading2: "",
     },
     {
       image: LAA2,
-      heading1: "Life At Ambit",
+      heading1: "Experience Our Dynamic Culture",
       heading2: "",
     },
     // {

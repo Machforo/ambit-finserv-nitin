@@ -341,7 +341,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       }`}
                     >
                       <FaUserGraduate size={16} />
-                      Careers
+                      Job Posting
                     </Link>
                     <Link
                       href="/admin/funAtWork"
