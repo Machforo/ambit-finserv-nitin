@@ -358,7 +358,7 @@ const LoanCard = () => {
             ></Button>
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-1 pb-2 md:pb-0 items-center  ">
-            <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-1  flex justify-center items-center flex-col">
+            <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">
               <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
               <p className="text-[#e72831] font-medium text-xl mt-1">
                 ₹{commaNumber(monthlyEmi)}*

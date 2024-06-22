@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import banner from "@/src/assets/images/udhyam.jpg";
+import banner from "@/src/assets/images/u.png";
 import LoanSection from "@/src/components/loanComponentCategory";
 import HeroSection from "@/src/components/heroSection";
 import ChatWithUs from "@/src/components/ChatWithUs";

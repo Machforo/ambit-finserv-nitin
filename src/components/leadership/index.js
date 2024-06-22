@@ -1,29 +1,38 @@
 import React, { useState } from "react";
-import first from "@/src/assets/images/team/ameet_parikh_bod_250_250_crop.jpg";
-import second from "@/src/assets/images/team/Iyer_sme_250_250_crop.png";
-import third from "@/src/assets/images/team/Kaushik Khanna_250_250px.jpg";
-import fourth from "@/src/assets/images/team/Kentaro_Konishi.jpg";
-import sixth from "@/src/assets/images/team/Manas_sme_250_250_crop.jpg";
-import seventh from "@/src/assets/images/team/Naina_sme_250_250_crop.png";
-import eighth from "@/src/assets/images/team/Prateek_Garg_sme_250_250_crop.png";
-import ninth from "@/src/assets/images/team/Premankur_sme_250_250_crop.png";
-import tenth from "@/src/assets/images/team/Sameer_sme_250_250_crop.jpg";
-import eleventh from "@/src/assets/images/team/sanjay_agarwal_mgt_250_250_crop.jpg";
-import twelfth from "@/src/assets/images/team/sanjay_dhoka_mgt_250_250_crop.jpg";
-import thirteenth from "@/src/assets/images/team/sanjay_sakhuja_mgt_250_250_crop.jpg";
-import fourteenth from "@/src/assets/images/team/shalini_kamath_250_250_crop.png";
-import fifteenth from "@/src/assets/images/team/Smitesh_sme_250_250_crop.jpg";
-import sixteenth from "@/src/assets/images/team/sunil_gulati_adv_250_250_crop.jpg";
-import seventeenth from "@/src/assets/images/team/Vikram_Manwani_sme_250_250_crop.jpg";
-import eighteenth from "@/src/assets/images/team/vikrant_narang_mgt_250_250_crop.jpg";
-import kmJayarao from "@/src/assets/images/team/km_jayarao_bod_250_250_crop.jpg";
+
+//New
+import one from "@/src/assets/images/LeaderShip/Abhijeet Kumar Singh.jpg";
+import two from "@/src/assets/images/LeaderShip/Abhishek Lohia.jpg";
+import three from "@/src/assets/images/LeaderShip/Ameet Parikh.jpg";
+import four from "@/src/assets/images/LeaderShip/Amit Shukla.jpg";
+import five from "@/src/assets/images/LeaderShip/Dwijal Dave.jpg";
+import six from "@/src/assets/images/LeaderShip/Hansraj Thakur.jpg";
+import seven from "@/src/assets/images/LeaderShip/K M Jayarao.jpg";
+import eight from "@/src/assets/images/LeaderShip/Kaushik Khanna.jpg";
+import nine from "@/src/assets/images/LeaderShip/Meenal Talesara.jpg";
+import ten from "@/src/assets/images/LeaderShip/Navin Mishra.jpg";
+import eleven from "@/src/assets/images/LeaderShip/Prateek Garg.jpg";
+import twelve from "@/src/assets/images/LeaderShip/Premankur Jana.png";
+import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
+import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
+import fifteen from "@/src/assets/images/LeaderShip/Sanjay Sakhuja.jpg";
+import sixteen from "@/src/assets/images/LeaderShip/Shalini Kamath.jpg";
+import seventeen from "@/src/assets/images/LeaderShip/Subramaniam Iyer.jpg";
+import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.jpg";
+import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.jpg";
+import twenty from "@/src/assets/images/LeaderShip/Umashankar Nanjunda Iyer.jpg";
+import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
+import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
+import twentyThree from "@/src/assets/images/LeaderShip/Vikrant Narang.jpg";
+import twentyFour from "@/src/assets/images/team/Kentaro_Konishi.jpg";
+
 export default function LeaderShip() {
   const [selected, setSelected] = useState("keyManagement");
   const director = [
     {
       name: "AMEET PARIKH",
       post: "Independent Director",
-      src: first,
+      src: three,
       description: [
         "AMEET PARIKH (Independent Director & Chairman of Audit Committee)",
 
@@ -39,7 +48,7 @@ export default function LeaderShip() {
     {
       name: "KM JAYARAO",
       post: "Independent Director",
-      src: kmJayarao,
+      src: seven,
       description: [
         "K. M. JAYARAO (Independent Director & Chairman of Risk Management Committee & IT Strategy Committee)",
 
@@ -55,7 +64,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY AGARWAL",
       post: "CEO, Ambit Finvest",
-      src: eleventh,
+      src: thirteen,
       description: [
         " Mr. Sanjay Agarwal is the CEO of Ambit Finvest, formerly known as Finmax Credit and Finance Pvt Ltd., a retail NBFC founded by him and eventually acquired by the Ambit group. ",
 
@@ -71,7 +80,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY DHOKA",
       post: "COO & CFO",
-      src: twelfth,
+      src: fourteen,
       description: [
         "Mr. Sanjay Dhoka is the Chief Finance Officer (CFO) and Chief Operating Officer (COO) at Ambit Finvest.",
 
@@ -87,7 +96,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY SAKHUJA",
       post: "Executive Chairman",
-      src: thirteenth,
+      src: fifteen,
       description: [
         " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
 
@@ -100,7 +109,7 @@ export default function LeaderShip() {
     {
       name: "SHALINI KAMATH",
       post: "Independent Director",
-      src: fourteenth,
+      src: sixteen,
       description: [
         " SHALINI KAMATH (Independent Director & Chairperson of Nomination and Remuneration Committee and Corporate Social Responsibility Committee)",
 
@@ -114,7 +123,7 @@ export default function LeaderShip() {
     {
       name: "VIKRANT NARANG",
       post: "Deputy CEO",
-      src: eighteenth,
+      src: twentyThree,
       description: [
         "Vikrant Narang is Deputy CEO of Ambit Finvest Private Limited.",
         "He has almost two decades of experience in the financial service industry across MSME lending, corporate finance, debt and equity capital markets and structured capital raising solutions.",
@@ -128,7 +137,7 @@ export default function LeaderShip() {
     {
       name: "KENTARO KONISHI",
       post: "Non-Executive Director",
-      src: fourth,
+      src: twentyFour,
       description: [
         "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
 
@@ -150,7 +159,7 @@ export default function LeaderShip() {
     {
       name: "SUNIL GULATI",
       post: "Senior Advisor",
-      src: sixteenth,
+      src: nineteen,
       description: [
         "SUNIL GULATI (Senior Advisor to the Board of Directors)",
 
@@ -171,7 +180,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY SAKHUJA",
       post: "Executive Chairman",
-      src: thirteenth,
+      src: fifteen,
       description: [
         " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
 
@@ -183,7 +192,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY AGARWAL",
       post: "CEO, Ambit Finvest",
-      src: eleventh,
+      src: thirteen,
       description: [
         "Mr. Sanjay Agarwal is the CEO of Ambit Finvest, formerly known as Finmax Credit and Finance Pvt Ltd., a retail NBFC founded by him and eventually acquired by the Ambit group.",
 
@@ -195,7 +204,7 @@ export default function LeaderShip() {
     {
       name: "VIKRANT NARANG",
       post: "Deputy CEO",
-      src: eighteenth,
+      src: twentyThree,
       description: [
         "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
         "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
@@ -208,7 +217,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY DHOKA",
       post: "COO & CFO",
-      src: twelfth,
+      src: fourteen,
       description: [
         "Mr. Sanjay Dhoka is the Chief Finance Officer (CFO) and Chief Operating Officer (COO) at Ambit Finvest.",
 
@@ -226,7 +235,7 @@ export default function LeaderShip() {
     {
       name: "KAUSHIK KHANNA",
       post: "Chief Risk Officer",
-      src: third,
+      src: eight,
       description: [
         "Mr. Kaushik Khanna is the Chief Risk Officer at Ambit Finvest.",
         "He has more than two decades of experience in the MSME lending space across various roles including Credit Underwriting, Credit Risk, and Enterprise Risk Management, Portfolio Management, Policy and Process Formulation, and Fraud Management. Throughout his illustrative career, he has also done significant work in digitalization and automation of business processes.",
@@ -237,6 +246,7 @@ export default function LeaderShip() {
     {
       name: "Sukhjinder Singh",
       post: "Chief Distribution Officer - SME LAP",
+      src: eighteen,
       description: [
         "Sukhjinder Singh is the Chief Distribution Officer - SME LAP at Ambit Finvest Private Limited.",
         "He has nearly two decades of rich experience in mortgages and housing loan lending in the BFSI space, holding various roles in sales distribution, product management, P&L handling, strategy planning and execution, business relationship management, and cross-selling.",
@@ -247,7 +257,7 @@ export default function LeaderShip() {
     {
       name: "Subramaniam Iyer",
       post: "Head of Vehicle Finance",
-      src: second,
+      src: seventeen,
       description: [
         "Mr. Subramaniam Iyer heads the Vehicle Finance business at Ambit Finvest.",
         "He has more than two decades of experience in the Vehicle Finance space. His expertise spans across Strategic Planning, Sales & Marketing, Collections, Business Development, Client Management, and Channel Management. He spearheaded the establishment and growth of Ambit Finvest's Vehicle Finance business and its multiple product lines, including Used Commercial Vehicle loans, Used Car Loans, and Used Tractor loans, since inception.",
@@ -258,7 +268,7 @@ export default function LeaderShip() {
     {
       name: "Vikram Manwani",
       post: "Head of Institutional Lending",
-      src: seventeenth,
+      src: twentyTwo,
       description: [
         "Mr. Vikram Manwani heads the Institutional Lending business at Ambit Finvest.",
         "He has more than 16 years of experience in the lending space with expertise spanning Sales & Marketing, Business Development, Credit Underwriting, Business Analytics, and Collections. He has been through multiple roles in both MSME and Corporate lending segments in Supply Chain business and Structured Debt. Mr. Manwani has been instrumental in setting up and scaling the Institutional lending business at Ambit Finvest.",
@@ -269,6 +279,7 @@ export default function LeaderShip() {
     {
       name: "Hansraj Thakur",
       post: "Head of Secured-Prime LAP and Education K-12 Business",
+      src: six,
       description: [
         "Mr. Hansraj Thakur heads the Secured-Prime LAP and Education K-12 business at Ambit Finvest.",
         "He has more than 25 years of experience in Wholesale Banking, Mid-Market, and MSME lending, with a proven track record of scaling and managing sustainable and profitable businesses.",
@@ -279,6 +290,7 @@ export default function LeaderShip() {
     {
       name: "Umashankar Iyer",
       post: "Head of Unsecured-Direct Business",
+      src: twenty,
       description: [
         "Mr. Umashankar Iyer heads the Unsecured-Direct Business at Ambit Finvest.",
         "He has more than 25 years of experience in the lending industry, with expertise spanning Sales, Portfolio Management, Product Management, and Channel management.",
@@ -289,7 +301,7 @@ export default function LeaderShip() {
     {
       name: "Prateek Garg",
       post: "Head - B2B Business",
-      src: eighth,
+      src: eleven,
       description: [
         "Mr. Prateek Garg heads the Unsecured-Prime Business, along with Banking Correspondent/Co-lending Partnerships and the Digital Lending Business at Ambit Finvest.",
         "He has over 13 years of experience in the lending space, with extensive experience in Mid & Large Corporate Loan Origination, Syndication, Structured Credit, and Securitization of MSME loans. He has played an instrumental role in setting up the Banking Correspondent/Co-lending Channel and Securitization businesses for secured and unsecured loan products.",
@@ -300,7 +312,7 @@ export default function LeaderShip() {
     {
       name: "Premankur Jana",
       post: "Head - Marketing & Business Intelligence Unit",
-      src: ninth,
+      src: twelve,
       description: [
         "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
         "He has more than 13 years of experience in the lending space across diverse roles like Credit Underwriting and Loan Origination across MSME, Mid and Large Corporate segments, Syndication, Structured Finance, Strategy, Marketing, and Business Intelligence & Analytics functions. He has played a pivotal role in setting up and scaling the Marketing Function and executing several Strategic and Digital Transformation projects.",
@@ -311,6 +323,7 @@ export default function LeaderShip() {
     {
       name: "Abhijeet Singh",
       post: "Head - Alliances",
+      src: one,
       description: [
         "Mr. Abhijeet Singh heads the Strategic Alliances function at Ambit Finvest.",
         "He has more than 15 years of experience in the lending space, with expertise spanning Credit Underwriting, Sales, and Structured Finance, and has played an instrumental role in credit automation and setting up the scorecard-based underwriting ecosystem.",
@@ -321,6 +334,7 @@ export default function LeaderShip() {
     {
       name: "Dwijal Dave",
       post: "National Head - Collections",
+      src: five,
       description: [
         "Mr. Dwijal Dave heads the Collections function at Ambit Finvest.",
         "He has more than two decades of experience in the lending space, with expertise spanning Collections, Process Formulation, and Automation, and has rich experience managing portfolios across rural and urban markets for both secured and unsecured product suites.",
@@ -331,6 +345,7 @@ export default function LeaderShip() {
     {
       name: "Abhishek Lohia",
       post: "Head - Treasury",
+      src: two,
       description: [
         "Mr. Abhishek Lohia heads the Treasury function at Ambit Finvest.",
         "He has around 15 years of experience in Treasury, with expertise spanning Fund Raising, Liquidity Management, Relationship Management across investor classes, Co-lending, and Securitization.",
@@ -341,6 +356,7 @@ export default function LeaderShip() {
     {
       name: "Vaseem Khan",
       post: "Head - Operations",
+      src: twentyOne,
       description: [
         "Mr. Vaseem Khan heads the Operations function at Ambit Finvest.",
         "He has over 18 years of experience in the lending space, with expertise spanning Operations, Process Engineering, and Automation. He has been instrumental in automating key processes and re-engineering the ecosystem to make the entire operations process paperless.",
@@ -351,6 +367,7 @@ export default function LeaderShip() {
     {
       name: "Meenal Talesara",
       post: "Head - Secretarial & Compliance",
+      src: nine,
       description: [
         "Ms. Meenal Talesara heads the Secretarial and Compliance function at Ambit Finvest.",
         "She has over 15 years of experience with expertise spanning Company Law, RBI regulations, and SEBI LODR regulations. She has an extensive background in handling corporate secretarial and regulatory frameworks for NBFC businesses.",
@@ -359,8 +376,9 @@ export default function LeaderShip() {
       ],
     },
     {
-      name: "Navin",
+      name: "Navin Mishra",
       post: "Head - Human Resource",
+      src: ten,
       description: [
         "Mr. Navin heads the Human Resource function at Ambit Finvest.",
         "He has over 18 years of extensive experience across Banking and Financial Services, Fintech, Technology & IT/ITES space, with expertise in Talent Acquisition, Talent Management, Performance Management, Employee Relations, and Learning and Development. He has been instrumental in designing and implementing retention programs to optimise the talent pipeline and providing value advisory in various aspects of talent and people strategy.",
@@ -371,6 +389,7 @@ export default function LeaderShip() {
     {
       name: "Amit Shukla",
       post: "CTO",
+      src: four,
       description: [
         "Mr. Amit Shukla is the Chief Technology Officer (CTO) at Ambit Finvest.",
         "Amit has around two decades of extensive experience in the technology space within the BFSI industry. His expertise spans Solution Architecture, Product Development, Engineering, Consulting, Support, Automation, Artificial Intelligence, Data Science, and Cybersecurity. His proficiency covers various areas.",

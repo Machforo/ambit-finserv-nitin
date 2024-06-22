@@ -15,7 +15,7 @@ export default function VyaparEligibility() {
   const [age, setAge] = useState(null);
   const [eligibilityIncome, setEligibilityIncome] = useState(null);
   const [eligibilityProperty, setEligibilityProperty] = useState(null);
-  const [finalEligibility, setFinalEligibility] = useState(null);
+  const [finalEligibility, setFinalEligibility] = useState(0);
   useEffect(() => {
     console.log(finalEligibility, "eli");
     console.log(formData);

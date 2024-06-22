@@ -284,6 +284,16 @@ const UsedCommercialVehicle = () => {
     { value: "4", label: "4" },
     { value: "5", label: "5" },
   ];
+  const ownershipOptions = [
+    { value: "self_owned", label: "Self Owned" },
+    { value: "rent", label: "Rent" },
+    { value: "parental_owned", label: "Parental Owned" },
+  ];
+  const employmentOptions = [
+    { value: "salaried", label: "Salaried" },
+    { value: "self_employed", label: "Self Employed" },
+    { value: "agricultural_activity", label: "Agricultural Activity" },
+  ];
   return (
     <div className="pt-[65px]">
       <div className=" md:flex w-screen  relative">
@@ -554,7 +564,7 @@ const UsedCommercialVehicle = () => {
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.loanAmount}</p>
-                      {/* <SelectionInput
+                      <SelectionInput
                         label="Resident Ownership"
                         type="text"
                         name="resident_ownership"
@@ -563,10 +573,10 @@ const UsedCommercialVehicle = () => {
                         value={formData.resident_ownership}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.residentOwnership}</p> */}
+                      <p className="error">{inputError.residentOwnership}</p>
                     </div>
                     <div className="flex-item">
-                      {/* <SelectionInput
+                      <SelectionInput
                         label="Customer Profile"
                         type="text"
                         name="customer_profile"
@@ -575,7 +585,7 @@ const UsedCommercialVehicle = () => {
                         value={formData.customer_profile}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.profile}</p> */}
+                      <p className="error">{inputError.profile}</p>
                     </div>
                     <div className="flex-item">
                       {/* <SelectionInput

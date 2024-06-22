@@ -70,7 +70,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
   const [errors, setErrors] = useState({});
   const [age, setAge] = useState(null);
-  const [eligibility, setEligibility] = useState(null);
+  const [eligibility, setEligibility] = useState(0);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

@@ -70,14 +70,11 @@ const Vyapar = () => {
 
   const [formData, setFormData] = useState({
     first_name: "",
-    middle_name: "",
     last_name: "",
     email: "",
     dob: "",
     mobile_number: "",
     pan_number: "",
-    aadhar_number: "",
-    dl_number: "",
     pin_code: "",
     city_name: "",
     state_name: "",
@@ -90,7 +87,7 @@ const Vyapar = () => {
     last_twelve_month_sales: "",
     constitution: "",
     number_of_years_in_business: "",
-    loan_type: "Used Car Loan",
+    loan_type: "Vyapar Loan",
   });
   useEffect(() => {
     console.log(formData, "used car");
@@ -369,28 +366,6 @@ const Vyapar = () => {
                       />
                       <p className="error">{inputError.firstName}</p>
                       <SimpleInput
-                        label="Last Name"
-                        type="text"
-                        name="last_name"
-                        placeholder="Last Name*"
-                        value={formData.last_name}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.lastName}</p>
-                    </div>
-
-                    <div className="flex-item">
-                      <SimpleInput
-                        label="Middle Name"
-                        type="text"
-                        name="middle_name"
-                        placeholder="Middle Name"
-                        value={formData.middle_name}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.middleName}</p>
-
-                      <SimpleInput
                         label="Email"
                         type="email"
                         name="email"
@@ -400,16 +375,17 @@ const Vyapar = () => {
                       />
                       <p className="error">{inputError.Email}</p>
                     </div>
+
                     <div className="flex-item">
-                      {/* <SimpleInput
-     label="Address"
-     type="text"
-     name="Address"
-     placeholder="Enter your address"
-     value={formData.Company}
-     onChange={InputValue}
-   />
-   <p className="error">{inputError.Address}</p> */}
+                      <SimpleInput
+                        label="Last Name"
+                        type="text"
+                        name="last_name"
+                        placeholder="Last Name*"
+                        value={formData.last_name}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.lastName}</p>
                       <SimpleInput
                         label="Date Of Birth"
                         type="date"
@@ -419,17 +395,7 @@ const Vyapar = () => {
                         onChange={handleDateChange}
                       />
                       <p className="error">{inputError.dob}</p>
-                      <SimpleInput
-                        label="One Time Password"
-                        type="number"
-                        name="OTP"
-                        placeholder="OTP"
-                        value={formData.otp}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.otp}</p>
                     </div>
-
                     <div className="flex-item">
                       <SimpleInput
                         label="Mobile"
@@ -452,24 +418,24 @@ const Vyapar = () => {
                     </div>
                     <div className="flex-item">
                       {/* <SimpleInput
-     label="Date Of Birth"
+     label="Address"
      type="text"
-     name="Date Of Birth"
-     placeholder="Enter your Date Of Birth"
-     value={formData.dob}
+     name="Address"
+     placeholder="Enter your address"
+     value={formData.Company}
      onChange={InputValue}
    />
-   <p className="error">{inputError.dob}</p> */}
+   <p className="error">{inputError.Address}</p> */}
+
                       <SimpleInput
-                        label="Aadhar Number"
+                        label="One Time Password"
                         type="number"
-                        name="aadhar_number"
-                        placeholder="Aadhar Number"
-                        value={formData.aadhar_number}
+                        name="OTP"
+                        placeholder="OTP"
+                        value={formData.otp}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.aadhar}</p>
-
+                      <p className="error">{inputError.otp}</p>
                       <SimpleInput
                         label="Pin.Code"
                         type="number"
@@ -480,8 +446,9 @@ const Vyapar = () => {
                       />
                       <p className="error">{inputError.pin_code}</p>
                     </div>
+
                     <div className="flex-item">
-                      <SimpleInput
+                      {/* <SimpleInput
                         label="Driving License"
                         type="text"
                         name="dl_number"
@@ -489,7 +456,7 @@ const Vyapar = () => {
                         value={formData.dl_number}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.driving}</p>
+                      <p className="error">{inputError.driving}</p> */}
 
                       <SimpleInput
                         label="City"
@@ -500,6 +467,15 @@ const Vyapar = () => {
                         onChange={InputValue}
                       />
                       <p className="error">{inputError.city}</p>
+                      <SimpleInput
+                        label="Loan Amount"
+                        type="text"
+                        name="loan_amount"
+                        placeholder="Enter Loan Amount"
+                        value={formData.loan_amount}
+                        onChange={InputValue}
+                      />
+                      <p className="error">{inputError.loanAmount}</p>
                     </div>
                     <div className="flex-item">
                       <SelectionInput
@@ -543,15 +519,6 @@ const Vyapar = () => {
                     </div>
 
                     <div className="flex-item">
-                      <SimpleInput
-                        label="Loan Amount"
-                        type="text"
-                        name="loan_amount"
-                        placeholder="Enter Loan Amount"
-                        value={formData.loan_amount}
-                        onChange={InputValue}
-                      />
-                      <p className="error">{inputError.loanAmount}</p>
                       {/* <SelectionInput
                             label="Resident Ownership"
                             type="text"
