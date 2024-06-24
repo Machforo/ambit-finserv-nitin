@@ -346,7 +346,7 @@ const Vyapar = () => {
               {page === 1 && (
                 <>
                   <h1 className="uppercase text-md font-semibold text-center my-1">
-                    Vyapar Loans (Secured Business Loans)
+                   Secured Business Loan (Vyapar Loan)
                   </h1>
                   <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                     <span className="text-[#000] font-normal">
@@ -562,7 +562,7 @@ const Vyapar = () => {
               {page === 2 && (
                 <>
                   <h1 className="uppercase text-2xl font-bold text-center my-4">
-                    Vyapar Loans (Secured Business Loans)
+                  Secured Business Loans (Vyapar Loans)
                   </h1>
                   <h2 className="uppercase text-xl font-normal text-[#000] mb-5 whitespace-nowrap text-center my-2">
                     <span className="text-[#000] font-normal">

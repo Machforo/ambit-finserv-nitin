@@ -187,7 +187,7 @@ const VyaparLoanComponentCard = () => {
               {/* {data?.title} */}Secured Business Loan
             </h2>
             <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
-              (Vyapar Loans)
+              (Vyapar Loan)
             </h4>
             {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
             Vyapar loans are tailored for businesses, supporting their financial
