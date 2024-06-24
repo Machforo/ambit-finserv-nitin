@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import PieChart from "../pieChart";
 import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
+import { numberToIndianFormat } from "@/src/utils/commaFormate";
 
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
@@ -178,7 +179,7 @@ const LoanCalculatorComponent = ({
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={commaNumber(loanAmount)}
+                  value={numberToIndianFormat(loanAmount)}
                   onChange={(e) => {
                     const value = Number(e.target.value.replace(/,/g, ""));
                     if (!isNaN(value)) {
@@ -201,8 +202,8 @@ const LoanCalculatorComponent = ({
                 max={maxLoanAmount}
                 value={loanAmount}
                 onChange={setLoanAmount}
-                minTitle={<span>₹{commaNumber(minLoanAmount)}</span>}
-                maxTitle={<span>₹{commaNumber(maxLoanAmount)}</span>}
+                minTitle={<span>₹{numberToIndianFormat(minLoanAmount)}</span>}
+                maxTitle={<span>₹{numberToIndianFormat(maxLoanAmount)}</span>}
                 style={{ background: "#f68c28" }}
               />
             </div>
@@ -296,7 +297,7 @@ const LoanCalculatorComponent = ({
             <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">
               <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
               <p className="text-[#e72831] font-medium text-xl mt-1">
-                ₹{commaNumber(monthlyEmi)}*
+                ₹{numberToIndianFormat(monthlyEmi)}*
               </p>
             </div>
             {/* <div className="h-[180px] w-[180px]  rounded-full my-10 flex justify-center items-center overflow-hidden ">
@@ -320,7 +321,7 @@ const LoanCalculatorComponent = ({
                     Total Interest Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{commaNumber(interestAmount)}*
+                    ₹{numberToIndianFormat(interestAmount)}*
                   </p>
                 </div>
               </div>
@@ -331,7 +332,7 @@ const LoanCalculatorComponent = ({
                     Total Amount Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{commaNumber(payableAmount)}*
+                    ₹{numberToIndianFormat(payableAmount)}*
                   </p>
                 </div>
               </div>
