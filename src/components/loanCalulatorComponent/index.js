@@ -214,21 +214,28 @@ const LoanCalculatorComponent = ({
                 </p>
                 <input
                   className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={loanDuration}
+                  value={loanDuration === 0 ? "" : loanDuration}
                   onChange={(e) => {
-                    const value = parseInt(e.target.value);
-                    if (!isNaN(value)) {
-                      setLoanDuration(value);
+                    const value = e.target.value;
+                    if (
+                      value === "" ||
+                      value === "0" ||
+                      parseInt(value) >= minLoanTenure
+                    ) {
+                      setLoanDuration(value === "" ? "" : parseInt(value));
                     }
                   }}
                   onBlur={() => {
-                    if (loanDuration < minLoanTenure) {
+                    if (loanDuration === 0) {
+                      setLoanDuration(""); // Handle clearing here
+                    } else if (loanDuration < minLoanTenure) {
                       setLoanDuration(minLoanTenure);
                     } else if (loanDuration > maxLoanTenure) {
                       setLoanDuration(maxLoanTenure);
                     }
                   }}
-                  min={minLoanTenure}
+                  type="number"
+                  min={0}
                   max={maxLoanTenure}
                 />
                 <ButtonGroup active={active} setActive={setActive} />
