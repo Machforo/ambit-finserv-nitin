@@ -56,7 +56,7 @@ const Values = () => {
       },
       name: "Compassion",
       information:
-        "Inspiring a culture wherein prime importance is placed on respect and dignity of every individual. Generousity and sharing our intrinsic to our actions. Being fair and considerate and providing a chance to be heard to every employee.",
+        "Inspiring a culture wherein prime importance is placed on respect and dignity of every individual. Generosity and sharing our intrinsic to our actions. Being fair and considerate and providing a chance to be heard to every employee.",
     },
     {
       icon: function (props) {
