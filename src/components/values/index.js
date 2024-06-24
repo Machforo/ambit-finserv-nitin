@@ -20,7 +20,7 @@ const Values = () => {
       },
       name: "Accountability",
       information:
-        "Holding oneself accountable for delivering results first. Holding others accontable second. Taking ownership and responsiility for all results, good or bad. ",
+        "Holding oneself accountable for delivering results first. Holding others accountable second. Taking ownership and responsiility for all results, good or bad. ",
     },
     {
       icon: function (props) {

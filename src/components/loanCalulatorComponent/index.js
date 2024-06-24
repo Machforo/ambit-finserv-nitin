@@ -267,15 +267,15 @@ const LoanCalculatorComponent = ({
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
-                  value={interestRate}
+                  value={interestRate === 0 ? "" : interestRate}
                   onChange={(e) => {
-                    const value = parseFloat(e.target.value);
-                    if (!isNaN(value)) {
-                      setInterestRate(value);
+                    const value = e.target.value;
+                    if (value === "" || !isNaN(value)) {
+                      setInterestRate(value === "" ? "" : parseFloat(value));
                     }
                   }}
                   onBlur={() => {
-                    if (interestRate < minLoanRate) {
+                    if (interestRate === "" || interestRate < minLoanRate) {
                       setInterestRate(minLoanRate);
                     } else if (interestRate > maxLoanRate) {
                       setInterestRate(maxLoanRate);

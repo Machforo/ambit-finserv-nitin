@@ -49,7 +49,7 @@ const BranchLocator = ({ branchAddress }) => {
     { state: "Tamil Nadu", count: 30 },
     { state: "Telangana", count: 9 },
     { state: "Karnataka", count: 30 },
-    { state: "Kerala", count: 1 },
+    // { state: "Kerala", count: 1 },
   ];
 
   return (

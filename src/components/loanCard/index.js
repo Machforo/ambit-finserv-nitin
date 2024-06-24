@@ -334,24 +334,17 @@ const LoanCard = () => {
                   value={interestRate === 0 ? "" : interestRate}
                   onChange={(e) => {
                     const value = e.target.value;
-                    if (
-                      value === "" ||
-                      value === "0" ||
-                      parseFloat(value) >= minLoanRate
-                    ) {
+                    if (value === "" || !isNaN(value)) {
                       setInterestRate(value === "" ? "" : parseFloat(value));
                     }
                   }}
                   onBlur={() => {
-                    if (interestRate === 0) {
-                      setInterestRate(""); // Handle clearing here
-                    } else if (interestRate < minLoanRate) {
+                    if (interestRate === "" || interestRate < minLoanRate) {
                       setInterestRate(minLoanRate);
                     } else if (interestRate > maxLoanRate) {
                       setInterestRate(maxLoanRate);
                     }
                   }}
-                  type="number"
                   min={minLoanRate}
                   max={maxLoanRate}
                 />
