@@ -341,7 +341,7 @@ const Loans = () => {
               {page == 1 && (
                 <>
                   <h1 className="uppercase text-md font-semibold text-center my-1">
-                    Udyam Loans (Unsecured Business Loans)
+                   Unsecured Business Loan (Udyam Loan)
                   </h1>
                   <h2 className="uppercase text-sm font-normal text-[#000] mb-2  whitespace-nowrap text-center">
                     <span className="text-[#000] font-normal">
@@ -557,7 +557,7 @@ const Loans = () => {
               {page == 2 && (
                 <>
                   <h1 className="uppercase text-2xl font-bold text-center my-4 w-full">
-                    Udyam Loans (Unsecured Business Loans)
+                   Unsecured Business Loan (Udyam Loan)
                   </h1>
                   <h2 className="uppercase text-xl font-normal text-[#000] mb-5 w-full whitespace-nowrap text-center my-2">
                     <span className="text-[#000] font-normal">

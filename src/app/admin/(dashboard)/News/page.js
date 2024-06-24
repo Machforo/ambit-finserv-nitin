@@ -236,7 +236,7 @@ const News = () => {
       {isOpenModal && (
         <CommonModal
           onModalClose={handleClose}
-          Modaltitle="Add Our Journey"
+          Modaltitle="Add News"
           renderContent={getModalContent}
           setOpenModal={setOpenModal}
           isOpenModal={isOpenModal}
