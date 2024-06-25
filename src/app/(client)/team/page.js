@@ -56,7 +56,7 @@ const Teams = () => {
       post: "Deputy CEO",
       src: eighteenth,
     },
-    { name: "Kentaro Konishi", post: "Non-Executive Director", src: fourth },
+    // { name: "Kentaro Konishi", post: "Non-Executive Director", src: fourth },
   ];
   const executive = [
     {
