@@ -121,29 +121,21 @@ export default function LeaderShip() {
       post: "Non-Executive Director",
       src: twentyFour,
       description: [
-        "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
+        "Kentaro Konishi has held multiple management positions over the past eight years. From 2015 to 2018, he served as the CEO of Daiwa Capital Markets India, overseeing their operations in equity broking and investment banking in India.",
 
-        "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
+        "Between 2018 and 2019, he led their Shanghai operations, focusing on M&A advisory services in China.",
 
-        "Before joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
+        "Following this, from 2019 to 2022, he held the position of President at Daiwa Cathay Capital Markets, managing equity broking activities in Taiwan.",
 
-        "He has played a pivotal role in building the Retail MSME business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
-
-        "Mr. Narang is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
-
-        "In 2022, ICAI conferred upon him the prestigious “CA Business Leader for Emerging Corporates (Services)” for his exceptional achievements as a professional.",
-
-        "Mr. Narang holds a Bachelor of Arts (BA) with honours in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+        "Since 2022, he has been serving as the Deputy President of Daiwa Capital Markets Singapore Ltd, where the company conducts operations in equity broking, fixed income, wealth management, and investment banking operations.",
       ],
     },
 
     {
       name: "AMEET PARIKH",
-      post: "Independent Director",
+      post: "Non-Executive Director",
       src: three,
       description: [
-        "AMEET PARIKH (Independent Director & Chairman of Audit Committee)",
-
         "Mr. Ameet Parikh is the Managing Partner of Morphis Business Advisory, a successor to Tranzmute Capital & Management, a company he co-founded in 2011. Ameet is a Chartered Accountant from The Institute of Chartered Accountants of India and a law graduate with over 34 years of professional services experience.",
 
         "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Anderson and Ernst & Young.",
@@ -447,7 +439,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src?.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src?.src} className="h-[250px] w-[250px] " />
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -471,7 +463,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src.src}  className="h-[250px] w-[250px] "/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -495,7 +487,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src.src} className="h-[250px] w-[250px] "/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -519,7 +511,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src.src}  className="h-[250px] w-[250px] "/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
