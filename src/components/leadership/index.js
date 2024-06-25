@@ -25,6 +25,7 @@ import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
 import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
 import twentyThree from "@/src/assets/images/LeaderShip/Vikrant Narang.jpg";
 import twentyFour from "@/src/assets/images/team/Kentaro_Konishi.jpg";
+import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg"
 
 export default function LeaderShip() {
   const [selected, setSelected] = useState("keyManagement");
@@ -116,6 +117,21 @@ export default function LeaderShip() {
         "Her Human Resources career included roles as Group HR Head for Chevron Texaco, Star India, KPMG India, and Ambit Holdings. In addition, her role in managing the Corporate Communications function at Ambit Holdings has given her experience in building a strong Corporate Brand, both externally and internally.",
       ],
     },
+    {
+      name: "Ashok Wadhwa",
+      post: "Non-Executive Director, Ambit Finvest Group Chief Executive Officer, Ambit",
+      src: twentyfive,
+      description: [
+        "Ashok Wadhwa is the Non-Executive Director of Ambit Finvest Private Limited and Group Executive Officer of Ambit. Ashok founded Ambit in 1997 and has been responsible for building Ambit into one of India's premier full-service Investment Banks.",
+
+        "Alongside Ambit, he co-founded RSM & Co., a tax advisory firm. He built RSM into a world-class Indian consulting house over a decade, which then merged with PricewaterhouseCoopers in 2007. Widely regarded as an incisive investment banker, Ashok has steered a broad gamut of transactions across sectors and geographies.",
+
+        "He is the recipient of several awards, including the Priyadarshini Academy award for Outstanding Contribution in the field of Financial Management. Before founding Ambit, Ashok was Managing Partner, Arthur Andersen, Mumbai. He is very active in industry forums and has in the past served as President of Bombay Chambers of Commerce and Industry (BCCI), Member, Managing Committee, Federation of Indian Chambers of Commerce and Industry (FICCI) and Member, Managing Committee, Young Presidents’ Organization (YPO).",
+
+        "Ashok is a Chartered Accountant and Law graduate from the University of Mumbai.",
+      ],
+    },
+
     {
       name: "KENTARO KONISHI",
       post: "Non-Executive Director",
