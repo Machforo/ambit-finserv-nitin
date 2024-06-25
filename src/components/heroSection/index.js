@@ -93,7 +93,9 @@ function HeroSection({ sliderImages = [], visible = true }) {
                             className="object-cover"
                           />
                         </div>
-                        <span className=" font-medium text-md">Quick</span>
+                        <span className=" font-medium text-md">
+                          {item?.text1 || "Quick"}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
@@ -105,7 +107,10 @@ function HeroSection({ sliderImages = [], visible = true }) {
                             className="object-cover "
                           />
                         </div>
-                        <span className=" font-medium text-md">Easy</span>
+
+                        <span className=" font-medium text-md">
+                          {item?.text2 || "Easy"}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
@@ -117,7 +122,9 @@ function HeroSection({ sliderImages = [], visible = true }) {
                             className="object-cover  "
                           />
                         </div>
-                        <span className=" font-medium text-md">Affordable</span>
+                        <span className=" font-medium text-md">
+                          {item?.text3 || "Affordable"}
+                        </span>
                       </div>
                     </div>
                     <Button

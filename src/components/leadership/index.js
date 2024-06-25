@@ -134,26 +134,26 @@ export default function LeaderShip() {
       ],
     },
 
-    // {
-    //   name: "KENTARO KONISHI",
-    //   post: "Non-Executive Director",
-    //   src: twentyFour,
-    //   description: [
-    //     "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
+    {
+      name: "KENTARO KONISHI",
+      post: "Non-Executive Director",
+      src: twentyFour,
+      description: [
+        "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
 
-    //     "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
+        "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
 
-    //     "Before joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
+        "Before joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
 
-    //     "He has played a pivotal role in building the Retail MSME business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
+        "He has played a pivotal role in building the Retail MSME business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
 
-    //     "Mr. Narang is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
+        "Mr. Narang is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
 
-    //     "In 2022, ICAI conferred upon him the prestigious “CA Business Leader for Emerging Corporates (Services)” for his exceptional achievements as a professional.",
+        "In 2022, ICAI conferred upon him the prestigious “CA Business Leader for Emerging Corporates (Services)” for his exceptional achievements as a professional.",
 
-    //     "Mr. Narang holds a Bachelor of Arts (BA) with honours in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
-    //   ],
-    // },
+        "Mr. Narang holds a Bachelor of Arts (BA) with honours in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+      ],
+    },
   ];
   const advisor = [
     {

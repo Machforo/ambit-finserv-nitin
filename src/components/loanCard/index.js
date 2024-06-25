@@ -36,23 +36,33 @@ const LoanCard = () => {
       ? 100000
       : 100000;
   const maxLoanAmount =
-    selectedItem === "Vyapar Loan"
-      ? 30000000
+    selectedItem === "Used commercial vehicle"
+      ? 3500000
+      : selectedItem === "Used Car Loan"
+      ? 3500000
       : selectedItem === "Udyam Loan"
       ? 5000000
-      : 3500000;
+      : 30000000;
   const minLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxLoanTenure =
-    selectedItem === "Vyapar Loan" ? 15 : selectedItem === "Udyam Loan" ? 3 : 6;
+    selectedItem === "Used commercial vehicle"
+      ? 6
+      : selectedItem === "Used Car Loan"
+      ? 6
+      : selectedItem === "Udyam Loan"
+      ? 3
+      : 15;
   const minMonLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxMonLoanTenure =
-    selectedItem === "Vyapar Loan"
-      ? 180
+    selectedItem === "Used commercial vehicle"
+      ? 72
+      : selectedItem === "Used Car Loan"
+      ? 72
       : selectedItem === "Udyam Loan"
       ? 36
-      : 72;
+      : 180;
   const minLoanRate =
     selectedItem === "Vyapar Loan"
       ? 12
@@ -60,11 +70,13 @@ const LoanCard = () => {
       ? 16
       : 12;
   const maxLoanRate =
-    selectedItem === "Vyapar Loan"
-      ? 28
+    selectedItem === "Used commercial vehicle"
+      ? 19
+      : selectedItem === "Used Car Loan"
+      ? 19
       : selectedItem === "Udyam Loan"
       ? 35
-      : 19;
+      : 28;
   // setLoanAmount(minLoanAmount);
   // setInterestRate(minLoanRate);
   // setLoanDuration(minLoanTenure);
@@ -79,7 +91,7 @@ const LoanCard = () => {
       setLoanDuration(1);
       setInterestRate(16);
     }
-    if (item === "Parivahan Loan") {
+    if (item === "Used commercial vehicle" || "Used Car Loan") {
       setLoanAmount(100000);
       setLoanDuration(1);
       setInterestRate(12);
