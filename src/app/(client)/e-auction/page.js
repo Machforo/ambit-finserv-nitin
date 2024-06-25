@@ -1,3 +1,4 @@
+"use client";
 import BackToTop from "@/src/components/BackToTop";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import HeroSection from "@/src/components/heroSection";
@@ -6,9 +7,15 @@ import banner from "@/src/assets/images/banner/bannerr1.jpeg";
 import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
 import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import apiUrls from "@/src/apis/urls";
+import useGetQuery from "@/src/hooks/getQuery.hook";
 
 export default function E_auction() {
+  const { getQuery } = useGetQuery();
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
+
   const sliderImages = [
     {
       image: banner,
@@ -26,7 +33,24 @@ export default function E_auction() {
       heading2: "Amplify Your Profit",
     },
   ];
-
+  const fetchedCompliences = async () => {
+    setLoading(true);
+    await getQuery({
+      url: apiUrls?.eAuction?.getAuction,
+      onSuccess: (result) => {
+        setData(result?.data);
+        console.log(result?.data, "data of e-auction");
+        setLoading(false);
+      },
+      onFail: (err) => {
+        console.log(err);
+        setLoading(false);
+      },
+    });
+  };
+  useEffect(() => {
+    fetchedCompliences();
+  }, []);
   return (
     <div>
       {/* */}
@@ -73,550 +97,70 @@ export default function E_auction() {
               </tr>
             </thead>
             <tbody>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  1
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  2
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  3
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  4
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  5
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  6
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  7
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-              <tr className="uppercase text-sm ">
-                <td className="border border-gray-400 align-top px-3 py-2 ">
-                  8
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2  ">
-                  Ludhiana
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  chauhan furniture house
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  mukhtiyar kaur
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2 w-44">
-                  ALL THAT PIECE AND PARCEL OF PROPERTY MEASURING 605 SQ. YARDS,
-                  COMPRISED UNDER IN KHASRA NO. 8//5/1 8//6/2, 8//7, 8//14/2,
-                  259, 8//4, 245, 7//11, 7//20/1, 7//26, 8//6/3, 46, 7//10/2,
-                  8//6/4, 811/15/1, KHATTA NO. 86/93, 94, 87/95, 88/96, 320/336
-                  AS PER JAMABANDI FOR THE YEAR 2011-2012, SITUATED AT VILLAGE
-                  MANGLI TANDA, RAHON ROAD, BACKSIDE GOVT. SCHOOL, H. B. NO. 49,
-                  TEH. & DISTT. LUDHIANA, PUNJAB – 141007
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 4,266,738.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  {" "}
-                  Rs. 426,674.00
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-23
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-18
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  2024-04-30
-                </td>
-                <td className="border border-gray-400 align-top px-3 py-2">
-                  <ul className="space-y-4">
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 1
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 2
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        className="font-semibold "
-                        href="https://finvest.ambit.co/docs/FE%20-english%20publication%2020-03-2024.pdf"
-                      >
-                        Publication Paper 3
-                      </Link>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
+              {data.map((item, idx) => {
+                return (
+                  <tr className="uppercase text-sm ">
+                    <td className="border border-gray-400 align-top px-3 py-2 ">
+                      {idx + 1}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2  ">
+                      {item.city}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.name_of_customer}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.property_owner}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2 w-44">
+                      {item.property_address}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.reserved_price}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.emd_amount}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.last_date_of_emd}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.date_of_inspection}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      {item.date_of_eauction}
+                    </td>
+                    <td className="border border-gray-400 align-top px-3 py-2">
+                      <ul className="space-y-4">
+                        <li>
+                          <Link
+                            href={`${item.publication_paper_one}`}
+                            className="font-semibold "
+                          >
+                            Publication Paper 1
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            className="font-semibold "
+                            href={`${item.publication_paper_two}`}
+                          >
+                            Publication Paper 2
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            className="font-semibold "
+                            href={`${item.publication_paper_three}`}
+                          >
+                            Auction Notice
+                          </Link>
+                        </li>
+                      </ul>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
