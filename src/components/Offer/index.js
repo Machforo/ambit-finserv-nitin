@@ -107,6 +107,7 @@ const Offer = () => {
       navigate: "",
       onApplyClick: () => {
         setOpenModal(true);
+        router.push("/apply/parivahan/used-car-loan");
       },
       onLearnClick: () => {},
       onloadIcons: () => {

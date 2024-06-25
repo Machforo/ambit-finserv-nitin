@@ -54,15 +54,17 @@ function HeroSection({ sliderImages = [], visible = true }) {
               //   backgroundImage: `url(${item.src})`,
               //   objectFit: 'contain',
               // }}
-              className={`pt-20 sm:pb-10 pb-4  w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && "md:h-96 h-40"
+              className={`pt-20 sm:pb-10 pb-4  ${
+                visible && "h-48 md:h-96"
+              }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
+                !visible && "md:h-96 h-48"
               }`}
             >
               <div className="absolute top-0 left-0 w-full  ">
                 <img
                   className={` w-screen object-cover  ${
-                    !visible && "md:h-96 h-40 "
-                  } `}
+                    !visible && "md:h-96 h-48 "
+                  } ${visible && "h-48 md:h-96"} `}
                   src={item?.image?.src}
                   alt="image"
                 />

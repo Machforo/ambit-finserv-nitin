@@ -323,7 +323,7 @@ const EAuction = () => {
     <Box background="white">
       <div className="flex justify-end mb-5">
         <Button
-          title="Add Report"
+          title="Add E-Auction"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("e-auction/add")}
         />

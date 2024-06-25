@@ -546,7 +546,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                   <FaUserGraduate size={16} />
                   Loan Applications
                 </Link>
-                {/* <Link
+                <Link
                   href="/admin/e-auction"
                   className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
                     pathname.includes("calendar") &&
@@ -555,7 +555,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                 >
                   <RiAuctionFill size={16} />
                   E-auction
-                </Link> */}
+                </Link>
                 {/* <Link
                   href="/admin/eligibilityCalculator"
                   className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
