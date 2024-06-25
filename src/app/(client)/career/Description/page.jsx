@@ -74,7 +74,7 @@ const Page = () => {
             </div>
             <div className="text-lg -ml-1 text-white">Back</div>
           </div>
-          <div className="max-w-7xl flex flex-col sm:flex-row justify-center  sm:gap-10 relative">
+          <div className="max-w-6xl flex flex-col sm:flex-row justify-center  sm:gap-10 relative">
             <div className="  px-4 py-8 mt-28 ">
               <div className="bg-white shadow-lg mb-10 rounded-lg p-6 sm:w-[700px] w-[350px]">
                 <h1 className="text-3xl font-bold mb-4">
@@ -101,7 +101,7 @@ const Page = () => {
                   Apply Now
                 </a>
               </div>
-              <div className="mb-8 bg-white rounded-lg p-6">
+              <div className="mb-8 bg-white rounded-lg p-6 sm:w-[700px] w-[350px]">
                 <h2 className="text-xl font-semibold mb-2">Job Description:</h2>
                 {careerDetails?.jd?.split(" | ")?.map((item, index) => {
                   return (

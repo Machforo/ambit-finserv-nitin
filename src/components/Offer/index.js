@@ -32,6 +32,10 @@ const Offer = () => {
       padding: 0,
       width: "500px",
       height: "300px",
+      zIndex: 50,
+    },
+    overlay: {
+      zIndex: 50,
     },
   };
 
@@ -193,13 +197,13 @@ const Offer = () => {
           </Swiper>
         </div>
       </div>
-      {/* <Modal
+      <Modal
         isOpen={isOpenModal}
         onRequestClose={() => setOpenModal(false)}
         style={customStyles}
       >
         <button
-          className="absolute top-1 right-0 w-[30px] h-[30px]"
+          className="absolute top-1 z-50 right-0 w-[30px] h-[30px]"
           style={{ color: "black" }}
           onClick={() => setOpenModal(false)}
         >
@@ -229,7 +233,7 @@ const Offer = () => {
             <div className="text-center">Used Car Loan</div>
           </Link>
         </div>
-      </Modal> */}
+      </Modal>
     </div>
   );
 };
