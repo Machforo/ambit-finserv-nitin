@@ -368,7 +368,7 @@ const UsedCarLoan = () => {
             height={500}
             priority
           /> */}
-          <img src={ParivahanLoanApply.src} className=" h-full" />
+          <img src={ParivahanLoanApply.src} className=" h-full object-cover" />
         </div>
         <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
           <div className="apply-container ">

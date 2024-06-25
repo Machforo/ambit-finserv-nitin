@@ -333,7 +333,7 @@ const Loans = () => {
             </div>
           </div> */}
 
-          <img src={UdyamLoanApply.src} className=" h-full" />
+          <img src={UdyamLoanApply.src} className=" h-full object-cover" />
         </div>
         <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
           <div className="apply-container ">
@@ -341,7 +341,7 @@ const Loans = () => {
               {page == 1 && (
                 <>
                   <h1 className="uppercase text-md font-semibold text-center my-1">
-                   Unsecured Business Loan (Udyam Loan)
+                    Unsecured Business Loan (Udyam Loan)
                   </h1>
                   <h2 className="uppercase text-sm font-normal text-[#000] mb-2  whitespace-nowrap text-center">
                     <span className="text-[#000] font-normal">
@@ -557,7 +557,7 @@ const Loans = () => {
               {page == 2 && (
                 <>
                   <h1 className="uppercase text-2xl font-bold text-center my-4 w-full">
-                   Unsecured Business Loan (Udyam Loan)
+                    Unsecured Business Loan (Udyam Loan)
                   </h1>
                   <h2 className="uppercase text-xl font-normal text-[#000] mb-5 w-full whitespace-nowrap text-center my-2">
                     <span className="text-[#000] font-normal">

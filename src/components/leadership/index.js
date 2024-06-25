@@ -30,35 +30,15 @@ export default function LeaderShip() {
   const [selected, setSelected] = useState("keyManagement");
   const director = [
     {
-      name: "AMEET PARIKH",
-      post: "Independent Director",
-      src: three,
+      name: "SANJAY SAKHUJA",
+      post: "Executive Chairman",
+      src: fifteen,
       description: [
-        "AMEET PARIKH (Independent Director & Chairman of Audit Committee)",
+        " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
 
-        "Mr. Ameet Parikh is the Managing Partner of Morphis Business Advisory, a successor to Tranzmute Capital & Management, a company he co-founded in 2011. Ameet is a Chartered Accountant from The Institute of Chartered Accountants of India and a law graduate with over 34 years of professional services experience.",
+        "Before joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank.",
 
-        "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Anderson and Ernst & Young.",
-
-        "Mr. Parikh founded Axis Risk Consulting, an independent and focused risk consulting organisation, which was acquired by Genpact (NYSE: G), a US$ 2.5 billion company. He continued to serve as Axis’s Managing Director until 2010 and expanded the practice to Genpact’s global clients across several countries.",
-
-        "Mr. Parikh has served companies principally in the Health and Life Sciences, Manufacturing, Technology Services, Business Process Outsourcing, and Advertising industries.",
-      ],
-    },
-    {
-      name: "KM JAYARAO",
-      post: "Independent Director",
-      src: seven,
-      description: [
-        "K. M. JAYARAO (Independent Director & Chairman of Risk Management Committee & IT Strategy Committee)",
-
-        "Mr. K. M. Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
-
-        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
-
-        "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
-
-        "Mr. K. M. Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
+        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
       ],
     },
     {
@@ -78,6 +58,19 @@ export default function LeaderShip() {
       ],
     },
     {
+      name: "VIKRANT NARANG",
+      post: "Deputy CEO",
+      src: twentyThree,
+      description: [
+        "Vikrant Narang is Deputy CEO of Ambit Finvest Private Limited.",
+        "He has almost two decades of experience in the financial service industry across MSME lending, corporate finance, debt and equity capital markets and structured capital raising solutions.",
+        "Prior to joining Ambit, he was a senior member of the KKR (NBFC) business where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
+        "Vikrant has played a pivotal role in building the Retail SME business at Ambit Finvest including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management and treasury operations.",
+        "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
+        "Vikrant holds a Bachelor in Arts (BA) with honors in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+      ],
+    },
+    {
       name: "SANJAY DHOKA",
       post: "COO & CFO",
       src: fourteen,
@@ -94,18 +87,21 @@ export default function LeaderShip() {
       ],
     },
     {
-      name: "SANJAY SAKHUJA",
-      post: "Executive Chairman",
-      src: fifteen,
+      name: "KM JAYARAO",
+      post: "Independent Director",
+      src: seven,
       description: [
-        " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
+        "K. M. JAYARAO (Independent Director & Chairman of Risk Management Committee & IT Strategy Committee)",
 
-        "Before joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank.",
+        "Mr. K. M. Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
 
-        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
+
+        "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
+
+        "Mr. K. M. Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
       ],
     },
-
     {
       name: "SHALINI KAMATH",
       post: "Independent Director",
@@ -120,20 +116,6 @@ export default function LeaderShip() {
         "Her Human Resources career included roles as Group HR Head for Chevron Texaco, Star India, KPMG India, and Ambit Holdings. In addition, her role in managing the Corporate Communications function at Ambit Holdings has given her experience in building a strong Corporate Brand, both externally and internally.",
       ],
     },
-    {
-      name: "VIKRANT NARANG",
-      post: "Deputy CEO",
-      src: twentyThree,
-      description: [
-        "Vikrant Narang is Deputy CEO of Ambit Finvest Private Limited.",
-        "He has almost two decades of experience in the financial service industry across MSME lending, corporate finance, debt and equity capital markets and structured capital raising solutions.",
-        "Prior to joining Ambit, he was a senior member of the KKR (NBFC) business where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
-        "Vikrant has played a pivotal role in building the Retail SME business at Ambit Finvest including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management and treasury operations.",
-        "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
-        "Vikrant holds a Bachelor in Arts (BA) with honors in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
-      ],
-    },
-
     {
       name: "KENTARO KONISHI",
       post: "Non-Executive Director",
@@ -152,6 +134,23 @@ export default function LeaderShip() {
         "In 2022, ICAI conferred upon him the prestigious “CA Business Leader for Emerging Corporates (Services)” for his exceptional achievements as a professional.",
 
         "Mr. Narang holds a Bachelor of Arts (BA) with honours in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+      ],
+    },
+
+    {
+      name: "AMEET PARIKH",
+      post: "Independent Director",
+      src: three,
+      description: [
+        "AMEET PARIKH (Independent Director & Chairman of Audit Committee)",
+
+        "Mr. Ameet Parikh is the Managing Partner of Morphis Business Advisory, a successor to Tranzmute Capital & Management, a company he co-founded in 2011. Ameet is a Chartered Accountant from The Institute of Chartered Accountants of India and a law graduate with over 34 years of professional services experience.",
+
+        "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Anderson and Ernst & Young.",
+
+        "Mr. Parikh founded Axis Risk Consulting, an independent and focused risk consulting organisation, which was acquired by Genpact (NYSE: G), a US$ 2.5 billion company. He continued to serve as Axis’s Managing Director until 2010 and expanded the practice to Genpact’s global clients across several countries.",
+
+        "Mr. Parikh has served companies principally in the Health and Life Sciences, Manufacturing, Technology Services, Business Process Outsourcing, and Advertising industries.",
       ],
     },
   ];
