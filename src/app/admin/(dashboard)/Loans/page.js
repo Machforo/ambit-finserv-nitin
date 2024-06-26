@@ -211,7 +211,7 @@ const Loans = () => {
               label="Select News Type"
               value={value}
               options={[
-                { value: "Udhyam Loan", label: "Udhyam Loan" },
+                { value: "Udyam Loan", label: "Udyam Loan" },
                 { value: "Vyapar Loan", label: "Vyapar Loan" },
                 { value: "Parivahan Loan", label: "Parivahan Loan" },
               ]}
