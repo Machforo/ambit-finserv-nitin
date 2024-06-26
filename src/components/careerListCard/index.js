@@ -54,9 +54,9 @@ export default function CareerListCard({ data }) {
                 Apply Now
               </button>
 
-              <p className=" text-sm italic text-gray-400 text-right">
+              {/* <p className=" text-sm italic text-gray-400 text-right">
                 Posted within last 24 hours
-              </p>
+              </p> */}
             </div>
           </div>
         </div>
