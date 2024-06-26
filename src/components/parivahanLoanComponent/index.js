@@ -528,7 +528,7 @@ const ParivahanLoanComponent = () => {
                   selected === "car" && "!rounded-full bg-[#F30402] text-white"
                 } `}
               >
-                Used Car Loan
+                Used Vehicle Loan
               </div>
               <div
                 onClick={() => setSelected("tractor")}

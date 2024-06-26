@@ -6,8 +6,8 @@ import Button from "../button";
 import { RiArrowDownSFill } from "react-icons/ri";
 import { useRouter } from "next/navigation";
 import PieChart from "../pieChart";
-import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
+import { numberToIndianFormat } from "@/src/utils/commaFormate";
 const LoanCard = () => {
   const [loanAmount, setLoanAmount] = useState(100000);
   const [loanDuration, setLoanDuration] = useState(1);
@@ -36,23 +36,33 @@ const LoanCard = () => {
       ? 100000
       : 100000;
   const maxLoanAmount =
-    selectedItem === "Vyapar Loan"
-      ? 30000000
+    selectedItem === "Used commercial vehicle"
+      ? 3500000
+      : selectedItem === "Used Car Loan"
+      ? 3500000
       : selectedItem === "Udyam Loan"
       ? 5000000
-      : 3500000;
+      : 30000000;
   const minLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxLoanTenure =
-    selectedItem === "Vyapar Loan" ? 15 : selectedItem === "Udyam Loan" ? 3 : 6;
+    selectedItem === "Used commercial vehicle"
+      ? 6
+      : selectedItem === "Used Car Loan"
+      ? 6
+      : selectedItem === "Udyam Loan"
+      ? 3
+      : 15;
   const minMonLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxMonLoanTenure =
-    selectedItem === "Vyapar Loan"
-      ? 180
+    selectedItem === "Used commercial vehicle"
+      ? 72
+      : selectedItem === "Used Car Loan"
+      ? 72
       : selectedItem === "Udyam Loan"
       ? 36
-      : 72;
+      : 180;
   const minLoanRate =
     selectedItem === "Vyapar Loan"
       ? 12
@@ -60,11 +70,13 @@ const LoanCard = () => {
       ? 16
       : 12;
   const maxLoanRate =
-    selectedItem === "Vyapar Loan"
-      ? 28
+    selectedItem === "Used commercial vehicle"
+      ? 19
+      : selectedItem === "Used Car Loan"
+      ? 19
       : selectedItem === "Udyam Loan"
       ? 35
-      : 19;
+      : 28;
   // setLoanAmount(minLoanAmount);
   // setInterestRate(minLoanRate);
   // setLoanDuration(minLoanTenure);
@@ -79,7 +91,7 @@ const LoanCard = () => {
       setLoanDuration(1);
       setInterestRate(16);
     }
-    if (item === "Parivahan Loan") {
+    if (item === "Used commercial vehicle" || "Used Car Loan") {
       setLoanAmount(100000);
       setLoanDuration(1);
       setInterestRate(12);
@@ -243,7 +255,7 @@ const LoanCard = () => {
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={commaNumber(loanAmount)}
+                  value={numberToIndianFormat(loanAmount)}
                   onChange={(e) => {
                     const value = Number(e.target.value.replace(/,/g, ""));
                     if (!isNaN(value)) {
@@ -266,8 +278,8 @@ const LoanCard = () => {
                 max={maxLoanAmount}
                 value={loanAmount}
                 onChange={setLoanAmount}
-                minTitle={<span>₹{commaNumber(minLoanAmount)}</span>}
-                maxTitle={<span>₹{commaNumber(maxLoanAmount)}</span>}
+                minTitle={<span>₹{numberToIndianFormat(minLoanAmount)}</span>}
+                maxTitle={<span>₹{numberToIndianFormat(maxLoanAmount)}</span>}
                 style={{ background: "#f68c28" }}
               />
             </div>
@@ -278,21 +290,28 @@ const LoanCard = () => {
                 </p>
                 <input
                   className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={loanDuration}
+                  value={loanDuration === 0 ? "" : loanDuration}
                   onChange={(e) => {
-                    const value = parseInt(e.target.value);
-                    if (!isNaN(value)) {
-                      setLoanDuration(value);
+                    const value = e.target.value;
+                    if (
+                      value === "" ||
+                      value === "0" ||
+                      parseInt(value) >= minLoanTenure
+                    ) {
+                      setLoanDuration(value === "" ? "" : parseInt(value));
                     }
                   }}
                   onBlur={() => {
-                    if (loanDuration < minLoanTenure) {
+                    if (loanDuration === 0) {
+                      setLoanDuration(""); // Handle clearing here
+                    } else if (loanDuration < minLoanTenure) {
                       setLoanDuration(minLoanTenure);
                     } else if (loanDuration > maxLoanTenure) {
                       setLoanDuration(maxLoanTenure);
                     }
                   }}
-                  min={minLoanTenure}
+                  type="number"
+                  min={0}
                   max={maxLoanTenure}
                 />
                 <ButtonGroup active={active} setActive={setActive} />
@@ -324,15 +343,15 @@ const LoanCard = () => {
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
-                  value={interestRate}
+                  value={interestRate === 0 ? "" : interestRate}
                   onChange={(e) => {
-                    const value = parseFloat(e.target.value);
-                    if (!isNaN(value)) {
-                      setInterestRate(value);
+                    const value = e.target.value;
+                    if (value === "" || !isNaN(value)) {
+                      setInterestRate(value === "" ? "" : parseFloat(value));
                     }
                   }}
                   onBlur={() => {
-                    if (interestRate < minLoanRate) {
+                    if (interestRate === "" || interestRate < minLoanRate) {
                       setInterestRate(minLoanRate);
                     } else if (interestRate > maxLoanRate) {
                       setInterestRate(maxLoanRate);
@@ -358,10 +377,10 @@ const LoanCard = () => {
             ></Button>
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-1 pb-2 md:pb-0 items-center  ">
-            <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-1  flex justify-center items-center flex-col">
+            <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">
               <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
               <p className="text-[#e72831] font-medium text-xl mt-1">
-                ₹{commaNumber(monthlyEmi)}*
+                ₹{numberToIndianFormat(monthlyEmi)}*
               </p>
             </div>
             {/* <div className="h-[180px] w-[180px]  rounded-full my-10 flex justify-center items-center overflow-hidden ">
@@ -385,7 +404,7 @@ const LoanCard = () => {
                     Total Interest Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{commaNumber(interestAmount)}*
+                    ₹{numberToIndianFormat(interestAmount)}*
                   </p>
                 </div>
               </div>
@@ -396,7 +415,7 @@ const LoanCard = () => {
                     Total Amount Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{commaNumber(payableAmount)}*
+                    ₹{numberToIndianFormat(payableAmount)}*
                   </p>
                 </div>
               </div>

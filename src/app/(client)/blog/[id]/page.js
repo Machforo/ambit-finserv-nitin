@@ -83,7 +83,7 @@ export default function BlogDetailPage({ params }) {
       {Object.keys(blogs).length > 0 && (
         // Render blog only if it's not empty
         <>
-          <div className="overflow-y-visible relative md:pt-[119px] pt-[70px]">
+          <div className="overflow-y-visible relative md:pt-[114px] pt-[70px]">
             <Swiper
               autoplay={{
                 delay: 3000,
@@ -106,13 +106,13 @@ export default function BlogDetailPage({ params }) {
                     //   backgroundImage: `url(${item.src})`,
                     //   objectFit: 'contain',
                     // }}
-                    className={`md:h-[570px] h-[250px]  w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30`}
+                    className={`pt-20 sm:pb-10 pb-4  w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 md:h-96 h-40 `}
                   >
                     <div className="absolute top-0 left-0 w-full bg-gradient-to-r  from-[#722e3e]/80 via-[#f68c28]/80 to-white/80 h-full z-10  inset-0 "></div>
 
                     <div className="absolute top-0 left-0 w-full  ">
                       <img
-                        className="md:h-[600px] h-[300px]  w-screen object-cover "
+                        className=" w-screen object-cover md:h-96 h-40  "
                         src={blogs.image}
                         alt="image"
                       />

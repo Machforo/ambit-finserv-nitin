@@ -20,56 +20,60 @@ import SimpleSelect from "@/src/components/selectInput";
 import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
-import { useSearchParams } from "next/navigation";
-
-const schema = yup.object({
-  city: yup?.string()?.required("City is required"),
-  name_of_customer: yup?.string()?.required("Name of customer is required"),
-  property_owner: yup?.string()?.required("property owner is required"),
-  property_address: yup?.string()?.required("Property address is required"),
-  reserved_price: yup?.string()?.required("Property price is required"),
-  emd_amount: yup?.string()?.required("Emd amount is required"),
-  last_date_of_emd: yup?.string()?.required("last date of emd is required"),
-  date_of_eauction: yup?.string()?.required("date of auction is required"),
-});
+import { useRouter, useSearchParams } from "next/navigation";
+import usePatchQuery from "@/src/hooks/patchQuery.hook";
 
 const Add = () => {
   const [isOpenModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editComplience, setEditComplience] = useState({});
-  const [uploadDocument, setUploadImage] = useState("");
+  const { patchQuery, loading: upDateLoading } = usePatchQuery();
+
+  const [uploadDocument1, setUploadDocument1] = useState("");
+  const [uploadDocument2, setUploadDocument2] = useState("");
+  const [uploadDocument3, setUploadDocument3] = useState("");
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
-  const { putQuery, loading: upDateLoading } = usePutQuery();
+  const { putQuery, loading: updateLoading } = usePutQuery();
   const [toggle, setToggle] = useState(false);
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
-
+  const [formData, setFormData] = useState({
+    city: "",
+    name_of_customer: "",
+    property_owner: "",
+    property_address: "",
+    reserved_price: "",
+    emd_amount: "",
+    last_date_of_emd: "",
+    date_of_inspection: "",
+    date_of_eauction: "",
+  });
+  const router = useRouter();
   const getSingleDetails = (id) => {
     if (id) {
       getQuery({
         url: `${apiUrls?.eAuction?.getAuction}`,
         onSuccess: (data) => {
           console.log(data);
-          // Filter the data array based on the provided id
           const singleData = data?.data.find((d) => d._id === id);
-          setEditComplience(singleData);
+          setFormData(singleData);
         },
       });
     }
   };
+
   useEffect(() => {
     getSingleDetails(id);
   }, [id]);
+
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
-    resolver: yupResolver(schema),
     defaultValues: {
       city: editComplience?.city,
       name_of_customer: editComplience?.name_of_customer,
@@ -102,99 +106,146 @@ const Add = () => {
     fetchedCompliences();
   }, [toggle]);
 
-  const onSubmit = (values) => {
-    if (!uploadDocument) {
-      toast.error("Please add pdf");
+  const onSubmit = async (values) => {
+    if (!uploadDocument1 || !uploadDocument2 || !uploadDocument3) {
+      toast.error("Please add all three PDFs");
       return;
     }
 
-    postQuery({
-      url: apiUrls?.upload?.uploadDocument,
-      postData: {
-        base64String: uploadDocument,
-      },
-      onSuccess: (data) => {
+    try {
+      const documentUploadPromises = [
         postQuery({
-          url: apiUrls?.eAuction?.postAuction,
-          postData: { ...values, upload_document: data?.data },
-          onSuccess: () => {
-            setToggle(!toggle);
-            setOpenModal(false);
-            reset();
-            toast.success("EAuction added successfully");
-          },
-        });
-      },
-    });
-  };
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument1 },
+        }),
+        postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument2 },
+        }),
+        postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument3 },
+        }),
+      ];
 
-  const onClickDelete = (id) => {
-    postQuery({
-      url: apiUrls?.eAuction?.deleteAuction,
-      postData: {
-        id: id,
-      },
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("EAuction deleted successfully");
-      },
-    });
-  };
+      const [document1, document2, document3] = await Promise.all(
+        documentUploadPromises
+      );
 
-  const onUpdate = (values) => {
-    if (!uploadDocument && !editComplience?.image) {
-      toast.error("Please add file");
-      return;
-    }
-
-    if (uploadDocument) {
-      postQuery({
-        url: apiUrls?.upload?.uploadDocument,
+      await postQuery({
+        url: apiUrls?.eAuction?.postAuction,
         postData: {
-          base64String: uploadDocument,
-        },
-        onSuccess: (data) => {
-          putQuery({
-            url: apiUrls?.eAuction?.updateAuction,
-            putData: {
-              _id: editComplience?._id,
-              title: values?.title,
-              description: values?.description,
-              upload_document: data?.data,
-              year: values?.year,
-              type: values?.type,
-            },
-            onSuccess: () => {
-              toast.success("EAuction update successful");
-              setToggle(!toggle);
-              reset();
-              setOpenModal(false);
-            },
-          });
-        },
-      });
-    } else {
-      putQuery({
-        url: apiUrls?.eAuction?.updateAuction,
-        putData: {
-          _id: editComplience?._id,
           ...values,
+          publication_paper_one: document1.data,
+          publication_paper_two: document2.data,
+          publication_paper_three: document3.data,
         },
         onSuccess: () => {
-          toast.success("EAuction update successful");
           setToggle(!toggle);
           setOpenModal(false);
+          reset();
+          toast.success("EAuction added successfully");
+          router.push("/admin/e-auction");
+        },
+        onError: (error) => {
+          console.log(error);
         },
       });
+    } catch (error) {
+      console.error("Error uploading documents:", error);
+      toast.error("Failed to upload documents");
     }
   };
 
-  const handleUploadDocument = (selectedFile) => {
+  const onUpdate = async (values) => {
+    try {
+      const documentUploadPromises = [];
+      if (uploadDocument1) {
+        documentUploadPromises.push(
+          postQuery({
+            url: apiUrls?.upload?.uploadDocument,
+            postData: { base64String: uploadDocument1 },
+          })
+        );
+      }
+      if (uploadDocument2) {
+        documentUploadPromises.push(
+          postQuery({
+            url: apiUrls?.upload?.uploadDocument,
+            postData: { base64String: uploadDocument2 },
+          })
+        );
+      }
+      if (uploadDocument3) {
+        documentUploadPromises.push(
+          postQuery({
+            url: apiUrls?.upload?.uploadDocument,
+            postData: { base64String: uploadDocument3 },
+          })
+        );
+      }
+
+      const documentResponses = await Promise.all(documentUploadPromises);
+
+      const updatedData = {
+        ...formData,
+        publication_paper_one:
+          documentResponses[0]?.data || formData.publication_paper_one,
+        publication_paper_two:
+          documentResponses[1]?.data || formData.publication_paper_two,
+        publication_paper_three:
+          documentResponses[2]?.data || formData.publication_paper_three,
+      };
+      console.log(updatedData, "data");
+
+      await patchQuery({
+        url: apiUrls?.eAuction?.updateAuction(id),
+        postData: updatedData,
+        onSuccess: () => {
+          setToggle(!toggle);
+          setOpenModal(false);
+          reset();
+          toast.success("EAuction updated successfully");
+          router.push("/admin/e-auction");
+        },
+        onError: (error) => {
+          console.log(error);
+        },
+      });
+    } catch (error) {
+      console.error("Error updating documents:", error);
+      toast.error("Failed to update documents");
+    }
+  };
+
+  const handleUploadDocument1 = (selectedFile) => {
     if (selectedFile) {
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64String = reader.result.split(",")[1];
-        setUploadImage(base64String);
+        setUploadDocument1(base64String);
+      };
+      reader.readAsDataURL(selectedFile);
+    }
+  };
+
+  const handleUploadDocument2 = (selectedFile) => {
+    if (selectedFile) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result.split(",")[1];
+        setUploadDocument2(base64String);
+      };
+      reader.readAsDataURL(selectedFile);
+    }
+  };
+
+  const handleUploadDocument3 = (selectedFile) => {
+    if (selectedFile) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result.split(",")[1];
+        setUploadDocument3(base64String);
       };
       reader.readAsDataURL(selectedFile);
     }
@@ -204,79 +255,139 @@ const Add = () => {
     <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
       <h2 className="text-2xl font-semibold text-center mb-5">Add E-Auction</h2>
       <form
-        onSubmit={() => handleSubmit(id ? onUpdate : onSubmit)}
+        onSubmit={handleSubmit(id ? onUpdate : onSubmit)}
         className="grid grid-cols-2 gap-4"
       >
         <div>
-          <div className="flex justify-center">
-            <PDFPicker
-              id={"fileUpload"}
-              containerStyle={{
-                height: "140px",
-                width: "100%", // Adjusted width for full width within the column
-                margin: "0 auto",
-                marginTop: "20px",
-              }}
-              defaultImage={editComplience?.upload_document}
-              onSelect={handleUploadDocument}
-            />
-          </div>
           <SimpleInput
-            inputProps={register("title")}
-            value={editComplience?.title}
-            name="title"
-            label="Title :"
-            errors={errors?.title?.message}
+            inputProps={register("city")}
+            value={formData?.city}
+            onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+            name="city"
+            label="City:"
+            errors={errors?.city?.message}
           />
           <SimpleInput
-            value={editComplience?.year}
-            inputProps={register("year")}
-            name="Year"
-            label="Year :"
-            errors={errors?.year?.message}
+            inputProps={register("name_of_customer")}
+            value={formData?.name_of_customer}
+            onChange={(e) =>
+              setFormData({ ...formData, name_of_customer: e.target.value })
+            }
+            name="name_of_customer"
+            label="Name of Customer:"
+            errors={errors?.name_of_customer?.message}
+          />
+          <SimpleInput
+            inputProps={register("property_owner")}
+            value={formData?.property_owner}
+            onChange={(e) =>
+              setFormData({ ...formData, property_owner: e.target.value })
+            }
+            name="property_owner"
+            label="Property Owner:"
+            errors={errors?.property_owner?.message}
+          />
+          <SimpleInput
+            inputProps={register("property_address")}
+            value={formData?.property_address}
+            onChange={(e) =>
+              setFormData({ ...formData, property_address: e.target.value })
+            }
+            name="property_address"
+            label="Property Address:"
+            errors={errors?.property_address?.message}
+          />
+          <SimpleInput
+            inputProps={register("reserved_price")}
+            value={formData?.reserved_price}
+            onChange={(e) =>
+              setFormData({ ...formData, reserved_price: e.target.value })
+            }
+            name="reserved_price"
+            label="Reserved Price:"
+            errors={errors?.reserved_price?.message}
+          />
+          <SimpleInput
+            inputProps={register("emd_amount")}
+            value={formData?.emd_amount}
+            onChange={(e) =>
+              setFormData({ ...formData, emd_amount: e.target.value })
+            }
+            name="emd_amount"
+            label="EMD Amount:"
+            errors={errors?.emd_amount?.message}
           />
         </div>
         <div>
           <SimpleInput
-            value={editComplience?.description}
-            inputProps={register("description")}
-            name="description"
-            label="Description :"
-            errors={errors?.description?.message}
+            inputProps={register("last_date_of_emd")}
+            value={formData?.last_date_of_emd}
+            onChange={(e) =>
+              setFormData({ ...formData, last_date_of_emd: e.target.value })
+            }
+            name="last_date_of_emd"
+            label="Last Date of EMD:"
+            errors={errors?.last_date_of_emd?.message}
           />
-          <Controller
-            defaultValue={editComplience?.type}
-            name="type"
-            control={control}
-            render={({ field: { onChange, value } }) => (
-              <SimpleSelect
-                label="Select Type"
-                value={value}
-                options={[
-                  {
-                    value: "liquidity-risk-management-framework",
-                    label: "Liquidity Risk Management Framework",
-                  },
-                  {
-                    value:
-                      "secured-assets-possessed-under-the-sarfaesi-act-2002",
-                    label:
-                      "Secured assets possessed under the SARFAESI Act, 2002",
-                  },
-                ]}
-                onChange={(e) => onChange(e.target.value)}
-                placeholder="Select type"
-                required={true}
-                name="type"
-              />
-            )}
+          <SimpleInput
+            inputProps={register("date_of_inspection")}
+            value={formData?.date_of_inspection}
+            onChange={(e) =>
+              setFormData({ ...formData, date_of_inspection: e.target.value })
+            }
+            name="date_of_inspection"
+            label="Date of Inspection:"
+            errors={errors?.date_of_inspection?.message}
+          />
+          <SimpleInput
+            inputProps={register("date_of_eauction")}
+            value={formData?.date_of_eauction}
+            onChange={(e) =>
+              setFormData({ ...formData, date_of_eauction: e.target.value })
+            }
+            name="date_of_eauction"
+            label="Date of E-Auction:"
+            errors={errors?.date_of_eauction?.message}
+          />
+          <PDFPicker
+            id={"publication_paper_one"}
+            containerStyle={{
+              height: "140px",
+              width: "100%",
+              margin: "0 auto",
+              marginTop: "20px",
+            }}
+            // defaultImage={formData?.publication_paper_one}
+            onSelect={(file) => handleUploadDocument1(file)}
+          />
+          <PDFPicker
+            id={"publication_paper_two"}
+            containerStyle={{
+              height: "140px",
+              width: "100%",
+              margin: "0 auto",
+              marginTop: "20px",
+            }}
+            // defaultImage={formData?.publication_paper_two}
+            onSelect={(file) => handleUploadDocument2(file)}
+          />
+          <PDFPicker
+            id={"publication_paper_three"}
+            containerStyle={{
+              height: "140px",
+              width: "100%",
+              margin: "0 auto",
+              marginTop: "20px",
+            }}
+            // defaultImage={formData?.publication_paper_three}
+            onSelect={(file) => handleUploadDocument3(file)}
           />
           <div className="flex justify-center mt-5">
             <Button
               classNames="!bg-[#2c3e50]"
               title="Submit"
               type="submit"
-              disabled={addFormLoading}
+              disabled={addFormLoading || updateLoading}
             />
           </div>
         </div>

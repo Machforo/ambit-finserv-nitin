@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import PieChart from "../pieChart";
 import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
+import { numberToIndianFormat } from "@/src/utils/commaFormate";
 
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
@@ -145,9 +146,9 @@ const LoanCalculatorComponent = ({
       data-aos="fade-up"
       data-aos-duration="700"
       id="emiCalculator"
-      className="relative mb-20 mt-10"
+      className="relative mb-8 mt-4"
     >
-      <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
+      <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
         <span className="">Loan</span> Calculator
       </h2>
       <div className="flex justify-center gap-x-5 md:gap-x-32 mb-10">
@@ -169,16 +170,16 @@ const LoanCalculatorComponent = ({
         />
       </div>
       {selectedCal == "EMI" ? (
-        <div className="mb-16 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[430px] border shadow-inner rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
-          <div className="w-full md:w-[50%] px-5 pt-7   bg-[#ffffff] shadow-inner border rounded-3xl  ">
+        <div className="md:mb-8 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[385px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
+          <div className="w-full md:w-[50%] px-5 pt-4   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
               <div className="flex justify-between items-center mb-2">
-                <p className="text-xl font-semibold text-[#e72831]">
+                <p className=" text-base sm:text-xl font-semibold text-[#e72831]">
                   Loan Amount
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={commaNumber(loanAmount)}
+                  value={numberToIndianFormat(loanAmount)}
                   onChange={(e) => {
                     const value = Number(e.target.value.replace(/,/g, ""));
                     if (!isNaN(value)) {
@@ -201,33 +202,40 @@ const LoanCalculatorComponent = ({
                 max={maxLoanAmount}
                 value={loanAmount}
                 onChange={setLoanAmount}
-                minTitle={<span>₹{commaNumber(minLoanAmount)}</span>}
-                maxTitle={<span>₹{commaNumber(maxLoanAmount)}</span>}
+                minTitle={<span>₹{numberToIndianFormat(minLoanAmount)}</span>}
+                maxTitle={<span>₹{numberToIndianFormat(maxLoanAmount)}</span>}
                 style={{ background: "#f68c28" }}
               />
             </div>
-            <div className="mt-[30px]">
+            <div className="mt-[15px]">
               <div className="flex justify-between items-center mb-2">
-                <p className="text-xl font-semibold text-[#e72831]">
+                <p className="text-base sm:text-xl font-semibold text-[#e72831]">
                   Loan Tenure
                 </p>
                 <input
                   className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={loanDuration}
+                  value={loanDuration === 0 ? "" : loanDuration}
                   onChange={(e) => {
-                    const value = parseInt(e.target.value);
-                    if (!isNaN(value)) {
-                      setLoanDuration(value);
+                    const value = e.target.value;
+                    if (
+                      value === "" ||
+                      value === "0" ||
+                      parseInt(value) >= minLoanTenure
+                    ) {
+                      setLoanDuration(value === "" ? "" : parseInt(value));
                     }
                   }}
                   onBlur={() => {
-                    if (loanDuration < minLoanTenure) {
+                    if (loanDuration === 0) {
+                      setLoanDuration(""); // Handle clearing here
+                    } else if (loanDuration < minLoanTenure) {
                       setLoanDuration(minLoanTenure);
                     } else if (loanDuration > maxLoanTenure) {
                       setLoanDuration(maxLoanTenure);
                     }
                   }}
-                  min={minLoanTenure}
+                  type="number"
+                  min={0}
                   max={maxLoanTenure}
                 />
                 <ButtonGroup active={active} setActive={setActive} />
@@ -252,22 +260,22 @@ const LoanCalculatorComponent = ({
                 />
               )}
             </div>
-            <div className="mt-[30px]">
+            <div className="mt-[15px]">
               <div className="flex justify-between items-center mb-2">
-                <p className="text-xl font-semibold text-[#e72831]">
+                <p className="text-base sm:text-xl font-semibold text-[#e72831]">
                   Interest Rate
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
-                  value={interestRate}
+                  value={interestRate === 0 ? "" : interestRate}
                   onChange={(e) => {
-                    const value = parseFloat(e.target.value);
-                    if (!isNaN(value)) {
-                      setInterestRate(value);
+                    const value = e.target.value;
+                    if (value === "" || !isNaN(value)) {
+                      setInterestRate(value === "" ? "" : parseFloat(value));
                     }
                   }}
                   onBlur={() => {
-                    if (interestRate < minLoanRate) {
+                    if (interestRate === "" || interestRate < minLoanRate) {
                       setInterestRate(minLoanRate);
                     } else if (interestRate > maxLoanRate) {
                       setInterestRate(maxLoanRate);
@@ -289,15 +297,14 @@ const LoanCalculatorComponent = ({
             <Button
               classNames="!mx-auto"
               title="Calculate"
-              z
-              Click={calculate}
+              onClick={calculate}
             ></Button>
           </div>
-          <div className="w-full   md:w-[50%] flex flex-col space-y-2 pb-2 md:pb-0 items-center  ">
-            <div className="bg-[#e8eced] w-[250px] py-5 rounded-2xl mt-3 mb-2  flex justify-center items-center flex-col">
+          <div className="w-full   md:w-[50%] flex flex-col space-y-1 pb-2 md:pb-0 items-center  ">
+            <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">
               <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
               <p className="text-[#e72831] font-medium text-xl mt-1">
-                ₹{commaNumber(monthlyEmi)}*
+                ₹{numberToIndianFormat(monthlyEmi)}*
               </p>
             </div>
             {/* <div className="h-[180px] w-[180px]  rounded-full my-10 flex justify-center items-center overflow-hidden ">
@@ -310,7 +317,7 @@ const LoanCalculatorComponent = ({
               </div>
             </div>
           </div> */}
-            <div className="mb-3 hidden md:inline-flex ">
+            <div className=" hidden md:inline-flex  ">
               <PieChart interest={interestAmount} payable={payableAmount} />
             </div>
             <div className="flex flex-row-reverse w-full justify-center gap-5 px-10">
@@ -321,7 +328,7 @@ const LoanCalculatorComponent = ({
                     Total Interest Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{commaNumber(interestAmount)}*
+                    ₹{numberToIndianFormat(interestAmount)}*
                   </p>
                 </div>
               </div>
@@ -332,7 +339,7 @@ const LoanCalculatorComponent = ({
                     Total Amount Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{commaNumber(payableAmount)}*
+                    ₹{numberToIndianFormat(payableAmount)}*
                   </p>
                 </div>
               </div>

@@ -1,61 +1,51 @@
 import React, { useState } from "react";
-import first from "@/src/assets/images/team/ameet_parikh_bod_250_250_crop.jpg";
-import second from "@/src/assets/images/team/Iyer_sme_250_250_crop.png";
-import third from "@/src/assets/images/team/Kaushik Khanna_250_250px.jpg";
-import fourth from "@/src/assets/images/team/Kentaro_Konishi.jpg";
-import sixth from "@/src/assets/images/team/Manas_sme_250_250_crop.jpg";
-import seventh from "@/src/assets/images/team/Naina_sme_250_250_crop.png";
-import eighth from "@/src/assets/images/team/Prateek_Garg_sme_250_250_crop.png";
-import ninth from "@/src/assets/images/team/Premankur_sme_250_250_crop.png";
-import tenth from "@/src/assets/images/team/Sameer_sme_250_250_crop.jpg";
-import eleventh from "@/src/assets/images/team/sanjay_agarwal_mgt_250_250_crop.jpg";
-import twelfth from "@/src/assets/images/team/sanjay_dhoka_mgt_250_250_crop.jpg";
-import thirteenth from "@/src/assets/images/team/sanjay_sakhuja_mgt_250_250_crop.jpg";
-import fourteenth from "@/src/assets/images/team/shalini_kamath_250_250_crop.png";
-import fifteenth from "@/src/assets/images/team/Smitesh_sme_250_250_crop.jpg";
-import sixteenth from "@/src/assets/images/team/sunil_gulati_adv_250_250_crop.jpg";
-import seventeenth from "@/src/assets/images/team/Vikram_Manwani_sme_250_250_crop.jpg";
-import eighteenth from "@/src/assets/images/team/vikrant_narang_mgt_250_250_crop.jpg";
-import kmJayarao from "@/src/assets/images/team/km_jayarao_bod_250_250_crop.jpg";
+
+//New
+import one from "@/src/assets/images/LeaderShip/Abhijeet Kumar Singh.jpg";
+import two from "@/src/assets/images/LeaderShip/Abhishek Lohia.jpg";
+import three from "@/src/assets/images/LeaderShip/Ameet Parikh.jpg";
+import four from "@/src/assets/images/LeaderShip/Amit Shukla.jpg";
+import five from "@/src/assets/images/LeaderShip/Dwijal Dave.jpg";
+import six from "@/src/assets/images/LeaderShip/Hansraj Thakur.jpg";
+import seven from "@/src/assets/images/LeaderShip/K M Jayarao.jpg";
+import eight from "@/src/assets/images/LeaderShip/Kaushik Khanna.jpg";
+import nine from "@/src/assets/images/LeaderShip/Meenal Talesara.jpg";
+import ten from "@/src/assets/images/LeaderShip/Navin Mishra.jpg";
+import eleven from "@/src/assets/images/LeaderShip/Prateek Garg.jpg";
+import twelve from "@/src/assets/images/LeaderShip/Premankur Jana.png";
+import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
+import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
+import fifteen from "@/src/assets/images/LeaderShip/Sanjay Sakhuja.jpg";
+import sixteen from "@/src/assets/images/LeaderShip/Shalini Kamath.jpg";
+import seventeen from "@/src/assets/images/LeaderShip/Subramaniam Iyer.jpg";
+import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.jpg";
+import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.jpg";
+import twenty from "@/src/assets/images/LeaderShip/Umashankar Nanjunda Iyer.jpg";
+import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
+import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
+import twentyThree from "@/src/assets/images/LeaderShip/Vikrant Narang.jpg";
+import twentyFour from "@/src/assets/images/team/Kentaro_Konishi.jpg";
+import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg"
+
 export default function LeaderShip() {
   const [selected, setSelected] = useState("keyManagement");
   const director = [
     {
-      name: "AMEET PARIKH",
-      post: "Independent Director",
-      src: first,
+      name: "SANJAY SAKHUJA",
+      post: "Executive Chairman",
+      src: fifteen,
       description: [
-        "AMEET PARIKH (Independent Director & Chairman of Audit Committee)",
+        " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
 
-        "Mr. Ameet Parikh is the Managing Partner of Morphis Business Advisory, a successor to Tranzmute Capital & Management, a company he co-founded in 2011. Ameet is a Chartered Accountant from The Institute of Chartered Accountants of India and a law graduate with over 34 years of professional services experience.",
+        "Before joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank.",
 
-        "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Anderson and Ernst & Young.",
-
-        "Mr. Parikh founded Axis Risk Consulting, an independent and focused risk consulting organisation, which was acquired by Genpact (NYSE: G), a US$ 2.5 billion company. He continued to serve as Axis’s Managing Director until 2010 and expanded the practice to Genpact’s global clients across several countries.",
-
-        "Mr. Parikh has served companies principally in the Health and Life Sciences, Manufacturing, Technology Services, Business Process Outsourcing, and Advertising industries.",
-      ],
-    },
-    {
-      name: "KM JAYARAO",
-      post: "Independent Director",
-      src: kmJayarao,
-      description: [
-        "K. M. JAYARAO (Independent Director & Chairman of Risk Management Committee & IT Strategy Committee)",
-
-        "Mr. K. M. Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
-
-        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
-
-        "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
-
-        "Mr. K. M. Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
+        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
       ],
     },
     {
       name: "SANJAY AGARWAL",
       post: "CEO, Ambit Finvest",
-      src: eleventh,
+      src: thirteen,
       description: [
         " Mr. Sanjay Agarwal is the CEO of Ambit Finvest, formerly known as Finmax Credit and Finance Pvt Ltd., a retail NBFC founded by him and eventually acquired by the Ambit group. ",
 
@@ -69,9 +59,22 @@ export default function LeaderShip() {
       ],
     },
     {
+      name: "VIKRANT NARANG",
+      post: "Deputy CEO",
+      src: twentyThree,
+      description: [
+        "Vikrant Narang is Deputy CEO of Ambit Finvest Private Limited.",
+        "He has almost two decades of experience in the financial service industry across MSME lending, corporate finance, debt and equity capital markets and structured capital raising solutions.",
+        "Prior to joining Ambit, he was a senior member of the KKR (NBFC) business where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
+        "Vikrant has played a pivotal role in building the Retail SME business at Ambit Finvest including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management and treasury operations.",
+        "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
+        "Vikrant holds a Bachelor in Arts (BA) with honors in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+      ],
+    },
+    {
       name: "SANJAY DHOKA",
       post: "COO & CFO",
-      src: twelfth,
+      src: fourteen,
       description: [
         "Mr. Sanjay Dhoka is the Chief Finance Officer (CFO) and Chief Operating Officer (COO) at Ambit Finvest.",
 
@@ -85,22 +88,25 @@ export default function LeaderShip() {
       ],
     },
     {
-      name: "SANJAY SAKHUJA",
-      post: "Executive Chairman",
-      src: thirteenth,
+      name: "KM JAYARAO",
+      post: "Independent Director",
+      src: seven,
       description: [
-        " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
+        "K. M. JAYARAO (Independent Director & Chairman of Risk Management Committee & IT Strategy Committee)",
 
-        "Before joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank.",
+        "Mr. K. M. Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
 
-        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
+
+        "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
+
+        "Mr. K. M. Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
       ],
     },
-
     {
       name: "SHALINI KAMATH",
       post: "Independent Director",
-      src: fourteenth,
+      src: sixteen,
       description: [
         " SHALINI KAMATH (Independent Director & Chairperson of Nomination and Remuneration Committee and Corporate Social Responsibility Committee)",
 
@@ -112,37 +118,47 @@ export default function LeaderShip() {
       ],
     },
     {
-      name: "VIKRANT NARANG",
-      post: "Deputy CEO",
-      src: eighteenth,
+      name: "Ashok Wadhwa",
+      post: "Non-Executive Director, Ambit Finvest Group Chief Executive Officer, Ambit",
+      src: twentyfive,
       description: [
-        "Vikrant Narang is Deputy CEO of Ambit Finvest Private Limited.",
-        "He has almost two decades of experience in the financial service industry across MSME lending, corporate finance, debt and equity capital markets and structured capital raising solutions.",
-        "Prior to joining Ambit, he was a senior member of the KKR (NBFC) business where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
-        "Vikrant has played a pivotal role in building the Retail SME business at Ambit Finvest including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management and treasury operations.",
-        "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
-        "Vikrant holds a Bachelor in Arts (BA) with honors in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+        "Ashok Wadhwa is the Non-Executive Director of Ambit Finvest Private Limited and Group Executive Officer of Ambit. Ashok founded Ambit in 1997 and has been responsible for building Ambit into one of India's premier full-service Investment Banks.",
+
+        "Alongside Ambit, he co-founded RSM & Co., a tax advisory firm. He built RSM into a world-class Indian consulting house over a decade, which then merged with PricewaterhouseCoopers in 2007. Widely regarded as an incisive investment banker, Ashok has steered a broad gamut of transactions across sectors and geographies.",
+
+        "He is the recipient of several awards, including the Priyadarshini Academy award for Outstanding Contribution in the field of Financial Management. Before founding Ambit, Ashok was Managing Partner, Arthur Andersen, Mumbai. He is very active in industry forums and has in the past served as President of Bombay Chambers of Commerce and Industry (BCCI), Member, Managing Committee, Federation of Indian Chambers of Commerce and Industry (FICCI) and Member, Managing Committee, Young Presidents’ Organization (YPO).",
+
+        "Ashok is a Chartered Accountant and Law graduate from the University of Mumbai.",
       ],
     },
 
     {
       name: "KENTARO KONISHI",
       post: "Non-Executive Director",
-      src: fourth,
+      src: twentyFour,
       description: [
-        "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
+        "Kentaro Konishi has held multiple management positions over the past eight years. From 2015 to 2018, he served as the CEO of Daiwa Capital Markets India, overseeing their operations in equity broking and investment banking in India.",
 
-        "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
+        "Between 2018 and 2019, he led their Shanghai operations, focusing on M&A advisory services in China.",
 
-        "Before joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
+        "Following this, from 2019 to 2022, he held the position of President at Daiwa Cathay Capital Markets, managing equity broking activities in Taiwan.",
 
-        "He has played a pivotal role in building the Retail MSME business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
+        "Since 2022, he has been serving as the Deputy President of Daiwa Capital Markets Singapore Ltd, where the company conducts operations in equity broking, fixed income, wealth management, and investment banking operations.",
+      ],
+    },
 
-        "Mr. Narang is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
+    {
+      name: "AMEET PARIKH",
+      post: "Non-Executive Director",
+      src: three,
+      description: [
+        "Mr. Ameet Parikh is the Managing Partner of Morphis Business Advisory, a successor to Tranzmute Capital & Management, a company he co-founded in 2011. Ameet is a Chartered Accountant from The Institute of Chartered Accountants of India and a law graduate with over 34 years of professional services experience.",
 
-        "In 2022, ICAI conferred upon him the prestigious “CA Business Leader for Emerging Corporates (Services)” for his exceptional achievements as a professional.",
+        "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Anderson and Ernst & Young.",
 
-        "Mr. Narang holds a Bachelor of Arts (BA) with honours in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+        "Mr. Parikh founded Axis Risk Consulting, an independent and focused risk consulting organisation, which was acquired by Genpact (NYSE: G), a US$ 2.5 billion company. He continued to serve as Axis’s Managing Director until 2010 and expanded the practice to Genpact’s global clients across several countries.",
+
+        "Mr. Parikh has served companies principally in the Health and Life Sciences, Manufacturing, Technology Services, Business Process Outsourcing, and Advertising industries.",
       ],
     },
   ];
@@ -150,7 +166,7 @@ export default function LeaderShip() {
     {
       name: "SUNIL GULATI",
       post: "Senior Advisor",
-      src: sixteenth,
+      src: nineteen,
       description: [
         "SUNIL GULATI (Senior Advisor to the Board of Directors)",
 
@@ -171,7 +187,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY SAKHUJA",
       post: "Executive Chairman",
-      src: thirteenth,
+      src: fifteen,
       description: [
         " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
 
@@ -183,7 +199,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY AGARWAL",
       post: "CEO, Ambit Finvest",
-      src: eleventh,
+      src: thirteen,
       description: [
         "Mr. Sanjay Agarwal is the CEO of Ambit Finvest, formerly known as Finmax Credit and Finance Pvt Ltd., a retail NBFC founded by him and eventually acquired by the Ambit group.",
 
@@ -195,7 +211,7 @@ export default function LeaderShip() {
     {
       name: "VIKRANT NARANG",
       post: "Deputy CEO",
-      src: eighteenth,
+      src: twentyThree,
       description: [
         "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
         "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
@@ -208,7 +224,7 @@ export default function LeaderShip() {
     {
       name: "SANJAY DHOKA",
       post: "COO & CFO",
-      src: twelfth,
+      src: fourteen,
       description: [
         "Mr. Sanjay Dhoka is the Chief Finance Officer (CFO) and Chief Operating Officer (COO) at Ambit Finvest.",
 
@@ -226,7 +242,7 @@ export default function LeaderShip() {
     {
       name: "KAUSHIK KHANNA",
       post: "Chief Risk Officer",
-      src: third,
+      src: eight,
       description: [
         "Mr. Kaushik Khanna is the Chief Risk Officer at Ambit Finvest.",
         "He has more than two decades of experience in the MSME lending space across various roles including Credit Underwriting, Credit Risk, and Enterprise Risk Management, Portfolio Management, Policy and Process Formulation, and Fraud Management. Throughout his illustrative career, he has also done significant work in digitalization and automation of business processes.",
@@ -237,6 +253,7 @@ export default function LeaderShip() {
     {
       name: "Sukhjinder Singh",
       post: "Chief Distribution Officer - SME LAP",
+      src: eighteen,
       description: [
         "Sukhjinder Singh is the Chief Distribution Officer - SME LAP at Ambit Finvest Private Limited.",
         "He has nearly two decades of rich experience in mortgages and housing loan lending in the BFSI space, holding various roles in sales distribution, product management, P&L handling, strategy planning and execution, business relationship management, and cross-selling.",
@@ -247,7 +264,7 @@ export default function LeaderShip() {
     {
       name: "Subramaniam Iyer",
       post: "Head of Vehicle Finance",
-      src: second,
+      src: seventeen,
       description: [
         "Mr. Subramaniam Iyer heads the Vehicle Finance business at Ambit Finvest.",
         "He has more than two decades of experience in the Vehicle Finance space. His expertise spans across Strategic Planning, Sales & Marketing, Collections, Business Development, Client Management, and Channel Management. He spearheaded the establishment and growth of Ambit Finvest's Vehicle Finance business and its multiple product lines, including Used Commercial Vehicle loans, Used Car Loans, and Used Tractor loans, since inception.",
@@ -258,7 +275,7 @@ export default function LeaderShip() {
     {
       name: "Vikram Manwani",
       post: "Head of Institutional Lending",
-      src: seventeenth,
+      src: twentyTwo,
       description: [
         "Mr. Vikram Manwani heads the Institutional Lending business at Ambit Finvest.",
         "He has more than 16 years of experience in the lending space with expertise spanning Sales & Marketing, Business Development, Credit Underwriting, Business Analytics, and Collections. He has been through multiple roles in both MSME and Corporate lending segments in Supply Chain business and Structured Debt. Mr. Manwani has been instrumental in setting up and scaling the Institutional lending business at Ambit Finvest.",
@@ -269,6 +286,7 @@ export default function LeaderShip() {
     {
       name: "Hansraj Thakur",
       post: "Head of Secured-Prime LAP and Education K-12 Business",
+      src: six,
       description: [
         "Mr. Hansraj Thakur heads the Secured-Prime LAP and Education K-12 business at Ambit Finvest.",
         "He has more than 25 years of experience in Wholesale Banking, Mid-Market, and MSME lending, with a proven track record of scaling and managing sustainable and profitable businesses.",
@@ -279,6 +297,7 @@ export default function LeaderShip() {
     {
       name: "Umashankar Iyer",
       post: "Head of Unsecured-Direct Business",
+      src: twenty,
       description: [
         "Mr. Umashankar Iyer heads the Unsecured-Direct Business at Ambit Finvest.",
         "He has more than 25 years of experience in the lending industry, with expertise spanning Sales, Portfolio Management, Product Management, and Channel management.",
@@ -289,7 +308,7 @@ export default function LeaderShip() {
     {
       name: "Prateek Garg",
       post: "Head - B2B Business",
-      src: eighth,
+      src: eleven,
       description: [
         "Mr. Prateek Garg heads the Unsecured-Prime Business, along with Banking Correspondent/Co-lending Partnerships and the Digital Lending Business at Ambit Finvest.",
         "He has over 13 years of experience in the lending space, with extensive experience in Mid & Large Corporate Loan Origination, Syndication, Structured Credit, and Securitization of MSME loans. He has played an instrumental role in setting up the Banking Correspondent/Co-lending Channel and Securitization businesses for secured and unsecured loan products.",
@@ -300,7 +319,7 @@ export default function LeaderShip() {
     {
       name: "Premankur Jana",
       post: "Head - Marketing & Business Intelligence Unit",
-      src: ninth,
+      src: twelve,
       description: [
         "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
         "He has more than 13 years of experience in the lending space across diverse roles like Credit Underwriting and Loan Origination across MSME, Mid and Large Corporate segments, Syndication, Structured Finance, Strategy, Marketing, and Business Intelligence & Analytics functions. He has played a pivotal role in setting up and scaling the Marketing Function and executing several Strategic and Digital Transformation projects.",
@@ -311,6 +330,7 @@ export default function LeaderShip() {
     {
       name: "Abhijeet Singh",
       post: "Head - Alliances",
+      src: one,
       description: [
         "Mr. Abhijeet Singh heads the Strategic Alliances function at Ambit Finvest.",
         "He has more than 15 years of experience in the lending space, with expertise spanning Credit Underwriting, Sales, and Structured Finance, and has played an instrumental role in credit automation and setting up the scorecard-based underwriting ecosystem.",
@@ -321,6 +341,7 @@ export default function LeaderShip() {
     {
       name: "Dwijal Dave",
       post: "National Head - Collections",
+      src: five,
       description: [
         "Mr. Dwijal Dave heads the Collections function at Ambit Finvest.",
         "He has more than two decades of experience in the lending space, with expertise spanning Collections, Process Formulation, and Automation, and has rich experience managing portfolios across rural and urban markets for both secured and unsecured product suites.",
@@ -331,6 +352,7 @@ export default function LeaderShip() {
     {
       name: "Abhishek Lohia",
       post: "Head - Treasury",
+      src: two,
       description: [
         "Mr. Abhishek Lohia heads the Treasury function at Ambit Finvest.",
         "He has around 15 years of experience in Treasury, with expertise spanning Fund Raising, Liquidity Management, Relationship Management across investor classes, Co-lending, and Securitization.",
@@ -341,6 +363,7 @@ export default function LeaderShip() {
     {
       name: "Vaseem Khan",
       post: "Head - Operations",
+      src: twentyOne,
       description: [
         "Mr. Vaseem Khan heads the Operations function at Ambit Finvest.",
         "He has over 18 years of experience in the lending space, with expertise spanning Operations, Process Engineering, and Automation. He has been instrumental in automating key processes and re-engineering the ecosystem to make the entire operations process paperless.",
@@ -351,6 +374,7 @@ export default function LeaderShip() {
     {
       name: "Meenal Talesara",
       post: "Head - Secretarial & Compliance",
+      src: nine,
       description: [
         "Ms. Meenal Talesara heads the Secretarial and Compliance function at Ambit Finvest.",
         "She has over 15 years of experience with expertise spanning Company Law, RBI regulations, and SEBI LODR regulations. She has an extensive background in handling corporate secretarial and regulatory frameworks for NBFC businesses.",
@@ -359,8 +383,9 @@ export default function LeaderShip() {
       ],
     },
     {
-      name: "Navin",
+      name: "Navin Mishra",
       post: "Head - Human Resource",
+      src: ten,
       description: [
         "Mr. Navin heads the Human Resource function at Ambit Finvest.",
         "He has over 18 years of extensive experience across Banking and Financial Services, Fintech, Technology & IT/ITES space, with expertise in Talent Acquisition, Talent Management, Performance Management, Employee Relations, and Learning and Development. He has been instrumental in designing and implementing retention programs to optimise the talent pipeline and providing value advisory in various aspects of talent and people strategy.",
@@ -371,6 +396,7 @@ export default function LeaderShip() {
     {
       name: "Amit Shukla",
       post: "CTO",
+      src: four,
       description: [
         "Mr. Amit Shukla is the Chief Technology Officer (CTO) at Ambit Finvest.",
         "Amit has around two decades of extensive experience in the technology space within the BFSI industry. His expertise spans Solution Architecture, Product Development, Engineering, Consulting, Support, Automation, Artificial Intelligence, Data Science, and Cybersecurity. His proficiency covers various areas.",
@@ -429,7 +455,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src?.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src?.src} className="h-[250px] w-[250px] " />
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -453,7 +479,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src.src}  className="h-[250px] w-[250px] "/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -477,7 +503,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src.src} className="h-[250px] w-[250px] "/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -501,7 +527,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[224.6px] w-[255px] " />
+                  <img src={item.src.src}  className="h-[250px] w-[250px] "/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">

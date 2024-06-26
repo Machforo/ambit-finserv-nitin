@@ -40,8 +40,8 @@ const ApplyNow = () => {
           className="h-36 hover:scale-110 duration-300 hover:rounded-none cursor-pointer w-40 flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
           <img src={vyapar.src} className="h-16 w-16 " />
-          <div className="text-center">Vyapar Loans</div>
-          <div className="text-[12px]">Secured Business Loans</div>
+          <div className="text-center">Secured Business Loans</div>
+          <div className="text-[12px]">(Vyapar Loan)</div>
         </Link>
 
         <Link
@@ -53,8 +53,8 @@ const ApplyNow = () => {
             style={{ filter: "invert(100%)" }}
             className="h-16 w-16 "
           />
-          <div className="text-center">Udyam Loans</div>
-          <div className="text-[12px]">Unsecured Business Loans</div>
+          <div className="text-center">Unsecured Business Loan</div>
+          <div className="text-[12px]">(Udyam Loan)</div>
         </Link>
         <div
           onClick={() => setOpenModal(true)}
@@ -65,8 +65,8 @@ const ApplyNow = () => {
             style={{ filter: "invert(100%)" }}
             className="h-16 w-16 "
           />
-          <div className="text-center">Parivahan Loans</div>
-          <div className="text-[12px]">Used Vehicle Loans</div>
+          <div className="text-center">Used Vehicle Loan</div>
+          <div className="text-[12px]">(Parivahan Loan)</div>
         </div>
       </div>
       <Modal
@@ -102,7 +102,7 @@ const ApplyNow = () => {
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16 "
             />
-            <div className="text-center">Used Car Loan</div>
+            <div className="text-center">Used Vehicle Loan</div>
           </Link>
         </div>
       </Modal>

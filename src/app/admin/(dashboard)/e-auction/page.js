@@ -22,6 +22,7 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 
 const schema = yup.object({
   city: yup?.string()?.required("City is required"),
@@ -43,6 +44,8 @@ const EAuction = () => {
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const { putQuery, loading: upDateLoading } = usePutQuery();
+  const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
+
   const [toggle, setToggle] = useState(false);
   const router = useRouter();
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -115,14 +118,15 @@ const EAuction = () => {
   };
 
   const onClickDelete = (id) => {
-    postQuery({
-      url: apiUrls?.eAuction?.deleteAuction,
-      postData: {
-        id: id,
-      },
+    deleteQuery({
+      url: apiUrls?.eAuction?.deleteAuction(id),
+
       onSuccess: () => {
         setToggle(!toggle);
         toast.success("EAuction deleted successfully");
+      },
+      onError: (error) => {
+        console.log(error);
       },
     });
   };
@@ -188,25 +192,60 @@ const EAuction = () => {
 
   const columns = [
     {
-      Header: "Pdf",
-      accessor: "upload_document",
+      Header: "Pdf_1",
+      accessor: "publication_paper_one", // Assuming this accessor matches the field name
       render: (value) => (
         <a
           className="cursor-pointer"
           target="_blank"
-          href={value?.upload_document}
+          href={value?.publication_paper_one}
         >
+          {console.log(value, "pdfValue")}
           <AiOutlineFilePdf />
         </a>
       ),
     },
-    { Header: "Title", accessor: "title" },
-    { Header: "Description", accessor: "description" },
-    { Header: "Year", accessor: "year" },
-    { Header: "Type", accessor: "type" },
+    {
+      Header: "Pdf_2",
+      accessor: "publication_paper_two", // Assuming this accessor matches the field name
+      render: (value) => (
+        <a
+          className="cursor-pointer"
+          target="_blank"
+          href={value?.publication_paper_two}
+        >
+          {console.log(value, "pdfValue")}
+          <AiOutlineFilePdf />
+        </a>
+      ),
+    },
+    {
+      Header: "Pdf_3",
+      accessor: "publication_paper_three", // Assuming this accessor matches the field name
+      render: (value) => (
+        <a
+          className="cursor-pointer"
+          target="_blank"
+          href={value?.publication_paper_three}
+        >
+          {console.log(value, "pdfValue")}
+          <AiOutlineFilePdf />
+        </a>
+      ),
+    },
+
+    { Header: "City", accessor: "city" },
+    { Header: "Name of Customer", accessor: "name_of_customer" },
+    { Header: "Property Owner", accessor: "property_owner" },
+    { Header: "Property Address", accessor: "property_address" },
+    { Header: "Reserved Price", accessor: "reserved_price" },
+    { Header: "EMD Amount", accessor: "emd_amount" },
+    { Header: "Last Date of EMD", accessor: "last_date_of_emd" },
+    { Header: "Date of Inspection", accessor: "date_of_inspection" },
+    { Header: "Date of E-Auction", accessor: "date_of_eauction" },
     {
       Header: "Action",
-      accessor: "actions",
+      accessor: "_id", // Assuming your data object has an _id field
       render: (row) => (
         <Flex>
           <IconButton
@@ -216,7 +255,7 @@ const EAuction = () => {
             aria-label="Edit"
             onClick={() => {
               router.push(`e-auction/add?id=${row._id}`);
-              setEditComplience(row);
+              setEditComplience(row.original);
             }}
             mr="2"
           />
@@ -323,7 +362,7 @@ const EAuction = () => {
     <Box background="white">
       <div className="flex justify-end mb-5">
         <Button
-          title="Add Report"
+          title="Add E-Auction"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("e-auction/add")}
         />

@@ -57,7 +57,7 @@ const TestimonialCard = ({
     <div
       data-aos="fade-up"
       data-aos-duration="700"
-      className=" bg-white mx-auto max-w-[370px] h-[250px] md:py-5 md:min-h-[500px] rounded-3xl overflow-hidden shadow-lg mb-4 py-5"
+      className="relative bg-white mx-auto max-w-[370px] h-[500px] md:py-5 md:h-[420px] rounded-3xl overflow-hidden shadow-lg mb-4 py-5"
       style={{ zIndex: 1000 }}
     >
       <div className=" flex justify-center items-center ">
@@ -75,29 +75,30 @@ const TestimonialCard = ({
           alt=""
         />
       </div>
-      <div className="flex flex-col justify-between  h-[80%]">
-        <div className="px-10  pt-4 h-[95%]">
+      <div className="relative flex flex-col justify-between  h-[80%]">
+        <div className="px-4  pt-4 h-[95%]">
           <p className="text-gray-700  text-2xl sm:text-xl lg:text-base   text-justify">
             {information}
           </p>
         </div>
-        <div className="px-10  pb-4 ">
-          <p className="inline-block   py-1 text-md sm:text-sm font-bold text-gray-700 mr-2 mb-2">
-            {profile}
-          </p>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              width: "40%",
-            }}
-          >
-            <IoIosStar color="#FFC804" size={20} />
-            <IoIosStar color="#FFC804" size={20} />
-            <IoIosStar color="#FFC804" size={20} />
-            <IoIosStar color="#FFC804" size={20} />
-            <IoIosStar color="#FFC804" size={20} />
-          </div>
+      </div>
+      <div className="px-4  pb-4 absolute bottom-0 ">
+        <p className="inline-block   py-1 text-[12px] font-bold text-gray-700  mb-2">
+          {profile}
+        </p>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            width: "40%",
+          }}
+          className=""
+        >
+          <IoIosStar color="#FFC804" size={20} />
+          <IoIosStar color="#FFC804" size={20} />
+          <IoIosStar color="#FFC804" size={20} />
+          <IoIosStar color="#FFC804" size={20} />
+          <IoIosStar color="#FFC804" size={20} />
         </div>
       </div>
     </div>

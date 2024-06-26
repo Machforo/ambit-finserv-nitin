@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./rangeinput.css";
 
 const RangeInput = ({
@@ -11,7 +11,9 @@ const RangeInput = ({
   onChange = () => {},
 }) => {
   const [rangeValue, setRangeValue] = useState(value);
-
+  useEffect(() => {
+    setRangeValue(value);
+  }, [value]);
   const handleChange = (e) => {
     setRangeValue(e.target.value);
     onChange(e.target.value);

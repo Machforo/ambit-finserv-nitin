@@ -38,6 +38,7 @@ export default function FAQ() {
       url: apiUrls?.faq?.getFaq,
       onSuccess: (result) => {
         setFaqData(result?.data);
+        console.log(result?.data, "clientFaq");
       },
     });
   }, []);
@@ -48,8 +49,11 @@ export default function FAQ() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Achieve Your Milestones",
-      heading2: "with Our Business Loans",
+      heading1: "Empowering Growth with",
+      heading2: "Trusted Partners",
+      text1: "Trust",
+      text2: "Integrity",
+      text3: "Excellence",
     },
   ];
 
@@ -63,7 +67,7 @@ export default function FAQ() {
           <div className="space-y-4">
             <div className="space-y-2">
               <h2 className="text-3xl font-bold tracking-tight">
-                Frequently asked questions
+                Frequently Asked Questions
               </h2>
               <p className="text-gray-500 dark:text-gray-400">{text}</p>
             </div>
@@ -71,6 +75,7 @@ export default function FAQ() {
               {faqData?.map((Faq, index) => (
                 <FAQComponent
                   key={index}
+                  idx={index}
                   question={Faq?.title}
                   answer={Faq.description}
                 />

@@ -32,14 +32,18 @@ const Offer = () => {
       padding: 0,
       width: "500px",
       height: "300px",
+      zIndex: 50,
+    },
+    overlay: {
+      zIndex: 50,
     },
   };
 
   const router = useRouter();
   const card = [
     {
-      title: "Vyapar Loan",
-      subTitle: "Secured Business Loan",
+      title: "Secured Business Loan",
+      subTitle: "Vyapar Loan",
       content:
         "Expand your business and unlock its true potential. Loans up to ₹3 crores",
       navigate: "/apply/vyapar",
@@ -72,8 +76,8 @@ const Offer = () => {
       },
     },
     {
-      title: " Udyam Loan",
-      subTitle: "Unsecured Business Loan",
+      title: "Unsecured Business Loan",
+      subTitle: "Udyam Loan",
       navigate: "/apply/loan",
 
       content:
@@ -101,8 +105,8 @@ const Offer = () => {
       },
     },
     {
-      title: "Parivahan Loan",
-      subTitle: "(Used Car Loan/Used Commercial Vehicle Loan)",
+      title: "Used Vehicle Loan",
+      subTitle: "Parivahan Loan ",
       content: "Drive your dream car or expand your fleet with quick loans.",
       navigate: "",
       onApplyClick: () => {
@@ -193,13 +197,13 @@ const Offer = () => {
           </Swiper>
         </div>
       </div>
-      {/* <Modal
+      <Modal
         isOpen={isOpenModal}
         onRequestClose={() => setOpenModal(false)}
         style={customStyles}
       >
         <button
-          className="absolute top-1 right-0 w-[30px] h-[30px]"
+          className="absolute top-1 z-50 right-0 w-[30px] h-[30px]"
           style={{ color: "black" }}
           onClick={() => setOpenModal(false)}
         >
@@ -229,7 +233,7 @@ const Offer = () => {
             <div className="text-center">Used Car Loan</div>
           </Link>
         </div>
-      </Modal> */}
+      </Modal>
     </div>
   );
 };

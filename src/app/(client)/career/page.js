@@ -59,6 +59,8 @@ export default function CareerPage() {
   const [filter, setFilter] = useState(false);
   const [state, setState] = useState("");
   const [department, setDepartment] = useState("");
+  const [stateName, setStateName] = useState([]);
+  const [departmentName, setDepartmentName] = useState([]);
   // const [list, setList] = useState(flase);
   const fetchAndFilterCareers = () => {
     getQuery({
@@ -89,7 +91,20 @@ export default function CareerPage() {
     getQuery({
       url: apiUrls?.careers?.getCareer,
       onSuccess: (result) => {
+        const totalData = result?.data;
         setCareersData(result?.data);
+
+        const newStateNames = new Set(stateName);
+        const newDepartmentNames = new Set(departmentName);
+
+        totalData.forEach((career) => {
+          newStateNames.add(career.state);
+          newDepartmentNames.add(career.department);
+        });
+
+        setStateName(Array.from(newStateNames));
+        setDepartmentName(Array.from(newDepartmentNames));
+        console.log(result?.data, "careerData");
       },
     });
 
@@ -113,7 +128,7 @@ export default function CareerPage() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Careers",
+      heading1: "Advance Your Career with Us",
       heading2: "",
     },
   ];
@@ -218,36 +233,14 @@ export default function CareerPage() {
               <select
                 onChange={(e) => {
                   setState(e.target.value);
-                  // const selectedState = e.target.value.toLowerCase();
-
-                  // if (careersData.length === 0) {
-                  //   getQuery({
-                  //     url: apiUrls?.careers?.getCareer,
-                  //     onSuccess: (result) => {
-                  //       const fetchedData = result?.data;
-
-                  //       const filteredCareers = fetchedData.filter(
-                  //         (career) =>
-                  //           career.state.toLowerCase() === selectedDepartment
-                  //       );
-
-                  //       setCareersData(filteredCareers);
-                  //     },
-                  //   });
-                  // } else {
-                  //   const filteredCareers = careersData.filter(
-                  //     (career) =>
-                  //       career.department.toLowerCase() === selectedDepartment
-                  //   );
-                  //   setCareersData(filteredCareers);
-                  // }
                 }}
                 class="border border-black w-72  max-h-[300px] px-4 py-2 pr-10 appearance-none "
+                value={state}
               >
-                <option disabled selected>
+                <option value="" disabled selected>
                   Select State
                 </option>
-                {IndianStates.map((state) => (
+                {stateName.map((state) => (
                   <option key={state} value={state}>
                     {state}
                   </option>
@@ -268,34 +261,18 @@ export default function CareerPage() {
               <select
                 onChange={(e) => {
                   setDepartment(e.target.value);
-                  // const selectedDepartment = e.target.value.toLowerCase();
-                  // if (careersData.length === 0) {
-                  //   getQuery({
-                  //     url: apiUrls?.careers?.getCareer,
-                  //     onSuccess: (result) => {
-                  //       const fetchedData = result?.data;
-                  //       const filteredCareers = fetchedData.filter(
-                  //         (career) =>
-                  //           career.department.toLowerCase() ===
-                  //           selectedDepartment
-                  //       );
-                  //       setCareersData(filteredCareers);
-                  //     },
-                  //   });
-                  // } else {
-                  //   const filteredCareers = careersData.filter(
-                  //     (career) =>
-                  //       career.department.toLowerCase() === selectedDepartment
-                  //   );
-                  //   setCareersData(filteredCareers);
-                  // }
                 }}
+                value={department}
                 class="border border-black w-72 px-4 py-2 pr-10 appearance-none"
               >
-                <option disabled selected>
+                <option value="" disabled selected>
                   Select Department
                 </option>
-                <option value="Marketing">Marketing</option>
+                {departmentName.map((dep) => (
+                  <option key={dep} value={dep}>
+                    {dep}
+                  </option>
+                ))}
                 <option value="Sales">Sales</option>
               </select>
               <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
@@ -307,6 +284,15 @@ export default function CareerPage() {
                   <path d="M10 12l-7-7h14z" />
                 </svg>
               </div>
+            </div>
+            <div
+              onClick={() => {
+                setState("");
+                setDepartment("");
+              }}
+              className="border bg-white border-black w-32 text-center py-2   cursor-pointer"
+            >
+              Clear
             </div>
           </div>
         )}

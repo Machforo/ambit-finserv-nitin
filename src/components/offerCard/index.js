@@ -70,11 +70,11 @@ const OfferCard = ({
           >
             {title}
           </p>
-          <div className="flex flex-col w-[290px]  ">
-            <p className="text-md w-full font-medium left-[50%] -translate-x-[50%] absolute top-[50%] -translate-y-[50%]  ">
+          <div className="flex flex-col w-[290px]">
+            <p className="text-md w-full font-medium left-[50%] -translate-x-[50%] absolute top-[40%] -translate-y-[50%]  ">
               ({subTitle})
             </p>
-            <p className="text-md md:text-md font-normal text-center w-[200px] absolute top-[55%] left-[50%] -translate-x-[50%] ">
+            <p className="text-md md:text-md font-normal text-center w-[200px] absolute top-[45%] left-[50%] -translate-x-[50%] ">
               {content}
             </p>
           </div>

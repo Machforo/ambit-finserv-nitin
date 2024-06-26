@@ -91,7 +91,7 @@ const TestimonialSection = () => {
           autoplay={{ delay: 1500, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           modules={[Autoplay, Pagination]}
-          className="sm:h-[520px] h-[550px] "
+          className="sm:h-[450px] h-[550px] "
           breakpoints={{
             1024: {
               slidesPerView: 3,

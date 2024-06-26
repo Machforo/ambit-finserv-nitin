@@ -64,13 +64,14 @@ const Blogs = () => {
   const fetchedBlogs = async () => {
     setLoading(true);
     await getQuery({
-      url: apiUrls?.blogs?.getAllBlogs,
+      url: apiUrls?.loanApplications?.getLoanApplications,
       onSuccess: (result) => {
         setData(result?.data);
+        console.log(result?.data, "loanApplicationSuccess");
         setLoading(false);
       },
       onFail: (err) => {
-        console.log(err);
+        console.log(err, "loanApplicationFailedjmkk");
         setLoading(false);
       },
     });
@@ -109,10 +110,16 @@ const Blogs = () => {
 
   const onClickDelete = (id) => {
     deleteQuery({
-      url: apiUrls?.blogs.deleteBlog(id),
+      url: apiUrls?.loanApplications?.deleteLoanApplications,
+      postData: {
+        id: id,
+      },
       onSuccess: () => {
         setToggle(!toggle);
         toast.success("Blog deleted successfully");
+      },
+      onFail: (err) => {
+        console.log(err, "loanApplicationdeletionk");
       },
     });
   };
@@ -177,19 +184,93 @@ const Blogs = () => {
 
   const columns = [
     {
-      Header: "Image",
-      accessor: "image",
-      render: (value) => (
-        <img
-          src={value.image}
-          alt="User"
-          style={{ width: "50px", height: "50px" }}
-        />
-      ),
+      Header: "First Name",
+      accessor: "first_name",
     },
-    { Header: "Title", accessor: "title" },
-    { Header: "Description", accessor: "description" },
-    { Header: "Date", accessor: "date" },
+    {
+      Header: "Middle Name",
+      accessor: "middle_name",
+    },
+    {
+      Header: "Last Name",
+      accessor: "last_name",
+    },
+    {
+      Header: "Email",
+      accessor: "email",
+    },
+    {
+      Header: "Date of Birth",
+      accessor: "dob",
+    },
+    {
+      Header: "Mobile Number",
+      accessor: "mobile_number",
+    },
+    {
+      Header: "PAN Number",
+      accessor: "pan_number",
+    },
+    {
+      Header: "Aadhar Number",
+      accessor: "aadhar_number",
+    },
+    {
+      Header: "DL Number",
+      accessor: "dl_number",
+    },
+    {
+      Header: "Pin Code",
+      accessor: "pin_code",
+    },
+    {
+      Header: "City Name",
+      accessor: "city_name",
+    },
+    {
+      Header: "State Name",
+      accessor: "state_name",
+    },
+    {
+      Header: "Loan Amount",
+      accessor: "loan_amount",
+    },
+    {
+      Header: "Loan Duration",
+      accessor: "loan_duration",
+    },
+    {
+      Header: "Resident Ownership",
+      accessor: "resident_ownership",
+    },
+    {
+      Header: "Customer Profile",
+      accessor: "customer_profile",
+    },
+    {
+      Header: "Business Name",
+      accessor: "business_name",
+    },
+    {
+      Header: "Business Pin Code",
+      accessor: "business_pincode",
+    },
+    {
+      Header: "Last Twelve Month Sales",
+      accessor: "last_twelve_month_sales",
+    },
+    {
+      Header: "Constitution",
+      accessor: "constitution",
+    },
+    {
+      Header: "Number of Years in Business",
+      accessor: "number_of_years_in_business",
+    },
+    {
+      Header: "Loan Type",
+      accessor: "loan_type",
+    },
     {
       Header: "Action",
       accessor: "actions",

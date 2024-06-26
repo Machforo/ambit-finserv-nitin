@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import banner from "/public/banners/ambit-awrds-bnr-.jpg";
+import banner from "@/src/assets/images/benefitss.png";
 import BackToTop from "@/src/components/BackToTop";
 import HeroSection from "@/src/components/heroSection";
 import NewsLetter from "@/src/components/newsLetter";
@@ -41,7 +41,7 @@ export default function Benefits() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Employee Benefits & Perks",
+      heading1: "Discover Our Competitive Rewards",
       heading2: "",
     },
   ];

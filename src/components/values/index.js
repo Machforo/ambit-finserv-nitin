@@ -12,23 +12,15 @@ const Values = () => {
   const obj = [
     {
       icon: function (props) {
-        return (
-          <PiHandshakeLight
-            {...props}
-          />
-        );
+        return <PiHandshakeLight {...props} />;
       },
       name: "Accountability",
       information:
-        "Holding oneself accountable for delivering results first. Holding others accontable second. Taking ownership and responsiility for all results, good or bad. ",
+        "Holding oneself accountable for delivering results first. Holding others accountable second. Taking ownership and responsiility for all results, good or bad. ",
     },
     {
       icon: function (props) {
-        return (
-          <CiStopwatch
-            {...props}
-          />
-        );
+        return <CiStopwatch {...props} />;
       },
       name: "Client Centricity",
       information:
@@ -36,11 +28,7 @@ const Values = () => {
     },
     {
       icon: function (props) {
-        return (
-          <GiChocolateBar
-            {...props}
-          />
-        );
+        return <GiChocolateBar {...props} />;
       },
       name: "Collaboration",
       information:
@@ -48,15 +36,11 @@ const Values = () => {
     },
     {
       icon: function (props) {
-        return (
-          <FaHandsHoldingCircle
-            {...props}
-          />
-        );
+        return <FaHandsHoldingCircle {...props} />;
       },
       name: "Compassion",
       information:
-        "Inspiring a culture wherein prime importance is placed on respect and dignity of every individual. Generousity and sharing our intrinsic to our actions. Being fair and considerate and providing a chance to be heard to every employee.",
+        "Inspiring a culture wherein prime importance is placed on respect and dignity of every individual. Generosity and sharing our intrinsic to our actions. Being fair and considerate and providing a chance to be heard to every employee.",
     },
     {
       icon: function (props) {
@@ -76,28 +60,19 @@ const Values = () => {
     },
     {
       icon: function (props) {
-        return (
-          <FaCheck
-           
-            {...props}
-          />
-        );
+        return <FaCheck {...props} />;
       },
       name: "Integrity",
       information:
-        "Truthfullness and owner are foundations. Doing what you say and Uncompromising levels of integrity and transparency are critical. Aligning individual goals to those of the firms to avoid any conflict of interest. ",
+        "Truthfulness and Honour are foundations. Doing what you say and Uncompromising levels of integrity and transparency are critical. Aligning individual goals to those of the firms to avoid any conflict of interest. ",
     },
     {
       icon: function (props) {
-        return (
-          <SlBadge
-            {...props}
-          />
-        );
+        return <SlBadge {...props} />;
       },
       name: "Meritocracy",
       information:
-        "Rewards, Growth and Development opportunities are clearly differentiated basis performance. Comprehensive and fair evaluation of performance, potential and living company values,forming the ",
+        "Rewards, Growth and Development opportunities are clearly differentiated basis performance. Comprehensive and fair evaluation of performance, potential and living company values,forming the basis for rewards, employee career development and growth. ",
     },
   ];
   return (
@@ -115,7 +90,7 @@ const Values = () => {
       </div>
 
       <div className=" text-center mt-[10px] pb-[50px] flex justify-evenly p-[20px] ml-[10px] flex-wrap gap-5">
-        {obj?.map((item,index) => {
+        {obj?.map((item, index) => {
           return (
             <Card
               key={index}

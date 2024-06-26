@@ -9,13 +9,17 @@ export default function VyaparEligibility() {
     businessVintage: "",
     annualTurnover: 0,
     natureOfBusiness: "",
+    averageMonthlyBankBalance: 0,
+    existingmonthlyEMIObligations: 0,
+    propertyType: "",
+    propertyValue: 0,
   });
 
   const [errors, setErrors] = useState({});
   const [age, setAge] = useState(null);
   const [eligibilityIncome, setEligibilityIncome] = useState(null);
   const [eligibilityProperty, setEligibilityProperty] = useState(null);
-  const [finalEligibility, setFinalEligibility] = useState(null);
+  const [finalEligibility, setFinalEligibility] = useState(0);
   useEffect(() => {
     console.log(finalEligibility, "eli");
     console.log(formData);
@@ -211,6 +215,62 @@ export default function VyaparEligibility() {
               {errors.natureOfBusiness}
             </p>
           )}
+        </div>
+
+        <div className="mb-4">
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Average Monthly Bank Balance:
+            <input
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              type="number"
+              name="averageMonthlyBankBalance"
+              value={formData.averageMonthlyBankBalance}
+              onChange={handleChange}
+            />
+          </label>
+        </div>
+        <div className="mb-4">
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Existing monthly EMI Obligations:
+            <input
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              type="number"
+              name="existingmonthlyEMIObligations"
+              value={formData.existingmonthlyEMIObligations}
+              onChange={handleChange}
+            />
+          </label>
+        </div>
+        <div className="mb-4">
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Property Type:
+            <select
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              name="natureOfBusiness"
+              value={formData.propertyType}
+              onChange={handleChange}
+            >
+              <option value="">Select</option>
+              <option value="servicing">Residential</option>
+              <option value="manufacturing">Commercial</option>
+              <option value="retailing">Industrial</option>
+            </select>
+          </label>
+          {errors.propertyType && (
+            <p className="text-red-500 text-xs italic">{errors.propertyType}</p>
+          )}
+        </div>
+        <div className="mb-4">
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Property Value:
+            <input
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              type="number"
+              name="propertyValue"
+              value={formData.propertyValue}
+              onChange={handleChange}
+            />
+          </label>
         </div>
 
         <button
