@@ -1,24 +1,22 @@
 "use client";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
-import "./Navbar.css";
+import { Bars3BottomRightIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
-import {
-  BookOpenIcon,
-  Bars3BottomRightIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/solid";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { RiArrowDropDownLine } from "react-icons/ri";
+import { RxCross2 } from "react-icons/rx";
+import Modal from "react-modal";
+import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
 import Logo from "../../assets/images/logo.png";
 import Logo2 from "../../assets/images/main-ambit.png";
 import Button from "../button";
-import Link from "next/link";
-import Facebook from "../../assets/images/facebook.svg";
-import Linkedin from "../../assets/images/linkedin.svg";
-import Instagram from "../../assets/images/instagram.svg";
-import { RiArrowDropDownLine } from "react-icons/ri";
+import "./Navbar.css";
 
 const Navbar = () => {
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isOpenModal, setOpenModal] = useState(false);
+
   const router = useRouter();
   const toggleMenu = () => {
     setMenuOpen(!isMenuOpen);
@@ -26,6 +24,23 @@ const Navbar = () => {
 
   const onClickSubmit = () => {
     router.push("/apply");
+  };
+  const customStyles = {
+    content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
+      bottom: "auto",
+      marginRight: "-50%",
+      transform: "translate(-50%, -50%)",
+      padding: 0,
+      width: "500px",
+      height: "300px",
+      zIndex: 50,
+    },
+    overlay: {
+      zIndex: 50,
+    },
   };
 
   let Links = [
@@ -51,7 +66,7 @@ const Navbar = () => {
     { name: "Partnerships", link: "/partnership" },
     { name: "Awards", link: "/awards" },
 
-    { name: "FAQ", link: "/FAQ" },
+    { name: "FAQs", link: "/FAQ" },
   ];
 
   let [open, setOpen] = useState(false);
@@ -164,7 +179,7 @@ const Navbar = () => {
               <Link href="/loan">Unsecured Business Loan</Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <Link href="/parivahan-loan">Used Vehicle Loan </Link>
+              <div onClick={() => setOpenModal(true)}>Used Car Loan </div>
             </div>
           </div>
         </div>
@@ -219,6 +234,45 @@ const Navbar = () => {
 
         {/* </div> */}
       </div>
+      <Modal
+        isOpen={isOpenModal}
+        onRequestClose={() => setOpenModal(false)}
+        style={customStyles}
+      >
+        <button
+          className="absolute top-1 z-50 right-0 w-[30px] h-[30px]"
+          style={{ color: "black" }}
+          onClick={() => setOpenModal(false)}
+        >
+          <RxCross2 size={24} />
+        </button>
+        <div className="flex justify-center items-center space-x-16 w-full h-full">
+          <Link
+            onClick={() => setOpenModal(false)}
+            href="/parivahan-loan/used-commercial-vehicle"
+            className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
+          >
+            <img
+              src={udayam.src}
+              style={{ filter: "invert(100%)" }}
+              className="h-16 w-16 "
+            />
+            <div className="text-center">Used Commercial Vehicle Loan</div>
+          </Link>
+          <Link
+            onClick={() => setOpenModal(false)}
+            href="/parivahan-loan/used-car-loan"
+            className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
+          >
+            <img
+              src={udayam.src}
+              style={{ filter: "invert(100%)" }}
+              className="h-16 w-16 "
+            />
+            <div className="text-center">Used Car Loan</div>
+          </Link>
+        </div>
+      </Modal>
     </>
   );
 };

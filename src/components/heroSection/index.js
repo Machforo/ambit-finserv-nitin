@@ -17,7 +17,7 @@ import classes from "./hero.module.css";
 import First from "../../assets/images/heroIcons/quickk.png";
 import second from "../../assets/images/heroIcons/minimum.png";
 import third from "../../assets/images/heroIcons/attRates.png";
-function HeroSection({ sliderImages = [], visible = true }) {
+function HeroSection({ sliderImages = [], visible = true, link = "/apply" }) {
   const [firstIcon, setFirstIcon] = useState(false);
   const [secondIcon, setSecondIcon] = useState(false);
   const [thirdIcon, setThirdIcon] = useState(false);
@@ -26,7 +26,7 @@ function HeroSection({ sliderImages = [], visible = true }) {
   const [contact, setContact] = useState(false);
   const router = useRouter();
   const onClickSubmit = () => {
-    router.push("/apply");
+    router.push(link);
   };
 
   return (
@@ -403,7 +403,25 @@ function HeroSection({ sliderImages = [], visible = true }) {
             onMouseLeave={() => setEligibility(false)}
             className="border-[1px] border-red-500 bg-white rounded-xl z-10  px-2 py-2 "
           >
-            <BsCalculatorFill color="red" size={25} />
+            <BsCalculatorFill
+              color="red"
+              size={25}
+              onClick={() => {
+                router.push("/#loanCalculator").then(() => {
+                  const headerOffset = 220;
+                  const section = document.getElementById("loanCalculator");
+                  if (section) {
+                    const elementPosition = section.getBoundingClientRect().top;
+                    const offsetPosition =
+                      elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({
+                      top: offsetPosition,
+                      behavior: "smooth",
+                    });
+                  }
+                });
+              }}
+            />
           </div>
         </div>
         <div

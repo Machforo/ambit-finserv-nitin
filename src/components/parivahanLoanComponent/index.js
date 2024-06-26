@@ -427,25 +427,7 @@ const ParivahanLoanComponent = () => {
                   }
                 },
               },
-              {
-                title: "Eligibility Calculator",
-                onClick: () => {
-                  setSelecteds("Eligibility Calculator");
 
-                  const Section = document.getElementById("emiCalculator");
-                  if (Section) {
-                    var headerOffset = 220;
-                    var elementPosition = Section.getBoundingClientRect().top;
-                    var offsetPosition =
-                      elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                      top: offsetPosition,
-                      behavior: "smooth",
-                    });
-                  }
-                },
-              },
               {
                 title: "Eligibility & Documents",
                 onClick: () => {

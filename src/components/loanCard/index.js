@@ -152,6 +152,7 @@ const LoanCard = () => {
   const bg = "./loanBg.jpeg";
   return (
     <div
+      id="loanCalculator"
       data-aos="fade-up"
       data-aos-duration="700"
       className="relative  z-[2]  bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
@@ -209,13 +210,19 @@ const LoanCard = () => {
                 <div className="absolute left-0 mt-2  bg-[#f1f3f2] border border-gray-200 rounded-md shadow-lg">
                   <button
                     className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
-                    onClick={() => handleItemClick("Used car loan")}
+                    onClick={() => {
+                      handleItemClick("Used car loan");
+                      setSelectedCal("EMI");
+                    }}
                   >
                     Used Car Loan
                   </button>
                   <button
                     className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
-                    onClick={() => handleItemClick("Used commercial vehicle")}
+                    onClick={() => {
+                      handleItemClick("Used commercial vehicle");
+                      setSelectedCal("EMI");
+                    }}
                   >
                     Used Commercial Vehicle
                   </button>
@@ -236,6 +243,14 @@ const LoanCard = () => {
           onClick={() => {
             if (selectedItem === "Loan Type") {
               alert("Please select loan type");
+            } else if (selectedItem === "Used car loan") {
+              alert(
+                "Eligibility Calculated for selected type is not available"
+              );
+            } else if (selectedItem === "Used commercial vehicle") {
+              alert(
+                "Eligibility Calculated for selected type is not available"
+              );
             } else setSelectedCal("Eligibility");
           }}
           title="Eligibility Calculator"

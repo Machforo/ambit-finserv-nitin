@@ -61,11 +61,11 @@ const EligibilityCalculator = ({ selectedItem }) => {
   };
   const [formData, setFormData] = useState({
     dob: "",
-    businessVintage: "",
-    annualTurnover: "",
+    businessVintage: null,
+    annualTurnover: null,
     natureOfBusiness: "",
-    avgMonthlyBankBalance: "",
-    existingEmiObligations: "",
+    avgMonthlyBankBalance: null,
+    existingEmiObligations: null,
   });
 
   const [errors, setErrors] = useState({});
@@ -152,8 +152,8 @@ const EligibilityCalculator = ({ selectedItem }) => {
     const principalBankingBased =
       (loanAmount * ((1 + monthlyInterestRate) ** numberOfMonths - 1)) /
       (monthlyInterestRate * (1 + monthlyInterestRate) ** numberOfMonths);
-
-    setEligibility(Math.max(principalIncomeBased, principalBankingBased));
+    const ans = Math.max(principalIncomeBased, principalBankingBased);
+    setEligibility(isNaN(ans) ? 0 : ans);
   };
 
   const handleSubmit = (e) => {
@@ -186,6 +186,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
                   Date of Birth (DD/MM/YYYY):
+                  <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     type="text"
@@ -203,6 +204,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
                   Business Vintage (Years):
+                  <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     type="number"
@@ -221,7 +223,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
-                  Annual Turnover (Rs.):
+                  Annual Turnover (Rs.):<span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     type="number"
@@ -234,7 +236,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
-                  Nature of Business:
+                  Nature of Business:<span style={{ color: "red" }}>*</span>
                   <select
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     name="natureOfBusiness"
@@ -253,6 +255,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
                   Average Monthly Bank Balance:
+                  <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     type="number"
@@ -266,6 +269,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
                   Existing monthly EMI Obligations:
+                  <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     type="number"

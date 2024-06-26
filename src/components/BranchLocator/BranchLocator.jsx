@@ -51,6 +51,7 @@ const BranchLocator = ({ branchAddress }) => {
     { state: "Karnataka", count: 30 },
     // { state: "Kerala", count: 1 },
   ];
+  const sortedLocationList = locationList.sort((a, b) => b.count - a.count);
 
   return (
     <div className="relative">
@@ -264,12 +265,12 @@ const BranchLocator = ({ branchAddress }) => {
                         State
                       </th>
                       <th className="border border-gray-300 md:px-2 py-1">
-                        No. of Branch
+                        No. of Branches
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {locationList.map((location, index) => (
+                    {sortedLocationList.map((location, index) => (
                       <tr key={index}>
                         <td className="border border-gray-300 md:px-2 ">
                           {location.state}

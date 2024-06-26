@@ -19,7 +19,7 @@ const Loan = () => {
   return (
     <>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} link="/apply/loan" />
       <LoanCompontCard />
     </>
   );

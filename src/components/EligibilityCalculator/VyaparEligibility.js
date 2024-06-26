@@ -147,7 +147,7 @@ export default function VyaparEligibility() {
       >
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Date of Birth:
+            Date of Birth:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="text"
@@ -164,7 +164,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Business Vintage:
+            Business Vintage:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
@@ -183,7 +183,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Annual Turnover:
+            Annual Turnover:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
@@ -196,7 +196,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Nature of Business:
+            Nature of Business:<span style={{ color: "red" }}>*</span>
             <select
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               name="natureOfBusiness"
@@ -219,7 +219,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Average Monthly Bank Balance:
+            Average Monthly Bank Balance:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
@@ -232,6 +232,7 @@ export default function VyaparEligibility() {
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Existing monthly EMI Obligations:
+            <span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
@@ -243,7 +244,7 @@ export default function VyaparEligibility() {
         </div>
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Property Type:
+            Property Type:<span style={{ color: "red" }}>*</span>
             <select
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               name="natureOfBusiness"
@@ -262,7 +263,7 @@ export default function VyaparEligibility() {
         </div>
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Property Value:
+            Property Value:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               type="number"
