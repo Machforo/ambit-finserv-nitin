@@ -211,13 +211,13 @@ const LoanCard = () => {
                     className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
                     onClick={() => handleItemClick("Used car loan")}
                   >
-                    Used car loan
+                    Used Car Loan
                   </button>
                   <button
                     className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
                     onClick={() => handleItemClick("Used commercial vehicle")}
                   >
-                    Used commercial vehicle
+                    Used Commercial Vehicle
                   </button>
                 </div>
               )}
