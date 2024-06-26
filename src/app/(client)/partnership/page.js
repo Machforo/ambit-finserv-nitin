@@ -92,8 +92,11 @@ const Partnership = () => {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Achieve Your Milestones",
-      heading2: "with Our Business Loans",
+      heading1: "Empowering Growth with",
+      heading2: "Trusted Partners",
+      text1: "Trust",
+      text2: "Integrity",
+      text3: "Excellence",
     },
   ];
 
