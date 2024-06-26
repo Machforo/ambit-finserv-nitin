@@ -13,6 +13,7 @@ import apiUrls from "@/src/apis/urls";
 import NewsLetter from "@/src/components/newsLetter";
 import CustomersRedressal from "@/src/components/BranchLocator/CustomersRedressal";
 import InvestorsRedressal from "@/src/components/BranchLocator/InvestorsRedressal";
+import Link from "next/link";
 
 const Contact = () => {
   const [activeTab, setActiveTab] = useState("a");
@@ -119,6 +120,20 @@ const Contact = () => {
               handleTabChange={handleTabChange}
             />
             <InvestorsRedressal activeTab={activeTab} />
+            <div className="mt-16">
+              <div className="max-w-6xl border-b border-black text-lg font-medium">
+                Sachet Portal
+              </div>
+              <div className="text-sm pl-8 mt-2 text-black">
+                Portal Link:-{" "}
+                <Link
+                  className="text-blue-600"
+                  href="https://sachet.rbi.org.in/"
+                >
+                  https://sachet.rbi.org.in/
+                </Link>
+              </div>
+            </div>
           </>
         ),
       },
