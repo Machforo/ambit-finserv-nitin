@@ -191,12 +191,12 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
         </div>
       </div>
-      <div className="mt-3">
+      {/* <div className="mt-3">
       <hr /> <hr /> <hr />
       <div className="mt-2 text-[22px]">Sachet Portal</div>
       <hr />
       <div className="mt-2">Portal Link :- <a className="text-blue-600" href="https://sachet.rbi.org.in/">https://sachet.rbi.org.in/</a></div>
-      </div>
+      </div> */}
     </div>
   );
 };
