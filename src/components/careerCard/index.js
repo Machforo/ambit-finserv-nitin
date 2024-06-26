@@ -44,9 +44,9 @@ export default function CareerCard({ data }) {
           </div>
 
 
-          <div className="mt-3 text-sm italic text-gray-400 -ml-4">
+          {/* <div className="mt-3 text-sm italic text-gray-400 -ml-4">
             Posted within last 24 hours
-          </div>
+          </div> */}
 
           <button
             // onClick={toggleCareerForm}

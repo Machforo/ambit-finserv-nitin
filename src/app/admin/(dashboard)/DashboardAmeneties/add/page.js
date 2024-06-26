@@ -160,7 +160,7 @@ const Add = () => {
                 label="Loan Type"
                 value={editDashboard?.[0]?.loans?.[0]?.type || value}
                 options={[
-                  { value: "Udhyam Loan", label: "Udhyam Loan" },
+                  { value: "Udyam Loan", label: "Udyam Loan" },
                   { value: "Vyapar Loan", label: "Vyapar Loan" },
                   { value: "Parivahan Loan", label: "Parivahan Loan" },
                 ]}

@@ -48,7 +48,7 @@ const Loans = () => {
     last_twelve_month_sales: "",
     constitution: "",
     number_of_years_in_business: "",
-    loan_type: "Udhyam Loan",
+    loan_type: "Udyam Loan",
   });
   useEffect(() => {
     console.log(formData, "used car");
