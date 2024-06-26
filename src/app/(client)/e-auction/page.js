@@ -99,7 +99,7 @@ export default function E_auction() {
             <tbody>
               {data.map((item, idx) => {
                 return (
-                  <tr className="uppercase text-sm ">
+                  <tr key={idx} className="uppercase text-sm ">
                     <td className="border border-gray-400 align-top px-3 py-2 ">
                       {idx + 1}
                     </td>
