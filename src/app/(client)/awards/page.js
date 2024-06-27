@@ -80,8 +80,11 @@ export default function AwardsPage() {
               <div
                 className={`group  overflow-hidden backdrop-blur-3xl bg-gradient-to-t to-[#ffcc34] from-[#722e3e] flex items-center flex-col p-4 rounded-xl hover:rounded-xl transition-all duration-400 `}
               >
-                <p className="font-semibold group-hover:text-[#722e3e] text-gray-800 mb-6">
+                <p className="font-semibold group-hover:text-[#722e3e] text-gray-800 ">
                   {item.title}
+                </p>
+                <p className="text-sm text-center font-medium">
+                  {item.description}
                 </p>
                 <div className="relative w-[340px] sm:w-[300px] h-[400px] overflow-hidden rounded-lg shadow-lg">
                   <img

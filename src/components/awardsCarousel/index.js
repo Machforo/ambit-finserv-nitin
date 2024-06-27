@@ -115,6 +115,7 @@ const AwardsCarousel = () => {
                 description={
                   <span className="text-lg font-semibold">{item.title}</span>
                 }
+                descriptions={item.description}
               />
             </SwiperSlide>
           ))}

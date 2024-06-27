@@ -8,6 +8,7 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
 import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
+import parivahan from "../../assets/images/OfferIcons/Offers/privhn-loan1.png";
 import Logo from "../../assets/images/logo.png";
 import Logo2 from "../../assets/images/main-ambit.png";
 import Button from "../button";
@@ -265,7 +266,7 @@ const Navbar = () => {
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
             <img
-              src={udayam.src}
+              src={parivahan.src}
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16 "
             />

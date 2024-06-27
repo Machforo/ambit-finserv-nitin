@@ -4,6 +4,7 @@ const AwardCard = ({
   image,
   description = "Future digital leader",
   background,
+  descriptions,
 }) => {
   return (
     <div
@@ -14,9 +15,10 @@ const AwardCard = ({
       <div
         className={`group relative h-[380px] md:h-[420px] overflow-hidden  backdrop-blur-3xl  bg-gradient-to-t to-[#ffcc34] from-[#722e3e] flex items-center flex-col p-4 rounded-xl hover:rounded-xl transition-all duration-400 `}
       >
-        <p className=" font-semibold group-hover:text-[#722e3e] text-center   text-gray-800 mb-6">
+        <p className=" font-semibold group-hover:text-[#722e3e] text-center   text-gray-800 ">
           {description}
         </p>
+        <p className="text-sm text-center font-medium">{descriptions}</p>
         <div className="relative w-[300px] h-[400px] overflow-hidden rounded-lg shadow-lg  ">
           <img
             src={image}
