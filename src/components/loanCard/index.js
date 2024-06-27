@@ -36,7 +36,7 @@ const LoanCard = () => {
       ? 100000
       : 100000;
   const maxLoanAmount =
-    selectedItem === "Used commercial vehicle"
+    selectedItem === "Used Commercial Vehicle Loan"
       ? 3500000
       : selectedItem === "Used Car Loan"
       ? 3500000
@@ -46,7 +46,7 @@ const LoanCard = () => {
   const minLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxLoanTenure =
-    selectedItem === "Used commercial vehicle"
+    selectedItem === "Used Commercial Vehicle Loan"
       ? 6
       : selectedItem === "Used Car Loan"
       ? 6
@@ -56,7 +56,7 @@ const LoanCard = () => {
   const minMonLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxMonLoanTenure =
-    selectedItem === "Used commercial vehicle"
+    selectedItem === "Used Commercial Vehicle Loan"
       ? 72
       : selectedItem === "Used Car Loan"
       ? 72
@@ -70,7 +70,7 @@ const LoanCard = () => {
       ? 16
       : 12;
   const maxLoanRate =
-    selectedItem === "Used commercial vehicle"
+    selectedItem === "Used Commercial Vehicle Loan"
       ? 19
       : selectedItem === "Used Car Loan"
       ? 19
@@ -91,7 +91,7 @@ const LoanCard = () => {
       setLoanDuration(1);
       setInterestRate(16);
     }
-    if (item === "Used commercial vehicle" || "Used Car Loan") {
+    if (item === "Used Commercial Vehicle Loan" || "Used Car Loan") {
       setLoanAmount(100000);
       setLoanDuration(1);
       setInterestRate(12);
@@ -211,7 +211,7 @@ const LoanCard = () => {
                   <button
                     className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
                     onClick={() => {
-                      handleItemClick("Used car loan");
+                      handleItemClick("Used Car Loan");
                       setSelectedCal("EMI");
                     }}
                   >
@@ -220,7 +220,7 @@ const LoanCard = () => {
                   <button
                     className="block px-4 pr-8 py-2 text-gray-800 hover:bg-gray-100 w-full text-left font-semibold"
                     onClick={() => {
-                      handleItemClick("Used commercial vehicle");
+                      handleItemClick("Used Commercial Vehicle Loan");
                       setSelectedCal("EMI");
                     }}
                   >
@@ -243,13 +243,13 @@ const LoanCard = () => {
           onClick={() => {
             if (selectedItem === "Loan Type") {
               alert("Please select loan type");
-            } else if (selectedItem === "Used car loan") {
+            } else if (selectedItem === "Used Car Loan") {
               alert(
-                "Eligibility Calculated for selected type is not available"
+                "Eligibility Calculater for selected type is not available"
               );
-            } else if (selectedItem === "Used commercial vehicle") {
+            } else if (selectedItem === "Used Commercial Vehicle Loan") {
               alert(
-                "Eligibility Calculated for selected type is not available"
+                "Eligibility Calculater for selected type is not available"
               );
             } else setSelectedCal("Eligibility");
           }}

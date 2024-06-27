@@ -10,7 +10,8 @@ import UdyamLoanApply from "../../../../assets/images/udyamLoanApply.jpg";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
-const Loans = () => {
+
+function Loans() {
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -725,6 +726,6 @@ const Loans = () => {
       {/* <NewsLetter /> */}
     </div>
   );
-};
+}
 
 export default Loans;
