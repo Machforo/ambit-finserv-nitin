@@ -82,7 +82,7 @@ export default function FunAtWork() {
     >
       {/* */}
       <BackToTop />
-      <HeroSection visible={false} sliderImages={sliderImages} />
+      <HeroSection visible={false} sliderImages={sliderImages} nbfc={false} />
       <div className="relative">
         <div
           onClick={() => router.push("/career")}

@@ -16,113 +16,113 @@ const Loans = () => {
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
+
+  const getFormattedDate = (date) => {
+    const year = date.getFullYear();
+    let month = date.getMonth() + 1;
+    let day = date.getDate();
+
+    // Add leading zero if month or day is less than 10
+    if (month < 10) {
+      month = "0" + month;
+    }
+    if (day < 10) {
+      day = "0" + day;
+    }
+
+    return `${year}-${month}-${day}`;
+  };
+  const [page, setPage] = useState(1);
+  const [selectedDate, setSelectedDate] = useState(
+    getFormattedDate(new Date())
+  );
+  const [formData, setFormData] = useState({
+    first_name: "",
+    last_name: "",
+    email: "",
+    dob: "",
+    mobile_number: "",
+    pan_number: "",
+    pin_code: "",
+    city_name: "",
+    state_name: "",
+    loan_amount: "",
+    loan_duration: "",
+    business_name: "",
+    business_pincode: "",
+    last_twelve_month_sales: "",
+    constitution: "",
+    number_of_years_in_business: "",
+    loan_type: "Udyam Loan",
+  });
   useEffect(() => {
-    const getFormattedDate = (date) => {
-      const year = date.getFullYear();
-      let month = date.getMonth() + 1;
-      let day = date.getDate();
+    console.log(formData, "used car");
+  }, [formData]);
+  const [userInput, setUserInput] = useState({
+    firstName: "",
+    lastName: "",
+    middleName: "",
+    Email: "",
+    Mobile: "",
+    Address: "",
+    city: "",
+    state: "",
+    pin_code: "",
+    pan: "",
+    loanAmount: "",
+    loanDuration: "",
+    otp: "",
+    aadhar: "",
+    residentOwnership: "",
+    profile: "",
+    income: "",
+    driving: "",
+    dob: "",
+    businessName: "",
+    businessPincode: "",
+    sales: "",
+    constitution: "",
+    YearsInBusiness: "",
+    income: "",
+  });
 
-      // Add leading zero if month or day is less than 10
-      if (month < 10) {
-        month = "0" + month;
-      }
-      if (day < 10) {
-        day = "0" + day;
-      }
+  const [inputError, setInputError] = useState({
+    firstName: "",
+    lastName: "",
+    middleName: "",
+    Email: "",
+    Mobile: "",
+    Address: "",
+    city: "",
+    state: "",
+    pin_code: "",
+    pan: "",
+    loanAmount: "",
+    loanDuration: "",
+    otp: "",
+    aadhar: "",
+    residentOwnership: "",
+    profile: "",
+    income: "",
+    driving: "",
+    dob: "",
+    businessName: "",
+    businessPincode: "",
+    sales: "",
+    constitution: "",
+    YearsInBusiness: "",
+    income: "",
+  });
 
-      return `${year}-${month}-${day}`;
-    };
-    const [page, setPage] = useState(1);
-    const [selectedDate, setSelectedDate] = useState(
-      getFormattedDate(new Date())
-    );
-    const [formData, setFormData] = useState({
-      first_name: "",
-      last_name: "",
-      email: "",
-      dob: "",
-      mobile_number: "",
-      pan_number: "",
-      pin_code: "",
-      city_name: "",
-      state_name: "",
-      loan_amount: "",
-      loan_duration: "",
-      business_name: "",
-      business_pincode: "",
-      last_twelve_month_sales: "",
-      constitution: "",
-      number_of_years_in_business: "",
-      loan_type: "Udyam Loan",
-    });
-    useEffect(() => {
-      console.log(formData, "used car");
-    }, [formData]);
-    const [userInput, setUserInput] = useState({
-      firstName: "",
-      lastName: "",
-      middleName: "",
-      Email: "",
-      Mobile: "",
-      Address: "",
-      city: "",
-      state: "",
-      pin_code: "",
-      pan: "",
-      loanAmount: "",
-      loanDuration: "",
-      otp: "",
-      aadhar: "",
-      residentOwnership: "",
-      profile: "",
-      income: "",
-      driving: "",
-      dob: "",
-      businessName: "",
-      businessPincode: "",
-      sales: "",
-      constitution: "",
-      YearsInBusiness: "",
-      income: "",
-    });
-
-    const [inputError, setInputError] = useState({
-      firstName: "",
-      lastName: "",
-      middleName: "",
-      Email: "",
-      Mobile: "",
-      Address: "",
-      city: "",
-      state: "",
-      pin_code: "",
-      pan: "",
-      loanAmount: "",
-      loanDuration: "",
-      otp: "",
-      aadhar: "",
-      residentOwnership: "",
-      profile: "",
-      income: "",
-      driving: "",
-      dob: "",
-      businessName: "",
-      businessPincode: "",
-      sales: "",
-      constitution: "",
-      YearsInBusiness: "",
-      income: "",
-    });
-
-    const InputValue = (e) => {
-      setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-    const handleDateChange = (event) => {
-      setFormData({ ...formData, dob: event.target.value });
-      setSelectedDate(event.target.value);
-      // You can perform any additional actions here based on the updated date
-    };
-
+  const InputValue = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+  const handleDateChange = (event) => {
+    setFormData({ ...formData, dob: event.target.value });
+    setSelectedDate(event.target.value);
+    // You can perform any additional actions here based on the updated date
+  };
+  useEffect(() => {
     const sendOtp = async () => {
       if (isValidMobile(formData.mobile_number)) {
         const generatedOtp = Math.floor(1000 + Math.random() * 9000);
@@ -152,6 +152,7 @@ const Loans = () => {
 
     sendOtp();
   }, [formData.mobile_number]);
+
   useEffect(() => {
     if (enteredOtp == otp) {
       setOtpVerification(true);

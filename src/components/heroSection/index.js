@@ -17,7 +17,12 @@ import classes from "./hero.module.css";
 import First from "../../assets/images/heroIcons/quickk.png";
 import second from "../../assets/images/heroIcons/minimum.png";
 import third from "../../assets/images/heroIcons/attRates.png";
-function HeroSection({ sliderImages = [], visible = true, link = "/apply" }) {
+function HeroSection({
+  sliderImages = [],
+  visible = true,
+  link = "/apply",
+  nbfc = true,
+}) {
   const [firstIcon, setFirstIcon] = useState(false);
   const [secondIcon, setSecondIcon] = useState(false);
   const [thirdIcon, setThirdIcon] = useState(false);
@@ -70,11 +75,14 @@ function HeroSection({ sliderImages = [], visible = true, link = "/apply" }) {
                 />
               </div>
               <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
-                <p className=" font-medium text-base sm:text-xl">
-                  {item.heading2 === ""
-                    ? ""
-                    : "Ambit Finvest is an RBI registered NBFC"}
-                </p>
+                {nbfc && (
+                  <p className=" font-medium text-base sm:text-xl">
+                    {item.heading2 === ""
+                      ? ""
+                      : "Ambit Finvest is an RBI registered NBFC"}
+                  </p>
+                )}
+
                 <h1 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
                   {item.heading1} <br /> {item.heading2}
                   {item.heading2 === "" ? "" : <br />}
