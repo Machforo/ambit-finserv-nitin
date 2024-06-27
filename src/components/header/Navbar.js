@@ -9,7 +9,7 @@ import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
 import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
 import parivahan from "../../assets/images/OfferIcons/Offers/privhn-loan1.png";
-import Logo from "../../assets/images/logo.png";
+import Logo from "../../assets/images/logoHF.png";
 import Logo2 from "../../assets/images/main-ambit.png";
 import Button from "../button";
 import "./Navbar.css";
@@ -162,7 +162,11 @@ const Navbar = () => {
             href={"/"}
             className="cursor-pointer hidden  md:block mr-8 ml-8"
           >
-            <Image alt="image" src={Logo} className="h-[60px] w-[140px] " />
+            <Image
+              alt="image"
+              src={Logo}
+              className="h-[60px] w-[140px] object-cover "
+            />
           </Link>
         </div>
       </nav>
