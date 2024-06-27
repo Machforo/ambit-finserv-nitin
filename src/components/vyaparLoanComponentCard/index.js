@@ -247,14 +247,14 @@ const VyaparLoanComponentCard = () => {
             <span className="">features & </span>
             benefits
           </h2>
-          <div className="flex justify-between items-center flex-wrap -mb-4">
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] p-2 z-10 sm:mb-0 w-full sm:w-[33.33%]">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-0 place-items-center">
+            <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={100} src={First} alt="LoaImage" />
               <p className="text-base font-normal leading-6">
                 Loans upto <br />₹ 3 Crores
               </p>
             </div>
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-2 mb-2 z-10 sm:mb-0 w-full sm:w-[33.33%] p-3">
+            <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image
                 width={100}
                 src={Second}
@@ -266,22 +266,19 @@ const VyaparLoanComponentCard = () => {
                 15 Years
               </p>
             </div>
-            <div className="flex flex-col items-center w-full sm:w-[33.33%] p-3">
+            <div className="flex flex-col items-center  md:border-b  md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={100} src={Third} alt="ColabImage" />
               <p className="text-base font-normal leading-6">
-                Maximum Loan Against Property
+                Maximum Loan <br /> Against Property
               </p>
             </div>
-          </div>
-          <div className="hidden sm:block w-80% h-0.5 z-0 bg-[#4a4d4f5b]"></div>
-          <div className="flex justify-between items-center flex-wrap">
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-2 mb-2 sm:mb-0 w-full sm:w-[33.33%]">
+            <div className="flex flex-col items-center   md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={100} src={Fourth} alt="attractiveImage" />
               <p className="text-base font-normal leading-6">
                 Attractive Rate <br /> of Interest
               </p>
             </div>
-            <div className="flex flex-col items-center sm:border-r sm:border-[#4a4d4f5b] pr-2 mb-2 sm:mb-0 w-full sm:w-[33.33%]">
+            <div className="flex flex-col items-center md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image
                 width={100}
                 src={Fifth}
@@ -289,10 +286,10 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
-                Minimum Documentation
+                Minimum <br /> Documentation
               </p>
             </div>
-            <div className="flex flex-col items-center w-full sm:w-[33.33%] p-3">
+            <div className="flex flex-col items-center    pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image
                 width={100}
                 src={Sixth}
@@ -388,19 +385,7 @@ const VyaparLoanComponentCard = () => {
       </div>
 
       {/* hjggcxvhvhvh hgvhvhggv */}
-      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row md:h-[400px] ">
-        {/* <div className="absolute top-0 h-full w-full flex z-[-10] overflow-hidden">
-          <div className="mb-4 md:mb-0 w-full md:w-[45%] h-full  ">
-            <img
-              className="w-full h-full "
-              src={bgImage.src}
-              alt="attractiveImage"
-            />
-          </div>
-          <div className="h-full w-[55%] bg-[#f68c28] "></div>
-        </div>
-        <div className="z-[-10] absolute top-[-5%] left-[36.5%] rotate-12 h-[720px] w-[200px] bg-[#f68c28]"></div> */}
-
+      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[400px]">
         <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
           <div className="">
             <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-black ">
@@ -408,7 +393,7 @@ const VyaparLoanComponentCard = () => {
               documents
             </h2>
           </div>
-          <div className="flex flex-col md:flex-row px-4 mx-auto mt-16 space-y-4 md:space-y-0 md:space-x-4">
+          <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-16 gap-16 lg:gap-8">
             <div className="text-black flex flex-col text-xl  items-center">
               <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
                 <Image
@@ -420,8 +405,8 @@ const VyaparLoanComponentCard = () => {
                   // style={{ filter: "invert(100%)" }}
                 />
               </div>
-              <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                KYC of Applicant
+              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                Basic KYC information of applicant and the business entity
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -435,8 +420,8 @@ const VyaparLoanComponentCard = () => {
                   // style={{ filter: "invert(100%)" }}
                 />
               </div>
-              <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Business Ownership Proof
+              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                Proof of ownership of the business
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -450,8 +435,8 @@ const VyaparLoanComponentCard = () => {
                   // style={{ filter: "invert(100%)" }}
                 />
               </div>
-              <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                6-12 Months of Bank Statements
+              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                6 - 12 months bank statements
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -464,8 +449,8 @@ const VyaparLoanComponentCard = () => {
                   // style={{ filter: "invert(100%)" }}
                 />
               </div>
-              <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Financial Documents
+              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                Financial documents
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -478,8 +463,8 @@ const VyaparLoanComponentCard = () => {
                   // style={{ filter: "invert(100%)" }}
                 />
               </div>
-              <p className="text-[18px] md:w-60 text-center leading-5 mt-3">
-                Property Papers
+              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                Property papers
               </p>
             </div>
           </div>

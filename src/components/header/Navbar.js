@@ -102,16 +102,16 @@ const Navbar = () => {
           <ul
             style={{ marginLeft: "auto" }}
             className={`md:flex md:items-center justify-end absolute md:static bg-white md:z-auto left-0 w-full md:w-auto transition-all duration-500 ease-in z-[100] gap-2 lg:gap-5 xl:gap-7 px-10 md:px-0 ${
-              open ? "top-14" : "top-[-490px]"
+              open ? "top-28" : "top-[-490px]"
             }`}
           >
-            {open && (
+            {/* {open && (
               <XMarkIcon
                 fill="black"
                 className="h-7 w-7 absolute right-10 top-4"
                 onClick={() => setOpen(false)}
               />
-            )}
+            )} */}
             {Links.map((link, index) => (
               <li
                 key={index}
