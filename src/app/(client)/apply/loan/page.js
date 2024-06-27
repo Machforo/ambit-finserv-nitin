@@ -11,7 +11,7 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 
-const Loans = () => {
+function Loans () {
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -21,6 +21,27 @@ const Loans = () => {
   const [selectedDate, setSelectedDate] = useState(
     getFormattedDate(new Date())
   );
+
+  const [formData, setFormData] = useState({
+    first_name: "",
+    last_name: "",
+    email: "",
+    dob: "",
+    mobile_number: "",
+    pan_number: "",
+    pin_code: "",
+    city_name: "",
+    state_name: "",
+    loan_amount: "",
+    loan_duration: "",
+    business_name: "",
+    business_pincode: "",
+    last_twelve_month_sales: "",
+    constitution: "",
+    number_of_years_in_business: "",
+    loan_type: "Udyam Loan",
+  });
+
 
   useEffect(() => {
     const getFormattedDate = (date) => {
@@ -38,25 +59,8 @@ const Loans = () => {
 
       return `${year}-${month}-${day}`;
     };
-    const [formData, setFormData] = useState({
-      first_name: "",
-      last_name: "",
-      email: "",
-      dob: "",
-      mobile_number: "",
-      pan_number: "",
-      pin_code: "",
-      city_name: "",
-      state_name: "",
-      loan_amount: "",
-      loan_duration: "",
-      business_name: "",
-      business_pincode: "",
-      last_twelve_month_sales: "",
-      constitution: "",
-      number_of_years_in_business: "",
-      loan_type: "Udyam Loan",
-    });
+
+
     useEffect(() => {
       console.log(formData, "used car");
     }, [formData]);
