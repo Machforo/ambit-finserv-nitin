@@ -10,12 +10,18 @@ import UdyamLoanApply from "../../../../assets/images/udyamLoanApply.jpg";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
+
 const Loans = () => {
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
+  const [page, setPage] = useState(1);
+  const [selectedDate, setSelectedDate] = useState(
+    getFormattedDate(new Date())
+  );
+
   useEffect(() => {
     const getFormattedDate = (date) => {
       const year = date.getFullYear();
@@ -32,10 +38,6 @@ const Loans = () => {
 
       return `${year}-${month}-${day}`;
     };
-    const [page, setPage] = useState(1);
-    const [selectedDate, setSelectedDate] = useState(
-      getFormattedDate(new Date())
-    );
     const [formData, setFormData] = useState({
       first_name: "",
       last_name: "",
@@ -58,70 +60,70 @@ const Loans = () => {
     useEffect(() => {
       console.log(formData, "used car");
     }, [formData]);
-    const [userInput, setUserInput] = useState({
-      firstName: "",
-      lastName: "",
-      middleName: "",
-      Email: "",
-      Mobile: "",
-      Address: "",
-      city: "",
-      state: "",
-      pin_code: "",
-      pan: "",
-      loanAmount: "",
-      loanDuration: "",
-      otp: "",
-      aadhar: "",
-      residentOwnership: "",
-      profile: "",
-      income: "",
-      driving: "",
-      dob: "",
-      businessName: "",
-      businessPincode: "",
-      sales: "",
-      constitution: "",
-      YearsInBusiness: "",
-      income: "",
-    });
+    // const [userInput, setUserInput] = useState({
+    //   firstName: "",
+    //   lastName: "",
+    //   middleName: "",
+    //   Email: "",
+    //   Mobile: "",
+    //   Address: "",
+    //   city: "",
+    //   state: "",
+    //   pin_code: "",
+    //   pan: "",
+    //   loanAmount: "",
+    //   loanDuration: "",
+    //   otp: "",
+    //   aadhar: "",
+    //   residentOwnership: "",
+    //   profile: "",
+    //   income: "",
+    //   driving: "",
+    //   dob: "",
+    //   businessName: "",
+    //   businessPincode: "",
+    //   sales: "",
+    //   constitution: "",
+    //   YearsInBusiness: "",
+    //   income: "",
+    // });
 
-    const [inputError, setInputError] = useState({
-      firstName: "",
-      lastName: "",
-      middleName: "",
-      Email: "",
-      Mobile: "",
-      Address: "",
-      city: "",
-      state: "",
-      pin_code: "",
-      pan: "",
-      loanAmount: "",
-      loanDuration: "",
-      otp: "",
-      aadhar: "",
-      residentOwnership: "",
-      profile: "",
-      income: "",
-      driving: "",
-      dob: "",
-      businessName: "",
-      businessPincode: "",
-      sales: "",
-      constitution: "",
-      YearsInBusiness: "",
-      income: "",
-    });
+    // const [inputError, setInputError] = useState({
+    //   firstName: "",
+    //   lastName: "",
+    //   middleName: "",
+    //   Email: "",
+    //   Mobile: "",
+    //   Address: "",
+    //   city: "",
+    //   state: "",
+    //   pin_code: "",
+    //   pan: "",
+    //   loanAmount: "",
+    //   loanDuration: "",
+    //   otp: "",
+    //   aadhar: "",
+    //   residentOwnership: "",
+    //   profile: "",
+    //   income: "",
+    //   driving: "",
+    //   dob: "",
+    //   businessName: "",
+    //   businessPincode: "",
+    //   sales: "",
+    //   constitution: "",
+    //   YearsInBusiness: "",
+    //   income: "",
+    // });
 
-    const InputValue = (e) => {
-      setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-    const handleDateChange = (event) => {
-      setFormData({ ...formData, dob: event.target.value });
-      setSelectedDate(event.target.value);
-      // You can perform any additional actions here based on the updated date
-    };
+    // const InputValue = (e) => {
+    //   setFormData({ ...formData, [e.target.name]: e.target.value });
+    // };
+    // const handleDateChange = (event) => {
+    //   setFormData({ ...formData, dob: event.target.value });
+    //   setSelectedDate(event.target.value);
+    //   // You can perform any additional actions here based on the updated date
+    // };
 
     const sendOtp = async () => {
       if (isValidMobile(formData.mobile_number)) {
