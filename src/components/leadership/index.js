@@ -32,94 +32,103 @@ export default function LeaderShip() {
   const director = [
     {
       name: "SANJAY SAKHUJA",
-      post: "Executive Chairman",
+      post: "Non-Executive Chairman",
       src: fifteen,
       description: [
-        " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
+        "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
 
-        "Before joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank.",
+        "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
 
         "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
       ],
     },
+
     {
       name: "SANJAY AGARWAL",
-      post: "CEO, Ambit Finvest",
+      post: "CEO and Whole Time Director",
       src: thirteen,
       description: [
-        " Mr. Sanjay Agarwal is the CEO of Ambit Finvest, formerly known as Finmax Credit and Finance Pvt Ltd., a retail NBFC founded by him and eventually acquired by the Ambit group. ",
+        "Mr. Sanjay Agarwal is the Chief Executive Officer of Ambit Finvest Private Limited. Before joining Ambit Finvest, Mr. Agarwal established Finmax Credit and Finance Pvt. Ltd., a retail NBFC that was later acquired by the Ambit group. Under his guidance, the SME Lending business has had remarkable growth in AUM i.e. CAGR of over 80% since September 2018.",
 
-        " With nearly three decades of experience in the financial services industry, Mr. Agarwal exemplifies strong entrepreneurial drive, sharp business acumen, and robust credit underwriting skills. ",
+        "With nearly three decades of experience in the financial services industry, Mr. Agarwal exemplifies a strong entrepreneurial drive, exceptional business acumen, and robust credit underwriting skills.",
 
-        " Notably, during his tenure at Yes Bank as Business Head for the MSME business, he built an MSME lending book worth over ₹18,000 crores, disbursing loans exceeding ₹35,000 crores. While serving as the Head of Risk at Standard Chartered Bank, Mr. Agarwal was instrumental in rolling out the Unsecured Business Loan Product for MSMEs, which is now used as a standard lending template across the industry. Moreover, he has held significant leadership positions in esteemed organisations such as Centurion Bank of Punjab, SIDBI, and SBI Commercial & International Bank Ltd.",
-        " During his illustrative career so far, Mr. Agarwal has disbursed more than ₹1 lakh crores in loans in the MSME lending space, showcasing his deep expertise and remarkable contributions to the industry. ",
+        "Notably, during his tenure at Yes Bank, he successfully built an MSME lending book worth over INR 18,000 crore, disbursing loans exceeding INR 35,000 crore. He established and expanded the MSME lending team of over 800 members, extending Yes Bank's reach by 110 locations.",
 
-        " In 2010, ICAI conferred upon him the prestigious “Professional Achievers Award” for his exceptional achievements as a professional. In 2015, he was honoured with a Certificate of Recognition for enhancing the brand image of ICAI.",
-        "Mr. Sanjay Agarwal is a Chartered Accountant (Rank holder) and Cost Accountant from The Institute of Cost and Works Accountants of India and has a Bachelor's degree in Commerce from Mohanlal Sukhadia University Udaipur Rajasthan.",
+        "While serving as the Head of Risk at Standard Chartered Bank, Mr. Agarwal played a pivotal role in the introduction of the Unsecured Business Loan Product for SMEs. This product has now become a standard lending template in the industry.",
+
+        "Moreover, he has held significant leadership positions in esteemed organizations such as Centurion Bank of Punjab, SIDBI, and SBI Commercial & International Bank Ltd.",
+
+        "Throughout his illustrious career, Mr. Agarwal has facilitated the disbursal of over INR 1 Lakh Crore in loans within the MSME lending space, showcasing his deep expertise and remarkable contributions to the industry.",
+
+        "In 2010, ICAI had conferred him with the prestigious “Professional Achievers Award” for his exceptional achievements as a professional. In 2015, he was honoured with a Certificate of Recognition for enhancing the brand image of ICAI.",
+
+        "Mr. Sanjay Agarwal is a Chartered Accountant (Rank holder) from The Institute of Chartered Accountants of India and a Cost Accountant from The Institute of Cost and Works Accountants of India and has a Bachelor's degree in Commerce from Mohanlal Sukhadia University, Udaipur, Rajasthan.",
       ],
     },
     {
       name: "VIKRANT NARANG",
-      post: "Deputy CEO",
+      post: "Deputy CEO and Whole Time Director",
       src: twentyThree,
       description: [
-        "Vikrant Narang is Deputy CEO of Ambit Finvest Private Limited.",
-        "He has almost two decades of experience in the financial service industry across MSME lending, corporate finance, debt and equity capital markets and structured capital raising solutions.",
-        "Prior to joining Ambit, he was a senior member of the KKR (NBFC) business where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
-        "Vikrant has played a pivotal role in building the Retail SME business at Ambit Finvest including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management and treasury operations.",
+        "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited. He has played a pivotal role in building the Retail SME Business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
+
+        "Mr. Narang has more than two and a half decades of experience in the financial services industry across building retail MSME business, corporate finance, debt and equity capital markets, and structured capital raising solutions. Prior to joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investment Banking), responsible for client coverage across large Indian Groups, mid-market clients, and financial sponsors. Mr. Narang also worked in the Investment Banking division at ABN AMRO Bank and PwC. He has managed relationships across industries and diligenced and managed portfolios for several years while being part of KKR, Barclays, and ABN AMRO. Extensive specialized experience across structured credit, acquisition financing, syndicated loans, and corporate finance advisory in onshore and offshore markets.",
+
         "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
-        "Vikrant holds a Bachelor in Arts (BA) with honors in Economics from SRCC College, Delhi University. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
+
+        "Mr. Vikrant holds B.A. (Hons.) Economics from SRCC, University of Delhi. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
       ],
     },
     {
       name: "SANJAY DHOKA",
-      post: "COO & CFO",
+      post: "COO, CFO and Whole Time Director",
       src: fourteen,
       description: [
-        "Mr. Sanjay Dhoka is the Chief Finance Officer (CFO) and Chief Operating Officer (COO) at Ambit Finvest.",
+        "Mr. Sanjay Dhoka is the Chief Operating Officer (COO) & Chief Financial Officer (CFO) of Ambit Finvest Private Limited. He is part of the senior leadership team at Ambit Finvest and plays a key role in business planning and strategic decisions. Mr. Dhoka leads the Operations, Finance & Accounts, Treasury, Admin, Regulatory Compliance, and Internal Control functions at Ambit Finvest. He also manages the company’s relationship with its various stakeholders.",
 
-        " He has rich experience in various cross-functional and leadership roles in the BFSI sector and has been associated with the Ambit Group since 2010. Throughout his illustrious career spanning nearly three decades, he has worked across a wide spectrum of businesses and industries, ranging from NBFCs to stockbroking, as well as the manufacturing and mining industries.",
+        "Mr. Dhoka has around 30 years of cross-functional expertise from NBFCs to stockbroking and manufacturing and mining industries. He has worked at major companies such as Karvy Financial Services, the Anand Rathi Group, the Aditya Birla Group, and SOCGEN-Crosby Securities. Since 2010, he has been associated with the Ambit Group.",
 
-        " He has played a key role in building the Retail SME Business at Ambit Finvest, including setting up key functions like Treasury, Business Compliance, Finance, and Accounts. He is also part of some key strategic committees at Ambit Group.",
-
-        "        Before joining Ambit, Mr. Dhoka held significant positions in the Anand Rathi Group and Karvy Financial Services. He played a pivotal role in building the NBFC business for both groups. Previously, he also held key leadership roles in the Aditya Birla Group and SocGen-Crosby Securities. ",
-
-        "Mr. Dhoka is a Chartered Accountant and holds a Bachelor of Commerce degree from the University of Ajmer, Rajasthan.",
+        "He has played an instrumental role in setting up and growing the NBFC arm of Ambit Group and has also been a member of the Board of the company since May 2011. He is a qualified Chartered Accountant from The Institute of Chartered Accountants of India and possesses a Bachelor's degree in Commerce from the University of Ajmer, Rajasthan.",
       ],
     },
     {
-      name: "KM JAYARAO",
-      post: "Independent Director",
+      name: "K M JAYARAO",
+      post: "Independent Director and Chairman of Risk Management Committee and IT Strategy Committee",
       src: seven,
       description: [
-        "Mr. K. M. Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
+        "Mr. K M Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
 
-        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
+        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk Management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
 
         "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
 
-        "Mr. K. M. Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
+        "Mr. K M Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
       ],
     },
+
     {
       name: "SHALINI KAMATH",
-      post: "Independent Director",
+      post: "Independent Director and Chairperson of Nomination and Remuneration Committee and Corporate Social Responsibility Committee",
       src: sixteen,
       description: [
-        " SHALINI KAMATH (Independent Director & Chairperson of Nomination and Remuneration Committee and Corporate Social Responsibility Committee)",
+        "Shalini Kamath is an Independent Director, Transformation Strategist, and Executive Coach.",
 
-        "Shalini Kamath is an Independent Director on the Board of Abbott India Ltd., Borosil Renewables Ltd., Johnson Controls - Hitachi, and Ambit Finvest Pvt. Ltd. She is also on the Advisory Board of TRRAIN (Trust for Retailers and Retail Associates of India). She is the Past Chairperson for the FICCI - Women on Corporate Boards Mentorship program.",
+        "Her Board positions include Abbott India, Borosil Glassworks, Johnson Controls - Hitachi, Maple Infra InvIT, Ambit Finvest, TRRAIN, and CSCGA.",
 
-        "She has helped multiple organisations through their Change and Transformation journey to enhance productivity, efficiency, processes, systems, and organisational culture. She is a certified and practising CEO & Leadership Coach, having completed numerous assignments.",
+        "As a Transformation Strategist, she assists organizations through their change and transformation journey to enhance productivity, efficiency, processes, systems, and organizational culture. She is a certified and practicing Executive Coach, having completed numerous assignments across Financial Services, Logistics, Agri, Manufacturing, and Consumer industries.",
 
-        "Her Human Resources career included roles as Group HR Head for Chevron Texaco, Star India, KPMG India, and Ambit Holdings. In addition, her role in managing the Corporate Communications function at Ambit Holdings has given her experience in building a strong Corporate Brand, both externally and internally.",
+        "Her Human Resources career spans close to a decade and a half with Group HR Head positions for Chevron Texaco India (Oil & Gas), Star India (Media & Entertainment), KPMG India (Consulting, Audit & Taxation), and Ambit Holdings (Financial Services & Investment Banking). Prior to her roles in HR, Shalini was the Deputy Marketing Director at Raytheon India, responsible for Business Development of large multi-million dollar programs in the areas of Defense & Commercial Electronics.",
+
+        "Shalini began her working career in Zambia and Botswana in Southern Africa. Over a decade, she worked with the governments of both countries and acquired extensive experience in tripartite partnership projects related to community-oriented income generation programs.",
       ],
     },
+
     {
       name: "Ashok Wadhwa",
-      post: "Non-Executive Director, Ambit Finvest Group Chief Executive Officer, Ambit",
+      post: "Non-Executive Director ",
       src: twentyfive,
       description: [
+        "Ambit Finvest Group Chief Executive Officer, Ambit",
         "Ashok Wadhwa is the Non-Executive Director of Ambit Finvest Private Limited and Group Executive Officer of Ambit. Ashok founded Ambit in 1997 and has been responsible for building Ambit into one of India's premier full-service Investment Banks.",
 
         "Alongside Ambit, he co-founded RSM & Co., a tax advisory firm. He built RSM into a world-class Indian consulting house over a decade, which then merged with PricewaterhouseCoopers in 2007. Widely regarded as an incisive investment banker, Ashok has steered a broad gamut of transactions across sectors and geographies.",
@@ -131,32 +140,26 @@ export default function LeaderShip() {
     },
 
     {
-      name: "KENTARO KONISHI",
-      post: "Non-Executive Director",
-      src: twentyFour,
-      description: [
-        "Kentaro Konishi has held multiple management positions over the past eight years. From 2015 to 2018, he served as the CEO of Daiwa Capital Markets India, overseeing their operations in equity broking and investment banking in India.",
-
-        "Between 2018 and 2019, he led their Shanghai operations, focusing on M&A advisory services in China.",
-
-        "Following this, from 2019 to 2022, he held the position of President at Daiwa Cathay Capital Markets, managing equity broking activities in Taiwan.",
-
-        "Since 2022, he has been serving as the Deputy President of Daiwa Capital Markets Singapore Ltd, where the company conducts operations in equity broking, fixed income, wealth management, and investment banking operations.",
-      ],
-    },
-
-    {
       name: "AMEET PARIKH",
-      post: "Non-Executive Director",
+      post: "Non-Executive Director and Chairman of Audit Committee",
       src: three,
       description: [
         "Mr. Ameet Parikh is the Managing Partner of Morphis Business Advisory, a successor to Tranzmute Capital & Management, a company he co-founded in 2011. Ameet is a Chartered Accountant from The Institute of Chartered Accountants of India and a law graduate with over 34 years of professional services experience.",
 
-        "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Anderson and Ernst & Young.",
+        "After qualifying as a CA in 1984, Ameet started his career with Arthur Andersen during its start-up phase in India. He held leadership positions at Arthur Andersen and Ernst & Young.",
 
         "Mr. Parikh founded Axis Risk Consulting, an independent and focused risk consulting organisation, which was acquired by Genpact (NYSE: G), a US$ 2.5 billion company. He continued to serve as Axis’s Managing Director until 2010 and expanded the practice to Genpact’s global clients across several countries.",
 
         "Mr. Parikh has served companies principally in the Health and Life Sciences, Manufacturing, Technology Services, Business Process Outsourcing, and Advertising industries.",
+      ],
+    },
+
+    {
+      name: "KENTARO KONISHI",
+      post: "Non-Executive Director",
+      src: twentyFour,
+      description: [
+        "Kentaro Konishi has held multiple management positions over the past eight years. From 2015 to 2018, he served as the CEO of Daiwa Capital Markets India, overseeing their operations in equity broking and investment banking in India. Between 2018 and 2019, he led their Shanghai operations, focusing on M&A advisory services in China. Following this, from 2019 to 2022, he held the position of President at Daiwa Cathay Capital Markets, managing equity broking activities in Taiwan. Between 2022 and 2024, he served as Deputy President of Daiwa Capital Markets Singapore Ltd, where the company conducts operations in equity broking, fixed income, wealth management, and investment banking operations. Since 2024, he serves as a Head of International Business Planning Dept in Daiwa Securities Group Co. Ltd.",
       ],
     },
   ];
@@ -166,13 +169,14 @@ export default function LeaderShip() {
       post: "Senior Advisor",
       src: nineteen,
       description: [
-        "Mr. Sunil Gulati is an external advisor to Ambit Finvest. He has three decades of global experience in the banking industry across investment banking, corporate finance, relationship management, risk management, and corporate strategy.",
+        "Mr.  Sunil Gulati is an external advisor to Ambit Finvest.",
+        "He has four decades of global experience in the financial services industry across corporate & investment banking, retail banking, risk management and corporate strategy.",
 
-        "He is the Chairman of Merisis Advisors and an Independent Director on the boards of many reputed financial institutions, including eminent names like PNB Metlife India Insurance, SBI Mutual Fund Trustee Co, Fincare Small Finance Bank, Varthana Finance, Samunnati Finance, and Kinara Capital. He is a member of SEBI's Advisory Committee on Mutual Funds and a Charter Member of TiE, Mumbai, as well as their Fintech Special Interest Group. He is also a Senior Advisor to Adani Capital, MoneyTap, and WEH Ventures.",
+        "He is the Chairman of SBI Mutual Fund Trustee Co, Kinara Capital, Arthan Finance and Merisis Advisors and an Independent Director on the Boards of NBFCs such as Fedfina; Samunnati Finance; and Perfios Account Aggregators and Kauvery Hospitals. He has been the Chairman of Fincare Small Finance Bank and was on the Board of PNB MetLife Insurance for 2 stints. He is a member of SEBI's Advisory Committee on Mutual Funds and is a Charter Member of TiE, Mumbai and their Fintech Special Interest Group. He is also a Senior Advisor to Adani Capital, Freo, Velocity and WEH Ventures. ",
 
-        "He has been a key member of the management teams at RBL Bank Ltd, Yes Bank, ING Group, and Bank of America during their stages of rapid growth, transformation, and establishment as mainstream players in the Indian banking industry. His last role was as the Chief Risk Officer of RBL Bank Ltd.",
+        "He has been a key member of the management teams at RBL Bank Ltd, Yes Bank, ING Group and Bank of America at the stage of their rapid growth and transformation and establishment as mainstream players in the Indian Banking industry. His last role was as the Chief Risk Officer of RBL Bank Ltd.",
 
-        " Mr. Gulati holds a Post Graduate Diploma in Management from the Indian Institute of Management (IIM), Ahmedabad, and a Bachelor of Technology (B.Tech) from the Indian Institute of Technology (IIT), Delhi.",
+        "Mr. Gulati holds a Post Graduate Diploma in Management from Indian Institute of Management (IIM), Ahmedabad and a Bachelor in Technology (BTech) from Indian Institute of Technology (IIT), Delhi.",
       ],
     },
   ];
@@ -434,7 +438,7 @@ export default function LeaderShip() {
                 selected === "SME" && "!rounded-full bg-[#F30402] text-white"
               } `}
             >
-              SME
+              SME MANAGEMENT TEAM
             </div>
             <div
               onClick={() => setSelected("advisors")}

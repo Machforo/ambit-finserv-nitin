@@ -103,7 +103,7 @@ const Partnership = () => {
   return (
     <div>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} buttonVisible={false} />
       <div className="my-10">
         <h1 className="text-4xl font-semibold text-center mb-10">
           BUSINESS PARTNERS

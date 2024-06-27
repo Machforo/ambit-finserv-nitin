@@ -180,7 +180,7 @@ const Navbar = () => {
               <Link href="/loan">Unsecured Business Loan</Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <div onClick={() => setOpenModal(true)}>Used Car Loan </div>
+              <Link href="/parivahan-loan">Used Car Loan </Link>
             </div>
           </div>
         </div>

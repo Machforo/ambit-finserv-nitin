@@ -3,7 +3,7 @@ import BackToTop from "@/src/components/BackToTop";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import HeroSection from "@/src/components/heroSection";
 import NewsLetter from "@/src/components/newsLetter";
-import banner from "@/src/assets/images/banner/bannerr1.jpeg";
+import banner from "@/src/assets/images/banner/H1.png";
 import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
 import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
 import Link from "next/link";
@@ -22,16 +22,16 @@ export default function E_auction() {
       heading1: "Achieve Your Milestones",
       heading2: "with Our Business Loans",
     },
-    {
-      image: banner1,
-      heading1: "Scale Up Your Business",
-      heading2: "Amplify Your Profit",
-    },
-    {
-      image: banner2,
-      heading1: "Scale Up Your Business",
-      heading2: "Amplify Your Profit",
-    },
+    // {
+    //   image: banner1,
+    //   heading1: "Scale Up Your Business",
+    //   heading2: "Amplify Your Profit",
+    // },
+    // {
+    //   image: banner2,
+    //   heading1: "Scale Up Your Business",
+    //   heading2: "Amplify Your Profit",
+    // },
   ];
   const fetchedCompliences = async () => {
     setLoading(true);
