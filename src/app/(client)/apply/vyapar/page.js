@@ -12,6 +12,7 @@ import VyaparLoanApply from "@/src/assets/images/VyaparLoanApply.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import axios from "axios";
 
 // Define validation schema with yup
 const schemaStep1 = yup.object().shape({
@@ -47,7 +48,10 @@ const schemaStep2 = yup.object().shape({
 
 const Vyapar = () => {
   const { postQuery, loading: addFormLoading } = usePostQuery();
-
+  const [otp, setOtp] = useState();
+  const [otpVerification, setOtpVerification] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [enteredOtp, setEnteredOtp] = useState("");
   const getFormattedDate = (date) => {
     const year = date.getFullYear();
     let month = date.getMonth() + 1;
@@ -216,7 +220,7 @@ const Vyapar = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (validate()) {
+    if (validate() && otpVerification) {
       if (page == 1) {
         setPage(2);
       } else {
@@ -250,6 +254,18 @@ const Vyapar = () => {
           },
         });
       }
+    }
+    if (!otpVerification) {
+      toast.error("OTP Verification is Required", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
     }
   };
 
@@ -333,6 +349,54 @@ const Vyapar = () => {
     { value: "14", label: "14" },
     { value: "15", label: "15" },
   ];
+
+  useEffect(() => {
+    const sendOtp = async () => {
+      if (isValidMobile(formData.mobile_number)) {
+        const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+        setOtp(generatedOtp);
+
+        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+
+        try {
+          const response = await axios.get(url);
+          console.log("OTP sent successfully:", response);
+          setOtpSent(true);
+        } catch (error) {
+        } finally {
+          toast.success("OTP Sent Successfully!", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+        }
+      }
+    };
+
+    sendOtp();
+  }, [formData.mobile_number]);
+  useEffect(() => {
+    if (enteredOtp == otp) {
+      setOtpVerification(true);
+      toast.success("OTP Verified Successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+    } else {
+      setOtpVerification(false);
+    }
+  }, [enteredOtp]);
 
   return (
     <div className="pt-[65px]">
@@ -432,10 +496,9 @@ const Vyapar = () => {
                         type="number"
                         name="OTP"
                         placeholder="OTP"
-                        value={formData.otp}
-                        onChange={InputValue}
+                        value={enteredOtp}
+                        onChange={(e) => setEnteredOtp(e.target.value)}
                       />
-                      <p className="error">{inputError.otp}</p>
                       <SimpleInput
                         label="Pin.Code"
                         type="number"

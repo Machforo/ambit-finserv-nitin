@@ -38,13 +38,13 @@ export default function FunAtWork() {
   const sliderImages = [
     {
       image: LAA1,
-      heading1: "Experience Our Dynamic Culture",
-      heading2: "",
+      heading1: "Experience Our ",
+      heading2: "Dynamic Culture",
     },
     {
       image: LAA2,
-      heading1: "Experience Our Dynamic Culture",
-      heading2: "",
+      heading1: "Experience Our ",
+      heading2: "Dynamic Culture",
     },
     // {
     //   image: banner1,
@@ -82,7 +82,7 @@ export default function FunAtWork() {
     >
       {/* */}
       <BackToTop />
-      <HeroSection visible={false} sliderImages={sliderImages} />
+      <HeroSection visible={false} sliderImages={sliderImages} nbfc={false} />
       <div className="relative">
         <div
           onClick={() => router.push("/career")}

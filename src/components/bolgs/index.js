@@ -47,7 +47,7 @@ const BlogSection = () => {
   ];
 
   return (
-    <div id="blog" className="mt-8 -mb-10 bg-white ">
+    <div id="blog" className="mt-8  bg-white ">
       <h2 className="uppercase text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
         Blogs
       </h2>
@@ -80,15 +80,15 @@ const BlogSection = () => {
         </Swiper>
       </div>
 
-      <div className="mt-10 flex justify-center w-full">
-        <Button
-          classNames="hover:scale-105 "
-          title="See More"
-          onClick={() => {
-            router.push("/blog");
-          }}
-        />
-      </div>
+      <button
+        type="button"
+        onClick={() => {
+          router.push("/blog");
+        }}
+        className={`bg-[#f30402] z-50 mt-4 !cursor-pointer !mx-auto  rounded-md px-4 py-1.5 text-white font-semibold flex items-center gap-2 `}
+      >
+        See More
+      </button>
     </div>
   );
 };

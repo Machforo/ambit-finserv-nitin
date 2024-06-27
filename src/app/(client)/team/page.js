@@ -1,33 +1,28 @@
 "use client";
-import React, { useState } from "react";
-import BackToTop from "../../../components/BackToTop";
-import ChatWithUs from "../../../components/ChatWithUs";
-import HeroSection from "../../../components/heroSection";
-import banner from "../../../assets/images/banner/bannerr1.jpeg";
-import banner1 from "../../../assets/images/banner/secondbanner.jpeg";
-import banner2 from "../../../assets/images/banner/bannerr3.jpeg";
-import NewsLetter from "../../../components/newsLetter";
-import first from "../../../assets/images/team/ameet_parikh_bod_250_250_crop.jpg";
+import LeaderShip from "@/src/components/leadership";
+import { useState } from "react";
+import banner1 from "@/src/assets/images/banner/H1.png";
+import banner3 from "@/src/assets/images/banner/H3.png";
+import banner2 from "@/src/assets/images/banner/h2.png";
 import second from "../../../assets/images/team/Iyer_sme_250_250_crop.png";
 import third from "../../../assets/images/team/Kaushik Khanna_250_250px.jpg";
-import fourth from "../../../assets/images/team/Kentaro_Konishi.jpg";
 import sixth from "../../../assets/images/team/Manas_sme_250_250_crop.jpg";
 import seventh from "../../../assets/images/team/Naina_sme_250_250_crop.png";
 import eighth from "../../../assets/images/team/Prateek_Garg_sme_250_250_crop.png";
 import ninth from "../../../assets/images/team/Premankur_sme_250_250_crop.png";
 import tenth from "../../../assets/images/team/Sameer_sme_250_250_crop.jpg";
+import fifteenth from "../../../assets/images/team/Smitesh_sme_250_250_crop.jpg";
+import seventeenth from "../../../assets/images/team/Vikram_Manwani_sme_250_250_crop.jpg";
+import first from "../../../assets/images/team/ameet_parikh_bod_250_250_crop.jpg";
 import eleventh from "../../../assets/images/team/sanjay_agarwal_mgt_250_250_crop.jpg";
 import twelfth from "../../../assets/images/team/sanjay_dhoka_mgt_250_250_crop.jpg";
 import thirteenth from "../../../assets/images/team/sanjay_sakhuja_mgt_250_250_crop.jpg";
 import fourteenth from "../../../assets/images/team/shalini_kamath_250_250_crop.png";
-import fifteenth from "../../../assets/images/team/Smitesh_sme_250_250_crop.jpg";
 import sixteenth from "../../../assets/images/team/sunil_gulati_adv_250_250_crop.jpg";
-import seventeenth from "../../../assets/images/team/Vikram_Manwani_sme_250_250_crop.jpg";
 import eighteenth from "../../../assets/images/team/vikrant_narang_mgt_250_250_crop.jpg";
-import Button from "../../../components/button";
-import Modal from "react-modal";
-import { RxCross2 } from "react-icons/rx";
-import LeaderShip from "@/src/components/leadership";
+import BackToTop from "../../../components/BackToTop";
+import HeroSection from "../../../components/heroSection";
+import NewsLetter from "../../../components/newsLetter";
 
 const Teams = () => {
   const [isOpenModal, setOpenModal] = useState(false);
@@ -87,19 +82,19 @@ const Teams = () => {
 
   const sliderImages = [
     {
-      image: banner,
+      image: banner1,
       heading1: "Achieve Your Milestones",
       heading2: "with Our Business Loans",
     },
     {
-      image: banner1,
-      heading1: "Scale Up Your Business",
-      heading2: "Amplify Your Profit",
+      image: banner2,
+      heading1: "Grow Your Business ",
+      heading2: "and Maximize Profits",
     },
     {
-      image: banner2,
-      heading1: "Scale Up Your Business",
-      heading2: "Amplify Your Profit",
+      image: banner3,
+      heading1: "Chase Your Dreams ",
+      heading2: "with Confidence",
     },
   ];
 

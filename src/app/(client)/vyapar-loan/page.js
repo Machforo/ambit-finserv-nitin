@@ -20,7 +20,7 @@ const LoanPage = () => {
     <>
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} link="/apply/vyapar" />
       <VyaparLoanComponentCard />
     </>
   );

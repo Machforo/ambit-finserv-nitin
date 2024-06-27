@@ -160,14 +160,16 @@ const LoanCalculatorComponent = ({
             selectedCal == "EMI" && "!bg-black !text-white"
           }`}
         />
-        <Button
-          onClick={() => setSelectedCal("Eligibility")}
-          title="Eligibility Calculator"
-          containerStyle={{ color: "#434343" }}
-          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
-            selectedCal == "Eligibility" && "!bg-black !text-white"
-          }`}
-        />
+        {(selectedItem === "Udyam Loan" || selectedItem === "Vyapar Loan") && (
+          <Button
+            onClick={() => setSelectedCal("Eligibility")}
+            title="Eligibility Calculator"
+            containerStyle={{ color: "#434343" }}
+            classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
+              selectedCal == "Eligibility" && "!bg-black !text-white"
+            }`}
+          />
+        )}
       </div>
       {selectedCal == "EMI" ? (
         <div className="md:mb-8 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[385px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">

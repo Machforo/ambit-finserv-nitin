@@ -25,10 +25,10 @@ import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
 import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
 import twentyThree from "@/src/assets/images/LeaderShip/Vikrant Narang.jpg";
 import twentyFour from "@/src/assets/images/team/Kentaro_Konishi.jpg";
-import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg"
+import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg";
 
 export default function LeaderShip() {
-  const [selected, setSelected] = useState("keyManagement");
+  const [selected, setSelected] = useState("board");
   const director = [
     {
       name: "SANJAY SAKHUJA",
@@ -92,8 +92,6 @@ export default function LeaderShip() {
       post: "Independent Director",
       src: seven,
       description: [
-        "K. M. JAYARAO (Independent Director & Chairman of Risk Management Committee & IT Strategy Committee)",
-
         "Mr. K. M. Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
 
         "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
@@ -168,8 +166,6 @@ export default function LeaderShip() {
       post: "Senior Advisor",
       src: nineteen,
       description: [
-        "SUNIL GULATI (Senior Advisor to the Board of Directors)",
-
         "Mr. Sunil Gulati is an external advisor to Ambit Finvest. He has three decades of global experience in the banking industry across investment banking, corporate finance, relationship management, risk management, and corporate strategy.",
 
         "He is the Chairman of Merisis Advisors and an Independent Director on the boards of many reputed financial institutions, including eminent names like PNB Metlife India Insurance, SBI Mutual Fund Trustee Co, Fincare Small Finance Bank, Varthana Finance, Samunnati Finance, and Kinara Capital. He is a member of SEBI's Advisory Committee on Mutual Funds and a Charter Member of TiE, Mumbai, as well as their Fintech Special Interest Group. He is also a Senior Advisor to Adani Capital, MoneyTap, and WEH Ventures.",
@@ -415,15 +411,6 @@ export default function LeaderShip() {
         <div className="mt-4 flex justify-center">
           <div className="md:flex md:flex-row justify-center md:w-[1048.4px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
             <div
-              onClick={() => setSelected("keyManagement")}
-              className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
-                selected === "keyManagement" &&
-                "!rounded-full bg-[#F30402] text-white"
-              } `}
-            >
-              KEY MANAGEMENT
-            </div>
-            <div
               onClick={() => setSelected("board")}
               className={`h-[50px] w-[262.1px]  flex justify-center  border md:border-none rounded-full md:rounded-none  text-lg items-center cursor-pointer ${
                 selected === "board" && "!rounded-full bg-[#F30402] text-white"
@@ -432,12 +419,22 @@ export default function LeaderShip() {
               BOARD OF DIRECTORS
             </div>
             <div
+              onClick={() => setSelected("keyManagement")}
+              className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
+                selected === "keyManagement" &&
+                "!rounded-full bg-[#F30402] text-white"
+              } `}
+            >
+              KEY MANAGEMENT
+            </div>
+
+            <div
               onClick={() => setSelected("SME")}
               className={`h-[50px] w-[262.1px]  border md:border-none rounded-full md:rounded-none  flex justify-center items-center text-lg cursor-pointer ${
                 selected === "SME" && "!rounded-full bg-[#F30402] text-white"
               } `}
             >
-              SME MANAGEMENT TEAM
+              SME
             </div>
             <div
               onClick={() => setSelected("advisors")}
@@ -479,7 +476,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src}  className="h-[250px] w-[250px] "/>
+                  <img src={item.src.src} className="h-[250px] w-[250px] " />
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -503,7 +500,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src} className="h-[250px] w-[250px] "/>
+                  <img src={item.src.src} className="h-[250px] w-[250px] " />
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">
@@ -527,7 +524,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src.src}  className="h-[250px] w-[250px] "/>
+                  <img src={item.src.src} className="h-[250px] w-[250px] " />
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">

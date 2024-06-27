@@ -87,7 +87,7 @@ const ApplyNow = () => {
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
             <img
-              src={parivahan.src}
+              src={udayam.src}
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16 "
             />

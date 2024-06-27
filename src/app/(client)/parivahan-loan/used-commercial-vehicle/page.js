@@ -19,7 +19,10 @@ export default function ParivahanLoan() {
   return (
     <>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection
+        sliderImages={sliderImages}
+        link="/apply/parivahan/used-commercial-vehicle"
+      />
       <ParivahanLoanComponent />
     </>
   );

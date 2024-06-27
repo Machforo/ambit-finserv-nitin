@@ -83,7 +83,11 @@ const News = () => {
       <div className="sm:my-10 mb-10 mt-0 mx-6">
         {selected == "News" && (
           <div>
-            <YearSelector data={[2024]} onYearChange={handleYearChange} />
+            <YearSelector
+              data={[2023, 2024]}
+              onYearChange={handleYearChange}
+              selectedY={2024}
+            />
             {filteredNewsData
               ?.filter((item) => item?.news_type === "news")
               ?.map((item, index) => (

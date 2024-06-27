@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 
-const YearSelector = ({ data, onYearChange }) => {
-  const [selected, setSelected] = useState("2024-25");
+const YearSelector = ({ data, onYearChange, selectedY = "2024-25" }) => {
+  const [selected, setSelected] = useState(selectedY);
   // Initial selected year
 
   const handleYearClick = (year) => {

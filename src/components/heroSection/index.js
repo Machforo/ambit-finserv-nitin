@@ -17,7 +17,12 @@ import classes from "./hero.module.css";
 import First from "../../assets/images/heroIcons/quickk.png";
 import second from "../../assets/images/heroIcons/minimum.png";
 import third from "../../assets/images/heroIcons/attRates.png";
-function HeroSection({ sliderImages = [], visible = true }) {
+function HeroSection({
+  sliderImages = [],
+  visible = true,
+  link = "/apply",
+  nbfc = true,
+}) {
   const [firstIcon, setFirstIcon] = useState(false);
   const [secondIcon, setSecondIcon] = useState(false);
   const [thirdIcon, setThirdIcon] = useState(false);
@@ -26,7 +31,7 @@ function HeroSection({ sliderImages = [], visible = true }) {
   const [contact, setContact] = useState(false);
   const router = useRouter();
   const onClickSubmit = () => {
-    router.push("/apply");
+    router.push(link);
   };
 
   return (
@@ -70,11 +75,14 @@ function HeroSection({ sliderImages = [], visible = true }) {
                 />
               </div>
               <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
-                <p className=" font-medium text-base sm:text-xl">
-                  {item.heading2 === ""
-                    ? ""
-                    : "Ambit Finvest is an RBI registered NBFC"}
-                </p>
+                {nbfc && (
+                  <p className=" font-medium text-base sm:text-xl">
+                    {item.heading2 === ""
+                      ? ""
+                      : "Ambit Finvest is an RBI registered NBFC"}
+                  </p>
+                )}
+
                 <h1 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
                   {item.heading1} <br /> {item.heading2}
                   {item.heading2 === "" ? "" : <br />}
@@ -403,7 +411,25 @@ function HeroSection({ sliderImages = [], visible = true }) {
             onMouseLeave={() => setEligibility(false)}
             className="border-[1px] border-red-500 bg-white rounded-xl z-10  px-2 py-2 "
           >
-            <BsCalculatorFill color="red" size={25} />
+            <BsCalculatorFill
+              color="red"
+              size={25}
+              onClick={() => {
+                router.push("/#loanCalculator").then(() => {
+                  const headerOffset = 220;
+                  const section = document.getElementById("loanCalculator");
+                  if (section) {
+                    const elementPosition = section.getBoundingClientRect().top;
+                    const offsetPosition =
+                      elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({
+                      top: offsetPosition,
+                      behavior: "smooth",
+                    });
+                  }
+                });
+              }}
+            />
           </div>
         </div>
         <div
