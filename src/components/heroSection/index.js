@@ -1,27 +1,31 @@
 "use client";
-import React, { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
+import udayam from "@/src/assets/images/OfferIcons/Offers/udyamu.png";
+import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
+
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { BsCalculatorFill } from "react-icons/bs";
+import { IoCallOutline } from "react-icons/io5";
+import { LiaUserCheckSolid } from "react-icons/lia";
+import { RxCross2 } from "react-icons/rx";
+import Modal from "react-modal";
 import "swiper/css";
 import "swiper/css/pagination";
-import { Pagination, Autoplay } from "swiper/modules";
-import { images } from "@/src/assets/images";
-import Button from "../button";
-import { IoDocumentTextOutline } from "react-icons/io5";
-import { IoCallOutline } from "react-icons/io5";
-import { BsCalculatorFill } from "react-icons/bs";
-import { LiaUserCheckSolid } from "react-icons/lia";
-import { FaWhatsapp } from "react-icons/fa";
-import Image from "next/image";
-import classes from "./hero.module.css";
-import First from "../../assets/images/heroIcons/quickk.png";
-import second from "../../assets/images/heroIcons/minimum.png";
+import { Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import third from "../../assets/images/heroIcons/attRates.png";
+import second from "../../assets/images/heroIcons/minimum.png";
+import First from "../../assets/images/heroIcons/quickk.png";
+import Button from "../button";
+import Link from "next/link";
 function HeroSection({
   sliderImages = [],
   visible = true,
   link = "/apply",
   nbfc = true,
+  buttonVisible = true,
+  parivahan = false,
 }) {
   const [firstIcon, setFirstIcon] = useState(false);
   const [secondIcon, setSecondIcon] = useState(false);
@@ -30,6 +34,24 @@ function HeroSection({
   const [eligibility, setEligibility] = useState(false);
   const [contact, setContact] = useState(false);
   const router = useRouter();
+  const [isOpenModal, setOpenModal] = useState(false);
+  const customStyles = {
+    content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
+      bottom: "auto",
+      marginRight: "-50%",
+      transform: "translate(-50%, -50%)",
+      padding: 0,
+      width: "500px",
+      height: "300px",
+      zIndex: 50,
+    },
+    overlay: {
+      zIndex: 50,
+    },
+  };
   const onClickSubmit = () => {
     router.push(link);
   };
@@ -135,16 +157,61 @@ function HeroSection({
                         </span>
                       </div>
                     </div>
-                    <Button
-                      onClick={onClickSubmit}
-                      classNames="hover:scale-110 scale-110 md:scale-100 md:hover:scale-105 mt-0 sm:mt-[1.5rem] "
-                    />
+                    {buttonVisible && !parivahan && (
+                      <Button
+                        onClick={onClickSubmit}
+                        classNames="hover:scale-110 scale-110 md:scale-100 md:hover:scale-105 mt-0 sm:mt-[1.5rem] "
+                      />
+                    )}
+                    {parivahan && (
+                      <Button
+                        onClick={() => setOpenModal((prev) => !prev)}
+                        classNames="hover:scale-110 scale-110 md:scale-100 md:hover:scale-105 mt-0 sm:mt-[1.5rem] "
+                      />
+                    )}
                   </div>
                 )}
               </div>
             </div>
           </SwiperSlide>
         ))}
+        <Modal
+          isOpen={isOpenModal}
+          onRequestClose={() => setOpenModal(false)}
+          style={customStyles}
+        >
+          <button
+            className=" absolute top-1 right-0 w-[30px] h-[30px]"
+            style={{ color: "black" }}
+            onClick={() => setOpenModal(false)}
+          >
+            <RxCross2 size={24} />
+          </button>
+          <div className="z-20 flex justify-center items-center space-x-16 w-full h-full">
+            <Link
+              href="/apply/parivahan/used-commercial-vehicle"
+              className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
+            >
+              <img
+                src={udayam.src}
+                style={{ filter: "invert(100%)" }}
+                className="h-16 w-16 "
+              />
+              <div className="text-center">Used Commercial Vehicle Loan</div>
+            </Link>
+            <Link
+              href="/apply/parivahan/used-car-loan"
+              className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
+            >
+              <img
+                src={parivahans.src}
+                style={{ filter: "invert(100%)" }}
+                className="h-16 w-16 "
+              />
+              <div className="text-center">Used Vehicle Loan</div>
+            </Link>
+          </div>
+        </Modal>
         {/* <SwiperSlide>
           <div
             // style={{

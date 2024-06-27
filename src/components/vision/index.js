@@ -40,8 +40,8 @@ const Vision = () => {
             2025
           </b>
         </p>
-        <div className="bg-[#f10a0a] h-[100px] skew-x-[30deg] flex justify-center items-center pl-8  md:pl-14 pr-32 relative md:-right-16 !w-[70%] -right-16 ">
-          <p className="md:text-xl text-base text-justify  text-white md:text-center  skew-x-[-30deg]">
+        <div className="bg-[#f10a0a] h-[100px] skew-x-[30deg] flex justify-center items-center pl-8  md:pl-14 pr-24 md:pr-32 relative md:-right-32 !w-[80%] md:!w-[70%] -right-28 ">
+          <p className="md:text-xl text-sm text-justify  text-white md:text-center  skew-x-[-30deg]">
             To be the partner of first choice, driven by trust and efficiency,
             creating maximum value for all stakeholders. To set new standards
             through exceptional value and service delivery.

@@ -54,8 +54,8 @@ const PrivacyPolicy = () => {
   return (
     <div>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
-      <div className="w-full mx-auto py-12">
+      {/* <HeroSection sliderImages={sliderImages} /> */}
+      <div className="w-full mx-auto pb-12 md:pt-[125px] pt-[120px]">
         <div className="container mx-auto flex flex-col space-y-4 px-4 md:px-6 text-justify">
           <div className="space-y-2 text-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">

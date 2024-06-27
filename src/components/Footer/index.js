@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import logo from "../../assets/images/logo.png";
+import logo from "../../assets/images/logoHF.png";
 import Image from "next/image";
 import { FaFacebook } from "react-icons/fa";
 import { FaInstagramSquare } from "react-icons/fa";
@@ -24,13 +24,17 @@ export default function Footer() {
       marginRight: "-50%",
       transform: "translate(-50%, -50%)",
       padding: 0,
-      width: "700px",
-      height: "350px",
+      width: "80%",
+      maxWidth: "700px",
+      height: "auto",
+      maxHeight: "90%",
       zIndex: 50,
       borderRadius: "16px",
+      overflow: "auto",
     },
     overlay: {
       zIndex: 50,
+      backgroundColor: "rgba(0, 0, 0, 0.5)",
     },
   };
   return (
@@ -85,11 +89,16 @@ export default function Footer() {
                 <FooterItem title={"Careers"} link="/career" />
                 {/* <FooterItem title={"Awards"} link="/awards" /> */}
                 <FooterItem title={"E-auction"} link="/e-auction" />
-                <li
-                  className="text-sm cursor-pointer"
-                  onClick={() => setOpenModal((prev) => !prev)}
-                >
-                  NACH MANDATE
+
+                <li className=" w-52  ">
+                  <div className="w-fit relative cursor-pointer">
+                    <div
+                      onClick={() => setOpenModal((prev) => !prev)}
+                      className="before:absolute before:-bottom-[0px] before:left-0 before:w-[0%] before:h-[2px] before:bg-black before:transition-all before:duration-300 hover:before:w-[100%]"
+                    >
+                      NACH MANDATE
+                    </div>
+                  </div>
                 </li>
               </ul>
             </div>
@@ -160,43 +169,43 @@ export default function Footer() {
         onRequestClose={() => setOpenModal(false)}
         style={customStyles}
       >
-        <div className="flex flex-col  ">
-          <div class="relative flex justify-between items-center bg-[#F00402] text-white p-2 ">
-            <h2 class="text-base font-bold">
+        <div className="flex flex-col p-4 bg-white rounded-lg shadow-lg">
+          <div className="relative flex justify-between items-center bg-[#F00402] text-white p-4 rounded-t-lg">
+            <h2 className="text-lg font-bold">
               Nach Mandate - Please fill in your Details
             </h2>
             <button
-              className="absolute top-1 z-50 right-0 w-[30px] h-[30px]"
+              className=" w-[30px] h-[30px] flex items-center justify-center"
               style={{ color: "white" }}
               onClick={() => setOpenModal(false)}
             >
               <RxCross2 size={24} />
             </button>
           </div>
-          <div class="p-4 space-y-4 mt-10">
-            <div class="flex items-center space-x-4">
-              <label class="flex items-center space-x-2">
+          <div className="p-4 space-y-4">
+            <div className="flex items-center space-x-4">
+              <label className="flex items-center space-x-2">
                 <input type="radio" name="nach_mandate" value="cancel" />
                 <span>Cancel NACH Mandate</span>
               </label>
-              <label class="flex items-center space-x-2">
+              <label className="flex items-center space-x-2">
                 <input type="radio" name="nach_mandate" value="stop" />
                 <span>Stop NACH Mandate</span>
               </label>
             </div>
-            <div class="flex items-center space-x-4 w-[400px]">
+            <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
               <input
                 type="text"
-                placeholder="Your Loan Account Number(LAN)"
-                class="flex-1 p-2 border rounded-full"
+                placeholder="Your Loan Account Number (LAN)"
+                className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
               />
-              <button class="bg-[#F00402] text-white px-4 py-2 rounded-full">
+              <button className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200">
                 Validate
               </button>
             </div>
           </div>
-          <div class="p-4 mt-16">
-            <button class="bg-[#F00402] text-white w-[200px] py-2 rounded-full">
+          <div className="p-4 mt-4 flex justify-center">
+            <button className="bg-[#F00402] text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200">
               Proceed with verification
             </button>
           </div>

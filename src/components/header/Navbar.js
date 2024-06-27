@@ -9,7 +9,7 @@ import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
 import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
 import parivahan from "../../assets/images/OfferIcons/Offers/privhn-loan1.png";
-import Logo from "../../assets/images/logo.png";
+import Logo from "../../assets/images/logoHF.png";
 import Logo2 from "../../assets/images/main-ambit.png";
 import Button from "../button";
 import "./Navbar.css";
@@ -102,16 +102,16 @@ const Navbar = () => {
           <ul
             style={{ marginLeft: "auto" }}
             className={`md:flex md:items-center justify-end absolute md:static bg-white md:z-auto left-0 w-full md:w-auto transition-all duration-500 ease-in z-[100] gap-2 lg:gap-5 xl:gap-7 px-10 md:px-0 ${
-              open ? "top-14" : "top-[-490px]"
+              open ? "top-28" : "top-[-490px]"
             }`}
           >
-            {open && (
+            {/* {open && (
               <XMarkIcon
                 fill="black"
                 className="h-7 w-7 absolute right-10 top-4"
                 onClick={() => setOpen(false)}
               />
-            )}
+            )} */}
             {Links.map((link, index) => (
               <li
                 key={index}
@@ -162,7 +162,11 @@ const Navbar = () => {
             href={"/"}
             className="cursor-pointer hidden  md:block mr-8 ml-8"
           >
-            <Image alt="image" src={Logo} className="h-[60px] w-[140px] " />
+            <Image
+              alt="image"
+              src={Logo}
+              className="h-[60px] w-[140px] object-cover "
+            />
           </Link>
         </div>
       </nav>
@@ -180,7 +184,7 @@ const Navbar = () => {
               <Link href="/loan">Unsecured Business Loan</Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <div onClick={() => setOpenModal(true)}>Used Car Loan </div>
+              <Link href="/parivahan-loan">Used Car Loan </Link>
             </div>
           </div>
         </div>

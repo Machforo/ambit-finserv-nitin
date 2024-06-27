@@ -61,7 +61,7 @@ export default function FAQ() {
     <div style={{ backgroundColor: "rgba(255,244,220)" }}>
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} buttonVisible={false} />
       <div className="my-10">
         <div className="w-full max-w-3xl mx-auto px-4">
           <div className="space-y-4">
