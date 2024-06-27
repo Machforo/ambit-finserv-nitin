@@ -1,21 +1,20 @@
-'use client';
-import React from 'react';
+"use client";
+import React from "react";
 
 const Button = ({
-  title = 'Apply Now',
+  title = "Apply Now",
   onClick = () => {},
   containerStyle,
   renderIcon = () => {},
-  classNames = '',
-  type = 'button',
-  
+  classNames = "",
+  type = "button",
 }) => {
   return (
     <button
       type={type}
       style={containerStyle}
       onClick={onClick}
-      className={`bg-[#f30402] rounded-md px-4 py-1.5 text-white font-semibold flex items-center gap-2 ${classNames}`}
+      className={`bg-[#f30402]  rounded-md px-4 py-1.5 text-white font-semibold flex items-center gap-2 ${classNames}`}
     >
       {title}
       {renderIcon()}
