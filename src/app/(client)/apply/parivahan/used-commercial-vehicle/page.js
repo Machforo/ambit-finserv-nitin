@@ -4,7 +4,7 @@ import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import SimpleInput from "@/src/components/simpleInput";
 import usePostQuery from "@/src/hooks/postQuery.hook";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./apply.css";
