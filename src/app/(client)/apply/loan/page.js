@@ -9,114 +9,166 @@ import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import UdyamLoanApply from "../../../../assets/images/udyamLoanApply.jpg";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import axios from "axios";
 const Loans = () => {
   const { postQuery, loading: addFormLoading } = usePostQuery();
-
-  const getFormattedDate = (date) => {
-    const year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    // Add leading zero if month or day is less than 10
-    if (month < 10) {
-      month = "0" + month;
-    }
-    if (day < 10) {
-      day = "0" + day;
-    }
-
-    return `${year}-${month}-${day}`;
-  };
-  const [page, setPage] = useState(1);
-  const [selectedDate, setSelectedDate] = useState(
-    getFormattedDate(new Date())
-  );
-  const [formData, setFormData] = useState({
-    first_name: "",
-    last_name: "",
-    email: "",
-    dob: "",
-    mobile_number: "",
-    pan_number: "",
-    pin_code: "",
-    city_name: "",
-    state_name: "",
-    loan_amount: "",
-    loan_duration: "",
-    business_name: "",
-    business_pincode: "",
-    last_twelve_month_sales: "",
-    constitution: "",
-    number_of_years_in_business: "",
-    loan_type: "Udyam Loan",
-  });
+  const [otp, setOtp] = useState();
+  const [otpVerification, setOtpVerification] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [enteredOtp, setEnteredOtp] = useState("");
   useEffect(() => {
-    console.log(formData, "used car");
-  }, [formData]);
-  const [userInput, setUserInput] = useState({
-    firstName: "",
-    lastName: "",
-    middleName: "",
-    Email: "",
-    Mobile: "",
-    Address: "",
-    city: "",
-    state: "",
-    pin_code: "",
-    pan: "",
-    loanAmount: "",
-    loanDuration: "",
-    otp: "",
-    aadhar: "",
-    residentOwnership: "",
-    profile: "",
-    income: "",
-    driving: "",
-    dob: "",
-    businessName: "",
-    businessPincode: "",
-    sales: "",
-    constitution: "",
-    YearsInBusiness: "",
-    income: "",
-  });
+    const getFormattedDate = (date) => {
+      const year = date.getFullYear();
+      let month = date.getMonth() + 1;
+      let day = date.getDate();
 
-  const [inputError, setInputError] = useState({
-    firstName: "",
-    lastName: "",
-    middleName: "",
-    Email: "",
-    Mobile: "",
-    Address: "",
-    city: "",
-    state: "",
-    pin_code: "",
-    pan: "",
-    loanAmount: "",
-    loanDuration: "",
-    otp: "",
-    aadhar: "",
-    residentOwnership: "",
-    profile: "",
-    income: "",
-    driving: "",
-    dob: "",
-    businessName: "",
-    businessPincode: "",
-    sales: "",
-    constitution: "",
-    YearsInBusiness: "",
-    income: "",
-  });
+      // Add leading zero if month or day is less than 10
+      if (month < 10) {
+        month = "0" + month;
+      }
+      if (day < 10) {
+        day = "0" + day;
+      }
 
-  const InputValue = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-  const handleDateChange = (event) => {
-    setFormData({ ...formData, dob: event.target.value });
-    setSelectedDate(event.target.value);
-    // You can perform any additional actions here based on the updated date
-  };
+      return `${year}-${month}-${day}`;
+    };
+    const [page, setPage] = useState(1);
+    const [selectedDate, setSelectedDate] = useState(
+      getFormattedDate(new Date())
+    );
+    const [formData, setFormData] = useState({
+      first_name: "",
+      last_name: "",
+      email: "",
+      dob: "",
+      mobile_number: "",
+      pan_number: "",
+      pin_code: "",
+      city_name: "",
+      state_name: "",
+      loan_amount: "",
+      loan_duration: "",
+      business_name: "",
+      business_pincode: "",
+      last_twelve_month_sales: "",
+      constitution: "",
+      number_of_years_in_business: "",
+      loan_type: "Udyam Loan",
+    });
+    useEffect(() => {
+      console.log(formData, "used car");
+    }, [formData]);
+    const [userInput, setUserInput] = useState({
+      firstName: "",
+      lastName: "",
+      middleName: "",
+      Email: "",
+      Mobile: "",
+      Address: "",
+      city: "",
+      state: "",
+      pin_code: "",
+      pan: "",
+      loanAmount: "",
+      loanDuration: "",
+      otp: "",
+      aadhar: "",
+      residentOwnership: "",
+      profile: "",
+      income: "",
+      driving: "",
+      dob: "",
+      businessName: "",
+      businessPincode: "",
+      sales: "",
+      constitution: "",
+      YearsInBusiness: "",
+      income: "",
+    });
+
+    const [inputError, setInputError] = useState({
+      firstName: "",
+      lastName: "",
+      middleName: "",
+      Email: "",
+      Mobile: "",
+      Address: "",
+      city: "",
+      state: "",
+      pin_code: "",
+      pan: "",
+      loanAmount: "",
+      loanDuration: "",
+      otp: "",
+      aadhar: "",
+      residentOwnership: "",
+      profile: "",
+      income: "",
+      driving: "",
+      dob: "",
+      businessName: "",
+      businessPincode: "",
+      sales: "",
+      constitution: "",
+      YearsInBusiness: "",
+      income: "",
+    });
+
+    const InputValue = (e) => {
+      setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+    const handleDateChange = (event) => {
+      setFormData({ ...formData, dob: event.target.value });
+      setSelectedDate(event.target.value);
+      // You can perform any additional actions here based on the updated date
+    };
+
+    const sendOtp = async () => {
+      if (isValidMobile(formData.mobile_number)) {
+        const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+        setOtp(generatedOtp);
+
+        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+
+        try {
+          const response = await axios.get(url);
+          console.log("OTP sent successfully:", response);
+          setOtpSent(true);
+        } catch (error) {
+        } finally {
+          toast.success("OTP Sent Successfully!", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+        }
+      }
+    };
+
+    sendOtp();
+  }, [formData.mobile_number]);
+  useEffect(() => {
+    if (enteredOtp == otp) {
+      setOtpVerification(true);
+      toast.success("OTP Verified Successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+    } else {
+      setOtpVerification(false);
+    }
+  }, [enteredOtp]);
   const validate = () => {
     const errors = {};
 
@@ -177,7 +229,7 @@ const Loans = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (validate()) {
+    if (validate() && otpVerification) {
       if (page == 1) {
         setPage(2);
       } else {
@@ -211,6 +263,18 @@ const Loans = () => {
           },
         });
       }
+    }
+    if (!otpVerification) {
+      toast.error("OTP Verification is Required", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
     }
   };
   const entityOptions = [
@@ -400,7 +464,7 @@ const Loans = () => {
                         value={formData.mobile_number}
                         onChange={InputValue}
                       />
-                      <p className="error">{inputError.Mobile}</p>
+
                       <SimpleInput
                         label="Personal PAN"
                         type="text"
@@ -427,10 +491,10 @@ const Loans = () => {
                         type="number"
                         name="OTP"
                         placeholder="OTP"
-                        value={formData.otp}
-                        onChange={InputValue}
+                        value={enteredOtp}
+                        onChange={(e) => setEnteredOtp(e.target.value)}
                       />
-                      <p className="error">{inputError.otp}</p>
+
                       <SimpleInput
                         label="Pin.Code"
                         type="number"
