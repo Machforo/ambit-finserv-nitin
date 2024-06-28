@@ -177,7 +177,7 @@ const Navbar = () => {
         className="bg-gray-600 px-2 md:px-10 py-1 sm:py-0 fixed top-[75px] z-40   w-full flex items-center justify-between md:justify-end  text-white"
       >
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
-          <div className="md:gap-x-6 ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-sm sm:text-base  md:text-base sm:font-semibold space-x-2 md:space-x-4 ">
+          <div className="md:gap-x-6 ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
               <Link href="/vyapar-loan">Secured Business Loan</Link>
             </div>

@@ -266,7 +266,7 @@ function RegulatoryInformation() {
                 className={`${
                   disclosure == 1 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer h-[100px] w-72 flex flex-col items-center justify-center`}
+                } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer h-[100px] w-72 md:w-60 flex flex-col items-center justify-center`}
               >
                 <h2 className="text-lg ">Liquidity Risk </h2>
                 <h2 className="text-lg ">Management Framework </h2>
@@ -276,7 +276,7 @@ function RegulatoryInformation() {
                 className={`${
                   disclosure == 2 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 h-[100px] text-center flex flex-col items-center justify-center  cursor-pointer`}
+                } border-2 rounded-lg shadow-2xl border-red-700 w-72  md:w-60 h-[100px] text-center flex flex-col items-center justify-center  cursor-pointer`}
               >
                 <h2 className="text-xl ">Secured assets possessed under the</h2>
                 <h2 className="text-lg ">SARFAESI Act, 2002</h2>
@@ -286,7 +286,7 @@ function RegulatoryInformation() {
                 className={`${
                   disclosure == 3 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 h-[100px] text-center flex items-center justify-center  cursor-pointer`}
+                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] text-center flex items-center justify-center  cursor-pointer`}
               >
                 <h2 className="text-lg ">Public Notice for Branch Closure</h2>
               </div>
@@ -295,7 +295,7 @@ function RegulatoryInformation() {
                 className={`${
                   disclosure == 4 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 h-[100px] flex items-center justify-center cursor-pointer`}
+                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
               >
                 <h2 className="text-lg ">Notice of General Meetings</h2>
               </div>
