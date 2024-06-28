@@ -156,7 +156,29 @@ const apiUrls = {
     getLoanApplications:"/api/v1/loanApplications/get",
     updateLoanApplications:"/api/v1/loanApplications/update",
     deleteLoanApplications:"/api/v1/loanApplications/delete"
+  },
+  subscriptions:{
+    addSubscriptions:"/api/v1/subscriptions/add",
+    getSubscriptions:"/api/v1/subscriptions/get",
+    updateSubsciptions:"/api/v1/subscriptions/update",
+    deleteSubscriptions:"/api/v1/subscriptions/delete"
+  },
+  loandetails:{
+    addLoanDetails:"/api/v1/loandetails/add",
+    getLoanDetails:"/api/v1/loandetails/get",
+    updateLoanDetails:"/api/v1/loandetails/update",
+    deleteLoanDetails:"/api/v1/loandetails/delete",
+    uploadLoanDetails:"/api/v1/loandetails/upload",
+    validate:"/api/v1/loandetails/validate-account-number"
+  },
+  nachMandate:{
+    addNachMandate:"/api/v1/nachMandate/add",
+    getNachMandate:"/api/v1/nachMandate/get",
+    updateNachMandate:"/api/v1/nachMandate/update",
+    deleteNachMandate:"/api/v1/nachMandate/delete"
   }
+
+
 };
 
 export default apiUrls;
