@@ -266,30 +266,40 @@ function RegulatoryInformation() {
                 className={`${
                   disclosure == 1 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer w-80 align-center`}
+                } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer w-72 align-center`}
               >
-                <h2 className="text-xl mt-4">Liquidity Risk </h2>
-                <h2 className="text-xl ">Management Framework </h2>
+                <h2 className="text-lg mt-4">Liquidity Risk </h2>
+                <h2 className="text-lg ">Management Framework </h2>
               </div>
               <div
                 onClick={() => setDisclosure(2)}
                 className={`${
                   disclosure == 2 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 text-center px-2 py-2  cursor-pointer`}
+                } border-2 rounded-lg shadow-2xl border-red-700 w-60 text-center px-2 py-2  cursor-pointer`}
               >
                 <h2 className="text-xl ">Secured assets possessed under the</h2>
-                <h2 className="text-xl ">SARFAESI Act, 2002</h2>
+                <h2 className="text-lg ">SARFAESI Act, 2002</h2>
               </div>
               <div
                 onClick={() => setDisclosure(3)}
                 className={`${
                   disclosure == 3 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 text-center px-2 py-2  cursor-pointer`}
+                } border-2 rounded-lg shadow-2xl border-red-700 w-60 text-center px-2 py-2  cursor-pointer`}
               >
-                <h2 className="text-xl ">Public Notice for Branch Closure</h2>
+                <h2 className="text-lg ">Public Notice for Branch Closure</h2>
               </div>
+              <div
+                onClick={() => setDisclosure(4)}
+                className={`${
+                  disclosure == 4 &&
+                  "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
+                } border-2 rounded-lg shadow-2xl border-red-700 w-60 text-center px-2 py-2  cursor-pointer`}
+              >
+                <h2 className="text-lg mt-4">Notice of General Meetings</h2>
+              </div>
+
             </div>
             <div
               style={{ backgroundColor: "rgba(255,244,220)" }}
@@ -376,6 +386,33 @@ function RegulatoryInformation() {
                       </div>
                     </div>
                   ))}
+               {disclosure == 4 &&
+                disclosureData
+                  ?.filter(
+                    (item) => item?.type === "notice-of-general-meetings"
+                  )
+                  ?.map((heading, index) => (
+                    <div
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      key={index}
+                    >
+                      <div className="flex justify-between w-[100%] item-center">
+                        <div className="flex items-center ">
+                          <BiSolidFilePdf className="ml-2 text-3xl text-red-700" />
+                          <div className="font-regular text-lg capitalize mb-0 ml-3">
+                            {heading?.title}
+                          </div>
+                        </div>
+                        <MdDownloadForOffline
+                          onClick={() => {
+                            downloadPDF(heading?.upload_document);
+                          }}
+                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        />
+                      </div>
+                    </div>
+                  ))}
+
             </div>
           </div>
         ),
@@ -397,7 +434,7 @@ function RegulatoryInformation() {
         paragraph: (
           <>
             <YearSelector
-              data={["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"]}
+              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25"]}
               onYearChange={handleYearChange}
             />
             {/* <div className="px-4 py-4 mt-6 mb-10 flex items-center justify-between max-w-[1000px] w-full mx-auto">

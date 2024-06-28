@@ -1,7 +1,7 @@
 "use client";
 import LeaderShip from "@/src/components/leadership";
 import { useState } from "react";
-import banner1 from "@/src/assets/images/banner/H1.png";
+import banner1 from "@/src/assets/images/aboutUs.png";
 import banner3 from "@/src/assets/images/banner/H3.png";
 import banner2 from "@/src/assets/images/banner/h2.png";
 import second from "../../../assets/images/team/Iyer_sme_250_250_crop.png";
@@ -83,19 +83,14 @@ const Teams = () => {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "Achieve Your Milestones",
-      heading2: "with Our Business Loans",
+      heading1: "About Ambit Finvest",
+      heading2: "Trusted | Experts | Quick Solutions",
     },
-    {
-      image: banner2,
-      heading1: "Grow Your Business ",
-      heading2: "and Maximize Profits",
-    },
-    {
-      image: banner3,
-      heading1: "Chase Your Dreams ",
-      heading2: "with Confidence",
-    },
+    // {
+    //   image: banner2,
+    //   heading1: "About Us",
+    //   heading2: "",
+    // },
   ];
 
   return (

@@ -208,7 +208,7 @@ function HeroSection({
                 style={{ filter: "invert(100%)" }}
                 className="h-16 w-16 "
               />
-              <div className="text-center">Used Vehicle Loan</div>
+              <div className="text-center">Used Car Loan</div>
             </Link>
           </div>
         </Modal>
