@@ -470,7 +470,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Basic KYC information of applicant and the business entity
+                Basic KYC Information of the applicant and the business entity
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -500,7 +500,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                6 - 12 months bank statements
+                Bank Account Statements of 6-12 months
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -547,7 +547,7 @@ const VyaparLoanComponentCard = () => {
           <div>
             <p className="text-white  text-4xl">Get a </p>
             <p className="text-white font-medium text-2xl">
-              <span className="font-bold text-5xl capitalize">
+              <span className="font-bold text-4xl capitalize">
                 Unsecured Business Loan
               </span>
             </p>
@@ -560,7 +560,7 @@ const VyaparLoanComponentCard = () => {
             /> */}
             <div className="absolute right-2 top-3 sm:top-1.5 px-2 sm:px-6 py-1 sm:py-3 space-x-2 rounded-lg   flex justify-center items-center bg-[#F00402] text-xl text-white">
               {/* <CiMail /> */}
-              <Link href="/apply">
+              <Link href="/apply/loan">
                 <span>Apply Now</span>
               </Link>
             </div>

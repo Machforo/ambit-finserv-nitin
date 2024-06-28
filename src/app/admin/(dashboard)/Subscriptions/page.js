@@ -15,7 +15,7 @@ import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-
+import moment from 'moment'
 import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
@@ -116,6 +116,12 @@ const Subscriptions = () => {
 
   const columns = [
     { Header: "Email", accessor: "email" },
+    {
+      Header : "Subscribed At", accessor:"",
+      render:(row) => (
+      <div>{moment(row?.createdAt)?.format("DD/MM/YYYY hh:mm A")}</div>
+      )
+    }
     // {
     //   Header: "Action",
     //   accessor: "actions",

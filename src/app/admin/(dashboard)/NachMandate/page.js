@@ -20,7 +20,7 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
-
+import moment from 'moment'
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
@@ -118,6 +118,13 @@ const NachMandate = () => {
     { Header: "Account Number", accessor: "loan_account_number" },
     { Header: "Mobile Number", accessor: "registered_mobile" },
     { Header: "Type Of Request", accessor: "type_of_request" },
+    {
+      Header : "Requested At", accessor:"",
+      render:(row) => (
+      <div>{moment(row?.createdAt)?.format("DD/MM/YYYY hh:mm A")}</div>
+      )
+    }
+
     // {
     //   Header: "Action",
     //   accessor: "actions",
