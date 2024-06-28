@@ -133,36 +133,84 @@ export default function FAQ() {
     {
       title: "What is Emergency Credit Line Guarantee Scheme (ECLGS)?",
       description: (
-        <p>
-          Refer attachment for details, ECLGS Document For further details,
-          Kindly refer:{" "}
-          <a href="https://www.eclgs.com/" target="_blank">
-            https://www.eclgs.com/
-          </a>
-        </p>
+        <div>
+          <div>
+            {" "}
+            Refer attachment for details,{" "}
+            <Link
+              href="https://finvest.ambit.co/docs/ECLGS_Document.pdf"
+              className="text-red-500"
+            >
+              ECLGS Document
+            </Link>
+          </div>
+          <div>
+            For further details, Kindly refer:
+            <Link className="text-red-500" href="https://www.eclgs.com/">
+              https://www.eclgs.com/
+            </Link>
+          </div>
+        </div>
       ),
     },
     {
       title: "What is the process for Udyam Registration?",
       description: (
-        <p>
-          You can refer to the following documents for Udyam Registration. MSME
-          FAQ MSME Registration and process Udyam Registration Form For further
-          details visit:
-          https://www.udyogaadhaar.gov.in/Government-India/Ministry-MSME-registration.htm
-        </p>
+        <div>
+          <div>
+            You can refer to the following documents for Udyam Registration:
+          </div>
+          <Link
+            href="https://finvest.ambit.co/docs/MSME_FAQ.pdf"
+            className="text-red-500"
+          >
+            MSME FAQ
+          </Link>
+          <br />
+          <Link
+            href="https://finvest.ambit.co/docs/MSME_Registration_and_process.pdf"
+            className="text-red-500"
+          >
+            MSME Registration and process
+          </Link>
+          <br />
+          <Link
+            href="https://finvest.ambit.co/docs/process_msme_regisration_new_pan_Yes.pdf"
+            className="text-red-500"
+          >
+            Udyam Registration Form
+          </Link>
+          <br />
+          <div>
+            For further details visit:{" "}
+            <a
+              className="text-red-500"
+              href="https://www.udyogaadhaar.gov.in/Government-India/Ministry-MSME-registration.htm"
+              target="_blank"
+            >
+              https://www.udyogaadhaar.gov.in/Government-India/Ministry-MSME-registration.htm
+            </a>
+          </div>
+        </div>
       ),
     },
-    {
-      title:
-        "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
-      description: (
-        <p>Please click here to request to cancel/stop NACH Mandate.</p>
-      ),
-    },
+    // {
+    //   title:
+    //     "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
+    //   description: (
+    //     <p>Please click here to request to cancel/stop NACH Mandate.</p>
+    //   ),
+    // },
     {
       title: "What are Ambit Finvest Private Limited’s Schedule of Charges",
-      description: <p>Schedule Of Charges</p>,
+      description: (
+        <Link
+          href="https://finvest.ambit.co/docs/Schedule%20of%20charges.pdf"
+          className="text-red-500"
+        >
+          Schedule Of Charges
+        </Link>
+      ),
     },
   ];
 
