@@ -25,7 +25,7 @@ import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
 import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
 import twentyThree from "@/src/assets/images/LeaderShip/VN.png";
 import twentyFour from "@/src/assets/images/LeaderShip/ken.png";
-import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg";
+import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.png";
 
 export default function LeaderShip() {
   const [selected, setSelected] = useState("board");

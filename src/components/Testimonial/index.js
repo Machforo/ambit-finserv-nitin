@@ -50,7 +50,7 @@ const TestimonialSection = () => {
   const bg2 = "/OfferingsBg.jpeg";
   return (
     <div
-      className="min-h-screen max-w-screen relative pt-12  pb-4 border bg-no-repeat bg-cover"
+      className="max-h-screen max-w-screen relative pt-12  pb-4 border bg-no-repeat bg-cover"
       style={{
         backgroundImage: `url(${bg2})`,
       }}
@@ -91,7 +91,7 @@ const TestimonialSection = () => {
           autoplay={{ delay: 1500, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           modules={[Autoplay, Pagination]}
-          className="md:h-[450px] h-[550px] "
+          className="md:h-[450px] h-[370px] "
           breakpoints={{
             1024: {
               slidesPerView: 3,

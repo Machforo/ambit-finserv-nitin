@@ -11,7 +11,7 @@ const Loan = () => {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Scale Up Your Business",
+      heading1: "Scale Up Your Business,",
       heading2: "Amplify Your Profit",
     },
   ];
