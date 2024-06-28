@@ -107,7 +107,7 @@ const Offer = () => {
     },
     {
       title: "Used Vehicle Loan",
-      subTitle: "Parivahan Loan ",
+      subTitle: "Parivahan Loan",
       content: "Drive your dream car or expand your fleet with quick loans.",
       navigate: "",
       onApplyClick: () => {

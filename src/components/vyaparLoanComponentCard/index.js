@@ -262,7 +262,7 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
-                Tenure upto <br />
+                Tenure Up to <br />
                 15 Years
               </p>
             </div>

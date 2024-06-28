@@ -54,7 +54,7 @@ const News = () => {
   return (
     <div style={{ backgroundColor: "rgba(255,244,220)" }}>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
       <LoanSection
         selected={selected}
         items={[

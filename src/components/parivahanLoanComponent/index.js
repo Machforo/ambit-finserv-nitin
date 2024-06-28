@@ -568,7 +568,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure Up to <br />
                     60 months.
                   </p>
                 </div>
@@ -615,7 +615,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure Up to <br />
                     48 months.
                   </p>
                 </div>
@@ -662,7 +662,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure Up to <br />
                     48 months.
                   </p>
                 </div>
@@ -766,7 +766,7 @@ const ParivahanLoanComponent = () => {
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
                     <p className="text-[#373535] text-lg font-medium leading-6">
-                      Property ownership
+                      Property Ownership
                     </p>
                     <br />
                   </div>
@@ -790,8 +790,7 @@ const ParivahanLoanComponent = () => {
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                     <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      650+ . Applicants with no prior credit history are also
-                      eligible.
+                    The CIBIL score must be greater than 650. Applicants with no prior credit history are also eligible.
                     </p>
                     <br />
                   </div>
@@ -858,7 +857,7 @@ const ParivahanLoanComponent = () => {
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                     <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      675+.
+                    The CIBIL score must be greater than 675+    
                     </p>
                     <br />
                   </div>

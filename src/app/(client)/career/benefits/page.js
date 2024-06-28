@@ -71,7 +71,7 @@ export default function Benefits() {
     >
       {/* */}
       <BackToTop />
-      <HeroSection visible={false} sliderImages={sliderImages} />
+      <HeroSection visible={false} sliderImages={sliderImages} nbfc={false}/>
       <div className="relative max-w-7xl mx-auto my-10">
         <div
           onClick={() => router.push("/career")}

@@ -105,7 +105,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="space-y-2 md:px-4 text-center md:text-left">
-            <div className="text-2xl text-left">Services</div>
+            <div className="text-2xl text-left">Our Products</div>
             <div>
               <ul className="text-md space-y-2">
                 <FooterItem

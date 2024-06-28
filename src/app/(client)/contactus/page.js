@@ -146,7 +146,7 @@ const Contact = () => {
       {/* <GoogleMaps /> */}
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
       <div className="flex justify-center">
         <div className="mt-10 flex justify-center items-center gap-2 md:gap-10">
           {items.map((item) => (

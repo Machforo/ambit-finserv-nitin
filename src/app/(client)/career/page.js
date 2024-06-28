@@ -139,7 +139,7 @@ export default function CareerPage() {
     <div>
       {/* */}
       <BackToTop />
-      <HeroSection visible={false} sliderImages={sliderImages} />
+      <HeroSection nbfc={false}  visible={false} sliderImages={sliderImages} />
       <div
         style={{
           backgroundColor: "#fff4dc",

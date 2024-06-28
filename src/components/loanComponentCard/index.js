@@ -320,7 +320,7 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-lg font-normal leading-7">
-                Tenure upto <br />
+                Tenure Up to <br />
                 36 months
               </p>
             </div>
@@ -401,8 +401,7 @@ const VyaparLoanComponentCard = () => {
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a vintage more than 3
-                    years.
+                   Applicant must be between 23 and 65 years old.
                   </p>
                   <br />
                 </div>
@@ -442,6 +441,23 @@ const VyaparLoanComponentCard = () => {
                   <br />
                 </div>
               </div>
+              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+              <br />
+              <div className="flex justify-between items-center flex-wrap">
+                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  CIBIL Score
+                  </p>
+                  <br />
+                </div>
+                <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                  The CIBIL score must be greater than 675.
+                  </p>
+                  <br />
+                </div>
+              </div>
+
               <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
             </div>
           </div>

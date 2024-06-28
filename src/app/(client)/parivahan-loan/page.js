@@ -23,7 +23,7 @@ export default function ParivahanLoan() {
         visible={true}
         sliderImages={sliderImages}
         parivahan={true}
-        nbfc={false}
+        
       />
       <ParivahanLoanComponent />
     </>
