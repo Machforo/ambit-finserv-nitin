@@ -177,7 +177,7 @@ export default function Footer() {
         style={customStyles}
       >
         <div className="flex flex-col p-4 bg-white rounded-lg shadow-lg">
-          <div className="relative flex justify-between items-center bg-[#F00402] text-white p-4 rounded-t-lg">
+          <div className="relative flex justify-between items-center bg-[#722e3e] text-white p-4 rounded-t-lg">
             <h2 className="text-lg font-bold">
               Nach Mandate - Please fill in your Details
             </h2>
@@ -197,6 +197,7 @@ export default function Footer() {
 }
 
 const NachComponent = ({ setOpenModal }) => {
+  const [error, setError] = useState(false);
   const [nachMandate, setNachMandate] = useState("cancel");
   const [loanAccountNumber, setLoanAccountNumber] = useState("");
   const [verified, setVerified] = useState(false);
@@ -211,6 +212,7 @@ const NachComponent = ({ setOpenModal }) => {
   };
 
   const handleInputChange = (e) => {
+    setError(false);
     setLoanAccountNumber(e.target.value);
   };
   const sendOtp = async () => {
@@ -245,6 +247,9 @@ const NachComponent = ({ setOpenModal }) => {
       postData: { loan_account_number: loanAccountNumber },
       onSuccess: () => {
         setVerified(true);
+      },
+      onFail: () => {
+        setError(true);
       },
     });
   };
@@ -330,6 +335,14 @@ const NachComponent = ({ setOpenModal }) => {
             Validate
           </button>
         </div>
+        {error && (
+          <p className="text-red-500 text-sm">
+            The LAN entered by you doesn’t exist in the database of valid
+            mandate, request you to reenter the correct LAN no or you may reach
+            out to your local branch manager or contact us at:
+            info.retail@ambit.co
+          </p>
+        )}
         {verified && (
           <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
             <input

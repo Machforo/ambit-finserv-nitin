@@ -9,24 +9,160 @@ import FAQComponent from "@/src/components/FAQComponent";
 import NewsLetter from "@/src/components/newsLetter";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import Link from "next/link";
 export default function FAQ() {
-  const Faqs = [
+  const FAQ = [
     {
-      question: "What are the different types of accounts that can be opened ?",
-      answer: "Demat account and Trading Account",
+      title: "How can I reach out to Ambit Finvest?",
+      description: (
+        <p>Call us on: +91 22 68410001 Email us at: info.retail@ambit.co</p>
+      ),
     },
     {
-      question: "In which segments I can open an account ?",
-      answer: "Equity, Derivatives and Commodity",
+      title: "Do you charge a processing fee? If yes, how much?",
+      description: (
+        <p>
+          We charge processing fees of a minimum of upto 2% of loan amount +
+          applicable taxes for processing an application.
+        </p>
+      ),
     },
     {
-      question: "How will I come to know if the form is rejected?",
-      answer: "Your RM will contact you in case if there is any rejection.",
+      title:
+        "What documentation would you need to process my loan application?",
+      description: (
+        <p>
+          KYC Documents, Statement of Bank Accounts, Proof of Business Vintage,
+          Additional relevant documents required for credit assessment
+        </p>
+      ),
     },
     {
-      question: "How will I be intimated regarding the account opening?",
-      answer:
-        "You will receive welcome SMS on your registered mobile number, welcome email on the registered email id and welcome letter along with welcome kit on the registered address.",
+      title:
+        "What are the concepts of Overdue date, SMA and NPA classification?",
+      description: (
+        <Link
+          className="text-red-500"
+          href="https://finvest.ambit.co/docs/FAQs%20related%20to%20your%20loan%20account.pdf"
+        >
+          FAQ's related to your loan account
+        </Link>
+      ),
+    },
+    {
+      title: "How can I reach out to Ambit Finvest?",
+      description: (
+        <p>
+          Call us on: +91 22 68410001 Email us at: info.retail@ambit.co Our
+          Branch network
+        </p>
+      ),
+    },
+    {
+      title:
+        "What documentation would you need to process my loan application?",
+      description: (
+        <p>
+          KYC Documents Statement of Bank Accounts Proof of Business Vintage
+          Additional relevant documents required for credit
+          assessmentil@ambit.co Our Branch network
+        </p>
+      ),
+    },
+    {
+      title: "Do you charge a processing fee? If yes, how much?",
+      description: (
+        <p>
+          We charge processing fees of a minimum of upto 2% of loan amount +
+          applicable taxes for processing an application.
+        </p>
+      ),
+    },
+    {
+      title: "What is the eligibility criteria for a business loan",
+      description: (
+        <p>
+          Applicants must be between 25 to 55 years old. Applicant must be a
+          self-employed professional / non-professional, like proprietors,
+          retailers, traders and others. The applicant must have spent a minimum
+          of three years in the same line of business. Loan eligibility is
+          derived basis the customer business model, cash flow and internal
+          policy of AFPL.
+        </p>
+      ),
+    },
+    {
+      title: "What are the purposes for which Ambit provides loans to SMEs",
+      description: (
+        <p>
+          Expansion of Business. Requirement of Working capital. Purchase of
+          Capital equipment (CAPEX). Replacement of Assets. Note: End use of
+          loans for personal purposes and/or speculation is not allowed
+        </p>
+      ),
+    },
+    {
+      title: "What is the maximum loan amount I can apply for?",
+      description: (
+        <p>
+          For Udyam Loans (Unsecured Business Loans): You can avail loan amount
+          upto Rs. 25 Lakhs* For Vyapar Loans (Secured Business Loans): You can
+          avail loan amount upto Rs. 3 Crore* * Terms and Conditions apply
+        </p>
+      ),
+    },
+    {
+      title: "What is the maximum loan tenure available?",
+      description: (
+        <p>
+          For Udyam Loans (Unsecured Business Loans) : Upto 36 months For Vyapar
+          Loans (Secured Business Loans): Upto 180 months
+        </p>
+      ),
+    },
+    {
+      title: "Are there any charges applicable if I pre-pay the loan?",
+      description: (
+        <p>
+          Yes, the pre-payment charges are applicable. The charges are mentioned
+          under the Schedule of Charges accompanying your loan document and are
+          updated periodically.
+        </p>
+      ),
+    },
+    {
+      title: "What is Emergency Credit Line Guarantee Scheme (ECLGS)?",
+      description: (
+        <p>
+          Refer attachment for details, ECLGS Document For further details,
+          Kindly refer:{" "}
+          <a href="https://www.eclgs.com/" target="_blank">
+            https://www.eclgs.com/
+          </a>
+        </p>
+      ),
+    },
+    {
+      title: "What is the process for Udyam Registration?",
+      description: (
+        <p>
+          You can refer to the following documents for Udyam Registration. MSME
+          FAQ MSME Registration and process Udyam Registration Form For further
+          details visit:
+          https://www.udyogaadhaar.gov.in/Government-India/Ministry-MSME-registration.htm
+        </p>
+      ),
+    },
+    {
+      title:
+        "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
+      description: (
+        <p>Please click here to request to cancel/stop NACH Mandate.</p>
+      ),
+    },
+    {
+      title: "What are Ambit Finvest Private Limited’s Schedule of Charges",
+      description: <p>Schedule Of Charges</p>,
     },
   ];
 
@@ -72,7 +208,7 @@ export default function FAQ() {
               <p className="text-gray-500 dark:text-gray-400">{text}</p>
             </div>
             <div className="space-y-4">
-              {faqData?.map((Faq, index) => (
+              {FAQ?.map((Faq, index) => (
                 <FAQComponent
                   key={index}
                   idx={index}
