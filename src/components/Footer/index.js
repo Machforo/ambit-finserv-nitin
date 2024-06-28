@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import logo from "../../assets/images/logoHF.png";
 import Image from "next/image";
 import { FaFacebook } from "react-icons/fa";
@@ -12,6 +12,10 @@ import FooterItem from "./FooterItem";
 import Link from "next/link";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
+import apiUrls from "@/src/apis/urls";
+import usePostQuery from "@/src/hooks/postQuery.hook";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 export default function Footer() {
   const [isOpenModal, setOpenModal] = useState(false);
@@ -79,12 +83,9 @@ export default function Footer() {
             <div>
               <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
                 <FooterItem title={"About Us"} link="/about-us" />
-                <FooterItem
-                  title={"Investors"}
-                  link="/RegulatoryInformation"
-                />
+                <FooterItem title={"Investors"} link="/RegulatoryInformation" />
                 <FooterItem title={"Leadership Team"} link="/team" />
-                <FooterItem title={"News"} link="/news"/>
+                <FooterItem title={"News"} link="/news" />
                 <FooterItem title={"Blogs"} link="/blog" />
                 <FooterItem title={"Careers"} link="/career" />
                 {/* <FooterItem title={"Awards"} link="/awards" /> */}
@@ -107,9 +108,15 @@ export default function Footer() {
             <div className="text-2xl text-left">Services</div>
             <div>
               <ul className="text-md space-y-2">
-                <FooterItem title={"Secured Business Loan"} link="/vyapar-loan" />
+                <FooterItem
+                  title={"Secured Business Loan"}
+                  link="/vyapar-loan"
+                />
                 <FooterItem title={"Unsecured Business Loan"} link="/loan" />
-                <FooterItem title={"Used Vehicle Loan"} link="/parivahan-loan" />
+                <FooterItem
+                  title={"Used Vehicle Loan"}
+                  link="/parivahan-loan"
+                />
               </ul>
             </div>
           </div>
@@ -170,7 +177,7 @@ export default function Footer() {
         style={customStyles}
       >
         <div className="flex flex-col p-4 bg-white rounded-lg shadow-lg">
-          <div className="relative flex justify-between items-center bg-[#F00402] text-white p-4 rounded-t-lg">
+          <div className="relative flex justify-between items-center bg-[#722e3e] text-white p-4 rounded-t-lg">
             <h2 className="text-lg font-bold">
               Nach Mandate - Please fill in your Details
             </h2>
@@ -182,35 +189,189 @@ export default function Footer() {
               <RxCross2 size={24} />
             </button>
           </div>
-          <div className="p-4 space-y-4">
-            <div className="flex items-center space-x-4">
-              <label className="flex items-center space-x-2">
-                <input type="radio" name="nach_mandate" value="cancel" />
-                <span>Cancel NACH Mandate</span>
-              </label>
-              <label className="flex items-center space-x-2">
-                <input type="radio" name="nach_mandate" value="stop" />
-                <span>Stop NACH Mandate</span>
-              </label>
-            </div>
-            <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
-              <input
-                type="text"
-                placeholder="Your Loan Account Number (LAN)"
-                className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
-              />
-              <button className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200">
-                Validate
-              </button>
-            </div>
-          </div>
-          <div className="p-4 mt-4 flex justify-center">
-            <button className="bg-[#F00402] text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200">
-              Proceed with verification
-            </button>
-          </div>
+          <NachComponent setOpenModal={setOpenModal} />
         </div>
       </Modal>
     </div>
   );
 }
+
+const NachComponent = ({ setOpenModal }) => {
+  const [error, setError] = useState(false);
+  const [nachMandate, setNachMandate] = useState("cancel");
+  const [loanAccountNumber, setLoanAccountNumber] = useState("");
+  const [verified, setVerified] = useState(false);
+  const { postQuery, loading: addFormLoading } = usePostQuery();
+  const [otp, setOtp] = useState();
+  const [otpVerification, setOtpVerification] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [enteredOtp, setEnteredOtp] = useState("");
+  const [mobile, setMobile] = useState("");
+  const handleRadioChange = (e) => {
+    setNachMandate(e.target.value);
+  };
+
+  const handleInputChange = (e) => {
+    setError(false);
+    setLoanAccountNumber(e.target.value);
+  };
+  const sendOtp = async () => {
+    const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+    setOtp(generatedOtp);
+
+    const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+
+    try {
+      const response = await axios.get(url);
+      console.log("OTP sent successfully:", response);
+    } catch (error) {
+      console.log(error, "nachotp");
+    } finally {
+      setOtpSent(true);
+
+      toast.success("OTP Sent Successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+    }
+  };
+  const verifyHandler = () => {
+    postQuery({
+      url: apiUrls?.loandetails.validate,
+      postData: { loan_account_number: loanAccountNumber },
+      onSuccess: () => {
+        setVerified(true);
+      },
+      onFail: () => {
+        setError(true);
+      },
+    });
+  };
+  const totalVerification = async () => {
+    postQuery({
+      url: apiUrls?.loandetails.validate,
+      postData: {
+        loan_account_number: loanAccountNumber,
+        registered_mobile: mobile,
+      },
+      onSuccess: async () => {
+        await sendOtp();
+      },
+    });
+  };
+  const submit = () => {
+    if (enteredOtp == otp) {
+      try {
+        postQuery({
+          url: apiUrls?.nachMandate.addNachMandate,
+          postData: {
+            type_of_request: nachMandate,
+            loan_account_number: loanAccountNumber,
+            registered_mobile: mobile,
+          },
+          onSuccess: () => {
+            setOpenModal(false);
+            toast.success("Requested submitted successfully", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    }
+  };
+
+  return (
+    <div className="flex flex-col">
+      <div className="p-4 space-y-4">
+        <div className="flex items-center space-x-4">
+          <label className="flex items-center space-x-2">
+            <input
+              type="radio"
+              name="nach_mandate"
+              value="cancel"
+              onChange={handleRadioChange}
+              checked={nachMandate === "cancel"}
+            />
+            <span>Cancel NACH Mandate</span>
+          </label>
+          <label className="flex items-center space-x-2">
+            <input
+              type="radio"
+              name="nach_mandate"
+              value="stop"
+              onChange={handleRadioChange}
+              checked={nachMandate === "stop"}
+            />
+            <span>Stop NACH Mandate</span>
+          </label>
+        </div>
+        <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
+          <input
+            type="text"
+            placeholder="Your Loan Account Number (LAN)"
+            className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+            value={loanAccountNumber}
+            onChange={handleInputChange}
+          />
+          <button
+            onClick={verifyHandler}
+            className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200"
+          >
+            Validate
+          </button>
+        </div>
+        {error && (
+          <p className="text-red-500 text-sm">
+            The LAN entered by you doesn’t exist in the database of valid
+            mandate, request you to reenter the correct LAN no or you may reach
+            out to your local branch manager or contact us at:
+            info.retail@ambit.co
+          </p>
+        )}
+        {verified && (
+          <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
+            <input
+              type="text"
+              placeholder="Mobile Number"
+              className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+            />
+            {otpSent && (
+              <input
+                type="text"
+                placeholder="Enter OTP"
+                className="flex-1 p-3  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                value={enteredOtp}
+                onChange={(e) => setEnteredOtp(e.target.value)}
+              />
+            )}
+          </div>
+        )}
+      </div>
+      <div className="p-4 mt-4 flex justify-center">
+        <button
+          onClick={otpSent ? submit : totalVerification}
+          className="bg-[#F00402] text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
+        >
+          {otpSent ? "Sumit" : "Proceed with verification"}
+        </button>
+      </div>
+    </div>
+  );
+};

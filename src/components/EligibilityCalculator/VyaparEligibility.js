@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import data from "./data.json";
 import { format, parse, differenceInYears } from "date-fns";
+import { numberToIndianFormat } from "@/src/utils/commaFormate";
 
 export default function VyaparEligibility() {
   const [formData, setFormData] = useState({
@@ -186,10 +187,17 @@ export default function VyaparEligibility() {
             Annual Turnover:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
               name="annualTurnover"
-              value={formData.annualTurnover}
-              onChange={handleChange}
+              value={numberToIndianFormat(formData.annualTurnover)}
+              onChange={(e) => {
+                const value = Number(e.target.value.replace(/,/g, ""));
+                if (!isNaN(value)) {
+                  setFormData({
+                    ...formData,
+                    annualTurnover: value,
+                  });
+                }
+              }}
             />
           </label>
         </div>
@@ -222,10 +230,17 @@ export default function VyaparEligibility() {
             Average Monthly Bank Balance:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
               name="averageMonthlyBankBalance"
-              value={formData.averageMonthlyBankBalance}
-              onChange={handleChange}
+              value={numberToIndianFormat(formData.averageMonthlyBankBalance)}
+              onChange={(e) => {
+                const value = Number(e.target.value.replace(/,/g, ""));
+                if (!isNaN(value)) {
+                  setFormData({
+                    ...formData,
+                    averageMonthlyBankBalance: value,
+                  });
+                }
+              }}
             />
           </label>
         </div>
@@ -235,10 +250,19 @@ export default function VyaparEligibility() {
             <span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
               name="existingmonthlyEMIObligations"
-              value={formData.existingmonthlyEMIObligations}
-              onChange={handleChange}
+              value={numberToIndianFormat(
+                formData.existingmonthlyEMIObligations
+              )}
+              onChange={(e) => {
+                const value = Number(e.target.value.replace(/,/g, ""));
+                if (!isNaN(value)) {
+                  setFormData({
+                    ...formData,
+                    existingmonthlyEMIObligations: value,
+                  });
+                }
+              }}
             />
           </label>
         </div>
@@ -266,10 +290,17 @@ export default function VyaparEligibility() {
             Property Value:<span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              type="number"
               name="propertyValue"
-              value={formData.propertyValue}
-              onChange={handleChange}
+              value={numberToIndianFormat(formData.propertyValue)}
+              onChange={(e) => {
+                const value = Number(e.target.value.replace(/,/g, ""));
+                if (!isNaN(value)) {
+                  setFormData({
+                    ...formData,
+                    propertyValue: value,
+                  });
+                }
+              }}
             />
           </label>
         </div>

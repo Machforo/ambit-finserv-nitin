@@ -4,6 +4,7 @@ import data from "./data.json";
 import { format, parse, differenceInYears } from "date-fns";
 import commaNumber from "comma-number";
 import VyaparEligibility from "./VyaparEligibility";
+import { numberToIndianFormat } from "@/src/utils/commaFormate";
 const EligibilityCalculator = ({ selectedItem }) => {
   const [isOpenDropDown, setIsOpenDropDown] = useState(false);
   const [isOpenDropDown2, setIsOpenDropDown2] = useState(false);
@@ -61,11 +62,11 @@ const EligibilityCalculator = ({ selectedItem }) => {
   };
   const [formData, setFormData] = useState({
     dob: "",
-    businessVintage: null,
-    annualTurnover: null,
+    businessVintage: 0,
+    annualTurnover: 0,
     natureOfBusiness: "",
-    avgMonthlyBankBalance: null,
-    existingEmiObligations: null,
+    avgMonthlyBankBalance: 0,
+    existingEmiObligations: 0,
   });
 
   const [errors, setErrors] = useState({});
@@ -226,10 +227,17 @@ const EligibilityCalculator = ({ selectedItem }) => {
                   Annual Turnover (Rs.):<span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    type="number"
                     name="annualTurnover"
-                    value={formData.annualTurnover}
-                    onChange={handleChange}
+                    value={numberToIndianFormat(formData.annualTurnover)}
+                    onChange={(e) => {
+                      const value = Number(e.target.value.replace(/,/g, ""));
+                      if (!isNaN(value)) {
+                        setFormData({
+                          ...formData,
+                          annualTurnover: value,
+                        });
+                      }
+                    }}
                   />
                 </label>
               </div>
@@ -258,10 +266,17 @@ const EligibilityCalculator = ({ selectedItem }) => {
                   <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    type="number"
                     name="avgMonthlyBankBalance"
-                    value={formData.avgMonthlyBankBalance}
-                    onChange={handleChange}
+                    value={numberToIndianFormat(formData.avgMonthlyBankBalance)}
+                    onChange={(e) => {
+                      const value = Number(e.target.value.replace(/,/g, ""));
+                      if (!isNaN(value)) {
+                        setFormData({
+                          ...formData,
+                          avgMonthlyBankBalance: value,
+                        });
+                      }
+                    }}
                   />
                 </label>
               </div>
@@ -272,10 +287,19 @@ const EligibilityCalculator = ({ selectedItem }) => {
                   <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    type="number"
                     name="existingEmiObligations"
-                    value={formData.existingEmiObligations}
-                    onChange={handleChange}
+                    value={numberToIndianFormat(
+                      formData.existingEmiObligations
+                    )}
+                    onChange={(e) => {
+                      const value = Number(e.target.value.replace(/,/g, ""));
+                      if (!isNaN(value)) {
+                        setFormData({
+                          ...formData,
+                          existingEmiObligations: value,
+                        });
+                      }
+                    }}
                   />
                 </label>
               </div>

@@ -27,7 +27,9 @@ export default function FAQComponent({ question, answer, idx }) {
             />
           </div>
           {isOpen && (
-            <p className="text-sm text-gray-500 dark:text-gray-400">{answer}</p>
+            <div className="text-sm text-gray-500 dark:text-gray-400">
+              {answer}
+            </div>
           )}
         </div>
       </div>

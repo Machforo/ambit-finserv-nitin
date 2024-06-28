@@ -1,31 +1,31 @@
 import React, { useState } from "react";
 
 //New
-import one from "@/src/assets/images/LeaderShip/Abhijeet Kumar Singh.png";
-import two from "@/src/assets/images/LeaderShip/Abhishek Lohia.png";
-import three from "@/src/assets/images/LeaderShip/Ameet Parikh.png";
-import four from "@/src/assets/images/LeaderShip/Amit Shukla.png";
-import five from "@/src/assets/images/LeaderShip/Dwijal Dave.png";
-import six from "@/src/assets/images/LeaderShip/Hansraj Thakur.png";
-import seven from "@/src/assets/images/LeaderShip/K M Jayarao.png";
-import eight from "@/src/assets/images/LeaderShip/Kaushik Khanna.png";
-import nine from "@/src/assets/images/LeaderShip/Meenal Talesara.png";
-import ten from "@/src/assets/images/LeaderShip/Navin Mishra.png";
-import eleven from "@/src/assets/images/LeaderShip/Prateek Garg.png";
-import twelve from "@/src/assets/images/LeaderShip/Prem.png";
-import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.png";
-import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.png";
-import fifteen from "@/src/assets/images/LeaderShip/Sanjay Sakhuja.png";
-import sixteen from "@/src/assets/images/LeaderShip/Shalini Kamath.png";
-import seventeen from "@/src/assets/images/LeaderShip/Subramaniam Iyer.png";
-import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.png";
-import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.png";
-import twenty from "@/src/assets/images/LeaderShip/Umashankar Nanjunda Iyer.png";
-import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.png";
-import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.png";
-import twentyThree from "@/src/assets/images/LeaderShip/Vikrant Narang.png";
-import twentyFour from "@/src/assets/images/LeaderShip/kentaro.jpg";
-import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.png";
+import one from "@/src/assets/images/LeaderShip/Abhijeet Kumar Singh.jpg";
+import two from "@/src/assets/images/LeaderShip/Abhishek Lohia.jpg";
+import three from "@/src/assets/images/LeaderShip/Ameet Parikh.jpg";
+import four from "@/src/assets/images/LeaderShip/Amit Shukla.jpg";
+import five from "@/src/assets/images/LeaderShip/Dwijal Dave.jpg";
+import six from "@/src/assets/images/LeaderShip/Hansraj Thakur.jpg";
+import seven from "@/src/assets/images/LeaderShip/KM.png";
+import eight from "@/src/assets/images/LeaderShip/Kaushik Khanna.jpg";
+import nine from "@/src/assets/images/LeaderShip/Meenal Talesara.jpg";
+import ten from "@/src/assets/images/LeaderShip/Navin Mishra.jpg";
+import eleven from "@/src/assets/images/LeaderShip/Prateek Garg.jpg";
+import twelve from "@/src/assets/images/LeaderShip/prem.jpeg";
+import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
+import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
+import fifteen from "@/src/assets/images/LeaderShip/SS.png";
+import sixteen from "@/src/assets/images/LeaderShip/shali.png";
+import seventeen from "@/src/assets/images/LeaderShip/si.png";
+import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.jpg";
+import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.jpg";
+import twenty from "@/src/assets/images/LeaderShip/Umashankar Nanjunda Iyer.jpg";
+import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
+import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
+import twentyThree from "@/src/assets/images/LeaderShip/VN.png";
+import twentyFour from "@/src/assets/images/LeaderShip/ken.png";
+import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg";
 
 export default function LeaderShip() {
   const [selected, setSelected] = useState("board");
@@ -72,7 +72,7 @@ export default function LeaderShip() {
       description: [
         "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited. He has played a pivotal role in building the Retail SME Business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
 
-        "Mr. Narang has more than two and a half decades of experience in the financial services industry across building retail MSME business, corporate finance, debt and equity capital markets, and structured capital raising solutions. Prior to joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investment Banking), responsible for client coverage across large Indian Groups, mid-market clients, and financial sponsors. Mr. Narang also worked in the Investment Banking division at ABN AMRO Bank and PwC. He has managed relationships across industries and diligenced and managed portfolios for several years while being part of KKR, Barclays, and ABN AMRO. Extensive specialized experience across structured credit, acquisition financing, syndicated loans, and corporate finance advisory in onshore and offshore markets.",
+        "Mr. Narang has more than two and a half decades of experience in the financial services industry across building retail MSME business, corporate finance, debt and equity capital markets, and structured capital raising solutions. Prior to joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investment Banking), responsible for client coverage across large Indian Groups, mid-market clients, and financial sponsors. Mr. Narang also worked in the Investment Banking division at ABN AMRO Bank and PwC. He has managed relationships across industries and diligence and managed portfolios for several years while being part of KKR, Barclays, and ABN AMRO. Extensive specialized experience across structured credit, acquisition financing, syndicated loans, and corporate finance advisory in onshore and offshore markets.",
 
         "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
 
@@ -124,11 +124,11 @@ export default function LeaderShip() {
     },
 
     {
-      name: "Ashok Wadhwa",
-      post: "Non-Executive Director ",
+      name: "ASHOK WADHWA",
+      post: "NON-EXECUTIVE DIRECTOR",
+      post2: "Ambit Finvest Group Chief Executive Officer, Ambit",
       src: twentyfive,
       description: [
-        "Ambit Finvest Group Chief Executive Officer, Ambit",
         "Ashok Wadhwa is the Non-Executive Director of Ambit Finvest Private Limited and Group Executive Officer of Ambit. Ashok founded Ambit in 1997 and has been responsible for building Ambit into one of India's premier full-service Investment Banks.",
 
         "Alongside Ambit, he co-founded RSM & Co., a tax advisory firm. He built RSM into a world-class Indian consulting house over a decade, which then merged with PricewaterhouseCoopers in 2007. Widely regarded as an incisive investment banker, Ashok has steered a broad gamut of transactions across sectors and geographies.",
@@ -186,55 +186,62 @@ export default function LeaderShip() {
 
     {
       name: "SANJAY SAKHUJA",
-      post: "Executive Chairman",
+      post: "Non-Executive Chairman",
       src: fifteen,
       description: [
-        " Mr. Sanjay Sakhuja is the Executive Chairman of Ambit Finvest. He has been with the Ambit Group for over 20 years. He led the Investment Banking Business of Ambit Group as its first non-promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the lending business of Ambit Group as Executive Chairman of Ambit Finvest. He continues to be a Non-Executive Director at Ambit Pvt. Ltd., the parent company of Ambit Finvest. ",
+        "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
 
-        "Before joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank.",
+        "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
 
-        " Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi",
+        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
       ],
     },
     {
       name: "SANJAY AGARWAL",
-      post: "CEO, Ambit Finvest",
+      post: "CEO and Whole Time Director",
       src: thirteen,
       description: [
-        "Mr. Sanjay Agarwal is the CEO of Ambit Finvest, formerly known as Finmax Credit and Finance Pvt Ltd., a retail NBFC founded by him and eventually acquired by the Ambit group.",
+        "Mr. Sanjay Agarwal is the Chief Executive Officer of Ambit Finvest Private Limited. Before joining Ambit Finvest, Mr. Agarwal established Finmax Credit and Finance Pvt. Ltd., a retail NBFC that was later acquired by the Ambit group. Under his guidance, the SME Lending business has had remarkable growth in AUM i.e. CAGR of over 80% since September 2018.",
 
-        "With nearly three decades of experience in the financial services industry, Mr. Agarwal exemplifies strong entrepreneurial drive, sharp business acumen, and robust credit underwriting skills",
+        "With nearly three decades of experience in the financial services industry, Mr. Agarwal exemplifies a strong entrepreneurial drive, exceptional business acumen, and robust credit underwriting skills.",
 
-        "Notably, during his tenure at Yes Bank as Business Head for the MSME business, he built an MSME lending book worth over ₹18,000 crores, disbursing loans exceeding ₹35,000 crores. While serving as the Head of Risk at Standard Chartered Bank, Mr. Agarwal was instrumental in rolling out the Unsecured Business Loan Product for MSMEs, which is now used as a standard lending template across the industry. Moreover, he has held significant leadership positions in esteemed organisations such as Centurion Bank of Punjab, SIDBI, and SBI Commercial & International Bank Ltd.",
+        "Notably, during his tenure at Yes Bank, he successfully built an MSME lending book worth over INR 18,000 crore, disbursing loans exceeding INR 35,000 crore. He established and expanded the MSME lending team of over 800 members, extending Yes Bank's reach by 110 locations.",
+
+        "While serving as the Head of Risk at Standard Chartered Bank, Mr. Agarwal played a pivotal role in the introduction of the Unsecured Business Loan Product for SMEs. This product has now become a standard lending template in the industry.",
+
+        "Moreover, he has held significant leadership positions in esteemed organizations such as Centurion Bank of Punjab, SIDBI, and SBI Commercial & International Bank Ltd.",
+
+        "Throughout his illustrious career, Mr. Agarwal has facilitated the disbursal of over INR 1 Lakh Crore in loans within the MSME lending space, showcasing his deep expertise and remarkable contributions to the industry.",
+
+        "In 2010, ICAI had conferred him with the prestigious “Professional Achievers Award” for his exceptional achievements as a professional. In 2015, he was honoured with a Certificate of Recognition for enhancing the brand image of ICAI.",
+
+        "Mr. Sanjay Agarwal is a Chartered Accountant (Rank holder) from The Institute of Chartered Accountants of India and a Cost Accountant from The Institute of Cost and Works Accountants of India and has a Bachelor's degree in Commerce from Mohanlal Sukhadia University, Udaipur, Rajasthan.",
       ],
     },
     {
       name: "VIKRANT NARANG",
-      post: "Deputy CEO",
+      post: "Deputy CEO and Whole Time Director",
       src: twentyThree,
       description: [
-        "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited.",
-        "He has more than two decades of experience in the financial services industry across MSME lending, corporate finance, debt and equity capital markets, and structured capital raising solutions.",
+        "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited. He has played a pivotal role in building the Retail SME Business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
 
-        "Before joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investing Banking) and has also worked in the Investment Banking division at ABN AMRO Bank and PwC.",
+        "Mr. Narang has more than two and a half decades of experience in the financial services industry across building retail MSME business, corporate finance, debt and equity capital markets, and structured capital raising solutions. Prior to joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investment Banking), responsible for client coverage across large Indian Groups, mid-market clients, and financial sponsors. Mr. Narang also worked in the Investment Banking division at ABN AMRO Bank and PwC. He has managed relationships across industries and diligence and managed portfolios for several years while being part of KKR, Barclays, and ABN AMRO. Extensive specialized experience across structured credit, acquisition financing, syndicated loans, and corporate finance advisory in onshore and offshore markets.",
 
-        "He has played a pivotal role in building the Retail MSME business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
+        "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
+
+        "Mr. Vikrant holds B.A. (Hons.) Economics from SRCC, University of Delhi. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
       ],
     },
     {
       name: "SANJAY DHOKA",
-      post: "COO & CFO",
+      post: "COO, CFO and Whole Time Director",
       src: fourteen,
       description: [
-        "Mr. Sanjay Dhoka is the Chief Finance Officer (CFO) and Chief Operating Officer (COO) at Ambit Finvest.",
+        "Mr. Sanjay Dhoka is the Chief Operating Officer (COO) & Chief Financial Officer (CFO) of Ambit Finvest Private Limited. He is part of the senior leadership team at Ambit Finvest and plays a key role in business planning and strategic decisions. Mr. Dhoka leads the Operations, Finance & Accounts, Treasury, Admin, Regulatory Compliance, and Internal Control functions at Ambit Finvest. He also manages the company’s relationship with its various stakeholders.",
 
-        "He has rich experience in various cross-functional and leadership roles in the BFSI sector and has been associated with the Ambit Group since 2010. Throughout his illustrious career spanning nearly three decades, he has worked across a wide spectrum of businesses and industries, ranging from NBFCs to stockbroking, as well as the manufacturing and mining industries. ",
+        "Mr. Dhoka has around 30 years of cross-functional expertise from NBFCs to stockbroking and manufacturing and mining industries. He has worked at major companies such as Karvy Financial Services, the Anand Rathi Group, the Aditya Birla Group, and SOCGEN-Crosby Securities. Since 2010, he has been associated with the Ambit Group.",
 
-        "He has played a key role in building the Retail SME Business at Ambit Finvest, including setting up key functions like Treasury, Business Compliance, Finance, and Accounts. He is also part of some key strategic committees at Ambit Group.",
-
-        "Before joining Ambit, Mr. Dhoka held significant positions in the Anand Rathi Group and Karvy Financial Services. He played a pivotal role in building the NBFC business for both groups. Previously, he also held key leadership roles in the Aditya Birla Group and SocGen-Crosby Securities. ",
-
-        "Mr. Dhoka is a Chartered Accountant and holds a Bachelor of Commerce degree from the University of Ajmer, Rajasthan.",
+        "He has played an instrumental role in setting up and growing the NBFC arm of Ambit Group and has also been a member of the Board of the company since May 2011. He is a qualified Chartered Accountant from The Institute of Chartered Accountants of India and possesses a Bachelor's degree in Commerce from the University of Ajmer, Rajasthan.",
       ],
     },
   ];
@@ -482,11 +489,14 @@ export default function LeaderShip() {
                 <div className="w-full md:w-fit flex justify-center">
                   <img src={item.src.src} className="h-[250px] w-[250px] " />
                 </div>
-                <div className="md:w-[60%] space-y-2 md:px-0 px-6">
-                  <div className="text-3xl font-semibold uppercase">
+                <div className="md:w-[60%]  md:px-0 px-6">
+                  <div className="text-3xl font-semibold uppercase mb-2">
                     {item.name}
                   </div>
                   <div className="font-medium uppercase">{item.post}</div>
+                  <div className="font-medium uppercase">
+                    {item?.post2 || ""}
+                  </div>
                   <div>
                     {item.description.map((item, ind) => (
                       <p key={ind} className="my-2 text-justify">

@@ -117,21 +117,21 @@ const apiUrls = {
     deleteCareer: "/api/v1/career/delete",
     searchCareer: (search) => `/api/v1/career/search?search=${search}`,
     uploadCareer: "/api/v1/career/upload",
-    getCareerDetails:"/api/v1/career/getCareerDetails",
-    getJobResume:"/api/v1/resume/get",
-    addJobResume:"/api/v1/resume/add",
-    updateJobResume:"/api/v1/resume/update",
-    deleteJobResume:"/api/v1/resume/delete"
+    getCareerDetails: "/api/v1/career/getCareerDetails",
+    getJobResume: "/api/v1/resume/get",
+    addJobResume: "/api/v1/resume/add",
+    updateJobResume: "/api/v1/resume/update",
+    deleteJobResume: "/api/v1/resume/delete",
   },
   funAtWork: {
     addFunAtWork: "/api/v1/funAtWork/add",
     getFunAtWork: "/api/v1/funAtWork/get",
     updateFunAtWork: "/api/v1/funAtWork/update",
-    updateSingleFunAtWork:"/api/v1/funAtWork/updateSingle",
+    updateSingleFunAtWork: "/api/v1/funAtWork/updateSingle",
     deleteFunAtWork: "/api/v1/funAtWork/delete",
-    deleteSingleImage:"/api/v1/funAtWork/deleteImage",
-    getSingleFunAtWork:"/api/v1/funAtWork/getSingle",
-    addSingleImage:"/api/v1/funAtWork/add"
+    deleteSingleImage: "/api/v1/funAtWork/deleteImage",
+    getSingleFunAtWork: "/api/v1/funAtWork/getSingle",
+    addSingleImage: "/api/v1/funAtWork/add",
   },
   perks: {
     addPerks: "/api/v1/perks/add",
@@ -151,12 +151,32 @@ const apiUrls = {
     updateDashboardAmmenities: "/api/v1/dashboard-ammenities/update",
     deleteDashboardAmmenities: "/api/v1/dashboard-ammenities/delete",
   },
-  loanApplications:{
-    addLoanApplications:"/api/v1/loanApplications/add",
-    getLoanApplications:"/api/v1/loanApplications/get",
-    updateLoanApplications:"/api/v1/loanApplications/update",
-    deleteLoanApplications:"/api/v1/loanApplications/delete"
-  }
+  loanApplications: {
+    addLoanApplications: "/api/v1/loanApplications/add",
+    getLoanApplications: "/api/v1/loanApplications/get",
+    updateLoanApplications: "/api/v1/loanApplications/update",
+    deleteLoanApplications: "/api/v1/loanApplications/delete",
+  },
+  subscriptions: {
+    addSubscriptions: "/api/v1/subscriptions/add",
+    getSubscriptions: "/api/v1/subscriptions/get",
+    updateSubsciptions: "/api/v1/subscriptions/update",
+    deleteSubscriptions: "/api/v1/subscriptions/delete",
+  },
+  loandetails: {
+    addLoanDetails: "/api/v1/loandetails/add",
+    getLoanDetails: "/api/v1/loandetails/get",
+    updateLoanDetails: "/api/v1/loandetails/update",
+    deleteLoanDetails: "/api/v1/loandetails/delete",
+    uploadLoanDetails: "/api/v1/loandetails/upload",
+    validate: "/api/v1/loandetails/validate-account-number",
+  },
+  nachMandate: {
+    addNachMandate: "/api/v1/nachMandate/add",
+    getNachMandate: "/api/v1/nachMandate/get",
+    updateNachMandate: "/api/v1/nachMandate/update",
+    deleteNachMandate: "/api/v1/nachMandate/delete",
+  },
 };
 
 export default apiUrls;

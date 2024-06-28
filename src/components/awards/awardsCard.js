@@ -18,7 +18,7 @@ const AwardCard = ({
         <p className=" font-semibold group-hover:text-[#722e3e] text-center   text-gray-800 ">
           {description}
         </p>
-        <p className="text-sm text-center font-medium">{descriptions}</p>
+        <p className="text-sm text-center font-medium mt-2">{descriptions}</p>
         <div className="relative w-[300px] h-[400px] overflow-hidden rounded-lg shadow-lg  ">
           <img
             src={image}

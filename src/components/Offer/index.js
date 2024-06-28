@@ -5,6 +5,7 @@ import OfferCard from "../offerCard";
 import vyapar from "../../assets/images/OfferIcons/Offers/vyapar-loan.png";
 import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
 import parivahan from "../../assets/images/OfferIcons/Offers/privhn-loan1.png";
+import paricom from "@/src/assets/images/paricom.png";
 import First from "../../assets/images/OfferIcons/vyapar-loan.png";
 import Second from "../../assets/images/OfferIcons/udyam.png";
 import Third from "../../assets/images/OfferIcons/privhn-loan.png";
@@ -214,11 +215,7 @@ const Offer = () => {
             href="/apply/parivahan/used-commercial-vehicle"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <img
-              src={udayam.src}
-              style={{ filter: "invert(100%)" }}
-              className="h-16 w-16 "
-            />
+            <img src={paricom.src} className="h-16 w-16 " />
             <div className="text-center">Used Commercial Vehicle Loan</div>
           </Link>
           <Link
