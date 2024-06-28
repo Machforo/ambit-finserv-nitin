@@ -11,8 +11,8 @@ export default function ParivahanLoan() {
   const sliderImages = [
     {
       image: banner,
-      heading2: "Used Vehicle Loan",
-      heading1: "Parivahan Loan",
+      heading2: "Power your dreams",
+      heading1: "",
     },
   ];
 

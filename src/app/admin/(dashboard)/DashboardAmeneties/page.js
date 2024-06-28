@@ -239,8 +239,8 @@ const DashboardAmeneties = () => {
               value={value}
               options={[
                 {
-                  value: "Udhyam-Loan",
-                  label: "Udhyam Loan",
+                  value: "Udyam-Loan",
+                  label: "Udyam Loan",
                 },
                 {
                   value: "Vyapar-Loan",

@@ -45,9 +45,9 @@ export default function Footer() {
     <div className="relative pt-16 md:pt-24 md:max-h-screen  md:max-w-screen bg-[#fdf2de] flex flex-col justify-center items-center">
       <div className="h-full md:h-[80%] w-full m-auto space-y-4 md:space-y-0 md:flex justify-center p-5 pt-10 pb-4">
         <div className="space-y-10 md:mr-28 md:mt-0 text-center md:text-left">
-          <div>
+          <Link href="/">
             <Image className="w-48" src={logo} style={{ width: "" }} />
-          </div>
+          </Link>
 
           <div className="flex md:justify-start space-x-5 md:pl-8">
             <a target="_blank" href="https://www.facebook.com/ambitfinvest">
@@ -218,8 +218,12 @@ const NachComponent = ({ setOpenModal }) => {
   const sendOtp = async () => {
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
     setOtp(generatedOtp);
-
-    const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    let url;
+    if (nachMandate === "cancel") {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    } else {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Stopping NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    }
 
     try {
       const response = await axios.get(url);

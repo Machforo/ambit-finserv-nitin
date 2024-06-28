@@ -47,8 +47,8 @@ const Navbar = () => {
   let Links = [
     { name: "About Us", link: "/about-us" },
     { name: "Investors", link: "/RegulatoryInformation" },
-    { name: "News", link: "/news" },
-    { name: "Careers", link: "/career" },
+    { name: "News and Media", link: "/news" },
+    { name: "Career", link: "/career" },
     { name: "Blogs", link: "/blog" },
     { name: "Contact Us", link: "/contactus" },
   ];
@@ -130,6 +130,7 @@ const Navbar = () => {
             <li className="md:my-0 my-7 relative">
               <div
                 onClick={toggleDropdown}
+                onBlur={() => setShowDropdown(false)}
                 className={`text-gray-800 font-semibold  cursor-pointer hover:text-blue-400  duration-300 md:text-[1rem] lg:text-[1.1rem] whitespace-nowrap flex items-center space-x-2 
                 `}
               >
@@ -176,7 +177,7 @@ const Navbar = () => {
         className="bg-gray-600 px-2 md:px-10 py-1 sm:py-0 fixed top-[75px] z-40   w-full flex items-center justify-between md:justify-end  text-white"
       >
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
-          <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[6px] sm:text-sm  md:text-base sm:font-semibold space-x-2 md:space-x-4 ">
+          <div className="md:gap-x-6 ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-sm sm:text-base  md:text-base sm:font-semibold space-x-2 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
               <Link href="/vyapar-loan">Secured Business Loan</Link>
             </div>

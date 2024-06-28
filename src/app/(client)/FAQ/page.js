@@ -13,31 +13,6 @@ import Link from "next/link";
 export default function FAQ() {
   const FAQ = [
     {
-      title: "How can I reach out to Ambit Finvest?",
-      description: (
-        <p>Call us on: +91 22 68410001 Email us at: info.retail@ambit.co</p>
-      ),
-    },
-    {
-      title: "Do you charge a processing fee? If yes, how much?",
-      description: (
-        <p>
-          We charge processing fees of a minimum of upto 2% of loan amount +
-          applicable taxes for processing an application.
-        </p>
-      ),
-    },
-    {
-      title:
-        "What documentation would you need to process my loan application?",
-      description: (
-        <p>
-          KYC Documents, Statement of Bank Accounts, Proof of Business Vintage,
-          Additional relevant documents required for credit assessment
-        </p>
-      ),
-    },
-    {
       title:
         "What are the concepts of Overdue date, SMA and NPA classification?",
       description: (
@@ -63,9 +38,8 @@ export default function FAQ() {
         "What documentation would you need to process my loan application?",
       description: (
         <p>
-          KYC Documents Statement of Bank Accounts Proof of Business Vintage
-          Additional relevant documents required for credit
-          assessmentil@ambit.co Our Branch network
+          KYC Documents, Statement of Bank Accounts, Proof of Business Vintage,
+          Additional relevant documents required for credit assessment
         </p>
       ),
     },
@@ -78,6 +52,7 @@ export default function FAQ() {
         </p>
       ),
     },
+
     {
       title: "What is the eligibility criteria for a business loan",
       description: (
@@ -194,13 +169,13 @@ export default function FAQ() {
         </div>
       ),
     },
-    // {
-    //   title:
-    //     "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
-    //   description: (
-    //     <p>Please click here to request to cancel/stop NACH Mandate.</p>
-    //   ),
-    // },
+    {
+      title:
+        "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
+      description: (
+        <p>Please click here to request to cancel/stop NACH Mandate.</p>
+      ),
+    },
     {
       title: "What are Ambit Finvest Private Limited’s Schedule of Charges",
       description: (

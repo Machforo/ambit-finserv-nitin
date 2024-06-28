@@ -344,6 +344,8 @@ import LoanSection from "../loanComponentCategory";
 
 const ParivahanLoanComponent = () => {
   const [selected, setSelected] = useState("commercial");
+  const [selectedE, setSelectedE] = useState("commercial");
+  const [selectedR, setSelectedR] = useState("commercial");
   const [selecteds, setSelecteds] = useState("Overview");
 
   const onClickSubmit = () => {
@@ -494,7 +496,7 @@ const ParivahanLoanComponent = () => {
             benefits
           </h2>
           <div className="my-4 flex justify-center">
-            <div className="md:flex md:flex-row justify-center md:w-[786.3px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
+            <div className="md:flex md:flex-row justify-center md:w-[524.2px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
               <div
                 onClick={() => setSelected("commercial")}
                 className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
@@ -510,9 +512,9 @@ const ParivahanLoanComponent = () => {
                   selected === "car" && "!rounded-full bg-[#F30402] text-white"
                 } `}
               >
-                Used Vehicle Loan
+                Used Car Loan
               </div>
-              <div
+              {/* <div
                 onClick={() => setSelected("tractor")}
                 className={`h-[50px] w-[262.1px]  border md:border-none rounded-full md:rounded-none  flex justify-center items-center text-lg cursor-pointer ${
                   selected === "tractor" &&
@@ -520,7 +522,7 @@ const ParivahanLoanComponent = () => {
                 } `}
               >
                 Used Tractor Loan
-              </div>
+              </div> */}
             </div>
           </div>
           {selected == "commercial" && (
@@ -546,7 +548,7 @@ const ParivahanLoanComponent = () => {
                   />
                   <p className=" text-lg font-normal leading-8">
                     Tenure upto <br />
-                    48 months.
+                    60 months.
                   </p>
                 </div>
 
@@ -663,77 +665,260 @@ const ParivahanLoanComponent = () => {
             </span>
             & Documentation
           </h2>
-          <div className="flex items-center justify-center mb-2 p-6 mt-2">
-            <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
-              <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
-                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  criteria
-                  <br />
-                </div>
-                <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  requirement
-                  <br />
-                </div>
+          <div className="my-4 flex justify-center">
+            <div className="md:flex md:flex-row justify-center md:w-[786.3px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
+              <div
+                onClick={() => setSelectedE("commercial")}
+                className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
+                  selectedE === "commercial" &&
+                  "!rounded-full bg-[#F30402] text-white"
+                } `}
+              >
+                Used Commercial Vehicle Loan
               </div>
-
-              <div className="flex justify-between items-center flex-wrap">
-                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
-                    Age
-                  </p>
-                  <br />
-                </div>
-                <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a vintage more than 3
-                    years.
-                  </p>
-                  <br />
-                </div>
+              <div
+                onClick={() => setSelectedE("car")}
+                className={`h-[50px] w-[262.1px]  flex justify-center  border md:border-none rounded-full md:rounded-none  text-lg items-center cursor-pointer ${
+                  selectedE === "car" && "!rounded-full bg-[#F30402] text-white"
+                } `}
+              >
+                Used Car Loan
               </div>
-
-              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-              <br />
-              <div className="flex justify-between items-center flex-wrap">
-                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
-                    Annual Turnover
-                  </p>
-                  <br />
-                </div>
-                <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a minumum turnover of
-                    Rs.50 Lakhs
-                  </p>
-                  <br />
-                </div>
+              <div
+                onClick={() => setSelectedE("tractor")}
+                className={`h-[50px] w-[262.1px]  border md:border-none rounded-full md:rounded-none  flex justify-center items-center text-lg cursor-pointer ${
+                  selectedE === "tractor" &&
+                  "!rounded-full bg-[#F30402] text-white"
+                } `}
+              >
+                Used Tractor Loan
               </div>
-              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-              <br />
-              <div className="flex justify-between items-center flex-wrap">
-                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
-                    Business Vintage
-                  </p>
-                  <br />
-                </div>
-                <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a vintage more than 3
-                    years.
-                  </p>
-                  <br />
-                </div>
-              </div>
-              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
             </div>
           </div>
+          {selectedE === "commercial" && (
+            <div className="flex items-center justify-center mb-2 p-6 mt-2">
+              <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
+                <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    criteria
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    requirement
+                    <br />
+                  </div>
+                </div>
+
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Age
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      18-65
+                    </p>
+                    <br />
+                  </div>
+                </div>
+
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Experience
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      2 years of experience in transportation
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Property ownership
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      The applicant or the guarantor must own a residential or
+                      commercial property
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      CIBIL Score
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      650+ . Applicants with no prior credit history are also
+                      eligible.
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+              </div>
+            </div>
+          )}
+          {selectedE === "car" && (
+            <div className="flex items-center justify-center mb-2 p-6 mt-2">
+              <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
+                <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    criteria
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    requirement
+                    <br />
+                  </div>
+                </div>
+
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Age
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      21-65
+                    </p>
+                    <br />
+                  </div>
+                </div>
+
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Employment Stability
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      2 years of experience in business for self-employed
+                      applicants.
+                      <br />3 years of employment for salaried applicants
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      CIBIL Score
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      675+.
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+              </div>
+            </div>
+          )}
+          {selectedE === "tractor" && (
+            <div className="flex items-center justify-center mb-2 p-6 mt-2">
+              <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
+                <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    criteria
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    requirement
+                    <br />
+                  </div>
+                </div>
+
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Age
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      The applicant&#39;s business must have a vintage more than
+                      3 years.
+                    </p>
+                    <br />
+                  </div>
+                </div>
+
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Annual Turnover
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      The applicant&#39;s business must have a minumum turnover
+                      of Rs.50 Lakhs
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+                <br />
+                <div className="flex justify-between items-center flex-wrap">
+                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6">
+                      Business Vintage
+                    </p>
+                    <br />
+                  </div>
+                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                      The applicant&#39;s business must have a vintage more than
+                      3 years.
+                    </p>
+                    <br />
+                  </div>
+                </div>
+                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
       {/* hjggcxvhvhvh hgvhvhggv */}
-      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[400px]">
+      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[450px]">
         <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
           <div className="">
             <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-black ">
@@ -741,81 +926,151 @@ const ParivahanLoanComponent = () => {
               documents
             </h2>
           </div>
-          <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-16 gap-16 lg:gap-8">
-            <div className="text-black flex flex-col text-xl  items-center">
-              <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
-                <Image
-                  width={100}
-                  height={100}
-                  src={Applicant.src}
-                  alt="rightIcon"
-                  className="scale-110"
-                  // style={{ filter: "invert(100%)" }}
-                />
+          <div className="my-4 flex justify-center">
+            <div className="md:flex md:flex-row justify-center md:w-[524.2px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
+              <div
+                onClick={() => setSelectedR("commercial")}
+                className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
+                  selectedR === "commercial" &&
+                  "!rounded-full bg-[#F30402] text-white"
+                } `}
+              >
+                Used Commercial Vehicle Loan
               </div>
-              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Basic KYC information of applicant and the business entity
-              </p>
-            </div>
-            <div className="text-black flex flex-col text-xl  items-center">
-              <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
-                <Image
-                  width={90}
-                  height={90}
-                  src={Icon.src}
-                  className="scale-110"
-                  alt="rightIcon"
-                  // style={{ filter: "invert(100%)" }}
-                />
+              <div
+                onClick={() => setSelectedR("car")}
+                className={`h-[50px] w-[262.1px]  flex justify-center  border md:border-none rounded-full md:rounded-none  text-lg items-center cursor-pointer ${
+                  selectedR === "car" && "!rounded-full bg-[#F30402] text-white"
+                } `}
+              >
+                Used Car Loan
               </div>
-              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Proof of ownership of the business
-              </p>
-            </div>
-            <div className="text-black flex flex-col text-xl  items-center">
-              <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1   flex justify-center items-center p-1  ">
-                <Image
-                  width={70}
-                  height={70}
-                  src={Bank.src}
-                  className="scale-125 mt-1"
-                  alt="rightIcon"
-                  // style={{ filter: "invert(100%)" }}
-                />
-              </div>
-              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                6 - 12 months bank statements
-              </p>
-            </div>
-            <div className="text-black flex flex-col text-xl  items-center">
-              <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
-                <Image
-                  width={70}
-                  height={70}
-                  src={Financial.src}
-                  alt="rightIcon"
-                  // style={{ filter: "invert(100%)" }}
-                />
-              </div>
-              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Financial documents
-              </p>
-            </div>
-            <div className="text-black flex flex-col text-xl  items-center">
-              <div className="bg-[#f30402]  rounded-full  h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
-                <Image
-                  width={70}
-                  height={70}
-                  src={Property.src}
-                  alt="rightIcon"
-                  // style={{ filter: "invert(100%)" }}
-                />
-              </div>
-              <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Property papers
-              </p>
+              {/* <div
+                onClick={() => setSelected("tractor")}
+                className={`h-[50px] w-[262.1px]  border md:border-none rounded-full md:rounded-none  flex justify-center items-center text-lg cursor-pointer ${
+                  selected === "tractor" &&
+                  "!rounded-full bg-[#F30402] text-white"
+                } `}
+              >
+                Used Tractor Loan
+              </div> */}
             </div>
           </div>
+          {selectedR === "commercial" && (
+            <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-8 gap-16 lg:gap-8">
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
+                  <Image
+                    width={100}
+                    height={100}
+                    src={Applicant.src}
+                    alt="rightIcon"
+                    className="scale-110"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  KYC Documents
+                </p>
+              </div>
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
+                  <Image
+                    width={90}
+                    height={90}
+                    src={Icon.src}
+                    className="scale-110"
+                    alt="rightIcon"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  Property ownership proof
+                </p>
+              </div>
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1   flex justify-center items-center p-1  ">
+                  <Image
+                    width={70}
+                    height={70}
+                    src={Bank.src}
+                    className="scale-125 mt-1"
+                    alt="rightIcon"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  Bank Account Statement of 6 months
+                </p>
+              </div>
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
+                  <Image
+                    width={70}
+                    height={70}
+                    src={Financial.src}
+                    alt="rightIcon"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  Valid Driving License
+                </p>
+              </div>
+            </div>
+          )}
+          {selectedR === "car" && (
+            <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-8 gap-16 lg:gap-8">
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
+                  <Image
+                    width={100}
+                    height={100}
+                    src={Applicant.src}
+                    alt="rightIcon"
+                    className="scale-110"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  KYC Documents
+                </p>
+              </div>
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
+                  <Image
+                    width={90}
+                    height={90}
+                    src={Icon.src}
+                    className="scale-110"
+                    alt="rightIcon"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  3 months’ salary slip for salaried applicants. 2 years of
+                  Income Tax Returnsand Business ownership proof for
+                  self-employed applicants
+                </p>
+              </div>
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1   flex justify-center items-center p-1  ">
+                  <Image
+                    width={70}
+                    height={70}
+                    src={Bank.src}
+                    className="scale-125 mt-1"
+                    alt="rightIcon"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  Bank Account Statement of 6 months
+                </p>
+              </div>
+            </div>
+          )}
+
           <br />
         </div>
       </div>
