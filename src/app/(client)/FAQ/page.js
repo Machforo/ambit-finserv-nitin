@@ -20,7 +20,7 @@ export default function FAQ() {
           className="text-red-500"
           href="https://finvest.ambit.co/docs/FAQs%20related%20to%20your%20loan%20account.pdf"
         >
-          FAQ's related to your loan account
+          FAQ&#39;s related to your loan account
         </Link>
       ),
     },

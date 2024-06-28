@@ -61,7 +61,6 @@ const Subscriptions = () => {
     await getQuery({
       url: apiUrls?.subscriptions?.getSubscriptions,
       onSuccess: (result) => {
-        console.log(result, "seygfydgyg");
         setData(result?.data);
         setLoading(false);
       },
@@ -188,11 +187,11 @@ const Subscriptions = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-        <Button
+        {/* <Button
           title="Add Faq"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("Faq/add")}
-        />
+        /> */}
       </div>
       <MyTable data={data} columns={columns} />
       {isOpenModal && (

@@ -2,65 +2,30 @@
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
-import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
-import usePutQuery from "@/src/hooks/putQuery.hook";
 import React, { useEffect, useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
+import MyTable from "@/src/components/table";
+import { Box } from "@chakra-ui/react";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
-import usePatchQuery from "@/src/hooks/patchQuery.hook";
-import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
-import { useRouter } from "next/navigation";
-import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 
-const schema = yup.object({
-  title: yup.string().required("Title is required"),
-  description: yup.string().required("Description is required"),
-});
 
-const Loandetails = () => {
-  const [isOpenModal, setOpenModal] = useState(false);
+const LoanDetails = () => {
+  const [isMassUploadOpenModal, setIsMassUploadOpenModel] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [editFaq, setEditFaq] = useState({});
+  const [editNews, setEditNews] = useState({});
+  const [selectedFile, setSelectedFile] = useState();
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
-  const { patchQuery, loading: patchQueryLoading } = usePatchQuery();
-  const { deleteQuery, loading: deleteQueryLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const [deleteId, setDeleteId] = useState(null);
 
-  const router = useRouter();
-
-  const {
-    register,
-    control,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm({
-    resolver: yupResolver(schema),
-    defaultValues: {
-      year: editFaq?.year,
-      description: editFaq?.description,
-    },
-  });
-
-  const fetchFaq = async () => {
+  const fetchNews = async () => {
     setLoading(true);
     await getQuery({
       url: apiUrls?.loandetails?.getLoanDetails,
       onSuccess: (result) => {
-        console.log(result, "seygfydgyg");
         setData(result?.data);
         setLoading(false);
       },
@@ -72,47 +37,9 @@ const Loandetails = () => {
   };
 
   useEffect(() => {
-    fetchFaq();
+    fetchNews();
   }, [toggle]);
 
-  const onSubmit = (values) => {
-    postQuery({
-      url: apiUrls?.faq?.addFaq,
-      postData: { ...values },
-      onSuccess: () => {
-        setToggle(!toggle);
-        setOpenModal(false);
-        reset();
-        toast.success("Our Faq added successfully");
-      },
-    });
-  };
-
-  const onClickDelete = (id) => {
-    deleteQuery({
-      url: apiUrls?.faq.deleteFaq(id),
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("Faq deleted successfully");
-      },
-    });
-  };
-
-  const onUpdate = (values) => {
-    patchQuery({
-      url: apiUrls?.faq?.updateFaq(editFaq?._id),
-      patchData: {
-        title: values?.title,
-        description: values?.description,
-      },
-      onSuccess: () => {
-        toast.success("Faq update successful");
-        setToggle(!toggle);
-        reset();
-        setOpenModal(false);
-      },
-    });
-  };
 
   const columns = [
     { Header: "Loan Account Number", accessor: "loan_account_number" },
@@ -122,71 +49,83 @@ const Loandetails = () => {
     { Header: "Installment Amount", accessor: "installment_amount" },
     { Header: "Sanction Amount", accessor: "sanction_amount" },
     { Header: "UMRN", accessor: "umrn" },
-    // {
-    //   Header: "Action",
-    //   accessor: "actions",
-    //   render: (row) => (
-    //     <Flex>
-    //       <IconButton
-    //         zIndex={1}
-    //         icon={<EditIcon />}
-    //         colorScheme="blue"
-    //         aria-label="Edit"
-    //         onClick={() => {
-    //           router.push(`Faq/add?id=${row._id}`);
-    //           setEditFaq(row);
-    //         }}
-    //         mr="2"
-    //       />
-    //       <IconButton
-    //         icon={<DeleteIcon />}
-    //         colorScheme="red"
-    //         aria-label="Delete"
-    //         onClick={() => {
-    //           setDeleteId(row._id);
-    //           onOpen();
-    //         }}
-    //       />
-    //     </Flex>
-    //   ),
-    // },
   ];
 
-  const getModalContent = () => {
-    return (
-      <form
-        onSubmit={handleSubmit(editFaq?._id ? onUpdate : onSubmit)}
-        className="w-[350px]"
-      >
-        <SimpleInput
-          value={editFaq?.title}
-          inputProps={register("title")}
-          name="title"
-          label="title :"
-          errors={errors?.title?.message}
-        />
-        <SimpleInput
-          value={editFaq?.description}
-          inputProps={register("description")}
-          name="description"
-          label="Description :"
-          errors={errors?.description?.message}
-        />
+  const onPressSubmitFile = () => {
+    console.log("Selected File:", selectedFile);
 
-        <div className="flex justify-end mt-5">
-          <Button classNames="!bg-[#2c3e50]" title="Submit" type="submit" />
+    if (!selectedFile) {
+      console.log("No file selected");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+
+    postQuery({
+      url: apiUrls?.loandetails?.uploadLoanDetails,
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+      postData: formData,
+      onSuccess: () => {
+        setToggle(!toggle)
+        setIsMassUploadOpenModel(false);
+        toast.success("Documents update successful");
+        fetchNews();
+      },
+    });
+  };
+
+  const getModalContentForMassUpload = () => {
+    const downloadExcel = () => {
+      const downloadLink = document.createElement("a");
+      downloadLink.href = "/loandetails.xlsx";
+      downloadLink.download = "careers.xlsx";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+    };
+
+    return (
+      <div>
+        <div className="flex justify-between items-center mt-2">
+          <input
+            type="file"
+            accept=".xlsx"
+            onChange={(e) => {
+              setSelectedFile(e.target.files[0]);
+              console.log("Selected File:", e.target.files[0]);
+            }}
+          />
+          <button
+            className="bg-[#2c3e50] text-white font-bold py-2 px-4 rounded"
+            onClick={onPressSubmitFile}
+          >
+            Submit
+          </button>
         </div>
-      </form>
+        <div className="flex justify-between mt-5">
+          <button
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+            onClick={downloadExcel}
+          >
+            Download Excel
+          </button>
+        </div>
+      </div>
     );
   };
 
-  const handleClose = () => {
+
+
+  const handleCloseMassUploadModel = () => {
     reset();
-    setEditFaq({});
-    setOpenModal(false);
+    setEditNews({});
+    setIsMassUploadOpenModel(false)
   };
 
-  if (loading || addFormLoading || patchQueryLoading || deleteQueryLoading) {
+  if (loading || addFormLoading) {
     return <Loading />;
   }
 
@@ -194,29 +133,33 @@ const Loandetails = () => {
     <Box background="white">
       <div className="flex justify-end mb-5">
         <Button
-          title="Add Faq"
-          classNames="!bg-[#2c3e50]"
-          onClick={() => router.push("Faq/add")}
+          title="Mass Upload Loan Details"
+          classNames="!bg-[#2c3e50] mr-2 ml-2 mt-4"
+          onClick={() => setIsMassUploadOpenModel(true)}
         />
       </div>
-      <MyTable data={data} columns={columns} />
-      {isOpenModal && (
+      <MyTable
+        filterColumns={[
+          "location",
+          "state",
+          "position",
+          "product",
+          "department",
+        ]}
+        data={data}
+        columns={columns}
+      />
+      {isMassUploadOpenModal && (
         <CommonModal
-          onModalClose={handleClose}
-          Modaltitle="Add FAQ"
-          renderContent={getModalContent}
-          setOpenModal={setOpenModal}
-          isOpenModal={isOpenModal}
+          onModalClose={handleCloseMassUploadModel}
+          Modaltitle="Upload Careers"
+          renderContent={getModalContentForMassUpload}
+          setOpenModal={setIsMassUploadOpenModel}
+          isOpenModal={isMassUploadOpenModal}
         />
       )}
-      <DeleteConfirmationModal
-        isOpen={isOpen}
-        onClose={onClose}
-        onConfirm={onClickDelete}
-        id={deleteId}
-      />
     </Box>
   );
 };
 
-export default Loandetails;
+export default LoanDetails;

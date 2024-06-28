@@ -117,7 +117,7 @@ const NachMandate = () => {
   const columns = [
     { Header: "Account Number", accessor: "loan_account_number" },
     { Header: "Mobile Number", accessor: "registered_mobile" },
-    { Header: "Type Of Request", accessor: " type_of_request" },
+    { Header: "Type Of Request", accessor: "type_of_request" },
     // {
     //   Header: "Action",
     //   accessor: "actions",
@@ -189,11 +189,11 @@ const NachMandate = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-        <Button
+        {/* <Button
           title="Add Faq"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("Faq/add")}
-        />
+        /> */}
       </div>
       <MyTable data={data} columns={columns} />
       {isOpenModal && (
