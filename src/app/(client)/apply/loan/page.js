@@ -252,7 +252,7 @@ function Loans() {
             });
           },
           onFail: () => {
-            toast.success("Form not successfully!", {
+            toast.success("Requested Submitted", {
               position: "top-right",
               autoClose: 3000,
               hideProgressBar: false,

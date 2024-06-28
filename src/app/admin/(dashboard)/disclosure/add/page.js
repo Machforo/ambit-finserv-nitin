@@ -261,6 +261,11 @@ const Add = () => {
                     value: "public-notice-for-branch-closure",
                     label: "Public Notice for Branch Closure",
                   },
+                  {
+                    value: "notice-of-general-meetings",
+                    label: "Notice of General Meetings",
+                  },
+
                 ]}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Select type"

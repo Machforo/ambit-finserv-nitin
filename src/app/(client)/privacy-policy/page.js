@@ -61,11 +61,11 @@ const PrivacyPolicy = () => {
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
               Privacy Policy
             </h2>
-            <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl/relaxed dark:text-gray-400">
+            {/* <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl/relaxed dark:text-gray-400">
               This Privacy Policy describes how your personal information is
               collected, used, and shared when you visit or make a purchase from
               shadcn.com (the “Site”).
-            </p>
+            </p> */}
           </div>
           <div className="space-y-8">
             <div className="space-y-4">

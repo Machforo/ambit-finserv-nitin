@@ -115,7 +115,7 @@ const Vyapar = () => {
     profile: "",
     income: "",
     driving: "",
-    dob: "",
+    // dob: "",
     businessName: "",
     businessPincode: "",
     sales: "",
@@ -143,7 +143,7 @@ const Vyapar = () => {
     profile: "",
     income: "",
     driving: "",
-    dob: "",
+    // dob: "",
     businessName: "",
     businessPincode: "",
     sales: "",
@@ -229,7 +229,7 @@ const Vyapar = () => {
           postData: formData,
           onSuccess: () => {
             toast.success("Loan Application added successfully");
-            toast.success("Form submitted successfully!", {
+            toast.success("Requst submitted successfully!", {
               position: "top-right",
               autoClose: 3000,
               hideProgressBar: false,
@@ -241,7 +241,7 @@ const Vyapar = () => {
             });
           },
           onFail: () => {
-            toast.success("Form not successfully!", {
+            toast.success("Requested Submitted", {
               position: "top-right",
               autoClose: 3000,
               hideProgressBar: false,

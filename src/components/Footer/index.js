@@ -75,16 +75,16 @@ export default function Footer() {
         </div>
         <div className="flex space-x-10 sm:space-x-0">
           <div className="space-y-2 md:px-4 text-center md:text-left">
-            <div className="text-2xl text-left">Quick links</div>
+            <div className="text-2xl text-left">Quick Links</div>
             <div>
               <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
                 <FooterItem title={"About Us"} link="/about-us" />
                 <FooterItem
-                  title={"Regulatory Information"}
-                  link="Investors Section"
+                  title={"Investors"}
+                  link="/RegulatoryInformation"
                 />
-                <FooterItem title={"Teams"} link="/team" />
-                <FooterItem title={"News"} />
+                <FooterItem title={"Leadership Team"} link="/team" />
+                <FooterItem title={"News"} link="/news"/>
                 <FooterItem title={"Blogs"} link="/blog" />
                 <FooterItem title={"Careers"} link="/career" />
                 {/* <FooterItem title={"Awards"} link="/awards" /> */}
@@ -96,7 +96,7 @@ export default function Footer() {
                       onClick={() => setOpenModal((prev) => !prev)}
                       className="before:absolute before:-bottom-[0px] before:left-0 before:w-[0%] before:h-[2px] before:bg-black before:transition-all before:duration-300 hover:before:w-[100%]"
                     >
-                      NACH MANDATE
+                      Nach Mandate
                     </div>
                   </div>
                 </li>
@@ -107,9 +107,9 @@ export default function Footer() {
             <div className="text-2xl text-left">Services</div>
             <div>
               <ul className="text-md space-y-2">
-                <FooterItem title={"Vyapar Loan"} link="/vyapar-loan" />
-                <FooterItem title={"Udyam Loan"} link="/loan" />
-                <FooterItem title={"Parivahan Loan"} link="/parivahan-loan" />
+                <FooterItem title={"Secured Business Loan"} link="/vyapar-loan" />
+                <FooterItem title={"Unsecured Business Loan"} link="/loan" />
+                <FooterItem title={"Used Vehicle Loan"} link="/parivahan-loan" />
               </ul>
             </div>
           </div>

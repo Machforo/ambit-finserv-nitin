@@ -224,7 +224,7 @@ const LoanCard = () => {
                       setSelectedCal("EMI");
                     }}
                   >
-                    Used Commercial Vehicle
+                    Used Commercial Vehicle Loan
                   </button>
                 </div>
               )}

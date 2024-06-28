@@ -12,7 +12,7 @@ const YearSelector = ({ data, onYearChange, selectedY = "2024-25" }) => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto h-16 mb-2">
+    <div className="max-w-5xl mx-auto h-16 mb-2">
       <div className="flex items-center h-full justify-center">
         <FaAngleLeft
           // onClick={() => {
