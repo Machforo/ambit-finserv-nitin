@@ -160,7 +160,7 @@ const Navbar = () => {
           </ul>
           {/* Logo 1 for both desktop and mobile */}
           <Link
-            href={"/"}
+            href={"www.ambit.co/"}
             className="cursor-pointer hidden  md:block mr-8 ml-8"
           >
             <Image

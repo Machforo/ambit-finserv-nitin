@@ -483,7 +483,7 @@ const VyaparLoanComponentCard = () => {
           <div>
             <p className="text-white  text-4xl">Get a </p>
             <p className="text-white font-medium text-2xl">
-              <span className="font-bold text-5xl capitalize">
+              <span className="font-bold text-4xl capitalize">
                 Secured Business Loan!
               </span>
             </p>

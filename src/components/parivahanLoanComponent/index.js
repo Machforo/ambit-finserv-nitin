@@ -329,10 +329,13 @@
 import Applicant from "@/src/assets/images/1.png";
 import Financial from "@/src/assets/images/financial.png";
 import Icon from "@/src/assets/images/ownership.png";
-import Property from "@/src/assets/images/propertyyy.png";
 import Bank from "@/src/assets/images/statementss.png";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import Image from "next/image";
+import Modal from "react-modal";
+
+import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
+import paricom from "@/src/assets/images/paricom.png";
 import Link from "next/link";
 import { useState } from "react";
 import First from "../../assets/images/loan.png";
@@ -341,12 +344,14 @@ import Second from "../../assets/images/tenure.png";
 import Third from "../../assets/images/thirdd.png";
 import LoanCalculatorComponent from "../loanCalulatorComponent";
 import LoanSection from "../loanComponentCategory";
+import { RxCross2 } from "react-icons/rx";
 
 const ParivahanLoanComponent = () => {
   const [selected, setSelected] = useState("commercial");
   const [selectedE, setSelectedE] = useState("commercial");
   const [selectedR, setSelectedR] = useState("commercial");
   const [selecteds, setSelecteds] = useState("Overview");
+  const [isOpenModal, setOpenModal] = useState(false);
 
   const onClickSubmit = () => {
     window.location.href = "/apply";
@@ -356,7 +361,23 @@ const ParivahanLoanComponent = () => {
 
   const bg2 = "/OfferingsBg.jpeg";
   const penWriting = "/penWriting.webp";
-
+  const customStyles = {
+    content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
+      bottom: "auto",
+      marginRight: "-50%",
+      transform: "translate(-50%, -50%)",
+      padding: 0,
+      width: "500px",
+      height: "300px",
+      zIndex: 50,
+    },
+    overlay: {
+      zIndex: 50,
+    },
+  };
   return (
     <>
       <div className="bg-no-repeat bg-cover ">
@@ -1086,7 +1107,7 @@ const ParivahanLoanComponent = () => {
           <div>
             <p className="text-white  text-4xl">Get a </p>
             <p className="text-white font-medium text-2xl">
-              <span className="font-bold text-5xl capitalize">
+              <span className="font-bold text-4xl capitalize">
                 Used Vehicle Loan
               </span>
             </p>
@@ -1099,9 +1120,9 @@ const ParivahanLoanComponent = () => {
             /> */}
             <div className="absolute right-2 top-3 sm:top-1.5 px-2 sm:px-6 py-1 sm:py-3 space-x-2 rounded-lg   flex justify-center items-center bg-[#F00402] text-xl text-white">
               {/* <CiMail /> */}
-              <Link href="/apply">
+              <div onClick={() => setOpenModal(true)}>
                 <span>Apply Now</span>
-              </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -1138,6 +1159,39 @@ const ParivahanLoanComponent = () => {
           }}
         ></div>
       </div> */}
+      <Modal
+        isOpen={isOpenModal}
+        onRequestClose={() => setOpenModal(false)}
+        style={customStyles}
+      >
+        <button
+          className=" absolute top-1 right-0 w-[30px] h-[30px]"
+          style={{ color: "black" }}
+          onClick={() => setOpenModal(false)}
+        >
+          <RxCross2 size={24} />
+        </button>
+        <div className="z-20 flex justify-center items-center space-x-16 w-full h-full">
+          <Link
+            href="/apply/parivahan/used-commercial-vehicle"
+            className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
+          >
+            <img src={paricom.src} className="h-16 w-16 " />
+            <div className="text-center">Used Commercial Vehicle Loan</div>
+          </Link>
+          <Link
+            href="/apply/parivahan/used-car-loan"
+            className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
+          >
+            <img
+              src={parivahans.src}
+              style={{ filter: "invert(100%)" }}
+              className="h-16 w-16 "
+            />
+            <div className="text-center">Used Car Loan</div>
+          </Link>
+        </div>
+      </Modal>
     </>
   );
 };
