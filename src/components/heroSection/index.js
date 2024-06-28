@@ -2,7 +2,7 @@
 import udayam from "@/src/assets/images/OfferIcons/Offers/udyamu.png";
 import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
 import paricom from "@/src/assets/images/paricom.png";
-
+import nbfcb from "@/src/assets/images/nbfcb.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -99,11 +99,18 @@ function HeroSection({
               </div>
               <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
                 {nbfc && (
-                  <p className=" font-medium text-base sm:text-xl">
-                    {item.heading2 === ""
-                      ? ""
-                      : "Ambit Finvest is an RBI registered NBFC"}
-                  </p>
+                  <div className="flex items-center">
+                    <img
+                      style={{ filter: "invert(100%)" }}
+                      src={nbfcb.src}
+                      className="h-6 w-6 md:w-8 md:h-8"
+                    />
+                    <p className="ml-2 font-medium text-base sm:text-xl">
+                      {item.heading2 === ""
+                        ? ""
+                        : "Ambit Finvest is an RBI registered NBFC"}
+                    </p>
+                  </div>
                 )}
 
                 <h1 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">

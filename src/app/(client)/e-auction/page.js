@@ -19,8 +19,8 @@ export default function E_auction() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Achieve Your Milestones",
-      heading2: "with Our Business Loans",
+      heading1: "E-Auction",
+      heading2: "",
     },
     // {
     //   image: banner1,
@@ -55,7 +55,7 @@ export default function E_auction() {
     <div>
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className=" my-10">
         <div className="text-center">
           <div className="text-xl text-gray-500">Welcome to</div>
