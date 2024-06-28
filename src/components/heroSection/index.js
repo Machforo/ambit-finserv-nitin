@@ -1,6 +1,7 @@
 "use client";
 import udayam from "@/src/assets/images/OfferIcons/Offers/udyamu.png";
 import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
+import paricom from "@/src/assets/images/paricom.png";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -192,11 +193,7 @@ function HeroSection({
               href="/apply/parivahan/used-commercial-vehicle"
               className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
             >
-              <img
-                src={udayam.src}
-                style={{ filter: "invert(100%)" }}
-                className="h-16 w-16 "
-              />
+              <img src={paricom.src} className="h-16 w-16 " />
               <div className="text-center">Used Commercial Vehicle Loan</div>
             </Link>
             <Link

@@ -16,7 +16,7 @@ import twelve from "@/src/assets/images/LeaderShip/Premankur Jana.png";
 import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
 import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
 import fifteen from "@/src/assets/images/LeaderShip/Sanjay Sakhuja.jpg";
-import sixteen from "@/src/assets/images/LeaderShip/Shalini Kamath.jpg";
+import sixteen from "@/src/assets/images/LeaderShip/shali.png";
 import seventeen from "@/src/assets/images/LeaderShip/Subramaniam Iyer.jpg";
 import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.jpg";
 import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.jpg";

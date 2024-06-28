@@ -84,8 +84,7 @@ const Vyapar = () => {
     state_name: "",
     loan_amount: "",
     loan_duration: "",
-    resident_ownership: "",
-    customer_profile: "",
+
     business_name: "",
     business_pincode: "",
     last_twelve_month_sales: "",

@@ -53,6 +53,7 @@ const UsedCarLoan = () => {
     state_name: "",
     loan_amount: "",
     loan_duration: "",
+    income: "",
     resident_ownership: "",
     customer_profile: "",
     business_name: "",
@@ -668,7 +669,7 @@ const UsedCarLoan = () => {
                       <SelectionInput
                         label="Income"
                         type="number"
-                        name="Income"
+                        name="income"
                         options={incomeOptions}
                         placeholder="Income"
                         value={formData.income}

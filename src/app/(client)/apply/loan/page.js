@@ -251,7 +251,8 @@ function Loans() {
               style: { marginTop: "60px" },
             });
           },
-          onFail: () => {
+          onFail: (error) => {
+            console.log(error);
             toast.success("Form not successfully!", {
               position: "top-right",
               autoClose: 3000,

@@ -43,30 +43,7 @@ export default function AwardsPage() {
     <div style={{ backgroundColor: "rgb(255,244,220)" }} className="w-screen">
       <BackToTop />
       <HeroSection sliderImages={sliderImages} />
-      {/* <LoanSection
-        items={[
-          {
-            title: "ACE leadership awards",
-            onClick: () => {},
-          },
-          {
-            title: "ACE Awards",
-            onClick: () => {},
-          },
-          {
-            title: "Prashansa",
-            onClick: () => {},
-          },
-          {
-            title: "R&R - Telesales",
-            onClick: () => {},
-          },
-          {
-            title: "Monthly R&R",
-            onClick: () => {},
-          },
-        ]}
-      /> */}
+
       <div className="max-w-7xl justify-center items-center flex flex-wrap mx-auto gap-6 my-10">
         {award.length > 0 ? (
           award.map((item, index) => (
@@ -83,7 +60,7 @@ export default function AwardsPage() {
                 <p className="font-semibold group-hover:text-[#722e3e] text-gray-800 ">
                   {item.title}
                 </p>
-                <p className="text-sm text-center font-medium">
+                <p className="text-sm text-center font-medium mt-2">
                   {item.description}
                 </p>
                 <div className="relative w-[340px] sm:w-[300px] h-[400px] overflow-hidden rounded-lg shadow-lg">
