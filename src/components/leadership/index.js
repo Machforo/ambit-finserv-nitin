@@ -7,7 +7,7 @@ import three from "@/src/assets/images/LeaderShip/Ameet Parikh.jpg";
 import four from "@/src/assets/images/LeaderShip/Amit Shukla.jpg";
 import five from "@/src/assets/images/LeaderShip/Dwijal Dave.jpg";
 import six from "@/src/assets/images/LeaderShip/Hansraj Thakur.jpg";
-import seven from "@/src/assets/images/LeaderShip/K M Jayarao.jpg";
+import seven from "@/src/assets/images/LeaderShip/KM.png";
 import eight from "@/src/assets/images/LeaderShip/Kaushik Khanna.jpg";
 import nine from "@/src/assets/images/LeaderShip/Meenal Talesara.jpg";
 import ten from "@/src/assets/images/LeaderShip/Navin Mishra.jpg";
@@ -15,7 +15,7 @@ import eleven from "@/src/assets/images/LeaderShip/Prateek Garg.jpg";
 import twelve from "@/src/assets/images/LeaderShip/Premankur Jana.png";
 import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
 import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
-import fifteen from "@/src/assets/images/LeaderShip/Sanjay Sakhuja.jpg";
+import fifteen from "@/src/assets/images/LeaderShip/SS.png";
 import sixteen from "@/src/assets/images/LeaderShip/shali.png";
 import seventeen from "@/src/assets/images/LeaderShip/Subramaniam Iyer.jpg";
 import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.jpg";
@@ -23,7 +23,7 @@ import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.jpg";
 import twenty from "@/src/assets/images/LeaderShip/Umashankar Nanjunda Iyer.jpg";
 import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
 import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
-import twentyThree from "@/src/assets/images/LeaderShip/Vikrant Narang.jpg";
+import twentyThree from "@/src/assets/images/LeaderShip/VN.png";
 import twentyFour from "@/src/assets/images/team/Kentaro_Konishi.jpg";
 import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg";
 
@@ -72,7 +72,7 @@ export default function LeaderShip() {
       description: [
         "Mr. Vikrant Narang is the Deputy CEO of Ambit Finvest Private Limited. He has played a pivotal role in building the Retail SME Business at Ambit Finvest, including setting up credit and operational policies and processes, rolling out the branch expansion strategy, portfolio management, and treasury operations.",
 
-        "Mr. Narang has more than two and a half decades of experience in the financial services industry across building retail MSME business, corporate finance, debt and equity capital markets, and structured capital raising solutions. Prior to joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investment Banking), responsible for client coverage across large Indian Groups, mid-market clients, and financial sponsors. Mr. Narang also worked in the Investment Banking division at ABN AMRO Bank and PwC. He has managed relationships across industries and diligenced and managed portfolios for several years while being part of KKR, Barclays, and ABN AMRO. Extensive specialized experience across structured credit, acquisition financing, syndicated loans, and corporate finance advisory in onshore and offshore markets.",
+        "Mr. Narang has more than two and a half decades of experience in the financial services industry across building retail MSME business, corporate finance, debt and equity capital markets, and structured capital raising solutions. Prior to joining Ambit, he was a senior member of the KKR (NBFC) business, where he originated and underwrote numerous lending transactions. Previously, he was a Director at Barclays Capital (Investment Banking), responsible for client coverage across large Indian Groups, mid-market clients, and financial sponsors. Mr. Narang also worked in the Investment Banking division at ABN AMRO Bank and PwC. He has managed relationships across industries and diligence and managed portfolios for several years while being part of KKR, Barclays, and ABN AMRO. Extensive specialized experience across structured credit, acquisition financing, syndicated loans, and corporate finance advisory in onshore and offshore markets.",
 
         "He is a member of the National Forum on NBFCs and HFCs of the Confederation of Indian Industry (CII) and the National Committee on NBFCs of the Federation of Indian Chambers of Commerce and Industry (FICCI).",
 
@@ -125,10 +125,10 @@ export default function LeaderShip() {
 
     {
       name: "Ashok Wadhwa",
-      post: "Non-Executive Director ",
+      post: "Non-Executive Director, Ambit Finvest ",
+      post2: "Group Chief Executive Officer, Ambit",
       src: twentyfive,
       description: [
-        "Ambit Finvest Group Chief Executive Officer, Ambit",
         "Ashok Wadhwa is the Non-Executive Director of Ambit Finvest Private Limited and Group Executive Officer of Ambit. Ashok founded Ambit in 1997 and has been responsible for building Ambit into one of India's premier full-service Investment Banks.",
 
         "Alongside Ambit, he co-founded RSM & Co., a tax advisory firm. He built RSM into a world-class Indian consulting house over a decade, which then merged with PricewaterhouseCoopers in 2007. Widely regarded as an incisive investment banker, Ashok has steered a broad gamut of transactions across sectors and geographies.",
@@ -482,11 +482,14 @@ export default function LeaderShip() {
                 <div className="w-full md:w-fit flex justify-center">
                   <img src={item.src.src} className="h-[250px] w-[250px] " />
                 </div>
-                <div className="md:w-[60%] space-y-2 md:px-0 px-6">
-                  <div className="text-3xl font-semibold uppercase">
+                <div className="md:w-[60%]  md:px-0 px-6">
+                  <div className="text-3xl font-semibold uppercase mb-2">
                     {item.name}
                   </div>
                   <div className="font-medium uppercase">{item.post}</div>
+                  <div className="font-medium uppercase">
+                    {item?.post2 || ""}
+                  </div>
                   <div>
                     {item.description.map((item, ind) => (
                       <p key={ind} className="my-2 text-justify">

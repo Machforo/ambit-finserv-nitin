@@ -19,7 +19,12 @@ export default function ParivahanLoan() {
   return (
     <>
       <BackToTop />
-      <HeroSection visible={false} sliderImages={sliderImages} parivahan={true} nbfc={false} />
+      <HeroSection
+        visible={true}
+        sliderImages={sliderImages}
+        parivahan={true}
+        nbfc={false}
+      />
       <ParivahanLoanComponent />
     </>
   );
