@@ -11,15 +11,15 @@ export default function ParivahanLoan() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Used Vehicle Loan",
-      heading2: "Parivahan Loan",
+      heading2: "Used Vehicle Loan",
+      heading1: "Parivahan Loan",
     },
   ];
 
   return (
     <>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} parivahan={true} />
+      <HeroSection visible={false} sliderImages={sliderImages} parivahan={true} nbfc={false} />
       <ParivahanLoanComponent />
     </>
   );
