@@ -31,7 +31,7 @@ const NewsLetter = () => {
       url: apiUrls?.subscriptions.addSubscriptions,
       postData: { email },
       onSuccess: () => {
-        toast.success("Subscription Successfully!", {
+        toast.success("Subscribed Successfully", {
           position: "top-right",
           autoClose: 3000,
           hideProgressBar: false,
