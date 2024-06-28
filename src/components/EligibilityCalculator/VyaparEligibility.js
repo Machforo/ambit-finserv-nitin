@@ -225,7 +225,7 @@ export default function VyaparEligibility() {
           )}
         </div>
 
-        <div className="mb-4">
+        {/* <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Average Monthly Bank Balance:<span style={{ color: "red" }}>*</span>
             <input
@@ -243,7 +243,7 @@ export default function VyaparEligibility() {
               }}
             />
           </label>
-        </div>
+        </div> */}
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Existing monthly EMI Obligations:
@@ -320,7 +320,7 @@ export default function VyaparEligibility() {
             {data.eligibleAmount.amountText}
           </p>
           <p className="text-2xl font-bold text-center">
-            ₹ {finalEligibility?.toFixed(2)}
+            ₹ {numberToIndianFormat(finalEligibility?.toFixed(2) || 0)}
           </p>
         </div>
         <button

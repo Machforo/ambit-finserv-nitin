@@ -335,7 +335,7 @@ import Image from "next/image";
 import Modal from "react-modal";
 
 import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
-import paricom from "@/src/assets/images/paricom.png";
+import paricom from "@/src/assets/images/ucl.png";
 import Link from "next/link";
 import { useState } from "react";
 import First from "../../assets/images/loan.png";
@@ -687,7 +687,7 @@ const ParivahanLoanComponent = () => {
             & Documentation
           </h2>
           <div className="my-4 flex justify-center">
-            <div className="md:flex md:flex-row justify-center md:w-[786.3px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
+            <div className="md:flex md:flex-row justify-center md:w-[524.2px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
               <div
                 onClick={() => setSelectedE("commercial")}
                 className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
@@ -704,15 +704,6 @@ const ParivahanLoanComponent = () => {
                 } `}
               >
                 Used Car Loan
-              </div>
-              <div
-                onClick={() => setSelectedE("tractor")}
-                className={`h-[50px] w-[262.1px]  border md:border-none rounded-full md:rounded-none  flex justify-center items-center text-lg cursor-pointer ${
-                  selectedE === "tractor" &&
-                  "!rounded-full bg-[#F30402] text-white"
-                } `}
-              >
-                Used Tractor Loan
               </div>
             </div>
           </div>
@@ -790,7 +781,8 @@ const ParivahanLoanComponent = () => {
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                     <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The CIBIL score must be greater than 650. Applicants with no prior credit history are also eligible.
+                      The CIBIL score must be greater than 650. Applicants with
+                      no prior credit history are also eligible.
                     </p>
                     <br />
                   </div>
@@ -838,11 +830,16 @@ const ParivahanLoanComponent = () => {
                     <br />
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      2 years of experience in business for self-employed
-                      applicants.
-                      <br />3 years of employment for salaried applicants
-                    </p>
+                    <ul className="text-[#373535] list-disc text-sm font-medium leading-6 text-center">
+                      <li>
+                        For Self-Employed Applicants: Minimum of 2 years of
+                        business experience required.
+                      </li>
+                      <li>
+                        For Self-Employed Applicants: Minimum of 2 years of
+                        business experience required.
+                      </li>
+                    </ul>
                     <br />
                   </div>
                 </div>
@@ -857,75 +854,7 @@ const ParivahanLoanComponent = () => {
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                     <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The CIBIL score must be greater than 675+    
-                    </p>
-                    <br />
-                  </div>
-                </div>
-                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-              </div>
-            </div>
-          )}
-          {selectedE === "tractor" && (
-            <div className="flex items-center justify-center mb-2 p-6 mt-2">
-              <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
-                <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    criteria
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    requirement
-                    <br />
-                  </div>
-                </div>
-
-                <div className="flex justify-between items-center flex-wrap">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Age
-                    </p>
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      The applicant&#39;s business must have a vintage more than
-                      3 years.
-                    </p>
-                    <br />
-                  </div>
-                </div>
-
-                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-                <br />
-                <div className="flex justify-between items-center flex-wrap">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Annual Turnover
-                    </p>
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      The applicant&#39;s business must have a minumum turnover
-                      of Rs.50 Lakhs
-                    </p>
-                    <br />
-                  </div>
-                </div>
-                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-                <br />
-                <div className="flex justify-between items-center flex-wrap">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Business Vintage
-                    </p>
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      The applicant&#39;s business must have a vintage more than
-                      3 years.
+                      The CIBIL score must be greater than 675+
                     </p>
                     <br />
                   </div>

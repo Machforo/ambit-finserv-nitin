@@ -102,7 +102,7 @@ const AwardsCarousel = () => {
           }}
           pagination={{ clickable: true }}
           modules={[EffectCoverflow, Pagination, Autoplay]}
-          className="swiper-container h-[480px] md:h-[520px]"
+          className="swiper-container h-[320px] md:h-[520px]"
           loop={true}
           loopAdditionalSlides={1}
           initialSlide={0}

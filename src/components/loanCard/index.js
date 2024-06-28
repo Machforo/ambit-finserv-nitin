@@ -395,7 +395,7 @@ const LoanCard = () => {
             <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">
               <p className="text-[#2d292d] font-medium text-xl ">Monthly EMI</p>
               <p className="text-[#e72831] font-medium text-xl mt-1">
-                ₹{numberToIndianFormat(monthlyEmi)}*
+                ₹{numberToIndianFormat(Math.round(monthlyEmi))}*
               </p>
             </div>
             {/* <div className="h-[180px] w-[180px]  rounded-full my-10 flex justify-center items-center overflow-hidden ">
@@ -419,7 +419,7 @@ const LoanCard = () => {
                     Total Interest Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{numberToIndianFormat(interestAmount)}*
+                    ₹{numberToIndianFormat(Math.round(interestAmount))}*
                   </p>
                 </div>
               </div>
@@ -430,7 +430,7 @@ const LoanCard = () => {
                     Total Amount Payable
                   </p>
                   <p className="text-lg 2xl:text-lg font-semibold !text-[#e31e22]">
-                    ₹{numberToIndianFormat(payableAmount)}*
+                    ₹{numberToIndianFormat(Math.round(payableAmount))}*
                   </p>
                 </div>
               </div>

@@ -45,7 +45,7 @@ export default function Footer() {
     <div className="relative pt-16 md:pt-24 md:max-h-screen  md:max-w-screen bg-[#fdf2de] flex flex-col justify-center items-center">
       <div className="h-full md:h-[80%] w-full m-auto space-y-4 md:space-y-0 md:flex justify-center p-5 pt-10 pb-4">
         <div className="space-y-10 md:mr-28 md:mt-0 text-center md:text-left">
-          <Link href="www.ambit.co/">
+          <Link href="https://www.ambit.co.">
             <Image className="w-48" src={logo} style={{ width: "" }} />
           </Link>
 
@@ -107,7 +107,7 @@ export default function Footer() {
           <div className="space-y-2 md:px-4 text-center md:text-left">
             <div className="text-2xl text-left">Our Products</div>
             <div>
-              <ul className="text-md space-y-2">
+              <ul className="text-md space-y-2 md:list-disc">
                 <FooterItem
                   title={"Secured Business Loan"}
                   link="/vyapar-loan"

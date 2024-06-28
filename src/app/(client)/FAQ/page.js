@@ -27,20 +27,23 @@ export default function FAQ() {
     {
       title: "How can I reach out to Ambit Finvest?",
       description: (
-        <p>
-          Call us on: +91 22 68410001 Email us at: info.retail@ambit.co Our
-          Branch network
-        </p>
+        <ul>
+          <li>Call us on: +91 22 68410001</li>
+          <li>Email us at: info.retail@ambit.co</li>
+          <li> Our Branch network</li>
+        </ul>
       ),
     },
     {
       title:
         "What documentation would you need to process my loan application?",
       description: (
-        <p>
-          KYC Documents, Statement of Bank Accounts, Proof of Business Vintage,
-          Additional relevant documents required for credit assessment
-        </p>
+        <ul className="list-disc">
+          <li>KYC Documents</li>
+          <li>Statement of Bank Accounts</li>
+          <li>Proof of Business Vintage</li>
+          <li>Additional relevant documents required for credit assessment</li>
+        </ul>
       ),
     },
     {
@@ -56,43 +59,65 @@ export default function FAQ() {
     {
       title: "What is the eligibility criteria for a business loan",
       description: (
-        <p>
-          Applicants must be between 25 to 55 years old. Applicant must be a
-          self-employed professional / non-professional, like proprietors,
-          retailers, traders and others. The applicant must have spent a minimum
-          of three years in the same line of business. Loan eligibility is
-          derived basis the customer business model, cash flow and internal
-          policy of AFPL.
-        </p>
+        <ul className="list-disc">
+          <li>Applicants must be between 25 to 55 years old.</li>
+          <li>
+            Applicant must be a self-employed professional / non-professional,
+            like proprietors, retailers, traders and others.
+          </li>
+          <li>
+            The applicant must have spent a minimum of three years in the same
+            line of business.
+          </li>
+          <li>
+            Loan eligibility is derived basis the customer business model, cash
+            flow and internal policy of AFPL.
+          </li>
+        </ul>
       ),
     },
     {
       title: "What are the purposes for which Ambit provides loans to SMEs",
       description: (
-        <p>
-          Expansion of Business. Requirement of Working capital. Purchase of
-          Capital equipment (CAPEX). Replacement of Assets. Note: End use of
-          loans for personal purposes and/or speculation is not allowed
-        </p>
+        <>
+          <ul className="list-disc pl-5">
+            <li>Expansion of Business.</li>
+            <li>Requirement of Working capital.</li>
+            <li>Purchase of Capital equipment (CAPEX).</li>
+            <li>Replacement of Assets.</li>
+          </ul>
+          <>
+            Note: End use of loans for personal purposes and/or speculation is
+            not allowed
+          </>
+        </>
       ),
     },
     {
       title: "What is the maximum loan amount I can apply for?",
       description: (
-        <p>
-          For Udyam Loans (Unsecured Business Loans): You can avail loan amount
-          upto Rs. 25 Lakhs* For Vyapar Loans (Secured Business Loans): You can
-          avail loan amount upto Rs. 3 Crore* * Terms and Conditions apply
-        </p>
+        <>
+          <ul className="list-disc">
+            <li>
+              For Udyam Loans (Unsecured Business Loans): You can avail loan
+              amount upto Rs. 25 Lakhs*
+            </li>
+            <li>
+              For Vyapar Loans (Secured Business Loans): You can avail loan
+              amount upto Rs. 3 Crore*
+            </li>
+          </ul>
+          <>* Terms and Conditions apply</>
+        </>
       ),
     },
     {
       title: "What is the maximum loan tenure available?",
       description: (
-        <p>
-          For Udyam Loans (Unsecured Business Loans) : Upto 36 months For Vyapar
-          Loans (Secured Business Loans): Upto 180 months
-        </p>
+        <ul className="list-disc">
+          <li>For Udyam Loans (Unsecured Business Loans) : Upto 36 months</li>
+          <li> For Vyapar Loans (Secured Business Loans): Upto 180 months</li>
+        </ul>
       ),
     },
     {

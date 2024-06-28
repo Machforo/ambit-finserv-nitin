@@ -7,7 +7,7 @@ import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
 import Link from "next/link";
 import NewsLetter from "@/src/components/newsLetter";
-import paricom from "@/src/assets/images/paricom.png";
+import paricom from "@/src/assets/images/ucl.png";
 
 const ApplyNow = () => {
   const [isOpenModal, setOpenModal] = useState(false);

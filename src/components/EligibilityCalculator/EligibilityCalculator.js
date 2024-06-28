@@ -260,7 +260,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
                 </label>
               </div>
 
-              <div className="mb-4">
+              {/* <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
                   Average Monthly Bank Balance:
                   <span style={{ color: "red" }}>*</span>
@@ -279,7 +279,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
                     }}
                   />
                 </label>
-              </div>
+              </div> */}
 
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
@@ -321,7 +321,8 @@ const EligibilityCalculator = ({ selectedItem }) => {
                   {data.eligibleAmount.amountText}
                 </p>
                 <p className="text-2xl font-bold text-center">
-                  ₹ {Math.abs(eligibility?.toFixed(2))}
+                  ₹{" "}
+                  {numberToIndianFormat(Math.abs(eligibility?.toFixed(2))) || 0}
                 </p>
               </div>
               <button

@@ -1,7 +1,7 @@
 "use client";
 import udayam from "@/src/assets/images/OfferIcons/Offers/udyamu.png";
 import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
-import paricom from "@/src/assets/images/paricom.png";
+import paricom from "@/src/assets/images/ucl.png";
 import nbfcb from "@/src/assets/images/nl.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -83,29 +83,29 @@ function HeroSection({
               //   objectFit: 'contain',
               // }}
               className={`pt-20 sm:pb-10 pb-4  ${
-                visible && "h-48 md:h-96"
+                visible && "h-64 md:h-96"
               }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && "md:h-96 h-48"
+                !visible && "md:h-96 h-64"
               }`}
             >
               <div className="absolute top-0 left-0 w-full  ">
                 <img
                   className={` w-screen object-cover  ${
-                    !visible && "md:h-96 h-48 "
-                  } ${visible && "h-48 md:h-96"} `}
+                    !visible && "md:h-96 h-64"
+                  } ${visible && "h-64 md:h-96"} `}
                   src={item?.image?.src}
                   alt="image"
                 />
               </div>
               <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
                 {nbfc && (
-                  <div className="flex items-center">
+                  <div className="flex items-center mb-4">
                     <img
                       style={{ filter: "invert(100%)" }}
                       src={nbfcb.src}
                       className="h-6 w-6 md:w-8 md:h-8"
                     />
-                    <p className="ml-2 font-medium text-base sm:text-xl">
+                    <p className="ml-2 font-normal  text-base sm:text-xl">
                       {item.heading2 === ""
                         ? ""
                         : "Ambit Finvest is an RBI registered NBFC"}
@@ -168,13 +168,13 @@ function HeroSection({
                     {buttonVisible && !parivahan && (
                       <Button
                         onClick={onClickSubmit}
-                        classNames="hover:scale-110 scale-110 md:scale-100 md:hover:scale-105 mt-0 sm:mt-[1.5rem] "
+                        classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
                       />
                     )}
                     {parivahan && (
                       <Button
                         onClick={() => setOpenModal((prev) => !prev)}
-                        classNames="hover:scale-110 scale-110 md:scale-100 md:hover:scale-105 mt-0 sm:mt-[1.5rem] "
+                        classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
                       />
                     )}
                   </div>
