@@ -58,9 +58,9 @@ const NachMandate = () => {
   const fetchFaq = async () => {
     setLoading(true);
     await getQuery({
-      url: apiUrls?.faq?.getFaq,
+      url: apiUrls?.nachMandate?.getNachMandate,
       onSuccess: (result) => {
-        console.log(result, "seygfydgyg");
+        console.log(result, "nach");
         setData(result?.data);
         setLoading(false);
       },
@@ -115,36 +115,37 @@ const NachMandate = () => {
   };
 
   const columns = [
-    { Header: "Title", accessor: "title" },
-    { Header: "Description", accessor: "description" },
-    {
-      Header: "Action",
-      accessor: "actions",
-      render: (row) => (
-        <Flex>
-          <IconButton
-            zIndex={1}
-            icon={<EditIcon />}
-            colorScheme="blue"
-            aria-label="Edit"
-            onClick={() => {
-              router.push(`Faq/add?id=${row._id}`);
-              setEditFaq(row);
-            }}
-            mr="2"
-          />
-          <IconButton
-            icon={<DeleteIcon />}
-            colorScheme="red"
-            aria-label="Delete"
-            onClick={() => {
-              setDeleteId(row._id);
-              onOpen();
-            }}
-          />
-        </Flex>
-      ),
-    },
+    { Header: "Account Number", accessor: "loan_account_number" },
+    { Header: "Mobile Number", accessor: "registered_mobile" },
+    { Header: "Type Of Request", accessor: " type_of_request" },
+    // {
+    //   Header: "Action",
+    //   accessor: "actions",
+    //   render: (row) => (
+    //     <Flex>
+    //       <IconButton
+    //         zIndex={1}
+    //         icon={<EditIcon />}
+    //         colorScheme="blue"
+    //         aria-label="Edit"
+    //         onClick={() => {
+    //           router.push(`Faq/add?id=${row._id}`);
+    //           setEditFaq(row);
+    //         }}
+    //         mr="2"
+    //       />
+    //       <IconButton
+    //         icon={<DeleteIcon />}
+    //         colorScheme="red"
+    //         aria-label="Delete"
+    //         onClick={() => {
+    //           setDeleteId(row._id);
+    //           onOpen();
+    //         }}
+    //       />
+    //     </Flex>
+    //   ),
+    // },
   ];
 
   const getModalContent = () => {

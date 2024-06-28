@@ -59,7 +59,7 @@ const Subscriptions = () => {
   const fetchFaq = async () => {
     setLoading(true);
     await getQuery({
-      url: apiUrls?.faq?.getFaq,
+      url: apiUrls?.subscriptions?.getSubscriptions,
       onSuccess: (result) => {
         console.log(result, "seygfydgyg");
         setData(result?.data);
@@ -116,36 +116,35 @@ const Subscriptions = () => {
   };
 
   const columns = [
-    { Header: "Title", accessor: "title" },
-    { Header: "Description", accessor: "description" },
-    {
-      Header: "Action",
-      accessor: "actions",
-      render: (row) => (
-        <Flex>
-          <IconButton
-            zIndex={1}
-            icon={<EditIcon />}
-            colorScheme="blue"
-            aria-label="Edit"
-            onClick={() => {
-              router.push(`Faq/add?id=${row._id}`);
-              setEditFaq(row);
-            }}
-            mr="2"
-          />
-          <IconButton
-            icon={<DeleteIcon />}
-            colorScheme="red"
-            aria-label="Delete"
-            onClick={() => {
-              setDeleteId(row._id);
-              onOpen();
-            }}
-          />
-        </Flex>
-      ),
-    },
+    { Header: "Email", accessor: "email" },
+    // {
+    //   Header: "Action",
+    //   accessor: "actions",
+    //   render: (row) => (
+    //     <Flex>
+    //       <IconButton
+    //         zIndex={1}
+    //         icon={<EditIcon />}
+    //         colorScheme="blue"
+    //         aria-label="Edit"
+    //         onClick={() => {
+    //           router.push(`Faq/add?id=${row._id}`);
+    //           setEditFaq(row);
+    //         }}
+    //         mr="2"
+    //       />
+    //       <IconButton
+    //         icon={<DeleteIcon />}
+    //         colorScheme="red"
+    //         aria-label="Delete"
+    //         onClick={() => {
+    //           setDeleteId(row._id);
+    //           onOpen();
+    //         }}
+    //       />
+    //     </Flex>
+    //   ),
+    // },
   ];
 
   const getModalContent = () => {

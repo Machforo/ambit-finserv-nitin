@@ -17,14 +17,14 @@ import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
 import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
 import fifteen from "@/src/assets/images/LeaderShip/SS.png";
 import sixteen from "@/src/assets/images/LeaderShip/shali.png";
-import seventeen from "@/src/assets/images/LeaderShip/Subramaniam Iyer.jpg";
+import seventeen from "@/src/assets/images/LeaderShip/si.png";
 import eighteen from "@/src/assets/images/LeaderShip/Sukhjinder Singh Saini.jpg";
 import nineteen from "@/src/assets/images/LeaderShip/Sunil Gulati.jpg";
 import twenty from "@/src/assets/images/LeaderShip/Umashankar Nanjunda Iyer.jpg";
 import twentyOne from "@/src/assets/images/LeaderShip/Vaseem Khan.jpg";
 import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
 import twentyThree from "@/src/assets/images/LeaderShip/VN.png";
-import twentyFour from "@/src/assets/images/team/Kentaro_Konishi.jpg";
+import twentyFour from "@/src/assets/images/LeaderShip/ken.png";
 import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.jpg";
 
 export default function LeaderShip() {

@@ -58,7 +58,7 @@ const Loandetails = () => {
   const fetchFaq = async () => {
     setLoading(true);
     await getQuery({
-      url: apiUrls?.faq?.getFaq,
+      url: apiUrls?.loandetails?.getLoanDetails,
       onSuccess: (result) => {
         console.log(result, "seygfydgyg");
         setData(result?.data);
@@ -115,36 +115,41 @@ const Loandetails = () => {
   };
 
   const columns = [
-    { Header: "Title", accessor: "title" },
-    { Header: "Description", accessor: "description" },
-    {
-      Header: "Action",
-      accessor: "actions",
-      render: (row) => (
-        <Flex>
-          <IconButton
-            zIndex={1}
-            icon={<EditIcon />}
-            colorScheme="blue"
-            aria-label="Edit"
-            onClick={() => {
-              router.push(`Faq/add?id=${row._id}`);
-              setEditFaq(row);
-            }}
-            mr="2"
-          />
-          <IconButton
-            icon={<DeleteIcon />}
-            colorScheme="red"
-            aria-label="Delete"
-            onClick={() => {
-              setDeleteId(row._id);
-              onOpen();
-            }}
-          />
-        </Flex>
-      ),
-    },
+    { Header: "Loan Account Number", accessor: "loan_account_number" },
+    { Header: "Customer Name", accessor: "customer_name" },
+    { Header: "Registered Mobile", accessor: "registered_mobile" },
+    { Header: "Registered Email", accessor: "registered_email" },
+    { Header: "Installment Amount", accessor: "installment_amount" },
+    { Header: "Sanction Amount", accessor: "sanction_amount" },
+    { Header: "UMRN", accessor: "umrn" },
+    // {
+    //   Header: "Action",
+    //   accessor: "actions",
+    //   render: (row) => (
+    //     <Flex>
+    //       <IconButton
+    //         zIndex={1}
+    //         icon={<EditIcon />}
+    //         colorScheme="blue"
+    //         aria-label="Edit"
+    //         onClick={() => {
+    //           router.push(`Faq/add?id=${row._id}`);
+    //           setEditFaq(row);
+    //         }}
+    //         mr="2"
+    //       />
+    //       <IconButton
+    //         icon={<DeleteIcon />}
+    //         colorScheme="red"
+    //         aria-label="Delete"
+    //         onClick={() => {
+    //           setDeleteId(row._id);
+    //           onOpen();
+    //         }}
+    //       />
+    //     </Flex>
+    //   ),
+    // },
   ];
 
   const getModalContent = () => {

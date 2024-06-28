@@ -2,7 +2,7 @@
 import udayam from "@/src/assets/images/OfferIcons/Offers/udyamu.png";
 import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
 import paricom from "@/src/assets/images/paricom.png";
-import nbfcb from "@/src/assets/images/nbfcb.png";
+import nbfcb from "@/src/assets/images/nl.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
