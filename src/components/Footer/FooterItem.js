@@ -4,7 +4,7 @@ import React from "react";
 export default function FooterItem({ title, link }) {
   const navigate = link || "";
   return (
-    <li className=" w-52  ">
+    <li className=" w-52">
       <div className="w-fit relative cursor-pointer">
         <Link
           href={navigate}
