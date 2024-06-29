@@ -134,7 +134,7 @@ export default function Footer() {
               <li className="flex items-center space-x-2">
                 <CiMail fill="black" />
                 <span className="hover:text-[#F30402] duration-600">
-                  info.retail@ambit.com
+                info.retail@ambit.co
                 </span>
               </li>
               <li className="flex items-center space-x-2">

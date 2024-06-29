@@ -31,7 +31,7 @@ const Vision = () => {
           driving sustainable growth for our clients and ourselves.
         </div>
       </div>
-      <div className="flex justify-left items-center w-full mx-auto -mt-10">
+      {/* <div className="flex justify-left items-center w-full mx-auto -mt-10">
         <p className="text-center text-4xl  pl-8 pt-10 md:pt-12 uppercase whitespace-nowrap w-[30%]">
           Our
           <b>
@@ -47,7 +47,7 @@ const Vision = () => {
             through exceptional value and service delivery.
           </p>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

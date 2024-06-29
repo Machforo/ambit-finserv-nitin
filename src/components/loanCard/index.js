@@ -337,7 +337,7 @@ const LoanCard = () => {
                   max={maxLoanTenure}
                   value={loanDuration}
                   onChange={setLoanDuration}
-                  minTitle={`${minLoanTenure} Years`}
+                  minTitle={`${minLoanTenure} Year`}
                   maxTitle={`${maxLoanTenure} Years`}
                 />
               ) : (
@@ -381,12 +381,12 @@ const LoanCard = () => {
                 max={maxLoanRate}
                 value={interestRate}
                 onChange={setInterestRate}
-                minTitle={`${minLoanRate}% p.a `}
-                maxTitle={`${maxLoanRate}% p.a `}
+                minTitle={`${minLoanRate}% p.a.`}
+                maxTitle={`${maxLoanRate}% p.a.`}
               />
             </div>
             <Button
-              classNames="!mx-auto"
+              classNames="!mx-auto mb-2"
               title="Calculate"
               onClick={calculate}
             ></Button>

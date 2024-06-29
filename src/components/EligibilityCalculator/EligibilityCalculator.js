@@ -120,7 +120,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
     } = formData;
     const businessProfitMargins = {
       servicing: 0.15,
-      manufacturing: 0.10,
+      manufacturing: 0.1,
       retailing: 0.08,
       trading: 0.05,
     };
@@ -224,7 +224,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
-                  Annual Turnover (Rs.):<span style={{ color: "red" }}>*</span>
+                  Annual Turnover (₹):<span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
                     name="annualTurnover"
@@ -283,7 +283,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
-                  Existing monthly EMI Obligations:
+                  Existing Monthly EMI Obligations:
                   <span style={{ color: "red" }}>*</span>
                   <input
                     className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -322,7 +322,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
                 </p>
                 <p className="text-2xl font-bold text-center">
                   ₹{" "}
-                  {numberToIndianFormat(Math.abs(eligibility?.toFixed(2))) || 0}
+                  {numberToIndianFormat(Math.abs(eligibility?.toFixed(0))) || 0}
                 </p>
               </div>
               <button
@@ -515,7 +515,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
 
         <div className="my-3">
           <p className="text-md ">
-            <span className="font-bold">Disclaimer:</span>
+            <span className="font-bold">Disclaimer: </span>
             The calculator provides indicative results only. Actual loan
             interest rates will depend on the prevailing rates at the time of
             loan booking. The results are not certified by Ambit Finvest Private

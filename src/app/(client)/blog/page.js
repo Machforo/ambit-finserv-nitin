@@ -79,7 +79,7 @@ export default function BlogPage() {
                     <div className="text-sm">{item.date}</div>
                   </div>
                   <h2
-                    className={`text-[#3d3d3d] font-medium text-3xl md:text-2xl ${
+                    className={`text-[#3d3d3d] font-medium text-3xl md:text-xl ${
                       index === 1 ? "md:mr-12 mr-8" : ""
                     }`}
                   >

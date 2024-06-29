@@ -103,9 +103,9 @@ const LoanCalculatorComponent = ({
     const totalAmountPayable = emi * numberOfPayments;
     const totalInterestAmount = totalAmountPayable - amount;
 
-    setMonthlyEmi(emi.toFixed(2));
-    setInterestAmount(totalInterestAmount.toFixed(2));
-    setPayableAmount(totalAmountPayable.toFixed(2));
+    setMonthlyEmi(emi.toFixed(0));
+    setInterestAmount(totalInterestAmount.toFixed(0));
+    setPayableAmount(totalAmountPayable.toFixed(0));
   };
   useEffect(() => {
     calculate();
@@ -248,7 +248,7 @@ const LoanCalculatorComponent = ({
                   max={maxLoanTenure}
                   value={loanDuration}
                   onChange={setLoanDuration}
-                  minTitle={`${minLoanTenure} Years`}
+                  minTitle={`${minLoanTenure} Year`}
                   maxTitle={`${maxLoanTenure} Years`}
                 />
               ) : (
@@ -292,12 +292,12 @@ const LoanCalculatorComponent = ({
                 max={maxLoanRate}
                 value={interestRate}
                 onChange={setInterestRate}
-                minTitle={`${minLoanRate}% p.a `}
-                maxTitle={`${maxLoanRate}% p.a `}
+                minTitle={`${minLoanRate}% p.a. `}
+                maxTitle={`${maxLoanRate}% p.a. `}
               />
             </div>
             <Button
-              classNames="!mx-auto"
+              classNames="!mx-auto mb-2"
               title="Calculate"
               onClick={calculate}
             ></Button>

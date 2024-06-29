@@ -100,11 +100,11 @@ export default function FAQ() {
           <ul className="list-disc">
             <li>
               For Udyam Loans (Unsecured Business Loan): You can avail loan
-              amount upto Rs. 25 Lakhs*
+              amount upto Rs.25 Lakhs*
             </li>
             <li>
               For Vyapar Loans (Secured Business Loan): You can avail loan
-              amount upto Rs. 3 Crore*
+              amount upto Rs.3 Crore*
             </li>
           </ul>
           <>* Terms and Conditions apply</>

@@ -4,7 +4,7 @@ import "./rangeinput.css";
 
 const RangeInput = ({
   minTitle = "1 Year",
-  maxTitle = "1 Years",
+  maxTitle = "1 Year",
   min = 0,
   max = 100,
   value = 0,
