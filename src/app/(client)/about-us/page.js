@@ -16,20 +16,18 @@ const VisionPage = () => {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "About Ambit Finvest",
-      heading2: "Trusted | Experts | Quick Solutions",
+      heading1: "About",
+      heading2:"Ambit Finvest",
+      text1: "Trusted",
+      text2: "Experts",
+      text3: "Quick Solutions",
     },
-    // {
-    //   image: banner2,
-    //   heading1: "About Us",
-    //   heading2: "",
-    // },
-  ];
+  ]
   const bg2 = "/OfferingsBg.jpeg";
 
   return (
     <main>
-      <HeroSection sliderImages={sliderImages} visible={false} />
+      <HeroSection sliderImages={sliderImages} />
 
       <div className="bg-no-repeat bg-cover">
         <div
