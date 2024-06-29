@@ -120,7 +120,7 @@ const EligibilityCalculator = ({ selectedItem }) => {
     } = formData;
     const businessProfitMargins = {
       servicing: 0.15,
-      manufacturing: 0.1,
+      manufacturing: 0.10,
       retailing: 0.08,
       trading: 0.05,
     };
