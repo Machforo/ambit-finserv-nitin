@@ -185,7 +185,6 @@ const Blogs = () => {
       ),
     },
     { Header: "Title", accessor: "title" },
-    { Header: "Description", accessor: "description" },
     { Header: "Date", accessor: "date" },
     {
       Header: "Action",

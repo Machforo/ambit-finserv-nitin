@@ -106,18 +106,18 @@ export default function BlogDetailPage({ params }) {
                     //   backgroundImage: `url(${item.src})`,
                     //   objectFit: 'contain',
                     // }}
-                    className={`pt-20 sm:pb-10 pb-4  w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 md:h-96 h-40 `}
+                    className={`pt-20 sm:pb-10 pb-4  w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 md:h-96 h-[22rem]`}
                   >
                     <div className="absolute top-0 left-0 w-full bg-gradient-to-r  from-[#722e3e]/80 via-[#f68c28]/80 to-white/80 h-full z-10  inset-0 "></div>
 
-                    <div className="absolute top-0 left-0 w-full  ">
+                    <div className="absolute top-0 left-0 w-full h-[20rem]">
                       <img
-                        className=" w-screen object-cover md:h-96 h-40  "
+                        className=" w-screen object-cover h-[28rem]"
                         src={blogs.image}
                         alt="image"
                       />
                     </div>
-                    <div className="z-[20] w-[600px]  md:-mt-40 ml-16 text-white text-5xl font-bold">
+                    <div className="z-[20] w-[500px]  md:-mt-50 ml-8 text-white text-[2rem] font-bold">
                       {blogs.title}
                     </div>
                   </div>

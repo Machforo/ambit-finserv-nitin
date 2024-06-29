@@ -8,6 +8,10 @@ import PartnershipCard from "@/src/components/partnershipCard";
 import NewsLetter from "@/src/components/newsLetter";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import landingCart from "@/src/assets/images/lendingkart.jpg"
+import Indifi from "@/src/assets/images/Indifi.webp";
+import bajaj from "@/src/assets/images/Bajaj-Finserv.png";
+import smfg from "@/src/assets/images/smfg.png";
 
 const Partnership = () => {
   const [partnerships, setPartnerships] = useState([]);
@@ -30,7 +34,7 @@ const Partnership = () => {
 
   const partners = [
     {
-      src: "https://finvest.ambit.co/static/img/main/images/LK_LOGO_1.png",
+      src: landingCart,
       heading: "Lendingkart Finance Limited",
       subHeading:
         "Sourcing, credit modeling, documentation assistance, servicing, recovery, customer service and monitoring",
@@ -47,7 +51,7 @@ const Partnership = () => {
         "Lendingkart Finance Limited, 6th Floor, B Block, The First, The First Avenue Road, Behind Keshavbaug Party Plot, Vastrapur, Ahmedabad - 380 015.",
     },
     {
-      src: "https://finvest.ambit.co/static/img/main/images/Indifi_logo.png",
+      src: Indifi,
       heading: "Indifi Technologies Private Limited",
       subHeading:
         "Sourcing, credit modeling, documentation assistance, servicing, recovery, customer service and monitoring",
@@ -60,7 +64,7 @@ const Partnership = () => {
         "Regd. Office: Plot No. 63, Second Floor, Sector - 44, Institutional Area, Gurgaon - 122002",
     },
     {
-      src: "https://finvest.ambit.co/static/img/main/images/bajaj_logo.jpg",
+      src: bajaj,
       heading: "BAJAJ MARKETS",
       subHeading: "Lead referral through BFDL Platform",
       description: "Bajaj Finserv Direct Limited",
@@ -82,7 +86,7 @@ const Partnership = () => {
         "https://www.bajajfinservmarkets.in/contact-us.html",
     },
     {
-      src: "https://finvest.ambit.co/static/img/main/images/smfg_logo.jpg",
+      src: smfg,
       heading: " ",
       subHeading: "",
       contact: "",
@@ -114,7 +118,7 @@ const Partnership = () => {
           ))}
         </div>
       </div>
-      <div className="bg-[#F1EFEF] py-6">
+      {/* <div className="bg-[#F1EFEF] py-6">
         <h1 className="text-4xl font-semibold text-center mb-2">
           INSURANCE PARTNER
         </h1>
@@ -122,7 +126,7 @@ const Partnership = () => {
           src="https://finvest.ambit.co/static/img/main/images/partnership/pnb_met_life_insurance_partner.gif"
           className="max-h-[486px] w-[666px] mx-auto "
         />
-      </div>
+      </div> */}
       <NewsLetter />
     </div>
   );

@@ -83,8 +83,11 @@ const Teams = () => {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "About Ambit Finvest",
-      heading2: "Trusted | Experts | Quick Solutions",
+      heading1: "About",
+      heading2:"Ambit Finvest",
+      text1: "Trusted",
+      text2: "Experts",
+      text3: "Quick Solutions",
     },
     // {
     //   image: banner2,
@@ -97,7 +100,7 @@ const Teams = () => {
     <div>
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} buttonVisible={false} />
       <LeaderShip />
       {/* <div className="flex  mt-10 justify-center items-center space-x-28 text-lg font-semibold ">
         <Button

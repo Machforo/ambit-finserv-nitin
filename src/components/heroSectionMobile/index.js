@@ -83,37 +83,38 @@ function HeroSection({
               //   objectFit: 'contain',
               // }}
               className={`pt-20 sm:pb-10 pb-4  ${
-                visible && "h-[30rem] md:h-96"
+                visible && "h-[38rem] md:h-96"
               }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && "md:h-96 h-[30rem]"
+                !visible && "md:h-96 h-[38rem]"
               }`}
             >
-              <div className="absolute top-0 left-0 w-full  ">
+              <div className="absolute top-0 left-0 w-full">
                 <img
                   className={` w-screen object-cover  ${
-                    !visible && "md:h-9 h-[30rem]"
-                  } ${visible && "h-[30rem] md:h-96"} `}
+                    !visible && "md:h-9 h-[38rem]"
+                  } ${visible && "h-[38rem] md:h-96"} `}
                   src={item?.image?.src}
                   alt="image"
                 />
               </div>
-              <div className="z-[1] -mt-[87px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
-                {nbfc && (
-                  <div className="flex items-center mb-4">
-                    <img
-                      style={{ filter: "invert(100%)" }}
-                      src={nbfcb.src}
-                      className="h-6 w-6 md:w-8 md:h-8"
-                    />
-                    <p className="ml-2 font-normal  text-base text-[1.1rem]">
-                      {item.heading2 === ""
-                        ? ""
-                        : "Ambit Finvest is an RBI registered NBFC"}
-                    </p>
-                  </div>
-                )}
 
-                <h1 className="sm:font-bold font-medium text-[2rem] md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
+              <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
+              {nbfc && (
+                      <div className="flex items-center mt-4 mb-4">
+                        <img
+                          style={{ filter: "invert(100%)" }}
+                          src={nbfcb.src}
+                          className="h-8 w-8 md:w-8 md:h-8"
+                        />
+                        <p className="ml-2 font-normal  text-base text-[1.2rem]">
+                          {item.heading2 === ""
+                            ? ""
+                            : "Ambit Finvest is an RBI registered NBFC"}
+                        </p>
+                      </div>
+                    )}
+
+                <h1 className="w-[240px] sm:font-bold font-medium text-[2.1rem] md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
                   {item.heading1} <br /> {item.heading2}
                   {item.heading2 === "" ? "" : <br />}
                   {item?.heading3}
@@ -165,18 +166,20 @@ function HeroSection({
                         </span>
                       </div>
                     </div>
+                  <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
                     {buttonVisible && !parivahan && (
                       <Button
                         onClick={onClickSubmit}
-                        classNames="w-[14rem] text-[1.5rem] text-center justify-center mt-8"
+                        classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
                       />
                     )}
                     {parivahan && (
                       <Button
                         onClick={() => setOpenModal((prev) => !prev)}
-                        classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
+                        classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
                       />
                     )}
+                    </div>
                   </div>
                 )}
               </div>

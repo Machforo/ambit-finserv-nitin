@@ -12,13 +12,15 @@ import { GoQuestion } from "react-icons/go";
 
 export default function PartnershipCard({ props }) {
   const [isOpen, setIsOpen] = useState(false);
+
+  console.log(props?.src?.src,"sdsdsd")
   return (
     <div className="mb-10">
       <div className="relative ml-[27px]">
         <div className="h-[75px] w-[236px] border rounded-md flex justify-center items-center ">
           <img
             className=" w-[100%] h-[100%] object-contain p-1"
-            src={props?.src}
+            src={props?.src?.src}
             alt=""
           />
         </div>

@@ -1,11 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import banner from "@/src/assets/images/blog11.png";
-import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
-import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
 import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
-import ChatWithUs from "@/src/components/ChatWithUs";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import { useRouter } from "next/navigation";

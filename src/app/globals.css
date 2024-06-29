@@ -60,13 +60,13 @@ body {
 }
 
 .swiper-pagination-clickable .swiper-pagination-bullet{
-  height: 5px !important;
-  width: 5px !important;
+  height: 7px !important;
+  width: 7px !important;
 }
 .swiper-pagination-bullet-active{
   background: #722e3e !important;
-  height: 5px !important;
-  width: 5px !important;
+  height: 7px !important;
+  width: 7px !important;
 }
 
 
