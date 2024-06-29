@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import OfferCard from "../offerCard";
 import vyapar from "../../assets/images/OfferIcons/Offers/vyapar-loan.png";
 import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
-import parivahan from "../../assets/images/OfferIcons/Offers/privhn-loan1.png";
+import parivahan from "../../assets/images/truck.png";
 import paricom from "@/src/assets/images/ucl.png";
 import First from "../../assets/images/OfferIcons/vyapar-loan.png";
 import Second from "../../assets/images/OfferIcons/udyam.png";

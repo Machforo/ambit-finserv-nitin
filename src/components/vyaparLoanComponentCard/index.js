@@ -333,7 +333,7 @@ const VyaparLoanComponentCard = () => {
 
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Age
                   </p>
                   <br />
@@ -350,7 +350,7 @@ const VyaparLoanComponentCard = () => {
               <br />
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Business Vintage
                   </p>
                   <br />
@@ -366,7 +366,7 @@ const VyaparLoanComponentCard = () => {
               <br />
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     CIBIL Score
                   </p>
                   <br />

@@ -99,11 +99,11 @@ export default function FAQ() {
         <>
           <ul className="list-disc">
             <li>
-              For Udyam Loans (Unsecured Business Loans): You can avail loan
+              For Udyam Loans (Unsecured Business Loan): You can avail loan
               amount upto Rs. 25 Lakhs*
             </li>
             <li>
-              For Vyapar Loans (Secured Business Loans): You can avail loan
+              For Vyapar Loans (Secured Business Loan): You can avail loan
               amount upto Rs. 3 Crore*
             </li>
           </ul>
@@ -115,8 +115,8 @@ export default function FAQ() {
       title: "What is the maximum loan tenure available?",
       description: (
         <ul className="list-disc">
-          <li>For Udyam Loans (Unsecured Business Loans) : Upto 36 months</li>
-          <li> For Vyapar Loans (Secured Business Loans): Upto 180 months</li>
+          <li>For Udyam Loans (Unsecured Business Loan) : Upto 36 months</li>
+          <li> For Vyapar Loans (Secured Business Loan): Upto 180 months</li>
         </ul>
       ),
     },

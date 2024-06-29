@@ -723,7 +723,7 @@ const ParivahanLoanComponent = () => {
 
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Age
                     </p>
                     <br />
@@ -740,7 +740,7 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Experience
                     </p>
                     <br />
@@ -756,7 +756,7 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Property Ownership
                     </p>
                     <br />
@@ -774,7 +774,7 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       CIBIL Score
                     </p>
                     <br />
@@ -807,7 +807,7 @@ const ParivahanLoanComponent = () => {
 
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Age
                     </p>
                     <br />
@@ -824,13 +824,13 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Employment Stability
                     </p>
                     <br />
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <ul className="text-[#373535] list-disc text-sm font-medium leading-6 text-center">
+                    <ul className="text-[#373535] list-disc text-sm font-medium leading-6">
                       <li>
                         For Self-Employed Applicants: Minimum of 2 years of
                         business experience required.
@@ -847,7 +847,7 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       CIBIL Score
                     </p>
                     <br />
