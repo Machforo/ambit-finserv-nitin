@@ -160,13 +160,13 @@ const Navbar = () => {
           </ul>
           {/* Logo 1 for both desktop and mobile */}
           <Link
-            href={"www.ambit.co/"}
+            href="https://www.ambit.co."
             className="cursor-pointer hidden  md:block mr-8 ml-8"
           >
             <Image
               alt="image"
               src={Logo}
-              className="h-[60px] w-[140px] object-cover "
+              className="h-[45px] w-[110px] object-cover "
             />
           </Link>
         </div>
@@ -177,7 +177,7 @@ const Navbar = () => {
         className="bg-gray-600 px-2 md:px-10 py-1 sm:py-0 fixed top-[75px] z-40   w-full flex items-center justify-between md:justify-end  text-white"
       >
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
-          <div className="md:gap-x-6 ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
+          <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
               <Link href="/vyapar-loan">Secured Business Loan</Link>
             </div>
@@ -195,7 +195,11 @@ const Navbar = () => {
           style={{ display: "flex", justifyContent: "space-evenly" }}
           className="flex items-center text-sm md:text-lg space-x-2 md:space-x-4 md:text-center md:ml-2"
         >
-          <a target="_blank" href="https://www.facebook.com/ambitfinvest">
+          <a
+            className="hidden md:inline-flex"
+            target="_blank"
+            href="https://www.facebook.com/ambitfinvest"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -206,6 +210,7 @@ const Navbar = () => {
             </svg>
           </a>
           <a
+            className="hidden md:inline-flex"
             target="_blank"
             href="https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA%3D%3D"
           >
@@ -220,6 +225,7 @@ const Navbar = () => {
           </a>
 
           <a
+            className="hidden md:inline-flex"
             target="_blank"
             href="https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in"
           >

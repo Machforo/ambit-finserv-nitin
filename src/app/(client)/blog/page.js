@@ -43,7 +43,7 @@ export default function BlogPage() {
     <div style={{ backgroundColor: "rgb(255,244,220)" }}>
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => (
@@ -79,7 +79,7 @@ export default function BlogPage() {
                     <div className="text-sm">{item.date}</div>
                   </div>
                   <h2
-                    className={`text-[#3d3d3d] font-medium text-3xl md:text-2xl ${
+                    className={`text-[#3d3d3d] font-medium text-3xl md:text-xl ${
                       index === 1 ? "md:mr-12 mr-8" : ""
                     }`}
                   >

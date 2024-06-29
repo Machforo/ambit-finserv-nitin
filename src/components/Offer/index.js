@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import OfferCard from "../offerCard";
 import vyapar from "../../assets/images/OfferIcons/Offers/vyapar-loan.png";
 import udayam from "../../assets/images/OfferIcons/Offers/udyamu.png";
-import parivahan from "../../assets/images/OfferIcons/Offers/privhn-loan1.png";
-import paricom from "@/src/assets/images/paricom.png";
+import parivahan from "../../assets/images/truck.png";
+import paricom from "@/src/assets/images/ucl.png";
 import First from "../../assets/images/OfferIcons/vyapar-loan.png";
 import Second from "../../assets/images/OfferIcons/udyam.png";
 import Third from "../../assets/images/OfferIcons/privhn-loan.png";
@@ -47,7 +47,11 @@ const Offer = () => {
       subTitle: "Vyapar Loan",
       content:
         "Expand your business and unlock its true potential. Loans up to ₹3 crores",
-      navigate: "/apply/vyapar",
+      navigate: "/vyapar-loan",
+      onCardClick:() => {
+        router.push("/vyapar-loan");
+        
+      },
       onApplyClick: () => {
         router.push("/apply/vyapar");
       },
@@ -79,7 +83,7 @@ const Offer = () => {
     {
       title: "Unsecured Business Loan",
       subTitle: "Udyam Loan",
-      navigate: "/apply/loan",
+      navigate: "/loan",
 
       content:
         "Power your business and multiply your profits. Loans up to ₹50 lakhs",
@@ -107,9 +111,9 @@ const Offer = () => {
     },
     {
       title: "Used Vehicle Loan",
-      subTitle: "Parivahan Loan ",
+      subTitle: "Parivahan Loan",
       content: "Drive your dream car or expand your fleet with quick loans.",
-      navigate: "",
+      navigate: "/parivahan-loan",
       onApplyClick: () => {
         setOpenModal(true);
       },
@@ -157,7 +161,7 @@ const Offer = () => {
         Committed to empowering you and your business, we have a diverse range
         of flexible business loan products tailored to meet your needs.
       </p> */}
-      <div className=" py-8 ">
+      <div className=" py-4 ">
         <div className="flex flex-col items-center">
           <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
             Our Offerings
@@ -174,7 +178,7 @@ const Offer = () => {
             autoplay={{ delay: 1500, disableOnInteraction: false }}
             pagination={{ clickable: true }}
             modules={[Autoplay, Pagination]}
-            className="md:h-96 h-[250px] "
+            className="md:h-96 h-[280px] "
             breakpoints={{
               1024: {
                 slidesPerView: 3,

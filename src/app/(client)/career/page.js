@@ -139,7 +139,7 @@ export default function CareerPage() {
     <div>
       {/* */}
       <BackToTop />
-      <HeroSection visible={false} sliderImages={sliderImages} />
+      <HeroSection nbfc={false}  visible={false} sliderImages={sliderImages} />
       <div
         style={{
           backgroundColor: "#fff4dc",
@@ -149,14 +149,14 @@ export default function CareerPage() {
           <LoanSection
             items={[
               {
-                title: "Explore jobs",
+                title: "Explore Jobs",
                 onClick: () => {
                   setSelected("Explore jobs");
                   router.push("/career");
                 },
               },
               {
-                title: "Life At Ambit",
+                title: "Life at Ambit",
                 onClick: () => {
                   setSelected("Life At Ambit");
                   router.push("/career/life-at-ambit");

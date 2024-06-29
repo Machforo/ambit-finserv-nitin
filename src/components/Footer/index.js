@@ -45,7 +45,7 @@ export default function Footer() {
     <div className="relative pt-16 md:pt-24 md:max-h-screen  md:max-w-screen bg-[#fdf2de] flex flex-col justify-center items-center">
       <div className="h-full md:h-[80%] w-full m-auto space-y-4 md:space-y-0 md:flex justify-center p-5 pt-10 pb-4">
         <div className="space-y-10 md:mr-28 md:mt-0 text-center md:text-left">
-          <Link href="www.ambit.co/">
+          <Link href="https://www.ambit.co.">
             <Image className="w-48" src={logo} style={{ width: "" }} />
           </Link>
 
@@ -105,9 +105,9 @@ export default function Footer() {
             </div>
           </div>
           <div className="space-y-2 md:px-4 text-center md:text-left">
-            <div className="text-2xl text-left">Services</div>
+            <div className="text-2xl text-left">Our Products</div>
             <div>
-              <ul className="text-md space-y-2">
+              <ul className="text-md space-y-2 md:list-disc">
                 <FooterItem
                   title={"Secured Business Loan"}
                   link="/vyapar-loan"
@@ -134,7 +134,7 @@ export default function Footer() {
               <li className="flex items-center space-x-2">
                 <CiMail fill="black" />
                 <span className="hover:text-[#F30402] duration-600">
-                  info.retail@ambit.com
+                info.retail@ambit.co
                 </span>
               </li>
               <li className="flex items-center space-x-2">
@@ -207,6 +207,7 @@ const NachComponent = ({ setOpenModal }) => {
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
   const [mobile, setMobile] = useState("");
+  const [userDetail, setUserDetail] = useState(null);
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
   };
@@ -257,16 +258,18 @@ const NachComponent = ({ setOpenModal }) => {
       },
     });
   };
-  const totalVerification = async () => {
+  const ViewDetails = async () => {
     postQuery({
       url: apiUrls?.loandetails.validate,
       postData: {
         loan_account_number: loanAccountNumber,
         registered_mobile: mobile,
       },
-      onSuccess: async () => {
-        await sendOtp();
+      onSuccess: (data) => {
+        console.log(data, "dataNach");
+        setUserDetail(data?.data);
       },
+      onFail: () => {},
     });
   };
   const submit = () => {
@@ -297,6 +300,9 @@ const NachComponent = ({ setOpenModal }) => {
         console.log(error);
       }
     }
+  };
+  const verifyAccount = async () => {
+    await sendOtp();
   };
 
   return (
@@ -348,29 +354,47 @@ const NachComponent = ({ setOpenModal }) => {
           </p>
         )}
         {verified && (
-          <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
-            <input
-              type="text"
-              placeholder="Mobile Number"
-              className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-            />
-            {otpSent && (
+          <>
+            <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
               <input
                 type="text"
-                placeholder="Enter OTP"
-                className="flex-1 p-3  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
-                value={enteredOtp}
-                onChange={(e) => setEnteredOtp(e.target.value)}
+                placeholder="Mobile Number"
+                className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
               />
-            )}
+              <button
+                onClick={ViewDetails}
+                className="bg-[#F00402] text-white w-[180px] py-2 rounded-md hover:bg-red-700 transition duration-200"
+              >
+                Display Details
+              </button>
+            </div>
+            <div className="ml-16">
+              {otpSent && (
+                <input
+                  type="text"
+                  placeholder="Enter OTP"
+                  className="flex-1 p-3  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                  value={enteredOtp}
+                  onChange={(e) => setEnteredOtp(e.target.value)}
+                />
+              )}
+            </div>
+          </>
+        )}
+        {userDetail && (
+          <div>
+            <p>Name : {userDetail?.customer_name}</p>
+            <p>Installment Amount : {userDetail?.installment_amount}</p>
+            <p>Sanction Amount : {userDetail?.sanction_amount}</p>
+            <p>UMRN : {userDetail?.umrn}</p>
           </div>
         )}
       </div>
       <div className="p-4 mt-4 flex justify-center">
         <button
-          onClick={otpSent ? submit : totalVerification}
+          onClick={otpSent ? submit : verifyAccount}
           className="bg-[#F00402] text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
         >
           {otpSent ? "Submit" : "Proceed with verification"}

@@ -21,10 +21,7 @@ export default function VyaparEligibility() {
   const [eligibilityIncome, setEligibilityIncome] = useState(null);
   const [eligibilityProperty, setEligibilityProperty] = useState(null);
   const [finalEligibility, setFinalEligibility] = useState(0);
-  useEffect(() => {
-    console.log(finalEligibility, "eli");
-    console.log(formData);
-  }, [finalEligibility, formData]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -73,23 +70,21 @@ export default function VyaparEligibility() {
       return;
     }
 
-    const { annualTurnover, natureOfBusiness } = formData;
+    const { annualTurnover, natureOfBusiness, propertyValue, existingmonthlyEMIObligations, propertyType } = formData;
 
     const businessProfitMargins = {
       servicing: 0.15,
-      manufacturing: 0.1,
+      manufacturing: 0.10,
       retailing: 0.08,
       trading: 0.05,
     };
 
     const profitMargin =
       businessProfitMargins[natureOfBusiness.toLowerCase()] || 0;
-    console.log(profitMargin, "profit");
     const FOIR = 0.7;
 
     // Calculate Income based eligibility
-    const eligibleEMIIncomeBased = (annualTurnover * profitMargin * FOIR) / 12;
-    console.log(eligibleEMIIncomeBased, "income");
+    const eligibleEMIIncomeBased = (annualTurnover * profitMargin * FOIR) / 12 - existingmonthlyEMIObligations;
     // Reverse calculate the Principal amount from Eligible EMI for 180 months and 12% interest
     const monthlyInterestRate12 = 0.12 / 12; // 12% annual interest rate
     const numberOfMonths180 = 180; // 180 months
@@ -100,36 +95,34 @@ export default function VyaparEligibility() {
       (monthlyInterestRate12 *
         Math.pow(1 + monthlyInterestRate12, numberOfMonths180));
 
-    console.log(principalIncomeBased, "pric");
-    // Banking based eligibility
-    let loanAmountBanking = 0;
-
-    loanAmountBanking = eligibleEMIIncomeBased / 3;
-
-    console.log(loanAmountBanking, "loan");
-    const principalBankingBased =
-      (loanAmountBanking *
-        (Math.pow(1 + monthlyInterestRate12, numberOfMonths180) - 1)) /
-      (monthlyInterestRate12 *
-        Math.pow(1 + monthlyInterestRate12, numberOfMonths180));
-
     // Calculate the loan eligibility based on property valuation
-    const LTV = 0.75; // Assuming Loan to Value ratio of 75%
-    const propertyEligibility = LTV * Math.floor(10000 + Math.random() * 90000);
+    let LTV = 0;
+    switch (propertyType) {
+      case "residential":
+        LTV = 0.7; // Residential - 70%
+        break;
+      case "commercial":
+        LTV = 0.65; // Commercial - 65%
+        break;
+      case "industrial":
+        LTV = 0.6; // Industrial - 60%
+        break;
+      default:
+        LTV = 0.7; // Default to residential LTV
+    }
 
-    // Final eligibility
-    const incomeEligibility = Math.max(
-      principalIncomeBased,
-      principalBankingBased
-    );
+    const propertyEligibility = LTV * propertyValue;
+
+    // Set the calculated values
+    setEligibilityIncome(principalIncomeBased);
+    setEligibilityProperty(propertyEligibility);
+
+    // Final eligibility is the minimum of income-based and property-based eligibility
     const finalEligibilityAmount = Math.min(
-      incomeEligibility,
+      principalIncomeBased,
       propertyEligibility
     );
-    console.log(finalEligibilityAmount, "amount");
 
-    setEligibilityIncome(incomeEligibility);
-    setEligibilityProperty(propertyEligibility);
     setFinalEligibility(
       finalEligibilityAmount < 0 ? 0 : finalEligibilityAmount
     );
@@ -227,26 +220,7 @@ export default function VyaparEligibility() {
 
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
-            Average Monthly Bank Balance:<span style={{ color: "red" }}>*</span>
-            <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              name="averageMonthlyBankBalance"
-              value={numberToIndianFormat(formData.averageMonthlyBankBalance)}
-              onChange={(e) => {
-                const value = Number(e.target.value.replace(/,/g, ""));
-                if (!isNaN(value)) {
-                  setFormData({
-                    ...formData,
-                    averageMonthlyBankBalance: value,
-                  });
-                }
-              }}
-            />
-          </label>
-        </div>
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2">
-            Existing monthly EMI Obligations:
+            Existing Monthly EMI Obligations:
             <span style={{ color: "red" }}>*</span>
             <input
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -276,9 +250,9 @@ export default function VyaparEligibility() {
               onChange={handleChange}
             >
               <option value="">Select</option>
-              <option value="servicing">Residential</option>
-              <option value="manufacturing">Commercial</option>
-              <option value="retailing">Industrial</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="industrial">Industrial</option>
             </select>
           </label>
           {errors.propertyType && (
@@ -320,7 +294,7 @@ export default function VyaparEligibility() {
             {data.eligibleAmount.amountText}
           </p>
           <p className="text-2xl font-bold text-center">
-            ₹ {finalEligibility?.toFixed(2)}
+            ₹ {numberToIndianFormat(finalEligibility?.toFixed(0) || 0)}
           </p>
         </div>
         <button

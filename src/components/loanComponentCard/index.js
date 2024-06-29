@@ -309,7 +309,7 @@ const VyaparLoanComponentCard = () => {
             <div className="flex flex-col items-center md:border-r md:border-b md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={80} src={First} alt="LoaImage" />
               <p className="text-lg font-normal leading-7">
-                Loans upto <br />₹ 50 Lakhs
+                Loans up to <br />₹50 Lakhs
               </p>
             </div>
             <div className="flex flex-col items-center md:border-r md:border-b md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
@@ -320,14 +320,14 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-lg font-normal leading-7">
-                Tenure upto <br />
+                Tenure up to <br />
                 36 months
               </p>
             </div>
             <div className="flex flex-col items-center  md:border-b md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={80} src={Third} alt="ColabImage" />
               <p className="text-lg font-normal leading-7">
-                Collateral Free <br />
+                Collateral-Free <br />
                 Loan
               </p>
             </div>
@@ -375,10 +375,10 @@ const VyaparLoanComponentCard = () => {
         <div className="pt-8">
           <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
             <span>
-              Easy Eligibility Criteria <br />
+            ELIGIBILITY CRITERIA 
             </span>
-            & Documentation
           </h2>
+          <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">Easy to qualify and minimal paperwork!</p>
           <div className="flex items-center justify-center mb-2 p-6 mt-2">
             <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
               <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
@@ -394,15 +394,14 @@ const VyaparLoanComponentCard = () => {
 
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Age
                   </p>
                   <br />
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a vintage more than 3
-                    years.
+                   Applicant must be between 23 and 65 years old.
                   </p>
                   <br />
                 </div>
@@ -412,15 +411,14 @@ const VyaparLoanComponentCard = () => {
               <br />
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Annual Turnover
                   </p>
                   <br />
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a minimum turnover of
-                    Rs.50 Lakhs
+                  Minimum turnover must be ₹50 Lakhs.
                   </p>
                   <br />
                 </div>
@@ -429,19 +427,35 @@ const VyaparLoanComponentCard = () => {
               <br />
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Business Vintage
                   </p>
                   <br />
                 </div>
                 <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                   <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                    The applicant&#39;s business must have a vintage more than 3
-                    years.
+                  Business vintage must be over 3 years.
                   </p>
                   <br />
                 </div>
               </div>
+              <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
+              <br />
+              <div className="flex justify-between items-center flex-wrap">
+                <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
+                  CIBIL Score
+                  </p>
+                  <br />
+                </div>
+                <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
+                  <p className="text-[#373535] text-lg font-medium leading-6 text-center">
+                  The CIBIL score must be greater than 675.
+                  </p>
+                  <br />
+                </div>
+              </div>
+
               <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
             </div>
           </div>
@@ -470,7 +484,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Basic KYC Information of the applicant and the business entity
+              Basic KYC information of applicant and business entity
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -485,7 +499,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Proof of ownership of the business
+              Proof of ownership of the business
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -500,7 +514,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Bank Account Statements of 6-12 months
+              6-12 months of bank statements
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -514,7 +528,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Financial documents
+              Financial documents
               </p>
             </div>
             {/* <div className="text-black flex flex-col text-xl  items-center">

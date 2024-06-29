@@ -58,7 +58,7 @@ const BlogSection = () => {
           autoplay={{ delay: 1500, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           modules={[Autoplay, Pagination]}
-          className="md:h-96 h-[360px] "
+          className="md:h-96 h-[400px] "
           breakpoints={{
             1024: {
               slidesPerView: 3,

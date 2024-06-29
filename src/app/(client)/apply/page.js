@@ -7,7 +7,7 @@ import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
 import Link from "next/link";
 import NewsLetter from "@/src/components/newsLetter";
-import paricom from "@/src/assets/images/paricom.png";
+import paricom from "@/src/assets/images/ucl.png";
 
 const ApplyNow = () => {
   const [isOpenModal, setOpenModal] = useState(false);
@@ -41,8 +41,8 @@ const ApplyNow = () => {
           className="h-36 hover:scale-110 duration-300 hover:rounded-none cursor-pointer w-40 flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
           <img src={vyapar.src} className="h-16 w-16 " />
-          <div className="text-center">Secured Business Loans</div>
-          <div className="text-[12px]">(Vyapar Loan)</div>
+          <div className="text-center">Secured Business Loan</div>
+          <div className="text-[10px]">(Vyapar Loan)</div>
         </Link>
 
         <Link
@@ -55,7 +55,7 @@ const ApplyNow = () => {
             className="h-16 w-16 "
           />
           <div className="text-center">Unsecured Business Loan</div>
-          <div className="text-[12px]">(Udyam Loan)</div>
+          <div className="text-[10px]">(Udyam Loan)</div>
         </Link>
         <div
           onClick={() => setOpenModal(true)}
@@ -67,7 +67,7 @@ const ApplyNow = () => {
             className="h-16 w-16 "
           />
           <div className="text-center">Used Vehicle Loan</div>
-          <div className="text-[12px]">(Parivahan Loan)</div>
+          <div className="text-[10px]">(Parivahan Loan)</div>
         </div>
       </div>
       <Modal

@@ -76,8 +76,8 @@ const TestimonialCard = ({
         />
       </div>
       <div className="relative flex flex-col justify-between  h-[80%]">
-        <div className="px-4  pt-4 h-[95%]">
-          <p className="text-gray-700  text-2xl sm:text-xl lg:text-base   text-justify">
+        <div className="px-6  pt-4 h-[95%]">
+          <p className="text-gray-700  text-xl sm:text-xl lg:text-base   text-justify">
             {information}
           </p>
         </div>

@@ -17,6 +17,7 @@ const OfferCard = ({
   onApplyClick = () => {},
   onLearnClick = () => {},
   containerStyle = {},
+  onCardClick = () => {}
 }) => {
   const [hover, setHover] = useState(false);
   const router = useRouter();
@@ -42,8 +43,11 @@ const OfferCard = ({
   ];
 
   return (
-    <div className="w-full h-full flex justify-center items-center">
+    <div className="w-full h-full flex justify-center items-center" >
       <div
+        onClick={() => {
+          router.push(navigate)
+        }}
         data-aos="fade-up"
         data-aos-duration="700"
         style={{

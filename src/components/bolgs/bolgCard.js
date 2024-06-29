@@ -42,7 +42,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
             </div>
             {/* <div className="text-sm">{date}</div> */}
           </div>
-          <h2 className="text-[#3d3d3d] font-medium text-3xl md:text-2xl">
+          <h2 className="text-[#3d3d3d] font-medium text-3xl md:text-xl">
             {title}
           </h2>
           {/* <p

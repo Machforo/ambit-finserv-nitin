@@ -212,13 +212,13 @@ const VyaparLoanComponentCard = () => {
             <p className="text-[#434343] text-justify text-xl font-semimedium leading-8">
               Are you ready to elevate your business? Whether you&#39;re an
               established enterprise or a thriving startup, we recognize the
-              importance of swift and high-value financial assistance.
-              That&#39;s where Vyapar Loans comes in. Our secured business loans
-              cater to your needs, from inventory purchases to working capital
-              boosts and operational expansions, enabling you to achieve your
-              business goals with ease. With simplified applications and
-              competitive rates, Vyapar Loans is your pathway to accelerated
-              growth and profitability.
+              importance of swift and high-value financial assistance. That&#39;s
+              where Vyapar Loans comes in. Our secured business loans cater to
+              your needs, from inventory purchases to working capital boosts and
+              operational expansions, enabling you to achieve your business
+              goals with ease. With simplified applications and competitive
+              rates, Vyapar Loans is your pathway to accelerated growth and
+              profitability.
             </p>
           </div>
         </div>
@@ -251,7 +251,7 @@ const VyaparLoanComponentCard = () => {
             <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={100} src={First} alt="LoaImage" />
               <p className="text-base font-normal leading-6">
-                Loans upto <br />₹ 3 Crores
+                Loans up to <br />₹3 Crores
               </p>
             </div>
             <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
@@ -262,7 +262,7 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
-                Tenure upto <br />
+                Tenure up to <br />
                 15 Years
               </p>
             </div>
@@ -312,12 +312,12 @@ const VyaparLoanComponentCard = () => {
         className="bg-no-repeat bg-cover"
       >
         <div className="pt-8">
-          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
+        <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
             <span>
-              Easy Eligibility Criteria <br />
+            ELIGIBILITY CRITERIA 
             </span>
-            & Documentation
           </h2>
+          <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">Easy to qualify and minimal paperwork!</p>
           <div className="flex items-center justify-center mb-2 p-6 mt-2">
             <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
               <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
@@ -333,7 +333,7 @@ const VyaparLoanComponentCard = () => {
 
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Age
                   </p>
                   <br />
@@ -350,7 +350,7 @@ const VyaparLoanComponentCard = () => {
               <br />
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     Business Vintage
                   </p>
                   <br />
@@ -366,7 +366,7 @@ const VyaparLoanComponentCard = () => {
               <br />
               <div className="flex justify-between items-center flex-wrap">
                 <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                  <p className="text-[#373535] text-lg font-medium leading-6">
+                  <p className="text-[#373535] text-lg font-bold leading-6">
                     CIBIL Score
                   </p>
                   <br />
@@ -483,8 +483,8 @@ const VyaparLoanComponentCard = () => {
           <div>
             <p className="text-white  text-4xl">Get a </p>
             <p className="text-white font-medium text-2xl">
-              <span className="font-bold text-4xl capitalize">
-                Secured Business Loan!
+              <span className="font-bold text-3xl capitalize">
+                Secured Business Loan
               </span>
             </p>
           </div>

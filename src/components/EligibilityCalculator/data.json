@@ -3,8 +3,8 @@
     "title": "Eligibility Calculator"
   },
   "description": {
-    "main": "Check out the eligible amount for a Loan",
-    "details": "The Loan eligibility calculator helps you to calculate the maximum Loan you are eligible for. It is also known as a Loan limit calculator or Loan amount checker. Input basic details such as your Qualification, Net Monthly Income (in ₹ ), Monthly EMI (in ₹ ) and your desired tenure (in months) in the calculator. Once you input this information in the Loan amount eligibility calculator, you will get the Loan amount you are eligible for."
+    "main": "Find out how much business loan you can get.",
+    "details": "Use the Business Eligibility Calculator to find out your maximum loan amount. Just enter your details, and the calculator will show you your eligible business loan amount."
   },
   "dropdown": {
     "tenure": {
@@ -39,7 +39,7 @@
   },
   "eligibleAmount": {
     "title": "You are eligible for",
-    "amountText": "a Loan of up to",
+    "amountText": "a loan of up to",
     "ammount": "20,00,000"
   },
 

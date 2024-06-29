@@ -12,7 +12,7 @@ import eight from "@/src/assets/images/LeaderShip/Kaushik Khanna.jpg";
 import nine from "@/src/assets/images/LeaderShip/Meenal Talesara.jpg";
 import ten from "@/src/assets/images/LeaderShip/Navin Mishra.jpg";
 import eleven from "@/src/assets/images/LeaderShip/Prateek Garg.jpg";
-import twelve from "@/src/assets/images/LeaderShip/prem.jpeg";
+import twelve from "@/src/assets/images/LeaderShip/p.png";
 import thirteen from "@/src/assets/images/LeaderShip/Sanjay Agarwal.jpg";
 import fourteen from "@/src/assets/images/LeaderShip/Sanjay Dhoka.jpg";
 import fifteen from "@/src/assets/images/LeaderShip/SS.png";
@@ -125,8 +125,8 @@ export default function LeaderShip() {
 
     {
       name: "ASHOK WADHWA",
-      post: "NON-EXECUTIVE DIRECTOR",
-      post2: "Ambit Finvest Group Chief Executive Officer, Ambit",
+      post: "Non-Executive Director, Ambit Finvest",
+      post2: "Group Chief Executive Officer, Ambit",
       src: twentyfive,
       description: [
         "Ashok Wadhwa is the Non-Executive Director of Ambit Finvest Private Limited and Group Executive Officer of Ambit. Ashok founded Ambit in 1997 and has been responsible for building Ambit into one of India's premier full-service Investment Banks.",
@@ -417,7 +417,7 @@ export default function LeaderShip() {
           Our Leadership
         </div> */}
         <p className="font-semibold text-center text-4xl uppercase">
-          <span className="font-normal ">Our</span> Leadership
+          <span className="font-normal ">Management</span> Team
         </p>
         <div className="mt-4 flex justify-center">
           <div className="md:flex md:flex-row justify-center md:w-[1048.4px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
@@ -445,7 +445,7 @@ export default function LeaderShip() {
                 selected === "SME" && "!rounded-full bg-[#F30402] text-white"
               } `}
             >
-              SME MANAGEMENT TEAM
+              LEADERSHIP TEAM
             </div>
             <div
               onClick={() => setSelected("advisors")}

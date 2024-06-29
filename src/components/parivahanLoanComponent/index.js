@@ -330,12 +330,13 @@ import Applicant from "@/src/assets/images/1.png";
 import Financial from "@/src/assets/images/financial.png";
 import Icon from "@/src/assets/images/ownership.png";
 import Bank from "@/src/assets/images/statementss.png";
+import Tenures from "@/src/assets/images/tenures.png";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import Image from "next/image";
 import Modal from "react-modal";
 
 import parivahans from "@/src/assets/images/OfferIcons/Offers/privhn-loan1.png";
-import paricom from "@/src/assets/images/paricom.png";
+import paricom from "@/src/assets/images/ucl.png";
 import Link from "next/link";
 import { useState } from "react";
 import First from "../../assets/images/loan.png";
@@ -484,12 +485,14 @@ const ParivahanLoanComponent = () => {
               (Parivahan Loan)
             </h4>
             <p className="text-[#434343] text-justify text-xl font-semimedium leading-8">
-              {/* {data?.description} */}Whether it is starting a new transport
-              business or expanding your fleet, Ambit Finvest&#39;s Parivahan
-              Loans have a few equals. We not only offer customized loans for
-              used commercial vehicles, but also back it up with excellent
-              customer service. Like a true partner, we ensure that you get
-              maximum value against your vehicles with minimum documentation.
+              {/* {data?.description} */}At Ambit Finvest, we believe in
+              powering your dreams. Whether you&#39;re looking to purchase a
+              pre-owned car, expand your transport business, or become the proud
+              owner of a tractor, our Parivahan Loans offer quick and reliable
+              financing options tailored just for you. With our extensive range
+              of used vehicle loan products—Used Car Loan, Used Commercial
+              Vehicle Loan, and Used Tractor Loan—we ensure you find the perfect
+              solution to meet your needs.
             </p>
           </div>
         </div>
@@ -557,8 +560,9 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Loans upto <br />₹ 3 Crores.
-                  </p>{" "}
+                    Loans up to
+                    <br /> ₹3 Crores
+                  </p>
                 </div>
                 <div className="flex flex-col items-center  md:border-b md:border-black    pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
                   <Image
@@ -568,26 +572,22 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
-                    60 months.
+                    Tenure up to <br />
+                    48 months.
                   </p>
                 </div>
 
                 <div className="flex flex-col items-center md:border-r md:border-black w-full  p-5">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
-                    Avail maximum loan amount against your vehicle.
+                  Maximum loan 
+                    <br />against your vehicle.
                   </p>
                 </div>
                 <div className="flex flex-col items-center      pr-4 mb-4 sm:mb-0 w-full ">
-                  <Image
-                    width={100}
-                    src={Fourth}
-                    alt="attractiveImage"
-                    // style={{ filter: "invert(100%)" }}
-                  />
+                  <Image width={100} src={Fourth} alt="attractiveImage" />
                   <p className=" text-lg font-normal leading-8">
-                    Loans for vehicles up to 15 years of vintage.
+                  Loans for vehicles<br/> up to 15 years old.
                   </p>
                 </div>
               </div>
@@ -604,7 +604,8 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Loans upto <br />₹ 25 Lakhs
+                    Loans up to <br />
+                    ₹25 Lakhs
                   </p>{" "}
                 </div>
                 <div className="flex flex-col items-center  md:border-b md:border-black     w-full  p-5">
@@ -615,7 +616,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure up to <br />
                     48 months.
                   </p>
                 </div>
@@ -623,7 +624,8 @@ const ParivahanLoanComponent = () => {
                 <div className="flex flex-col items-center md:border-r md:border-black w-full  p-8">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
-                    Avail maximum loan amount against your vehicle.
+                    Maximum loan 
+                    <br /> against your car.
                   </p>
                 </div>
                 <div className="flex flex-col items-center    pr-4 mb-4 sm:mb-0 w-full p-5 ">
@@ -634,7 +636,8 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Special program for the CIBIL score greater than 750.
+                    Special program for the CIBIL
+                    <br /> scores above 750.
                   </p>
                 </div>
               </div>
@@ -651,7 +654,8 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Loans upto <br />₹ 10 Lakhs.
+                    Loans up to <br />
+                    ₹10 Lakhs.
                   </p>{" "}
                 </div>
                 <div className="flex flex-col items-center  md:border-b md:border-black   pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
@@ -662,14 +666,15 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure up to <br />
                     48 months.
                   </p>
                 </div>
                 <div className="flex flex-col items-center w-full md:border-r  md:border-black   p-5">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
-                    Avail maximum loan amount against your vehicle.
+                    Avail maximum loan amount
+                    <br /> against your vehicle.
                   </p>
                 </div>
               </div>
@@ -677,17 +682,16 @@ const ParivahanLoanComponent = () => {
           )}
         </div>
       </div>
-
       <div id="documents" className="bg-no-repeat bg-cover">
         <div className="pt-8">
           <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-            <span>
-              Easy Eligibility Criteria <br />
-            </span>
-            & Documentation
+            <span>ELIGIBILITY CRITERIA</span>
           </h2>
+          <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
+            Easy to qualify and minimal paperwork!
+          </p>
           <div className="my-4 flex justify-center">
-            <div className="md:flex md:flex-row justify-center md:w-[786.3px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
+            <div className="md:flex md:flex-row justify-center md:w-[524.2px] md:h-[50px] md:border md:rounded-full md:bg-gray-300">
               <div
                 onClick={() => setSelectedE("commercial")}
                 className={`h-[50px] w-[262.1px] border md:border-none rounded-full md:rounded-none  flex justify-center text-lg items-center cursor-pointer ${
@@ -704,15 +708,6 @@ const ParivahanLoanComponent = () => {
                 } `}
               >
                 Used Car Loan
-              </div>
-              <div
-                onClick={() => setSelectedE("tractor")}
-                className={`h-[50px] w-[262.1px]  border md:border-none rounded-full md:rounded-none  flex justify-center items-center text-lg cursor-pointer ${
-                  selectedE === "tractor" &&
-                  "!rounded-full bg-[#F30402] text-white"
-                } `}
-              >
-                Used Tractor Loan
               </div>
             </div>
           </div>
@@ -732,7 +727,7 @@ const ParivahanLoanComponent = () => {
 
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Age
                     </p>
                     <br />
@@ -749,7 +744,7 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Experience
                     </p>
                     <br />
@@ -765,8 +760,8 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Property ownership
+                    <p className="text-[#373535] text-lg font-bold leading-6">
+                      Property Ownership
                     </p>
                     <br />
                   </div>
@@ -783,15 +778,15 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       CIBIL Score
                     </p>
                     <br />
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                     <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      650+ . Applicants with no prior credit history are also
-                      eligible.
+                      The CIBIL score must be greater than 650. Applicants with
+                      no prior credit history are also eligible.
                     </p>
                     <br />
                   </div>
@@ -816,7 +811,7 @@ const ParivahanLoanComponent = () => {
 
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Age
                     </p>
                     <br />
@@ -833,17 +828,22 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       Employment Stability
                     </p>
                     <br />
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      2 years of experience in business for self-employed
-                      applicants.
-                      <br />3 years of employment for salaried applicants
-                    </p>
+                    <ul className="text-[#373535] list-disc text-sm font-medium leading-6">
+                      <li>
+                        For Self-Employed Applicants: Minimum of 2 years of
+                        business experience required.
+                      </li>
+                      <li>
+                        For Self-Employed Applicants: Minimum of 2 years of
+                        business experience required.
+                      </li>
+                    </ul>
                     <br />
                   </div>
                 </div>
@@ -851,82 +851,14 @@ const ParivahanLoanComponent = () => {
                 <br />
                 <div className="flex justify-between items-center flex-wrap">
                   <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
+                    <p className="text-[#373535] text-lg font-bold leading-6">
                       CIBIL Score
                     </p>
                     <br />
                   </div>
                   <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
                     <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      675+.
-                    </p>
-                    <br />
-                  </div>
-                </div>
-                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-              </div>
-            </div>
-          )}
-          {selectedE === "tractor" && (
-            <div className="flex items-center justify-center mb-2 p-6 mt-2">
-              <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
-                <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    criteria
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    requirement
-                    <br />
-                  </div>
-                </div>
-
-                <div className="flex justify-between items-center flex-wrap">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Age
-                    </p>
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      The applicant&#39;s business must have a vintage more than
-                      3 years.
-                    </p>
-                    <br />
-                  </div>
-                </div>
-
-                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-                <br />
-                <div className="flex justify-between items-center flex-wrap">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Annual Turnover
-                    </p>
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      The applicant&#39;s business must have a minumum turnover
-                      of Rs.50 Lakhs
-                    </p>
-                    <br />
-                  </div>
-                </div>
-                <div className="w-80% h-1 bg-gradient-to-r from-[#722e3e] to-[#f68c28]"></div>
-                <br />
-                <div className="flex justify-between items-center flex-wrap">
-                  <div className="flex flex-col items-center mb-2 sm:mb-0 w-full sm:w-[45%] md:w-[30%] lg:w-[30%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6">
-                      Business Vintage
-                    </p>
-                    <br />
-                  </div>
-                  <div className="flex flex-col items-center w-full sm:w-[50%] md:w-[50%] lg:w-[50%]">
-                    <p className="text-[#373535] text-lg font-medium leading-6 text-center">
-                      The applicant&#39;s business must have a vintage more than
-                      3 years.
+                      The CIBIL score must be greater than 675+
                     </p>
                     <br />
                   </div>
@@ -1069,11 +1001,26 @@ const ParivahanLoanComponent = () => {
                   />
                 </div>
                 <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                  3 months’ salary slip for salaried applicants. 2 years of
-                  Income Tax Returnsand Business ownership proof for
+                  3 months’ salary slip for salaried applicants.
+                </p>
+              </div>
+              <div className="text-black flex flex-col text-xl  items-center">
+                <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
+                  <Image
+                    width={76}
+                    height={76}
+                    src={Tenures.src}
+                    className="scale-100"
+                    alt="rightIcon"
+                    // style={{ filter: "invert(100%)" }}
+                  />
+                </div>
+                <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
+                  2 years of Income Tax Returnsand Business ownership proof for
                   self-employed applicants
                 </p>
               </div>
+
               <div className="text-black flex flex-col text-xl  items-center">
                 <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1   flex justify-center items-center p-1  ">
                   <Image
