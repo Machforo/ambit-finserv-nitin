@@ -3,7 +3,7 @@ import BackToTop from "@/src/components/BackToTop";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import HeroSection from "@/src/components/heroSection";
 import NewsLetter from "@/src/components/newsLetter";
-import banner from "@/src/assets/images/banner/H1.png";
+import banner from "@/src/assets/images/e-auction.png";
 import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
 import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
 import Link from "next/link";

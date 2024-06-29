@@ -3,14 +3,45 @@ import React, { useState, useEffect } from "react";
 import banner from "@/src/assets/images/faq.png";
 
 import HeroSection from "@/src/components/heroSection";
-import ChatWithUs from "@/src/components/ChatWithUs";
 import BackToTop from "@/src/components/BackToTop";
 import FAQComponent from "@/src/components/FAQComponent";
 import NewsLetter from "@/src/components/newsLetter";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import Link from "next/link";
+import usePostQuery from "@/src/hooks/postQuery.hook";
+import { toast } from "react-toastify";
+import axios from "axios";
+import { RxCross2 } from "react-icons/rx";
+
+import Modal from "react-modal";
+
 export default function FAQ() {
+
+  const [isOpenModal, setOpenModal] = useState(false);
+  const customStyles = {
+    content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
+      bottom: "auto",
+      marginRight: "-50%",
+      transform: "translate(-50%, -50%)",
+      padding: 0,
+      width: "80%",
+      maxWidth: "700px",
+      height: "auto",
+      maxHeight: "90%",
+      zIndex: 50,
+      borderRadius: "16px",
+      overflow: "auto",
+    },
+    overlay: {
+      zIndex: 50,
+      backgroundColor: "rgba(0, 0, 0, 0.5)",
+    },
+  };
+
   const FAQ = [
     {
       title:
@@ -198,7 +229,10 @@ export default function FAQ() {
       title:
         "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
       description: (
-        <p>Please click here to request to cancel/stop NACH Mandate.</p>
+        <p   onClick={() => setOpenModal((prev) => !prev)}>Please <span style={{
+          color:"#f30802",
+          cursor:"pointer"
+        }}>click</span> here to request to cancel/stop NACH Mandate.</p>
       ),
     },
     {
@@ -269,6 +303,235 @@ export default function FAQ() {
         </div>
       </div>
       <NewsLetter />
+      <Modal
+        isOpen={isOpenModal}
+        onRequestClose={() => setOpenModal(false)}
+        style={customStyles}
+      >
+        <div className="flex flex-col p-4 bg-white rounded-lg shadow-lg">
+          <div className="relative flex justify-between items-center bg-[#722e3e] text-white p-4 rounded-t-lg">
+            <h2 className="text-lg font-bold">
+              Nach Mandate - Please fill in your Details
+            </h2>
+            <button
+              className=" w-[30px] h-[30px] flex items-center justify-center"
+              style={{ color: "white" }}
+              onClick={() => setOpenModal(false)}
+            >
+              <RxCross2 size={24} />
+            </button>
+          </div>
+          <NachComponent setOpenModal={setOpenModal} />
+        </div>
+      </Modal>
+
     </div>
   );
 }
+const NachComponent = ({ setOpenModal }) => {
+  const [error, setError] = useState(false);
+  const [nachMandate, setNachMandate] = useState("cancel");
+  const [loanAccountNumber, setLoanAccountNumber] = useState("");
+  const [verified, setVerified] = useState(false);
+  const { postQuery, loading: addFormLoading } = usePostQuery();
+  const [otp, setOtp] = useState();
+  const [otpVerification, setOtpVerification] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [enteredOtp, setEnteredOtp] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [userDetail, setUserDetail] = useState(null);
+  const handleRadioChange = (e) => {
+    setNachMandate(e.target.value);
+  };
+
+  const handleInputChange = (e) => {
+    setError(false);
+    setLoanAccountNumber(e.target.value);
+  };
+  const sendOtp = async () => {
+    const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+    setOtp(generatedOtp);
+    let url;
+    if (nachMandate === "cancel") {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    } else {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Stopping NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    }
+
+    try {
+      const response = await axios.get(url);
+      console.log("OTP sent successfully:", response);
+    } catch (error) {
+      console.log(error, "nachotp");
+    } finally {
+      setOtpSent(true);
+
+      toast.success("OTP Sent Successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+    }
+  };
+  const verifyHandler = () => {
+    postQuery({
+      url: apiUrls?.loandetails.validate,
+      postData: { loan_account_number: loanAccountNumber },
+      onSuccess: () => {
+        setVerified(true);
+      },
+      onFail: () => {
+        setError(true);
+      },
+    });
+  };
+  const ViewDetails = async () => {
+    postQuery({
+      url: apiUrls?.loandetails.validate,
+      postData: {
+        loan_account_number: loanAccountNumber,
+        registered_mobile: mobile,
+      },
+      onSuccess: (data) => {
+        console.log(data, "dataNach");
+        setUserDetail(data?.data);
+      },
+      onFail: () => {},
+    });
+  };
+  const submit = () => {
+    if (enteredOtp == otp) {
+      try {
+        postQuery({
+          url: apiUrls?.nachMandate.addNachMandate,
+          postData: {
+            type_of_request: nachMandate,
+            loan_account_number: loanAccountNumber,
+            registered_mobile: mobile,
+          },
+          onSuccess: () => {
+            setOpenModal(false);
+            toast.success("Requested submitted successfully", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    }
+  };
+  const verifyAccount = async () => {
+    await sendOtp();
+  };
+
+  return (
+    <div className="flex flex-col">
+      <div className="p-4 space-y-4">
+        <div className="flex items-center space-x-4">
+          <label className="flex items-center space-x-2">
+            <input
+              type="radio"
+              name="nach_mandate"
+              value="cancel"
+              onChange={handleRadioChange}
+              checked={nachMandate === "cancel"}
+            />
+            <span>Cancel NACH Mandate</span>
+          </label>
+          <label className="flex items-center space-x-2">
+            <input
+              type="radio"
+              name="nach_mandate"
+              value="stop"
+              onChange={handleRadioChange}
+              checked={nachMandate === "stop"}
+            />
+            <span>Stop NACH Mandate</span>
+          </label>
+        </div>
+        <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
+          <input
+            type="text"
+            placeholder="Your Loan Account Number (LAN)"
+            className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+            value={loanAccountNumber}
+            onChange={handleInputChange}
+          />
+          <button
+            onClick={verifyHandler}
+            className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200"
+          >
+            Validate
+          </button>
+        </div>
+        {error && (
+          <p className="text-red-500 text-sm">
+            The LAN entered by you doesn’t exist in the database of valid
+            mandate, request you to reenter the correct LAN no or you may reach
+            out to your local branch manager or contact us at:
+            info.retail@ambit.co
+          </p>
+        )}
+        {verified && (
+          <>
+            <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
+              <input
+                type="text"
+                placeholder="Mobile Number"
+                className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+              />
+              <button
+                onClick={ViewDetails}
+                className="bg-[#F00402] text-white w-[180px] py-2 rounded-md hover:bg-red-700 transition duration-200"
+              >
+                Display Details
+              </button>
+            </div>
+            <div className="ml-16">
+              {otpSent && (
+                <input
+                  type="text"
+                  placeholder="Enter OTP"
+                  className="flex-1 p-3  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                  value={enteredOtp}
+                  onChange={(e) => setEnteredOtp(e.target.value)}
+                />
+              )}
+            </div>
+          </>
+        )}
+        {userDetail && (
+          <div>
+            <p>Name : {userDetail?.customer_name}</p>
+            <p>Installment Amount : {userDetail?.installment_amount}</p>
+            <p>Sanction Amount : {userDetail?.sanction_amount}</p>
+            <p>UMRN : {userDetail?.umrn}</p>
+          </div>
+        )}
+      </div>
+      <div className="p-4 mt-4 flex justify-center">
+        <button
+          onClick={otpSent ? submit : verifyAccount}
+          className="bg-[#F00402] text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
+        >
+          {otpSent ? "Submit" : "Proceed with verification"}
+        </button>
+      </div>
+    </div>
+  );
+};

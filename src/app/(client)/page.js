@@ -5,7 +5,6 @@ import NewsLetter from "@/src/components/newsLetter";
 import TestimonialSection from "@/src/components/Testimonial";
 import CounterSection from "@/src/components/counterSection";
 import HeroSection from "@/src/components/heroSection";
-import { images } from "@/src/assets/images";
 import LoanCard from "@/src/components/loanCard";
 import Offer from "@/src/components/Offer";
 import AwardsCarousel from "@/src/components/awardsCarousel";
@@ -14,10 +13,15 @@ import banner1 from "../../assets/images/banner/H1.png";
 import banner2 from "../../assets/images/banner/h2.png";
 import banner3 from "../../assets/images/banner/H3.png";
 
-import ChatWithUs from "@/src/components/ChatWithUs";
+
+import bannerForMobile1 from "../../assets/images/loan1.png"
+import bannerForMobile2 from "../../assets/images/loan2.png"
+import bannerForMobile3 from "../../assets/images/loan3.png"
+
 import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 
 export default function Home() {
   const { getQuery, loading } = useGetQuery();
@@ -43,6 +47,25 @@ export default function Home() {
     },
   ];
 
+  const sliderImagesForMobile = [
+    {
+      image: bannerForMobile1,
+      heading1: "Achieve Your Milestones",
+      heading2: "with Our Business Loans",
+    },
+    {
+      image: bannerForMobile2,
+      heading1: "Grow Your Business ",
+      heading2: "and Maximize Profits",
+    },
+    {
+      image: bannerForMobile3,
+      heading1: "Chase Your Dreams ",
+      heading2: "with Confidence",
+    },
+  ];
+
+
   const fetchDashboard = async () => {
     await getQuery({
       url: apiUrls?.dashboard?.getDashboardAmmenities,
@@ -59,13 +82,16 @@ export default function Home() {
     fetchDashboard();
   }, []);
 
-  console.log(data, "setHHHGH");
+ 
 
   return (
     <main className="relative">
       <BackToTop />
-      <div>
+      <div className="show-web-only">
       <HeroSection sliderImages={sliderImages} />
+      </div>
+      <div  className="show-mobile-only">
+<HeroSectionForMobile sliderImages={sliderImagesForMobile}/>
       </div>
       {/*  */}
       <div
