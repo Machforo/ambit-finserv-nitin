@@ -64,7 +64,10 @@ export default function Home() {
   return (
     <main className="relative">
       <BackToTop />
+      <div>
       <HeroSection sliderImages={sliderImages} />
+      </div>
+      {/*  */}
       <div
         // style={{
         //   backgroundImage: `url('${images.newBG.src}')`,
