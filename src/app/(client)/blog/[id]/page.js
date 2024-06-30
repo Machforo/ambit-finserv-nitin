@@ -470,8 +470,8 @@ export default function BlogDetailPage({ params }) {
           </div>
           <div className=" max-w-7xl  my-10 mx-2 sm:mx-auto">
             <div
-              data-aos="fade-up"
-              data-aos-duration="700"
+              // data-aos="fade-up"
+              // data-aos-duration="700"
               className="md:ml-[0px] ml-10 mb-4 text-lg font-medium text-gray-400"
             >
               {blogs.date}
@@ -502,9 +502,9 @@ export default function BlogDetailPage({ params }) {
               </div>
               <div className="lg:w-[25%] sm:mx-[2rem] mx-auto mt-2 sm:mt-0 w-[250px] sm:w-400px">
                 <div
-                  data-aos="fade-up"
-                  data-aos-duration="700"
-                  className="bg-gray-200 space-y-2 py-4 rounded-md"
+                  // data-aos="fade-up"
+                  // data-aos-duration="700"
+                  className="bg-gray-200 space-y-2 py-4 rounded-md inner-blog-box"
                 >
                   <h1 className="text-4xl font-semibold ml-4">Category</h1>
                   <div className=" border-gray-300 border-[3px] ml-4  w-[90%]  rounded-xl flex items-center justify-center text-2xl h-12 font-medium">

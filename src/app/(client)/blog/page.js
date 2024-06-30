@@ -45,8 +45,8 @@ export default function BlogPage() {
         {blogs.length > 0 ? (
           blogs.map((item, index) => (
             <div
-              data-aos="fade-up"
-              data-aos-duration="700"
+              // data-aos="fade-up"
+              // data-aos-duration="700"
               onClick={() => router.push(`/blog/${item._id}`)}
               key={item._id}
               className="sm:w-96 "

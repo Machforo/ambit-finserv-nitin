@@ -147,8 +147,8 @@ const Offer = () => {
   const bg2 = "/OfferingsBg.jpeg";
   return (
     <div
-      data-aos="fade-up"
-      data-aos-duration="700"
+      // data-aos="fade-up"
+      // data-aos-duration="700"
       className="offering text-center pt-0  bg-cover bg-no-repeat "
       style={{
         backgroundImage: `url("${bg2}")`,

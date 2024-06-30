@@ -4,8 +4,8 @@ const Card = ({ name, information, Icon }) => {
   return (
     <>
       <div
-        data-aos="fade-up"
-        data-aos-duration="700"
+        // data-aos="fade-up"
+        // data-aos-duration="700"
         className="min-w-[300px] max-w-sm rounded-xl shadow-lg sm:w-1/2 md:w-1/3 lg:w-1/5 relative mt-5 border-[1px] border-[#f30402]"
       >
         <div className="flex justify-center">
