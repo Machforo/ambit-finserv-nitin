@@ -103,8 +103,8 @@ export default function Home() {
         <CounterSection data={data} />
         <div className="md:max-w-4xl max-w-lg text-lg mt-10 mb-8   m-auto  ">
           <div
-            data-aos="fade-up"
-            data-aos-duration="700"
+            // data-aos="fade-up"
+            // data-aos-duration="700"
             className="px-8  text-justify"
           >
             {data?.[0]?.dashboard_description}

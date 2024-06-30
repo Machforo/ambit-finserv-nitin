@@ -16,8 +16,8 @@ const VisionPage = () => {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "About",
-      heading2:"Ambit Finvest",
+      heading1: "About Ambit Finvest",
+      heading2:"",
       text1: "Trusted",
       text2: "Experts",
       text3: "Quick Solutions",
@@ -27,7 +27,7 @@ const VisionPage = () => {
 
   return (
     <main>
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} nbfc={false} buttonVisible={false}/>
 
       <div className="bg-no-repeat bg-cover">
         <div
@@ -128,8 +128,8 @@ const VisionPage = () => {
             selected={selected}
           />
           <div
-            data-aos="fade-up"
-            data-aos-duration="700"
+            // data-aos="fade-up"
+            // data-aos-duration="700"
             id="overview"
             className="content text-justify mx-auto mt-10 px-6 rounded-3xl py-6 max-w-lg md:max-w-6xl text-black border border-[#f30402]  text-xl mb-6 "
           >

@@ -8,8 +8,8 @@ const AwardCard = ({
 }) => {
   return (
     <div
-      data-aos="fade-up"
-      data-aos-duration="700"
+      // data-aos="fade-up"
+      // data-aos-duration="700"
       className="overflow-hidden h-[450px] md:h-auto pt-10   px-8 lg:px-0"
     >
       <div

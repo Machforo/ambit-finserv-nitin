@@ -34,22 +34,22 @@ export default function AwardsPage() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Achieve Your Milestones",
-      heading2: "with Our Business Loans",
+      heading1: "Awards",
+      
     },
   ];
 
   return (
     <div style={{ backgroundColor: "rgb(255,244,220)" }} className="w-screen">
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
 
       <div className="max-w-7xl justify-center items-center flex flex-wrap mx-auto gap-6 my-10">
         {award.length > 0 ? (
           award.map((item, index) => (
             <div
-              data-aos="fade-up"
-              data-aos-duration="700"
+              // data-aos="fade-up"
+              // data-aos-duration="700"
               // onClick={() => router.push(`/awards/${item._id}`)}
               key={item._id}
               className="sm:w-96 w-[320px] "

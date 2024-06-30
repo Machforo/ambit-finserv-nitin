@@ -13,8 +13,8 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   return (
     <div className="h-full w-full flex justify-center items-center">
       <div
-        data-aos="fade-up"
-        data-aos-duration="700"
+        // data-aos="fade-up"
+        // data-aos-duration="700"
         style={{ boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px" }}
         className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[300px] md:w-[350px]  hover:rounded-none transition-all duration-100  "
       >

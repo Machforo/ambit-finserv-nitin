@@ -78,8 +78,8 @@ const Values = () => {
   return (
     <>
       <div
-        data-aos="fade-up"
-        data-aos-duration="700"
+        // data-aos="fade-up"
+        // data-aos-duration="700"
         id="values"
         className="heading text-center"
         style={{ marginTop: "10px" }}

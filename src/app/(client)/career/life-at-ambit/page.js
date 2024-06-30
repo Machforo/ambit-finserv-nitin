@@ -86,7 +86,7 @@ export default function FunAtWork() {
       <div className="relative">
         <div
           onClick={() => router.push("/career")}
-          className="hover:scale-110 absolute  cursor-pointer z-50  top-4 left-2 flex items-center border pr-2 bg-[#F30402] rounded-lg"
+          className="hover:scale-110 absolute  cursor-pointer z-50  left-2 flex items-center border pr-2 bg-[#F30402] rounded-lg"
         >
           <div>
             <MdOutlineKeyboardArrowLeft className="h-6 w-6" fill="white" />

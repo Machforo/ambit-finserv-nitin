@@ -55,8 +55,8 @@ export default function AwardDetailPage({ params }) {
       {Object.keys(award).length > 0 && (
         <div className="max-w-7xl mx-2 sm:mx-auto my-20 ">
           <h1
-            data-aos="fade-up"
-            data-aos-duration="700"
+            // data-aos="fade-up"
+            // data-aos-duration="700"
             className="text-5xl font-bold mb-6 "
           >
             {award.title}
@@ -64,8 +64,8 @@ export default function AwardDetailPage({ params }) {
           <div>
             <div>
               <img
-                data-aos="fade-up"
-                data-aos-duration="700"
+                // data-aos="fade-up"
+                // data-aos-duration="700"
                 src={award.image}
                 layout="fill"
                 objectFit="cover"
@@ -74,8 +74,8 @@ export default function AwardDetailPage({ params }) {
               />
             </div>
             <p
-              data-aos="fade-up"
-              data-aos-duration="700"
+              // data-aos="fade-up"
+              // data-aos-duration="700"
               className="text-lg text-justify"
             >
               Lorem ipsum dolor, sit amet consectetur adipisicing elit. Earum a

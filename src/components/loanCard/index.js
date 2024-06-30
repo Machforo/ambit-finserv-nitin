@@ -153,8 +153,8 @@ const LoanCard = () => {
   return (
     <div
       id="loanCalculator"
-      data-aos="fade-up"
-      data-aos-duration="700"
+      // data-aos="fade-up"
+      // data-aos-duration="700"
       className="relative  z-[2]  bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
       // style={{ backgroundImage: `url(${bg})` }}
     >

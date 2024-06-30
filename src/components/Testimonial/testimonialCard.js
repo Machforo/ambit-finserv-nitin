@@ -55,8 +55,8 @@ const TestimonialCard = ({
     //   </div>
     // </div>
     <div
-      data-aos="fade-up"
-      data-aos-duration="700"
+      // data-aos="fade-up"
+      // data-aos-duration="700"
       className="relative bg-white mx-auto max-w-[370px] h-[320px] md:py-5 md:h-[420px] rounded-3xl overflow-hidden shadow-lg mb-4 py-5"
       style={{ zIndex: 1000 }}
     >

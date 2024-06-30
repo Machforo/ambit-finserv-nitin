@@ -77,12 +77,17 @@ display: block;
   display: none;
   }
 
+
+
 @media only screen and (max-width: 600px){
   .show-web-only{
     display: none;
   }
   .show-mobile-only{
     display: block;
+  }
+  .inner-blog-box{
+    display: none;
   }
 }
 

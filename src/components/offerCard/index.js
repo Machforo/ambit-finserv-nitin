@@ -48,8 +48,8 @@ const OfferCard = ({
         onClick={() => {
           router.push(navigate)
         }}
-        data-aos="fade-up"
-        data-aos-duration="700"
+        // data-aos="fade-up"
+        // data-aos-duration="700"
         style={{
           ...containerStyle,
           transform: hover ? "scale(1.05)" : "scale(1)",

@@ -474,8 +474,8 @@ const ParivahanLoanComponent = () => {
             ]}
           />
           <div
-            data-aos="fade-up"
-            data-aos-duration="700"
+            // data-aos="fade-up"
+            // data-aos-duration="700"
             className="w-full md:w-[70%] lg:w-[60%] p-5 py-6 md:py-[50px] border border-[#F30402] rounded-2xl"
           >
             <h2 className="uppercase font-bold text-4xl mb-1 text-[#2d292d] text-center ">
@@ -1043,8 +1043,8 @@ const ParivahanLoanComponent = () => {
         </div>
       </div>
       <div
-        data-aos="fade-up"
-        data-aos-duration="700"
+        // data-aos="fade-up"
+        // data-aos-duration="700"
         // style={{
         //   backgroundImage: `url("${bg}")`,
         // }}

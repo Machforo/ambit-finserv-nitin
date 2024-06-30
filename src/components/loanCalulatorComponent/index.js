@@ -143,8 +143,8 @@ const LoanCalculatorComponent = ({
 
   return (
     <div
-      data-aos="fade-up"
-      data-aos-duration="700"
+      // data-aos="fade-up"
+      // data-aos-duration="700"
       id="emiCalculator"
       className="relative mb-8 mt-4"
     >

@@ -3,8 +3,8 @@ import React from "react";
 const Vision = () => {
   return (
     <div
-      data-aos="fade-up"
-      data-aos-duration="700"
+      // data-aos="fade-up"
+      // data-aos-duration="700"
       id="vision"
       className="md:max-w-6xl max-w-xl mx-auto my-8"
     >
