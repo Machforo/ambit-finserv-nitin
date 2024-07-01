@@ -10,6 +10,9 @@ import NewsLetter from "@/src/components/newsLetter";
 import LeaderShip from "@/src/components/leadership";
 import banner1 from "../../../assets/images/aboutUs.png";
 import banner2 from "../../../assets/images/banner/about2.png";
+import logo1  from "../../../assets/images/quick.png";
+import logo2  from "../../../assets/images/experts.png";
+import logo3  from "../../../assets/images/partner.png";
 
 const VisionPage = () => {
   const [selected, setSelected] = useState("");
@@ -17,7 +20,7 @@ const VisionPage = () => {
     {
       image: banner1,
       heading1: "About Ambit Finvest",
-      heading2:"",
+     
       text1: "Trusted",
       text2: "Experts",
       text3: "Quick Solutions",
@@ -27,7 +30,7 @@ const VisionPage = () => {
 
   return (
     <main>
-      <HeroSection sliderImages={sliderImages} nbfc={false} buttonVisible={false}/>
+     <HeroSection logo1={logo1} logo2={logo2} logo3={logo3} sliderImages={sliderImages} buttonVisible={false} />
 
       <div className="bg-no-repeat bg-cover">
         <div

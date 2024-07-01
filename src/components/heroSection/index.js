@@ -27,10 +27,10 @@ function HeroSection({
   nbfc = true,
   buttonVisible = true,
   parivahan = false,
+  logo1,
+  logo2,
+  logo3
 }) {
-  const [firstIcon, setFirstIcon] = useState(false);
-  const [secondIcon, setSecondIcon] = useState(false);
-  const [thirdIcon, setThirdIcon] = useState(false);
   const [call, setCall] = useState(false);
   const [eligibility, setEligibility] = useState(false);
   const [contact, setContact] = useState(false);
@@ -125,7 +125,7 @@ function HeroSection({
                         <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
                           <Image
                             alt="Logo"
-                            src={First}
+                            src={logo1 ?  logo1 : First}
                             height={28}
                             width={28}
                             className="object-cover"
@@ -139,7 +139,7 @@ function HeroSection({
                         <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
                           <Image
                             alt="Logo"
-                            src={second}
+                            src={logo2 ?  logo2 : second}
                             height={28}
                             width={28}
                             className="object-cover "
@@ -154,7 +154,7 @@ function HeroSection({
                         <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
                           <Image
                             alt="Logo"
-                            src={third}
+                            src={logo3 ?  logo3 : third}
                             height={45}
                             width={45}
                             className="object-cover  "
