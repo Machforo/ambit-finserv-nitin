@@ -21,9 +21,9 @@ const VisionPage = () => {
       image: banner1,
       heading1: "About Ambit Finvest",
      
-      text1: "Trusted",
+      text1: "Quick Solutions",
       text2: "Experts",
-      text3: "Quick Solutions",
+      text3: "Trusted",
     },
   ]
   const bg2 = "/OfferingsBg.jpeg";
