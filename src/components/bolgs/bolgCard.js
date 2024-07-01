@@ -11,7 +11,10 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   };
 
   return (
-    <div className="h-full w-full flex justify-center items-center">
+    <div
+      onClick={() => router.push(`/blog/${id}`)}
+      className="cursor-pointer h-full w-full flex justify-center items-center"
+    >
       <div
         // data-aos="fade-up"
         // data-aos-duration="700"

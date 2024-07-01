@@ -177,6 +177,9 @@ function Loans() {
     if (!formData.first_name.trim()) {
       errors.firstName = "First Name is required";
     }
+    if (formData.city_name.trim().length < 2) {
+      errors.city = "Complete City Name is required";
+    }
 
     if (!formData.last_name.trim()) {
       errors.lastName = "Last Name is required";
@@ -212,6 +215,22 @@ function Loans() {
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
   };
+  const verify = () => {
+    if (Number(formData.last_twelve_month_sales) < 100000) {
+      errors.sales = "Last twelve month sales should be greater than 100000";
+    }
+    if (
+      Number(formData.number_of_years_in_business) > 20 ||
+      Number(formData.number_of_years_in_business) < 1
+    ) {
+      errors.YearsInBusiness =
+        "Number of years in business should be between 1 to 20";
+    }
+
+    setInputError(errors);
+    console.log(Object.keys(errors), "error");
+    return Object.keys(errors).length === 0;
+  };
 
   const isValidEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -235,36 +254,38 @@ function Loans() {
       if (page == 1) {
         setPage(2);
       } else {
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
-          onSuccess: () => {
-            toast.success("Loan Application added successfully");
-            toast.success("Form submitted successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          },
-          onFail: (error) => {
-            console.log(error);
-            toast.success("Form not successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          },
-        });
+        if (verify()) {
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+            postData: formData,
+            onSuccess: () => {
+              toast.success("Loan Application added successfully");
+              toast.success("Form submitted successfully!", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+            onFail: (error) => {
+              console.log(error);
+              toast.success("Form not successfully!", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+          });
+        }
       }
     }
     if (!otpVerification) {
@@ -470,7 +491,7 @@ function Loans() {
 
                       <SimpleInput
                         label="Personal PAN"
-                        type="text"
+                        type="password"
                         name="pan_number"
                         placeholder="PAN number"
                         value={formData.pan_number}
@@ -691,25 +712,30 @@ function Loans() {
                   </form>
                 </>
               )}
-              <div className="flex mb-2">
-                <input type="checkbox" required />
-                <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                  I agree to Terms and Conditions and authorize Ambit Finvest to
-                  contact me.
-                </h1>
-              </div>
+              {page === 2 && (
+                <>
+                  <div className="flex mb-2">
+                    <input type="checkbox" required />
+                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                      I agree to Terms and Conditions and authorize Ambit
+                      Finvest to contact me.
+                    </h1>
+                  </div>
 
-              <div className="flex">
-                <input type="checkbox" required />
+                  <div className="flex">
+                    <input type="checkbox" required />
 
-                <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                  I agree to receive communications and authorize Ambit Finvest
-                  to contact me through SMS, Mail and Whatsapp.
-                </h1>
-              </div>
+                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                      I agree to receive communications and authorize Ambit
+                      Finvest to contact me through SMS, Mail and Whatsapp.
+                    </h1>
+                  </div>
+                </>
+              )}
+
               <div className="flex justify-center">
                 <div className="submit " onClick={handleSubmit}>
-                  Save & Continue
+                  {page === 1 ? "Save & Continue" : "Save"}
                 </div>
                 {page == 2 && (
                   <div className="submit" onClick={() => setPage(1)}>
