@@ -1,10 +1,10 @@
 "use client";
-import ParivahanLoanApply from "@/src/assets/images/ParivahanLoanApply.jpg";
+import ParivahanLoanApply from "@/src/assets/images/loanpage.png";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import SimpleInput from "@/src/components/simpleInput";
 import usePostQuery from "@/src/hooks/postQuery.hook";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./apply.css";
@@ -129,6 +129,10 @@ const UsedCommercialVehicle = () => {
       errors.firstName = "First Name is required";
     }
 
+    if (formData.city_name.trim().length < 2) {
+      errors.city = "Complete City Name is required";
+    }
+
     if (!formData.last_name.trim()) {
       errors.lastName = "Last Name is required";
     }
@@ -164,6 +168,23 @@ const UsedCommercialVehicle = () => {
     return Object.keys(errors).length === 0;
   };
 
+  const verify = () => {
+    if (Number(formData.last_twelve_month_sales) < 100000) {
+      errors.sales = "Last twelve month sales should be greater than 100000";
+    }
+    if (
+      Number(formData.number_of_years_in_business) > 20 ||
+      Number(formData.number_of_years_in_business) < 1
+    ) {
+      errors.YearsInBusiness =
+        "Number of years in business should be between 1 to 20";
+    }
+
+    setInputError(errors);
+    console.log(Object.keys(errors), "error");
+    return Object.keys(errors).length === 0;
+  };
+
   const isValidEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
@@ -186,35 +207,37 @@ const UsedCommercialVehicle = () => {
       if (page == 1) {
         setPage(2);
       } else {
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
-          onSuccess: () => {
-            toast.success("Loan Application added successfully");
-            toast.success("Form submitted successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          },
-          onFail: () => {
-            toast.success("Requested Submitted", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          },
-        });
+        if (verify()) {
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+            postData: formData,
+            onSuccess: () => {
+              toast.success("Loan Application added successfully");
+              toast.success("Form submitted successfully!", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+            onFail: () => {
+              toast.success("Requested Submitted", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+          });
+        }
       }
     }
     if (!otpVerification) {
@@ -303,7 +326,6 @@ const UsedCommercialVehicle = () => {
   const ownershipOptions = [
     { value: "self_owned", label: "Self Owned" },
     { value: "rent", label: "Rent" },
-    { value: "parental_owned", label: "Parental Owned" },
   ];
   const employmentOptions = [
     { value: "salaried", label: "Salaried" },
@@ -517,7 +539,7 @@ const UsedCommercialVehicle = () => {
                       <p className="error">{inputError.Mobile}</p>
                       <SimpleInput
                         label="Personal PAN"
-                        type="text"
+                        type="password"
                         name="pan_number"
                         placeholder="PAN number"
                         value={formData.pan_number}
@@ -537,7 +559,7 @@ const UsedCommercialVehicle = () => {
    <p className="error">{inputError.dob}</p> */}
                       <SimpleInput
                         label="Aadhar Number"
-                        type="number"
+                        type="password"
                         name="aadhar_number"
                         placeholder="Aadhar Number"
                         value={formData.aadhar_number}
@@ -755,7 +777,7 @@ const UsedCommercialVehicle = () => {
 
               <div className="flex justify-center">
                 <div className="submit" onClick={handleSubmit}>
-                  Save & Continue
+                  {page === 1 ? "Save & Continue" : "Save"}
                 </div>
                 {page == 2 && (
                   <div className="submit" onClick={() => setPage(1)}>

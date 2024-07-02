@@ -23,8 +23,8 @@ const Contact = () => {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Contact Us",
-      heading2: "",
+      heading1: "Connect with Us: Empowering",
+      heading2: "MSMEs with Seamless Support",
     },
   ];
   useEffect(() => {
