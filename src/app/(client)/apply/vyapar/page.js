@@ -165,6 +165,9 @@ const Vyapar = () => {
     if (!formData.first_name.trim()) {
       errors.firstName = "First Name is required";
     }
+    if (formData.city_name.trim().length < 2) {
+      errors.city = "Complete City Name is required";
+    }
 
     if (!formData.last_name.trim()) {
       errors.lastName = "Last Name is required";
@@ -200,6 +203,22 @@ const Vyapar = () => {
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
   };
+  const verify = () => {
+    if (Number(formData.last_twelve_month_sales) < 100000) {
+      errors.sales = "Last twelve month sales should be greater than 100000";
+    }
+    if (
+      Number(formData.number_of_years_in_business) > 20 ||
+      Number(formData.number_of_years_in_business) < 1
+    ) {
+      errors.YearsInBusiness =
+        "Number of years in business should be between 1 to 20";
+    }
+
+    setInputError(errors);
+    console.log(Object.keys(errors), "error");
+    return Object.keys(errors).length === 0;
+  };
 
   const isValidEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -223,35 +242,37 @@ const Vyapar = () => {
       if (page == 1) {
         setPage(2);
       } else {
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
-          onSuccess: () => {
-            toast.success("Loan Application added successfully");
-            toast.success("Requst submitted successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          },
-          onFail: () => {
-            toast.success("Requested Submitted", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          },
-        });
+        if (verify()) {
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+            postData: formData,
+            onSuccess: () => {
+              toast.success("Loan Application added successfully");
+              toast.success("Requst submitted successfully!", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+            onFail: () => {
+              toast.success("Requested Submitted", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+          });
+        }
       }
     }
     if (!otpVerification) {
@@ -471,7 +492,7 @@ const Vyapar = () => {
                       <p className="error">{inputError.Mobile}</p>
                       <SimpleInput
                         label="Personal PAN"
-                        type="text"
+                        type="password"
                         name="pan_number"
                         placeholder="PAN number"
                         value={formData.pan_number}
@@ -707,7 +728,7 @@ const Vyapar = () => {
                   onClick={handleSubmit}
                   className="bg-[#f30402] text-white font-bold py-2 px-4 rounded"
                 >
-                  {page === 1 ? "Save & Continue" : "Submit"}
+                  {page === 1 ? "Save & Continue" : "Save"}
                 </button>
               </div>
             </div>

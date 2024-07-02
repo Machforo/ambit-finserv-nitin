@@ -29,7 +29,7 @@ function HeroSection({
   parivahan = false,
   logo1,
   logo2,
-  logo3
+  logo3,
 }) {
   const [call, setCall] = useState(false);
   const [eligibility, setEligibility] = useState(false);
@@ -115,8 +115,6 @@ function HeroSection({
 
                 <h1 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
                   {item.heading1} <br /> {item.heading2}
-                  {item.heading2 === "" ? "" : <br />}
-                  {item?.heading3}
                 </h1>
                 {visible && (
                   <div>
@@ -125,7 +123,7 @@ function HeroSection({
                         <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
                           <Image
                             alt="Logo"
-                            src={logo1 ?  logo1 : First}
+                            src={logo1 ? logo1 : First}
                             height={28}
                             width={28}
                             className="object-cover"
@@ -139,7 +137,7 @@ function HeroSection({
                         <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
                           <Image
                             alt="Logo"
-                            src={logo2 ?  logo2 : second}
+                            src={logo2 ? logo2 : second}
                             height={28}
                             width={28}
                             className="object-cover "
@@ -154,7 +152,7 @@ function HeroSection({
                         <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
                           <Image
                             alt="Logo"
-                            src={logo3 ?  logo3 : third}
+                            src={logo3 ? logo3 : third}
                             height={45}
                             width={45}
                             className="object-cover  "

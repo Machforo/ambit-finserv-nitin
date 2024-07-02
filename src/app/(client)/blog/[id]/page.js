@@ -1,32 +1,19 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import banner from "@/src/assets/images/banner/bannerr1.jpeg";
-import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
-import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
-import HeroSection from "@/src/components/heroSection";
-import BackToTop from "@/src/components/BackToTop";
-import ChatWithUs from "@/src/components/ChatWithUs";
-import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import banner from "@/src/assets/images/banner/bannerr1.jpeg";
+import BackToTop from "@/src/components/BackToTop";
 import NewsLetter from "@/src/components/newsLetter";
-import { Swiper, SwiperSlide } from "swiper/react";
+import useGetQuery from "@/src/hooks/getQuery.hook";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
-import { Pagination, Autoplay } from "swiper/modules";
-import { images } from "@/src/assets/images";
+import { Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 
-import { IoDocumentTextOutline } from "react-icons/io5";
-import { IoCallOutline } from "react-icons/io5";
 import { BsCalculatorFill } from "react-icons/bs";
+import { IoCallOutline } from "react-icons/io5";
 import { LiaUserCheckSolid } from "react-icons/lia";
-import { FaWhatsapp } from "react-icons/fa";
-import Image from "next/image";
-import classes from "./hero.module.css";
-import First from "@/src/assets/images/heroIcons/quickk.png";
-import second from "@/src/assets/images/heroIcons/minimum.png";
-import third from "@/src/assets/images/heroIcons/attRates.png";
-import Button from "@/src/components/button";
 export default function BlogDetailPage({ params }) {
   const id = params.id;
   const [blogs, setBlogs] = useState({});
@@ -500,7 +487,7 @@ export default function BlogDetailPage({ params }) {
                   dangerouslySetInnerHTML={{ __html: blogs?.description }}
                 />
               </div>
-              <div className="lg:w-[25%] sm:mx-[2rem] mx-auto mt-2 sm:mt-0 w-[250px] sm:w-400px">
+              <div className="lg:w-[25%] md:hidden inline-flex sm:mx-[2rem] mx-auto mt-2 sm:mt-0 w-[250px] sm:w-400px">
                 <div
                   // data-aos="fade-up"
                   // data-aos-duration="700"
