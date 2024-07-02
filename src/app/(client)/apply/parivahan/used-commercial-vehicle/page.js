@@ -303,7 +303,7 @@ const UsedCommercialVehicle = () => {
   const ownershipOptions = [
     { value: "self_owned", label: "Self Owned" },
     { value: "rent", label: "Rent" },
-    { value: "parental_owned", label: "Parental Owned" },
+    // { value: "parental_owned", label: "Parental Owned" },
   ];
   const employmentOptions = [
     { value: "salaried", label: "Salaried" },

@@ -46,8 +46,8 @@ const News = () => {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Latest News",
-      heading2: "",
+      heading1: "In the Headlines: Follow",
+      heading2: "Latest Updates",
     },
   ];
 

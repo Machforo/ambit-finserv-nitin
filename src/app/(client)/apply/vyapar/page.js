@@ -624,7 +624,7 @@ const Vyapar = () => {
               {page === 2 && (
                 <>
                   <h1 className="uppercase text-2xl font-bold text-center my-4">
-                    Secured Business Loan (Vyapar Loans)
+                    Secured Business Loan (Vyapar Loan)
                   </h1>
                   <h2 className="uppercase text-xl font-normal text-[#000] mb-5 whitespace-nowrap text-center my-2">
                     <span className="text-[#000] font-normal">
