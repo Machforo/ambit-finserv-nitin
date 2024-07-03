@@ -12,6 +12,7 @@ import landingCart from "@/src/assets/images/lendingkart.jpg"
 import Indifi from "@/src/assets/images/Indifi.webp";
 import bajaj from "@/src/assets/images/Bajaj-Finserv.png";
 import smfg from "@/src/assets/images/smfg.png";
+import insurancepartner from "@/src/assets/images/pnb.gif"
 
 const Partnership = () => {
   const [partnerships, setPartnerships] = useState([]);
@@ -118,15 +119,15 @@ const Partnership = () => {
           ))}
         </div>
       </div>
-      {/* <div className="bg-[#F1EFEF] py-6">
+      <div className="bg-[#F1EFEF] py-6">
         <h1 className="text-4xl font-semibold text-center mb-2">
           INSURANCE PARTNER
         </h1>
         <img
-          src="https://finvest.ambit.co/static/img/main/images/partnership/pnb_met_life_insurance_partner.gif"
+          src={insurancepartner.src}
           className="max-h-[486px] w-[666px] mx-auto "
         />
-      </div> */}
+      </div>
       <NewsLetter />
     </div>
   );
