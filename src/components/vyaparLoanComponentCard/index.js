@@ -406,7 +406,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Basic KYC Information of theapplicant and the business entity
+                Basic KYC Information of the applicant and the business entity
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
