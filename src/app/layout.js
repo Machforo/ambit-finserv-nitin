@@ -1,15 +1,10 @@
 import "./globals.css";
 import { Jost } from "next/font/google";
-// import localFont from 'next/font/local';
+import Script from "next/script"; // Import the Script component from Next.js
 
 const jost = Jost({
   subsets: ["latin"],
 });
-
-// const myFont = localFont({
-//   src: '../../public/fonts/ArialMdm.ttf',
-//   variable: '--arial',
-// });
 
 export const metadata = {
   title: "Ambit Finvest",
@@ -21,11 +16,24 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <head>
         <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+        <Script 
+          id="clarity-script" // Optional: add an id for the script tag
+          strategy="afterInteractive" // Choose when to run the script
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "n0hku8zp6e");`
+          }}
+        />
       </head>
       <body className={jost.className}>
         {children}
-        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-        <script>AOS.init();</script>
+        <Script src="https://unpkg.com/aos@next/dist/aos.js" strategy="afterInteractive" />
+        <Script id="aos-init-script" strategy="afterInteractive">
+          {`AOS.init();`}
+        </Script>
       </body>
     </html>
   );
