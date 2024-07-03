@@ -49,7 +49,7 @@ export default function FAQ() {
       description: (
         <Link
           className="text-red-500"
-          href="https://finvest.ambit.co/docs/FAQs%20related%20to%20your%20loan%20account.pdf"
+          href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/FAQs+related+to+your+loan+account.pdf"
         >
           FAQ&#39;s related to your loan account
         </Link>
@@ -169,7 +169,7 @@ export default function FAQ() {
             {" "}
             Refer attachment for details,{" "}
             <Link
-              href="https://finvest.ambit.co/docs/ECLGS_Document.pdf"
+              href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/ECLGS_Document.pdf"
               className="text-red-500"
             >
               ECLGS Document
@@ -192,21 +192,21 @@ export default function FAQ() {
             You can refer to the following documents for Udyam Registration:
           </div>
           <Link
-            href="https://finvest.ambit.co/docs/MSME_FAQ.pdf"
+            href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/MSME_FAQ.pdf"
             className="text-red-500"
           >
             MSME FAQ
           </Link>
           <br />
           <Link
-            href="https://finvest.ambit.co/docs/MSME_Registration_and_process.pdf"
+            href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/MSME_Registration_and_process.pdf"
             className="text-red-500"
           >
             MSME Registration and process
           </Link>
           <br />
           <Link
-            href="https://finvest.ambit.co/docs/process_msme_regisration_new_pan_Yes.pdf"
+            href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/process_msme_regisration_new_pan_Yes.pdf"
             className="text-red-500"
           >
             Udyam Registration Form
@@ -239,7 +239,7 @@ export default function FAQ() {
       title: "What are Ambit Finvest Private Limited’s Schedule of Charges",
       description: (
         <Link
-          href="https://finvest.ambit.co/docs/Schedule%20of%20charges.pdf"
+          href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/Schedule+of+charges.pdf"
           className="text-red-500"
         >
           Schedule Of Charges
