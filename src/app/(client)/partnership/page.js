@@ -123,10 +123,12 @@ const Partnership = () => {
         <h1 className="text-4xl font-semibold text-center mb-2">
           INSURANCE PARTNER
         </h1>
+        <a href='https://www.pnbmetlife.com/life-insurance-plans.html?utm_source=ambit&utm_medium=banner&utm_campaign=homepage'>
         <img
           src={insurancepartner.src}
           className="max-h-[486px] w-[666px] mx-auto "
         />
+        </a>
       </div>
       <NewsLetter />
     </div>
