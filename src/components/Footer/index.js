@@ -110,12 +110,12 @@ export default function Footer() {
               <ul className="text-md space-y-2 md:list-disc">
                 <FooterItem
                   title={"Secured Business Loan"}
-                  link="/vyapar-loan"
+                  link="/loans/vyapar-loan/overview"
                 />
-                <FooterItem title={"Unsecured Business Loan"} link="/loan" />
+                <FooterItem title={"Unsecured Business Loan"} link="/loans/udyam-loan/overview" />
                 <FooterItem
                   title={"Used Vehicle Loan"}
-                  link="/parivahan-loan"
+                  link="/loans/parivahan-loan/overview"
                 />
               </ul>
             </div>

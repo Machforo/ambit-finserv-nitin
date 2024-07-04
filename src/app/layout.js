@@ -17,8 +17,8 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
         <Script 
-          id="clarity-script" // Optional: add an id for the script tag
-          strategy="afterInteractive" // Choose when to run the script
+          id="clarity-script" 
+          strategy="afterInteractive" 
           dangerouslySetInnerHTML={{
             __html: `(function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
