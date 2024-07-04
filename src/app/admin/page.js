@@ -56,7 +56,7 @@ const LoginPage = () => {
     <>
       <div className={styles['mainContainer']}>
         <div className={styles['login-container']}>
-          <Image src={images.Logo} alt="Logo" className="logo" />
+          <Image src={images.AmbitFinvestLogo} alt="Logo" className="logo" />
           <form className={styles['formContainer']} onSubmit={handleFormSubmit}>
             <SimpleInput
               label="Email"
