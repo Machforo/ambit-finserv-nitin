@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        <Script
+        {/* <Script
           id="googleTagManager"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
@@ -38,18 +38,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-W47BH9V8');`,
           }}
-        />
+        /> */}
       </head>
       <body className={jost.className}>
         {children}
-        <noscript>
+        {/* <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
             height="0"
             width="0"
             style="display:none;visibility:hidden"
           ></iframe>
-        </noscript>
+        </noscript> */}
         <Script
           src="https://unpkg.com/aos@next/dist/aos.js"
           strategy="afterInteractive"
