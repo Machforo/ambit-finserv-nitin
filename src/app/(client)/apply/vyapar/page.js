@@ -13,6 +13,7 @@ import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
+import { numberToIndianFormat } from "@/src/utils/commaFormate";
 
 // Define validation schema with yup
 const schemaStep1 = yup.object().shape({
@@ -713,6 +714,28 @@ const Vyapar = () => {
                   </form>
                 </>
               )}
+              {
+                page === 2 && (
+                  <>
+                  <div className="flex mb-2">
+                  <input type="checkbox" required />
+                  <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                    I agree to Terms and Conditions and authorize Ambit Finvest to
+                    contact me.
+                  </h1>
+                </div>
+  
+                <div className="flex">
+                  <input type="checkbox" required />
+  
+                  <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                    I agree to receive communications and authorize Ambit Finvest
+                    to contact me through SMS, Mail and Whatsapp.
+                  </h1>
+                </div>
+                </>
+                )
+              }
               <div className="flex justify-center">
                 {page === 2 && (
                   <button
