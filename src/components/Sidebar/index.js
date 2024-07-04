@@ -91,7 +91,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
       {/* <!-- SIDEBAR HEADER --> */}
       <div className="flex items-center justify-between gap-2 px-6 py-5.5 lg:py-6.5">
         <Link href="/">
-          <Image width={176} height={32} src={images.Logo} alt="Logo" />
+          <Image className="mt-6" width={200} height={12} src={images.AmbitFinvestLogo} alt="Logo" />
         </Link>
 
         <button
@@ -398,7 +398,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       }`}
                     >
                       <RxValueNone size={16} />
-                      Our Values
+                      Values
                     </Link>
                     <Link
                       href="/admin/ourJourney"

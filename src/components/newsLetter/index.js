@@ -74,7 +74,7 @@ const NewsLetter = () => {
                 className="absolute right-2 top-3 sm:top-1.5 px-2 sm:px-6 py-1 sm:py-3 space-x-2 rounded-lg flex justify-center items-center bg-[#F00402] text-lg sm:text-xl text-white"
               >
                 <CiMail />
-                <span>Subscribe</span>
+                <span className="cursor-pointer">Subscribe</span>
               </div>
             </div>
           </div>

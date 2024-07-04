@@ -36,6 +36,7 @@ import journeyBanner from "./Product_page_images/AdobeStock_673768697.jpeg";
 import testimonial from "./testimonials/ameet_parikh_bod_250_250_crop.jpg";
 import testimonial1 from "./testimonials/Iyer_sme_250_250_crop.png";
 import testimonial2 from "./testimonials/Kaushik Khanna_250_250px.jpg";
+import AmbitFinvestLogo from  "./new.png"
 
 export const images = {
   newBG,
@@ -76,4 +77,5 @@ export const images = {
   testimonial,
   testimonial1,
   testimonial2,
+  AmbitFinvestLogo
 };
