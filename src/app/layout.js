@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Jost } from "next/font/google";
 import Script from "next/script";
-import Head from "next/head"; // Import the Head component from Next.js
+import Head from "next/head";
 
 const jost = Jost({
   subsets: ["latin"],
@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
       <Head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
-        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+        {/* <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /> */}
       </Head>
       <body className={jost.className}>
         {children}
@@ -52,13 +52,13 @@ export default function RootLayout({ children }) {
             })(window,document,'script','dataLayer','GTM-W47BH9V8');`,
           }}
         />
-        <Script
+        {/* <Script
           src="https://unpkg.com/aos@next/dist/aos.js"
           strategy="afterInteractive"
         />
         <Script id="aos-init-script" strategy="afterInteractive">
           {`AOS.init();`}
-        </Script>
+        </Script> */}
       </body>
     </html>
   );
