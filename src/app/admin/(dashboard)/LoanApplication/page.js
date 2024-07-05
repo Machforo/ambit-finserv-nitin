@@ -184,6 +184,11 @@ const Blogs = () => {
 
   const columns = [
     {
+      Header: "Loan Type",
+      accessor: "loan_type",
+    },
+
+    {
       Header: "First Name",
       accessor: "first_name",
     },
@@ -267,38 +272,34 @@ const Blogs = () => {
       Header: "Number of Years in Business",
       accessor: "number_of_years_in_business",
     },
-    {
-      Header: "Loan Type",
-      accessor: "loan_type",
-    },
-    {
-      Header: "Action",
-      accessor: "actions",
-      render: (row) => (
-        <Flex>
-          <IconButton
-            zIndex={1}
-            icon={<EditIcon />}
-            colorScheme="blue"
-            aria-label="Edit"
-            onClick={() => {
-              setOpenModal(true);
-              setEditBlogs(row);
-            }}
-            mr="2"
-          />
-          <IconButton
-            icon={<DeleteIcon />}
-            colorScheme="red"
-            aria-label="Delete"
-            onClick={() => {
-              setDeleteId(row._id);
-              onOpen();
-            }}
-          />
-        </Flex>
-      ),
-    },
+    // {
+    //   Header: "Action",
+    //   accessor: "actions",
+    //   render: (row) => (
+    //     <Flex>
+    //       <IconButton
+    //         zIndex={1}
+    //         icon={<EditIcon />}
+    //         colorScheme="blue"
+    //         aria-label="Edit"
+    //         onClick={() => {
+    //           setOpenModal(true);
+    //           setEditBlogs(row);
+    //         }}
+    //         mr="2"
+    //       />
+    //       <IconButton
+    //         icon={<DeleteIcon />}
+    //         colorScheme="red"
+    //         aria-label="Delete"
+    //         onClick={() => {
+    //           setDeleteId(row._id);
+    //           onOpen();
+    //         }}
+    //       />
+    //     </Flex>
+    //   ),
+    // },
   ];
 
   const getModalContent = () => {
@@ -404,7 +405,7 @@ const Blogs = () => {
           onClick={() => setOpenModal(true)}
         />
       </div> */}
-      <MyTable data={data} columns={columns} />
+      <MyTable filterColumns={["loan_type","state_name"]} data={data} columns={columns} />
       {isOpenModal && (
         <CommonModal
           onModalClose={handleClose}
