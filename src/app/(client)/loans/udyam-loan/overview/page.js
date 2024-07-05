@@ -4,7 +4,7 @@ import banner from "@/src/assets/images/p.png";
 import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
 import LoanCompontCard from "@/src/components/loanComponentCard";
-
+import Head from 'next/head';
 const Loan = () => {
   const sliderImages = [
     {
@@ -16,6 +16,10 @@ const Loan = () => {
 
   return (
     <>
+    <Head>
+        <title>Home Page</title>
+        <meta name="description" content="Apply Business Loan without Collateral | Ambit Finvest." />
+      </Head>
       <BackToTop />
       <HeroSection sliderImages={sliderImages} link="/apply/loan" />
       <LoanCompontCard />
