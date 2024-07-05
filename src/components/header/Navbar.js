@@ -77,7 +77,7 @@ const Navbar = () => {
       <nav name="nav" className="w-full fixed z-[100]  ">
         <div className="flex items-center justify-between pt-2 pl-2  bg-white ">
           {/* Logo 2 for desktop only */}
-          <Link
+          <a
             href={"/"}
             style={{ height: "", width: "" }}
             className=" cursor-pointer  "
@@ -88,7 +88,7 @@ const Navbar = () => {
               alt="logo"
               // style={{ height: "70px", width: "260px" }}
             />
-          </Link>
+          </a>
 
           {/* Menu icon for mobile */}
           <div
