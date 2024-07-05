@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
       <Head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
-        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+        {/* <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /> */}
       </Head>
       <body className={jost.className}>
         {children}
@@ -52,13 +52,13 @@ export default function RootLayout({ children }) {
             })(window,document,'script','dataLayer','GTM-W47BH9V8');`,
           }}
         />
-        <Script
+        {/* <Script
           src="https://unpkg.com/aos@next/dist/aos.js"
           strategy="afterInteractive"
         />
         <Script id="aos-init-script" strategy="afterInteractive">
           {`AOS.init();`}
-        </Script>
+        </Script> */}
       </body>
     </html>
   );

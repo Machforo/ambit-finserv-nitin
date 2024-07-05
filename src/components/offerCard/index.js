@@ -1,11 +1,7 @@
 "use client";
-import React, { useState } from "react";
+import { useState } from "react";
 import Button from "../button";
-import { MdPlayArrow } from "react-icons/md";
-import { RiMoneyDollarBoxFill } from "react-icons/ri";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 const OfferCard = ({
   navigate,
@@ -17,7 +13,7 @@ const OfferCard = ({
   onApplyClick = () => {},
   onLearnClick = () => {},
   containerStyle = {},
-  onCardClick = () => {}
+  onCardClick = () => {},
 }) => {
   const [hover, setHover] = useState(false);
   const router = useRouter();
@@ -43,15 +39,14 @@ const OfferCard = ({
   ];
 
   return (
-    <div className="w-full h-full flex justify-center items-center" >
+    <div className="w-full h-full flex justify-center items-center">
       <div
         onClick={() => {
-          router.push(navigate)
+          router.push(navigate);
         }}
         // data-aos="fade-up"
         // data-aos-duration="700"
         style={{
-          ...containerStyle,
           transform: hover ? "scale(1.05)" : "scale(1)",
           transition: "transform 0.2s ease-in-out",
         }}
@@ -62,16 +57,9 @@ const OfferCard = ({
         <div className="flex flex-col items-center  ">
           <div className=" h-24 w-24 flex justify-center items-center ">
             {onloadIcons}
-            {/* <RiMoneyDollarBoxFill size={30} /> */}
-            {console.log(onloadHover, "Hovered")}
-            {/* {!hover && onloadIcons} */}
-            {/* {hover && onloadHover} */}
           </div>
 
-          <p
-            style={{ textAlign: "start" }}
-            className="absolute md:top-[30%] md:-translate-y-[30%] top-[40%] -translate-y-[40%]  text-base font-semibold text-center uppercase -mt-4 sm:-mt-2 lg:mt-2 "
-          >
+          <p className="absolute md:top-[30%] md:-translate-y-[30%] top-[40%] -translate-y-[40%]  text-base font-semibold text-center uppercase -mt-4 sm:-mt-2 lg:mt-2 ">
             {title}
           </p>
           <div className="flex flex-col w-[290px]">
