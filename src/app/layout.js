@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Jost } from "next/font/google";
 import Script from "next/script";
-import Head from "next/head"; // Import the Head component from Next.js
+import Head from "next/head";
 
 const jost = Jost({
   subsets: ["latin"],
