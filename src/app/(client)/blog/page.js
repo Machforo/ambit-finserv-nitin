@@ -31,8 +31,8 @@ export default function BlogPage() {
   const sliderImages = [
     {
       image: banner,
-      heading1: "Blogs",
-      heading2: "",
+      heading1: "Insights: Expert Tips for",
+      heading2: "Financial Growth",
     },
   ];
 

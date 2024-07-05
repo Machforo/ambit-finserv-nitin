@@ -1,5 +1,5 @@
 "use client";
-import ParivahanLoanApply from "@/src/assets/images/ParivahanLoanApply.jpg";
+import ParivahanLoanApply from "@/src/assets/images/loanpage.png";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import SimpleInput from "@/src/components/simpleInput";

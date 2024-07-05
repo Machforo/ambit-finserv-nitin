@@ -462,7 +462,7 @@ const UsedCarLoan = () => {
               {page == 1 && (
                 <>
                   <h1 className="uppercase text-md font-semibold text-center my-1">
-                    Parivahan Loans (Used Car Loans)
+                    Parivahan Loans (Used Car Loan)
                   </h1>
                   <h2 className="uppercase text-sm font-normal text-[#000] mb-2  whitespace-nowrap text-center">
                     <span className="text-[#000] font-normal">
@@ -704,7 +704,7 @@ const UsedCarLoan = () => {
               {page == 2 && (
                 <>
                   <h1 className="uppercase text-2xl font-bold text-center my-4">
-                    Parivahan Loans (Used Car Loans)
+                    Parivahan Loans (Used Car Loan)
                   </h1>
                   <h2 className="uppercase text-xl font-normal text-[#000] mb-5  whitespace-nowrap text-center my-2">
                     <span className="text-[#000] font-normal">

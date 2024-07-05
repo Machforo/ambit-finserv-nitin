@@ -1016,7 +1016,7 @@ const ParivahanLoanComponent = () => {
                   />
                 </div>
                 <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                  2 years of Income Tax Returnsand Business ownership proof for
+                  2 years of Income Tax Returns and Business ownership proof for
                   self-employed applicants
                 </p>
               </div>

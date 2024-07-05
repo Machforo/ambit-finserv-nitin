@@ -50,7 +50,7 @@ const Navbar = () => {
     { name: "News and Media", link: "/news" },
     { name: "Career", link: "/career" },
     { name: "Blogs", link: "/blog" },
-    { name: "Contact Us", link: "/contactus" },
+    { name: "Contact Us", link: "/contact-us" },
   ];
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -179,13 +179,13 @@ const Navbar = () => {
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
           <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
-              <Link href="/vyapar-loan">Secured Business Loan</Link>
+              <Link href="/loans/vyapar-loan/overview">Secured Business Loan</Link>
             </div>
             <div className="sm:mr-2  md:mb-0 hover:scale-110 ">
-              <Link href="/loan">Unsecured Business Loan</Link>
+              <Link href="/loans/udyam-loan/overview">Unsecured Business Loan</Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <Link href="/parivahan-loan">Used Vehicle Loan </Link>
+              <Link href="/loans/parivahan-loan/overview">Used Vehicle Loan </Link>
             </div>
           </div>
         </div>
