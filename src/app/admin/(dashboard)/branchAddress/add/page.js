@@ -69,6 +69,11 @@ const Add = () => {
       branch_address: editNews?.branch_address,
     },
   });
+  useEffect(() => {
+    if (editNews) {
+      reset(editNews);
+    }
+  }, [editNews, reset]);
 
   const fetchNews = async () => {
     setLoading(true);

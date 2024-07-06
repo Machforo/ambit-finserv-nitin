@@ -81,6 +81,11 @@ const Add = () => {
       business_area: editNews?.business_area,
     },
   });
+  useEffect(() => {
+    if (editNews) {
+      reset(editNews);
+    }
+  }, [editNews, reset]);
 
   const fetchNews = async () => {
     setLoading(true);

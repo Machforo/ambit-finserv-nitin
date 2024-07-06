@@ -70,6 +70,11 @@ const Add = () => {
       year: editComplience?.year,
     },
   });
+  useEffect(() => {
+    if (editComplience) {
+      reset(editComplience);
+    }
+  }, [editComplience, reset]);
 
   const fetchedCompliences = async () => {
     setLoading(true);
@@ -206,7 +211,7 @@ const Add = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
-            defaultImage={editComplience?.upload_document}
+            defaultPDF={editComplience?.upload_document}
             onSelect={handleUploadDocument}
           />
         </div>
@@ -265,7 +270,6 @@ const Add = () => {
                     value: "notice-of-general-meetings",
                     label: "Notice of General Meetings",
                   },
-
                 ]}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Select type"

@@ -65,6 +65,11 @@ const Add = () => {
       name: editTestimonial?.name,
     },
   });
+  useEffect(() => {
+    if (editTestimonial) {
+      reset(editTestimonial);
+    }
+  }, [editTestimonial, reset]);
 
   const fetchedTestimonial = async () => {
     setLoading(true);

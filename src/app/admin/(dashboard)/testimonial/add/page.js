@@ -52,6 +52,11 @@ const Add = () => {
       date: editTestimonial?.date,
     },
   });
+  useEffect(() => {
+    if (editTestimonial) {
+      reset(editTestimonial);
+    }
+  }, [editTestimonial, reset]);
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
 

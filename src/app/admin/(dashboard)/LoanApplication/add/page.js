@@ -57,7 +57,11 @@ const Add = () => {
       date: editBlogs?.date,
     },
   });
-
+  useEffect(() => {
+    if (editBlogs) {
+      reset(editBlogs);
+    }
+  }, [editBlogs, reset]);
   const fetchedBlogs = async () => {
     setLoading(true);
     await getQuery({

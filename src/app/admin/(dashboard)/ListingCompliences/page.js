@@ -234,7 +234,7 @@ const ListingCompliences = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
-            defaultImage={editComplience?.upload_document}
+            defaultPDF={editComplience?.upload_document}
             onSelect={handleUploadDocument}
           />
         </div>

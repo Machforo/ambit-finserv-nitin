@@ -67,6 +67,11 @@ const Add = () => {
       description: editAwards?.description,
     },
   });
+  useEffect(() => {
+    if (editAwards) {
+      reset(editAwards);
+    }
+  }, [editAwards, reset]);
 
   const fetchedAwards = async () => {
     setLoading(true);
@@ -184,7 +189,7 @@ const Add = () => {
     <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
       <h2 className="text-2xl font-semibold text-center mb-5">Add Awards</h2>
       <form
-        onSubmit={() => handleSubmit(id ? onUpdate : onSubmit)}
+        onSubmit={handleSubmit(id ? onUpdate : onSubmit)}
         className="grid grid-cols-1 md:grid-cols-2 gap-4"
       >
         <div className="col-span-2 flex justify-center">

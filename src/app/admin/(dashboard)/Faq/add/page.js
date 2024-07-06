@@ -70,6 +70,11 @@ const Add = () => {
       description: editFaq?.description,
     },
   });
+  useEffect(() => {
+    if (editFaq) {
+      reset(editFaq);
+    }
+  }, [editFaq, reset]);
 
   const fetchFaq = async () => {
     setLoading(true);

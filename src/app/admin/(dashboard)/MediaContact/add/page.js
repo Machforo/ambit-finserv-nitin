@@ -68,6 +68,11 @@ const Add = () => {
       designation: editMedia?.designation,
     },
   });
+  useEffect(() => {
+    if (editMedia) {
+      reset(editMedia);
+    }
+  }, [editMedia, reset]);
 
   const fetchMedia = async () => {
     setLoading(true);

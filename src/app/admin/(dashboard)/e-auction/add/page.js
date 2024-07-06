@@ -49,6 +49,9 @@ const Add = () => {
     last_date_of_emd: "",
     date_of_inspection: "",
     date_of_eauction: "",
+    publication_paper_one: "",
+    publication_paper_two: "",
+    publication_paper_three: "",
   });
   const router = useRouter();
   const getSingleDetails = (id) => {
@@ -85,6 +88,11 @@ const Add = () => {
       date_of_eauction: editComplience?.date_of_eauction,
     },
   });
+  useEffect(() => {
+    if (editComplience) {
+      reset(editComplience);
+    }
+  }, [editComplience, reset]);
 
   const fetchedCompliences = async () => {
     setLoading(true);
@@ -357,6 +365,7 @@ const Add = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
+            defaultPDF={formData?.publication_paper_one}
             // defaultImage={formData?.publication_paper_one}
             onSelect={(file) => handleUploadDocument1(file)}
           />
@@ -368,6 +377,7 @@ const Add = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
+            defaultPDF={formData?.publication_paper_two}
             // defaultImage={formData?.publication_paper_two}
             onSelect={(file) => handleUploadDocument2(file)}
           />
@@ -379,6 +389,7 @@ const Add = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
+            defaultPDF={formData?.publication_paper_three}
             // defaultImage={formData?.publication_paper_three}
             onSelect={(file) => handleUploadDocument3(file)}
           />

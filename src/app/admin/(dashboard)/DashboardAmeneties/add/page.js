@@ -57,6 +57,11 @@ const Add = () => {
       email: editDashboard?.email,
     },
   });
+  useEffect(() => {
+    if (editDashboard) {
+      reset(editDashboard);
+    }
+  }, [editDashboard, reset]);
 
   const fetchDashboard = async () => {
     setLoading(true);

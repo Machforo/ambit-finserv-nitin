@@ -73,6 +73,11 @@ const Add = () => {
       description: editNews?.description,
     },
   });
+  useEffect(() => {
+    if (editNews) {
+      reset(editNews);
+    }
+  }, [editNews, reset]);
 
   const fetchNews = async () => {
     setLoading(true);
