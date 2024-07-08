@@ -95,7 +95,10 @@ const LoanCalculatorComponent = ({
     }
 
     const monthlyInterestRate = rate / 100 / 12;
-    const numberOfPayments = duration * 12;
+    let numberOfPayments = duration;
+    if (active === "year") {
+      numberOfPayments = duration * 12;
+    }
 
     const emi =
       (amount * monthlyInterestRate) /

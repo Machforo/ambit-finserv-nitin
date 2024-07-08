@@ -20,12 +20,14 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import moment from "moment";
+import xlsx from "json-as-xlsx";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
   year: yup.number().required("Year is required"),
-  type: yup?.string()?.required("Type is required"),
+  type: yup.string().required("Type is required"),
 });
 
 const Disclosure = () => {
@@ -174,7 +176,42 @@ const Disclosure = () => {
     }
   };
 
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      Title: item.title,
+      Description: item.description,
+      Year: item.year,
+      "Document URL": item.upload_document,
+      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
+    }));
+
+    const settings = {
+      fileName: "Disclosures", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "Policies",
+        columns: [
+          { label: "Title", value: "Title" },
+          { label: "Description", value: "Description" },
+          { label: "Year", value: "Year" },
+          { label: "Document URL", value: "Document URL" },
+          { label: "Created At", value: "Created At" },
+          { label: "Updated At", value: "Updated At" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
+
   const columns = [
+    { Header: "Type", accessor: "type" },
     {
       Header: "Pdf",
       accessor: "upload_document",
@@ -191,7 +228,22 @@ const Disclosure = () => {
     { Header: "Title", accessor: "title" },
     { Header: "Description", accessor: "description" },
     { Header: "Year", accessor: "year" },
-    { Header: "Type", accessor: "type" },
+   
+    {
+      Header: "Created At",
+      accessor: "createdAt",
+      render: (value) => {return(
+        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
+    {
+      Header: "Updated At",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",
@@ -237,7 +289,7 @@ const Disclosure = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
-            defaultImage={editComplience?.upload_document}
+            defaultPDF={editComplience?.upload_document}
             onSelect={handleUploadDocument}
           />
         </div>
@@ -318,6 +370,11 @@ const Disclosure = () => {
           title="Add Report"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("disclosure/add")}
+        />
+        <Button
+          title="Export to Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
         />
       </div>
       <MyTable filterColumns={["year", "type"]} data={data} columns={columns} />

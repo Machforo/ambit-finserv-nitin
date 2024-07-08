@@ -52,6 +52,11 @@ const Add = () => {
     resolver: yupResolver(schema),
     defaultValues: {},
   });
+  useEffect(() => {
+    if (editTestimonial) {
+      reset(editTestimonial);
+    }
+  }, [editTestimonial, reset]);
 
   const fetchedTestimonial = async () => {
     setLoading(true);

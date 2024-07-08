@@ -66,6 +66,11 @@ const Add = () => {
       description: editOurValues?.description,
     },
   });
+  useEffect(() => {
+    if (editOurValues) {
+      reset(editOurValues);
+    }
+  }, [editOurValues, reset]);
 
   const fetchOurValues = async () => {
     setLoading(true);

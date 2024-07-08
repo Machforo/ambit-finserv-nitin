@@ -20,6 +20,8 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import xlsx from "json-as-xlsx";
+import moment from "moment";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -43,7 +45,6 @@ const ListingCompliences = () => {
 
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors },
     reset,
@@ -172,6 +173,40 @@ const ListingCompliences = () => {
     }
   };
 
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      Title: item.title,
+      Description: item.description,
+      Year: item.year,
+      "Document URL": item.upload_document,
+      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
+    }));
+
+    const settings = {
+      fileName: "Compliences", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "Compliences",
+        columns: [
+          { label: "Title", value: "Title" },
+          { label: "Description", value: "Description" },
+          { label: "Year", value: "Year" },
+          { label: "Document URL", value: "Document URL" },
+          { label: "Created At", value: "Created At" },
+          { label: "Updated At", value: "Updated At" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
+
   const columns = [
     {
       Header: "Pdf",
@@ -234,7 +269,7 @@ const ListingCompliences = () => {
               margin: "0 auto",
               marginTop: "20px",
             }}
-            defaultImage={editComplience?.upload_document}
+            defaultPDF={editComplience?.upload_document}
             onSelect={handleUploadDocument}
           />
         </div>
@@ -285,6 +320,11 @@ const ListingCompliences = () => {
           title="Add Complience"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push(`ListingCompliences/add`)}
+        />
+        <Button
+          title="Export to Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
         />
       </div>
       <MyTable filterColumns={["year"]} data={data} columns={columns} />

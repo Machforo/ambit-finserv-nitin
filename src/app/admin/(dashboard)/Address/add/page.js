@@ -78,6 +78,11 @@ const Add = () => {
       email: editAddress?.email,
     },
   });
+  useEffect(() => {
+    if (editAddress) {
+      reset(editAddress);
+    }
+  }, [editAddress, reset]);
 
   const fetchAddress = async () => {
     setLoading(true);

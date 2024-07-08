@@ -75,6 +75,11 @@ const Add = () => {
       description: editPartnership?.description,
     },
   });
+  useEffect(() => {
+    if (editPartnership) {
+      reset(editPartnership);
+    }
+  }, [editPartnership, reset]);
 
   const fetchPartnerships = async () => {
     setLoading(true);

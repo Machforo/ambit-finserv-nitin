@@ -2,7 +2,6 @@
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
 import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
@@ -22,10 +21,11 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import xlsx from "json-as-xlsx"; // Import json-as-xlsx for Excel export
 
 const schema = yup.object({
-  title: yup.string().required("Year is required"),
-  date: yup.string().required("Description is required"),
+  title: yup.string().required("Title is required"),
+  date: yup.string().required("Date is required"),
   news_link: yup.string().required("News link is required"),
   news_type: yup.string().required("News type is required"),
 });
@@ -53,8 +53,10 @@ const News = () => {
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      year: editNews?.year,
-      description: editNews?.description,
+      title: editNews?.title,
+      date: editNews?.date,
+      news_link: editNews?.news_link,
+      news_type: editNews?.news_type,
     },
   });
 
@@ -128,12 +130,11 @@ const News = () => {
       render: (row) => (
         <Flex>
           <IconButton
-            zIndex={1}
             icon={<EditIcon />}
             colorScheme="blue"
             aria-label="Edit"
             onClick={() => {
-              router.push(`News/add?id=${row._id}`);
+              router.push(`news/add?id=${row._id}`);
               setEditNews(row);
             }}
             mr="2"
@@ -151,6 +152,36 @@ const News = () => {
       ),
     },
   ];
+
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      Title: item.title,
+      Date: item.date,
+      "News Link": item.news_link,
+      "News Type": item.news_type,
+    }));
+
+    const settings = {
+      fileName: "News", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "News",
+        columns: [
+          { label: "Title", value: "Title" },
+          { label: "Date", value: "Date" },
+          { label: "News Link", value: "News Link" },
+          { label: "News Type", value: "News Type" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
 
   const getModalContent = () => {
     return (
@@ -230,6 +261,11 @@ const News = () => {
           title="Add News"
           classNames="!bg-[#2c3e50]"
           onClick={() => setOpenModal(true)}
+        />
+        <Button
+          title="Export to Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
         />
       </div>
       <MyTable data={data} columns={columns} />

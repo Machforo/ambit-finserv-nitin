@@ -70,6 +70,11 @@ const Add = () => {
       designation: editLeadership?.designation,
     },
   });
+  useEffect(() => {
+    if (editLeadership) {
+      reset(editLeadership);
+    }
+  }, [editLeadership, reset]);
 
   const fetchLeadership = async () => {
     setLoading(true);

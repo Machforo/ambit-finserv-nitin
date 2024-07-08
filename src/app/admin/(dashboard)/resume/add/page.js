@@ -1,29 +1,22 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
 import DateInput from "@/src/components/dateInput";
 import ImagePicker from "@/src/components/imagePicker";
 import SimpleInput from "@/src/components/simpleInput";
-import useGetQuery from "@/src/hooks/getQuery.hook";
-import usePostQuery from "@/src/hooks/postQuery.hook";
-import React, { useEffect, useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { toast } from "react-toastify";
-import { Loading } from "@/src/components/shared/Loading";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
+import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
+import usePostQuery from "@/src/hooks/postQuery.hook";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useEffect, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import * as yup from "yup";
 // import ReactQuill from 'react-quill';
-import "react-quill/dist/quill.snow.css";
 import dynamic from "next/dynamic";
-import { AiOutlineFilePdf } from "react-icons/ai";
 import { useSearchParams } from "next/navigation";
+import "react-quill/dist/quill.snow.css";
 
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
@@ -59,6 +52,11 @@ const Add = () => {
       date: editBlogs?.date,
     },
   });
+  useEffect(() => {
+    if (editBlogs) {
+      reset(editBlogs);
+    }
+  }, [editBlogs, reset]);
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
 

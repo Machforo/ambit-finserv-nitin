@@ -12,6 +12,16 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import PDFPicker from "@/src/components/documentPicker";
 import { useSearchParams } from "next/navigation";
+import {
+  Box,
+  Flex,
+  Heading,
+  FormControl,
+  FormLabel,
+  Input,
+  FormErrorMessage,
+  VStack,
+} from "@chakra-ui/react";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -20,9 +30,8 @@ const schema = yup.object({
 });
 
 const Add = () => {
-  const [isOpenModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [editComplience, setEditComplience] = useState({});
+  const [editCompliance, setEditCompliance] = useState({});
   const [uploadDocument, setUploadImage] = useState("");
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
@@ -32,203 +41,199 @@ const Add = () => {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
 
-  const getSingleDetails = (id) => {
-    if (id) {
-      getQuery({
-        url: `${apiUrls?.policies?.getOurPolicies}`,
-        onSuccess: (data) => {
-          console.log(data);
-          // Filter the data array based on the provided id
-          const singleData = data?.data.find((d) => d._id === id);
-          setEditComplience(singleData);
-        },
-      });
-    }
-  };
+  // Fetch single disclosure details if editing
   useEffect(() => {
-    getSingleDetails(id);
-  }, [id]);
+    const getSingleDetails = async () => {
+      if (id) {
+        try {
+          const result = await getQuery({
+            url: `${apiUrls?.disclosure?.getDisclosure}`,
+          });
+          const singleData = result?.data.find((d) => d._id === id);
+          setEditCompliance(singleData);
+        } catch (error) {
+          console.error("Error fetching disclosure details:", error);
+        }
+      }
+    };
+    getSingleDetails();
+  }, [id, getQuery]);
+
+  // Form handling with react-hook-form
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      title: editComplience?.title,
-      description: editComplience?.description,
-      year: editComplience?.year,
+      title: editCompliance?.title || "",
+      description: editCompliance?.description || "",
+      year: editCompliance?.year || "",
     },
   });
 
-  const fetchedCompliences = async () => {
+  // Reset form when editCompliance changes
+  useEffect(() => {
+    reset(editCompliance);
+  }, [editCompliance, reset]);
+
+  // Fetch all disclosures
+  const fetchDisclosures = async () => {
     setLoading(true);
-    await getQuery({
-      url: apiUrls?.policies?.getOurPolicies,
-      onSuccess: (result) => {
-        setData(result?.data);
-        setLoading(false);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
+    try {
+      const result = await getQuery({
+        url: apiUrls?.disclosure?.getDisclosure,
+      });
+      setData(result?.data);
+    } catch (error) {
+      console.error("Error fetching disclosures:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    fetchedCompliences();
-  }, [toggle]);
+    fetchDisclosures();
+  }, [toggle, getQuery]);
 
-  const onSubmit = (values) => {
+  // Handle form submission
+  const onSubmit = async (values) => {
     if (!uploadDocument) {
-      toast.error("Please add pdf");
+      toast.error("Please add a PDF document.");
       return;
     }
 
-    postQuery({
-      url: apiUrls?.upload?.uploadDocument,
-      postData: {
-        base64String: uploadDocument,
-      },
-      onSuccess: (data) => {
-        postQuery({
-          url: apiUrls?.policies?.addPolicies,
-          postData: { ...values, upload_document: data?.data },
-          onSuccess: () => {
-            setToggle(!toggle);
-            setOpenModal(false);
-            reset();
-            toast.success("Policies added successfully");
-          },
-        });
-      },
-    });
-  };
-
-  const onClickDelete = (id) => {
-    postQuery({
-      url: apiUrls?.policies?.deletePolicies,
-      postData: {
-        id: id,
-      },
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("Policy deleted successfully");
-      },
-    });
-  };
-
-  const onUpdate = (values) => {
-    if (!uploadDocument && !editComplience?.image) {
-      toast.error("Please add file");
-      return;
-    }
-
-    if (uploadDocument) {
-      postQuery({
+    try {
+      const uploadResult = await postQuery({
         url: apiUrls?.upload?.uploadDocument,
-        postData: {
-          base64String: uploadDocument,
-        },
-        onSuccess: (data) => {
-          putQuery({
-            url: apiUrls?.policies?.updatePolicies,
-            putData: {
-              _id: editComplience?._id,
-              title: values?.title,
-              description: values?.description,
-              upload_document: data?.data,
-              year: values?.year,
-            },
-            onSuccess: () => {
-              toast.success("Policy update successful");
-              setToggle(!toggle);
-              reset();
-              setOpenModal(false);
-            },
-          });
-        },
+        postData: { base64String: uploadDocument },
       });
-    } else {
-      putQuery({
-        url: apiUrls?.policies?.updatePolicies,
-        putData: {
-          _id: editComplience?._id,
-          ...values,
-        },
-        onSuccess: () => {
-          toast.success("Policy update successful");
-          setToggle(!toggle);
-          setOpenModal(false);
-        },
+
+      await postQuery({
+        url: apiUrls?.disclosure?.addDisclosure,
+        postData: { ...values, upload_document: uploadResult?.data },
       });
+
+      setToggle(!toggle);
+      setOpenModal(false);
+      reset();
+      toast.success("Disclosure added successfully.");
+    } catch (error) {
+      console.error("Error adding disclosure:", error);
+      toast.error("Failed to add disclosure.");
     }
   };
 
+  // Handle update of existing disclosure
+  const onUpdate = async (values) => {
+    if (!uploadDocument && !editCompliance?.upload_document) {
+      toast.error("Please add a PDF document.");
+      return;
+    }
+
+    try {
+      const uploadResult = await postQuery({
+        url: apiUrls?.upload?.uploadDocument,
+        postData: { base64String: uploadDocument },
+      });
+
+      await putQuery({
+        url: apiUrls?.disclosure?.updateDisclosure,
+        putData: {
+          _id: editCompliance?._id,
+          title: values?.title,
+          description: values?.description,
+          upload_document: uploadResult?.data || editCompliance?.upload_document,
+          year: values?.year,
+        },
+      });
+
+      setToggle(!toggle);
+      setOpenModal(false);
+      reset();
+      toast.success("Disclosure updated successfully.");
+    } catch (error) {
+      console.error("Error updating disclosure:", error);
+      toast.error("Failed to update disclosure.");
+    }
+  };
+
+  // Handle file upload
   const handleUploadDocument = (selectedFile) => {
     if (selectedFile) {
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64String = reader.result.split(",")[1];
-        setUploadImage(base64String);
+        setUploadDocument(base64String);
       };
       reader.readAsDataURL(selectedFile);
     }
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
-      <h2 className="text-2xl font-semibold text-center mb-5">Add Policies</h2>
-      <form
-        onSubmit={handleSubmit(editComplience?._id ? onUpdate : onSubmit)}
-        className="grid grid-cols-2 gap-4"
-      >
-        <div>
-          <div className="flex justify-center">
+    <Box
+      maxW="2xl" mx="auto" mt="10" p="5" borderWidth="1px" rounded="lg" shadow="lg" bg="white"
+    >
+      <Heading as="h2" size="xl" textAlign="center" mb="5">
+        {editCompliance?._id ? "Update Policies" : "Add Policies"}
+      </Heading>
+      <form onSubmit={handleSubmit(editCompliance?._id ? onUpdate : onSubmit)}>
+        <VStack spacing="4">
+          <FormControl isInvalid={errors?.title}>
+            <FormLabel htmlFor="title">Title</FormLabel>
+            <Input
+              id="title"
+              placeholder="Enter title"
+              {...register("title")}
+              defaultValue={editCompliance?.title}
+            />
+            <FormErrorMessage>{errors?.title?.message}</FormErrorMessage>
+          </FormControl>
+          <FormControl isInvalid={errors?.description}>
+            <FormLabel htmlFor="description">Description</FormLabel>
+            <Input
+              id="description"
+              placeholder="Enter description"
+              {...register("description")}
+              defaultValue={editCompliance?.description}
+            />
+            <FormErrorMessage>{errors?.description?.message}</FormErrorMessage>
+          </FormControl>
+          <FormControl isInvalid={errors?.year}>
+            <FormLabel htmlFor="year">Year</FormLabel>
+            <Input
+              id="year"
+              placeholder="Enter year"
+              type="number"
+              {...register("year")}
+              defaultValue={editCompliance?.year}
+            />
+            <FormErrorMessage>{errors?.year?.message}</FormErrorMessage>
+          </FormControl>
+          <Box width="full">
             <PDFPicker
-              id={"fileUpload"}
+              id="fileUpload"
               containerStyle={{
                 height: "140px",
-                width: "60%",
+                width: "100%",
                 margin: "0 auto",
                 marginTop: "20px",
               }}
-              defaultImage={editComplience?.upload_document}
+              defaultPDF={editCompliance?.upload_document}
               onSelect={handleUploadDocument}
             />
-          </div>
-          <SimpleInput
-            inputProps={register("title")}
-            value={editComplience?.title}
-            name="title"
-            label="Title :"
-            errors={errors?.title?.message}
-          />
-        </div>
-        <div>
-          <SimpleInput
-            value={editComplience?.description}
-            inputProps={register("description")}
-            name="description"
-            label="Description :"
-            errors={errors?.description?.message}
-          />
-          <SimpleInput
-            value={editComplience?.year}
-            inputProps={register("year")}
-            name="Year"
-            label="Year :"
-            errors={errors?.year?.message}
-          />
-        </div>
-        <div className="col-span-2 flex justify-end mt-5">
-          <Button classNames="!bg-[#2c3e50]" title="Submit" type="submit" />
-        </div>
+          </Box>
+          <Flex justify="flex-end" width="full">
+            <Button
+              title={editCompliance?._id ? "Update" : "Submit"}
+              type="submit"
+            />
+          </Flex>
+        </VStack>
       </form>
-    </div>
+    </Box>
   );
 };
 

@@ -1,28 +1,33 @@
-import React, { useState } from 'react';
-import styles from './index.module.scss';
-import { AiOutlineFilePdf } from 'react-icons/ai';
+import React, { useState, useEffect } from "react";
+import styles from "./index.module.scss";
+import { AiOutlineFilePdf } from "react-icons/ai";
 
 const PDFPicker = ({
   id,
   onSelect = () => {},
   labelStyle = {},
-  title = '',
+  title = "",
   containerStyle = {},
+  defaultPDF = "",
 }) => {
-  const [preview, setPreview] = useState('');
-  const [error, setError] = useState('');
+  const [preview, setPreview] = useState(defaultPDF);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setPreview(defaultPDF);
+  }, [defaultPDF]);
 
   const handlePDFChange = (event) => {
     const file = event.target.files[0];
     const fileType = file?.type;
-    if (fileType !== 'application/pdf') {
-      setError('Please select a PDF file');
+    if (fileType !== "application/pdf") {
+      setError("Please select a PDF file");
       return;
     }
 
     if (file) {
       onSelect(file);
-      setError('');
+      setError("");
       setPreview(URL.createObjectURL(file));
     }
   };
@@ -53,13 +58,19 @@ const PDFPicker = ({
       <label htmlFor={id} style={labelStyle} className={styles.pdfLabel}>
         {getPDFIcon()}
         {!preview && (
-          <p style={{ color: 'grey', marginTop: 0 }} className={styles.subHeading}>
+          <p
+            style={{ color: "grey", marginTop: 0 }}
+            className={styles.subHeading}
+          >
             {title}
           </p>
         )}
 
         {error && (
-          <p style={{ color: '#eb4d4b', marginTop: 20 }} className={styles.text}>
+          <p
+            style={{ color: "#eb4d4b", marginTop: 20 }}
+            className={styles.text}
+          >
             {error}
           </p>
         )}

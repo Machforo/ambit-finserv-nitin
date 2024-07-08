@@ -63,6 +63,11 @@ const Add = () => {
       description: editOurJourney?.description,
     },
   });
+  useEffect(() => {
+    if (editOurJourney) {
+      reset(editOurJourney);
+    }
+  }, [editOurJourney, reset]);
 
   const fetchOurJourney = async () => {
     setLoading(true);
