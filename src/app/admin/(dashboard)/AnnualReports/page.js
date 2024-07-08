@@ -19,6 +19,8 @@ import { useForm } from "react-hook-form";
 import { AiOutlineFilePdf } from "react-icons/ai";
 import { toast } from "react-toastify";
 import * as yup from "yup";
+import xlsx from "json-as-xlsx";
+import moment from "moment";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -170,6 +172,40 @@ const AnnualReports = () => {
     }
   };
 
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      Title: item.title,
+      Description: item.description,
+      Year: item.year,
+      "Document URL": item.upload_document,
+      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
+    }));
+
+    const settings = {
+      fileName: "AnnualReports", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "Annual Reports",
+        columns: [
+          { label: "Title", value: "Title" },
+          { label: "Description", value: "Description" },
+          { label: "Year", value: "Year" },
+          { label: "Document URL", value: "Document URL" },
+          { label: "Created At", value: "Created At" },
+          { label: "Updated At", value: "Updated At" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
+
   const columns = [
     {
       Header: "Pdf",
@@ -283,6 +319,11 @@ const AnnualReports = () => {
           title="Add Report"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("AnnualReports/add")}
+        />
+        <Button
+          title="Export to Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
         />
       </div>
       <MyTable filterColumns={["year"]} data={data} columns={columns} />

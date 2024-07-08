@@ -7,20 +7,20 @@ import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
+import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import React, { useEffect, useState } from "react";
 import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
-
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
-import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import ImagePicker from "@/src/components/imagePicker";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import xlsx from "json-as-xlsx"; // Import json-as-xlsx for Excel export
 
 const schema = yup.object({
   location: yup.string().required("Location is required"),
@@ -28,8 +28,8 @@ const schema = yup.object({
   position: yup.string().required("Position is required"),
   product: yup.string().required("Product is required"),
   department: yup.string().required("Department is required"),
-  experience_required: yup.string().required("Department is required"),
-  education: yup.string().required("Education is required"),
+  experience_required: yup.string().required("Experience Required is required"),
+  education: yup.string(),
   jd: yup.string(),
   skill_set_required: yup.string(),
 });
@@ -60,10 +60,14 @@ const Careers = () => {
     resolver: yupResolver(schema),
     defaultValues: {
       location: editNews?.location,
-      career_name: editNews?.description,
-      career_role: editNews?.career_role,
-      project_role: editNews?.project_role,
-      business_area: editNews?.business_area,
+      state: editNews?.state,
+      position: editNews?.position,
+      product: editNews?.product,
+      department: editNews?.department,
+      experience_required: editNews?.experience_required,
+      education: editNews?.education,
+      jd: editNews?.jd,
+      skill_set_required: editNews?.skill_set_required,
     },
   });
 
@@ -190,6 +194,46 @@ const Careers = () => {
     });
   };
 
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      Location: item.location,
+      State: item.state,
+      Position: item.position,
+      Product: item.product,
+      Department: item.department,
+      "Experience Required": item.experience_required,
+      Education: item.education,
+      JD: item.jd,
+      "Skill Set Required": item.skill_set_required,
+    }));
+
+    const settings = {
+      fileName: "Careers", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "Careers",
+        columns: [
+          { label: "Location", value: "Location" },
+          { label: "State", value: "State" },
+          { label: "Position", value: "Position" },
+          { label: "Product", value: "Product" },
+          { label: "Department", value: "Department" },
+          { label: "Experience Required", value: "Experience Required" },
+          { label: "Education", value: "Education" },
+          { label: "JD", value: "JD" },
+          { label: "Skill Set Required", value: "Skill Set Required" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
+
   const getModalContentForMassUpload = () => {
     const downloadExcel = () => {
       const downloadLink = document.createElement("a");
@@ -250,7 +294,6 @@ const Careers = () => {
           label="State :"
           errors={errors?.state?.message}
         />
-
         <SimpleInput
           value={editNews?.position}
           inputProps={register("position")}
@@ -265,7 +308,6 @@ const Careers = () => {
           label="Product :"
           errors={errors?.product?.message}
         />
-
         <SimpleInput
           value={editNews?.department}
           inputProps={register("department")}
@@ -338,6 +380,11 @@ const Careers = () => {
           classNames="!bg-[#2c3e50] mr-2 ml-2 mt-4"
           onClick={() => setIsMassUploadOpenModel(true)}
         />
+        <Button
+          title="Export to Excel"
+          classNames="!bg-[#2c3e50] ml-2 mt-4"
+          onClick={handleDownloadExcel}
+        />
       </div>
       <MyTable
         filterColumns={[
@@ -346,6 +393,7 @@ const Careers = () => {
           "position",
           "product",
           "department",
+          "experience_required",
         ]}
         data={data}
         columns={columns}

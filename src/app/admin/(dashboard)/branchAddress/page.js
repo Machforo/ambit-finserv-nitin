@@ -2,7 +2,6 @@
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
 import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
@@ -20,12 +19,14 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import xlsx from "json-as-xlsx"; // Import json-as-xlsx for Excel export
 
 const schema = yup.object({
   branch_location: yup.string().required("Location is required"),
   state: yup.string().required("State Name is required"),
   branch_address: yup.string().required("Address Role is required"),
 });
+
 const BranchAddress = () => {
   const [isOpenModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -115,7 +116,7 @@ const BranchAddress = () => {
   };
 
   const columns = [
-    { Header: "Branch Loaction", accessor: "branch_location" },
+    { Header: "Branch Location", accessor: "branch_location" },
     { Header: "State", accessor: "state" },
     { Header: "Branch Address", accessor: "branch_address" },
     {
@@ -124,7 +125,6 @@ const BranchAddress = () => {
       render: (row) => (
         <Flex>
           <IconButton
-            zIndex={1}
             icon={<EditIcon />}
             colorScheme="blue"
             aria-label="Edit"
@@ -148,6 +148,34 @@ const BranchAddress = () => {
     },
   ];
 
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      "Branch Location": item.branch_location,
+      State: item.state,
+      "Branch Address": item.branch_address,
+    }));
+
+    const settings = {
+      fileName: "BranchAddresses", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "Branch Addresses",
+        columns: [
+          { label: "Branch Location", value: "Branch Location" },
+          { label: "State", value: "State" },
+          { label: "Branch Address", value: "Branch Address" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
+
   const getModalContent = () => {
     return (
       <form
@@ -169,6 +197,7 @@ const BranchAddress = () => {
           label="State :"
           errors={errors?.state?.message}
         />
+
         <SimpleInput
           value={editNews?.branch_address}
           inputProps={register("branch_address")}
@@ -200,7 +229,12 @@ const BranchAddress = () => {
         <Button
           title="Add Branch Address"
           classNames="!bg-[#2c3e50]"
-          onClick={() => router.push("branchAddress/add")}
+          onClick={() => setOpenModal(true)}
+        />
+        <Button
+          title="Export to Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
         />
       </div>
       <MyTable data={data} columns={columns} />

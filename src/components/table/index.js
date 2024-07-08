@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Table,
   Thead,
@@ -24,34 +24,18 @@ const MyTable = ({ columns, data, filterColumns }) => {
   const borderColor = useColorModeValue("gray.200", "whiteAlpha.100");
   const textColor = useColorModeValue("secondaryGray.900", "white");
 
-  // State for column widths
-  const [columnWidths, setColumnWidths] = useState(
-    Object.fromEntries(columns.map((_, index) => [index, 150]))
-  );
-
-  // State for pagination
   const [currentPage, setCurrentPage] = useState(0);
-
-  // State for search query
   const [searchQuery, setSearchQuery] = useState("");
-
-  // State for sorting
   const [sorting, setSorting] = useState({
     column: null,
     direction: "asc",
   });
-
-  // State for filter values
   const [filterValues, setFilterValues] = useState({});
-
-  // State for page limit
   const [pageLimit, setPageLimit] = useState(5);
 
-  // Function to handle pagination
   const nextPage = () => setCurrentPage((prevPage) => prevPage + 1);
   const prevPage = () => setCurrentPage((prevPage) => prevPage - 1);
 
-  // Function to handle sorting
   const handleSort = (column) => {
     if (sorting.column === column) {
       setSorting((prevSorting) => ({
@@ -63,63 +47,56 @@ const MyTable = ({ columns, data, filterColumns }) => {
     }
   };
 
-  // Function to handle filtering
   const handleFilterChange = (column, event) => {
     const { value } = event.target;
     setFilterValues((prevFilterValues) => ({
       ...prevFilterValues,
-      [column.accessor]: value === "" ? undefined : value, // Clear filter value if empty string
+      [column.accessor]: value === "" ? undefined : value,
     }));
   };
 
-  // Reset current page when search query changes
   useEffect(() => {
     setCurrentPage(0);
-  }, [searchQuery]);
+  }, [searchQuery, pageLimit]);
 
-  // Reset current page and update page limit when page limit changes
-  useEffect(() => {
-    setCurrentPage(0);
-  }, [pageLimit]);
-
-  const filteredAndSortedData = data
-    .filter((row) =>
-      Object.entries(row).some(([key, value]) => {
-        if (typeof value === "string") {
-          return value.toLowerCase().includes(searchQuery.toLowerCase());
-        } else if (typeof value === "number") {
-          return value.toString().includes(searchQuery);
-        }
-        return false;
-      })
-    )
-    .filter((row) =>
-      Object.entries(filterValues).every(
-        ([key, value]) => !value || row[key] === value
+  const filteredAndSortedData = useMemo(() => {
+    return data
+      .filter((row) =>
+        Object.entries(row).some(([key, value]) => {
+          if (typeof value === "string") {
+            return value.toLowerCase().includes(searchQuery.toLowerCase());
+          } else if (typeof value === "number") {
+            return value.toString().includes(searchQuery);
+          }
+          return false;
+        })
       )
-    )
-    .sort((a, b) => {
-      if (!sorting.column) return 0;
-      const accessor = sorting.column.accessor;
-      const valueA = a[accessor];
-      const valueB = b[accessor];
-      if (valueA < valueB) return sorting.direction === "asc" ? -1 : 1;
-      if (valueA > valueB) return sorting.direction === "asc" ? 1 : -1;
-      return 0;
-    });
+      .filter((row) =>
+        Object.entries(filterValues).every(([key, value]) => {
+          if (value === undefined) return true;
+          const rowValue = row[key];
+          return rowValue === (isNaN(value) ? value : Number(value));
+        })
+      )
+      .sort((a, b) => {
+        if (!sorting.column) return 0;
+        const accessor = sorting.column.accessor;
+        const valueA = a[accessor];
+        const valueB = b[accessor];
+        if (valueA < valueB) return sorting.direction === "asc" ? -1 : 1;
+        if (valueA > valueB) return sorting.direction === "asc" ? 1 : -1;
+        return 0;
+      });
+  }, [data, searchQuery, filterValues, sorting]);
 
-  // Get distinct values for a column
-  const getDistinctValues = (accessor) => [
-    ...new Set(data.map((row) => row[accessor])),
-  ];
+  const getDistinctValues = (accessor) =>
+    [...new Set(data.map((row) => row[accessor]))];
 
-  // Check if a column should have a select input filter
   const shouldHaveSelectFilter = (column) =>
-    filterColumns && // Check if filterColumns is defined
-    filterColumns.includes(column.accessor) && // Check if column accessor is included in filterColumns
+    filterColumns &&
+    filterColumns.includes(column.accessor) &&
     getDistinctValues(column.accessor).length >= 2;
 
-  // Function to handle page limit change
   const handlePageLimitChange = (event) => {
     const newPageLimit = parseInt(event.target.value);
     setPageLimit(newPageLimit);
@@ -194,7 +171,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
                       {getDistinctValues(column.accessor).map(
                         (value, index) => (
                           <option key={index} value={value}>
-                            {value}
+                            {typeof value === "string" ? value : Number(value)}
                           </option>
                         )
                       )}

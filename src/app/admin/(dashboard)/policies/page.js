@@ -19,6 +19,8 @@ import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import xlsx from "json-as-xlsx";
+import moment from "moment";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -171,11 +173,44 @@ const Policies = () => {
     }
   };
 
+  const handleDownloadExcel = () => {
+    const dataForExcel = data.map((item) => ({
+      Title: item.title,
+      Description: item.description,
+      Year: item.year,
+      "Document URL": item.upload_document,
+      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
+    }));
+
+    const settings = {
+      fileName: "Policies", // Name of the resulting spreadsheet
+      extraLength: 3, // A bigger number means that columns will be wider
+      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+    };
+
+    const sheetData = [
+      {
+        sheet: "Policies",
+        columns: [
+          { label: "Title", value: "Title" },
+          { label: "Description", value: "Description" },
+          { label: "Year", value: "Year" },
+          { label: "Document URL", value: "Document URL" },
+          { label: "Created At", value: "Created At" },
+          { label: "Updated At", value: "Updated At" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+
+    xlsx(sheetData, settings);
+  };
+
   const columns = [
     {
       Header: "Pdf",
       accessor: "upload_document",
-
       render: (value) => {
         return (
           <a
@@ -191,6 +226,20 @@ const Policies = () => {
     { Header: "Title", accessor: "title" },
     { Header: "Description", accessor: "description" },
     { Header: "Year", accessor: "year" },
+    {
+      Header: "Created At",
+      accessor: "createdAt",
+      render: (value) => {return(
+        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
+    {
+      Header: "Updated At",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
     {
       Header: "Action",
       accessor: "actions",
@@ -286,6 +335,11 @@ const Policies = () => {
           title="Add Report"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("policies/add")}
+        />
+        <Button
+          title="Download Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
         />
       </div>
       <MyTable filterColumns={["year"]} data={data} columns={columns} />
