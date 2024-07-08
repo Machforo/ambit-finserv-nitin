@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-import moment from 'moment'
+import moment from 'moment';
 import MyTable from "@/src/components/table";
 import { Box,  useDisclosure } from "@chakra-ui/react";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
