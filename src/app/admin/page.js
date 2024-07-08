@@ -1,5 +1,5 @@
 'use client';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import SimpleInput from '@/src/components/simpleInput';
 import Image from 'next/image';
 import { images } from '@/src/assets/images';
@@ -35,7 +35,9 @@ const LoginPage = () => {
               isLogin: true,
               token: result.token,
             });
+
             localStorage.setItem(ACCESS_TOKEN, JSON.stringify(result.token));
+            localStorage.setItem('user',JSON.stringify(result?.user))
             router.push("/admin/disclosure");
             toast.success('Logged in successfully');
           } else {
