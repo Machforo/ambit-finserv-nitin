@@ -520,10 +520,10 @@ function Loans() {
                       />
 
                       <SimpleInput
-                        label="Pin.Code"
+                        label="Pin Code"
                         type="number"
                         name="pin_code"
-                        placeholder="Pin code"
+                        placeholder="Pin Code"
                         value={formData.pin_code}
                         onChange={InputValue}
                       />

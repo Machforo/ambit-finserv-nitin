@@ -582,10 +582,10 @@ const UsedCarLoan = () => {
                       <p className="error">{inputError.aadhar}</p>
 
                       <SimpleInput
-                        label="Pin.Code"
+                        label="Pin Code"
                         type="number"
                         name="pin_code"
-                        placeholder="Pin code"
+                        placeholder="Pin Code"
                         value={formData.pin_code}
                         onChange={InputValue}
                       />
