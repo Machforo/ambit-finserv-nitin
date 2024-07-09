@@ -4,12 +4,12 @@ import { IoMdCall } from "react-icons/io";
 import { RiDirectionLine } from "react-icons/ri";
 const BranchLocator = ({ branchAddress }) => {
   // State for dropdown open/close and selected city
-
+  console.log(branchAddress, "branchAddress");
   const [Address, setAddress] = useState(undefined);
   const [cityName, setCityName] = useState(undefined);
   const [isOpen, setOpen] = useState({});
   const [selectedCity, setSelectedCity] = useState({});
-
+  const [locationList, setLocationList] = useState();
   // console.log(branchAddress);
   // Function to handle dropdown click
   const handleDropdownClick = (state) => {
@@ -35,23 +35,31 @@ const BranchLocator = ({ branchAddress }) => {
       });
     }
   };
+  function countStates(branchAddress) {
+    const stateCounts = {};
+
+    // Count occurrences of each state
+    branchAddress.forEach((item) => {
+      const state = item.state;
+      if (stateCounts[state]) {
+        stateCounts[state]++;
+      } else {
+        stateCounts[state] = 1;
+      }
+    });
+
+    // Convert the stateCounts object to an array of objects
+    const locationList = Object.keys(stateCounts).map((state) => {
+      return { state: state, count: stateCounts[state] };
+    });
+    locationList.sort((a, b) => b.count - a.count);
+    return locationList;
+  }
+  useEffect(() => {
+    const locationList = countStates(branchAddress);
+    setLocationList(locationList);
+  }, [branchAddress]);
   // console.log(selectedCity);
-  const locationList = [
-    { state: "Uttar Pradesh", count: 1 },
-    { state: "Madhya Pradesh", count: 16 },
-    { state: "Haryana", count: 7 },
-    { state: "Rajasthan", count: 25 },
-    { state: "Delhi", count: 3 },
-    { state: "Gujarat", count: 32 },
-    { state: "Maharashtra", count: 16 },
-    { state: "Punjab", count: 3 },
-    { state: "Andhra Pradesh", count: 2 },
-    { state: "Tamil Nadu", count: 30 },
-    { state: "Telangana", count: 9 },
-    { state: "Karnataka", count: 30 },
-    // { state: "Kerala", count: 1 },
-  ];
-  const sortedLocationList = locationList.sort((a, b) => b.count - a.count);
 
   return (
     <div className="relative">
@@ -270,7 +278,7 @@ const BranchLocator = ({ branchAddress }) => {
                     </tr>
                   </thead>
                   <tbody>
-                    {sortedLocationList.map((location, index) => (
+                    {locationList?.map((location, index) => (
                       <tr key={index}>
                         <td className="border border-gray-300 md:px-2 ">
                           {location.state}
