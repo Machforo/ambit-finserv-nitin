@@ -128,8 +128,10 @@ const LoanCard = () => {
     }
 
     const emi =
-      (amount * monthlyInterestRate) /
-      (1 - Math.pow(1 + monthlyInterestRate, -numberOfPayments));
+      (amount *
+        monthlyInterestRate *
+        Math.pow(1 + monthlyInterestRate, numberOfPayments)) /
+      (Math.pow(1 + monthlyInterestRate, numberOfPayments) - 1);
     const totalAmountPayable = emi * numberOfPayments;
     const totalInterestAmount = totalAmountPayable - amount;
 

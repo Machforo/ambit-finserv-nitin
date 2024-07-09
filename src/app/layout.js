@@ -18,6 +18,12 @@ export default function RootLayout({ children }) {
       <Head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4K8R8QL3W"></Script>
+         <Script
+         dangerouslySetInnerHTML={{
+          __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-Q4K8R8QL3W'); `,
+        }}
+         /> 
         {/* <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /> */}
       </Head>
       <body className={jost.className}>
