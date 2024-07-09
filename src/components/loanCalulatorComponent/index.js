@@ -22,6 +22,15 @@ const LoanCalculatorComponent = ({
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCal, setSelectedCal] = useState(category);
   const [active, setActive] = useState("year");
+  const [error, setError] = useState({
+    loanAmount: "",
+    loanDuration: "",
+    interestRate: "",
+  });
+  useEffect(() => {
+    setLoanDuration(1);
+    setError((prev) => ({ ...prev, loanDuration: "" }));
+  }, [active]);
   useEffect(() => {
     setSelectedCal(category);
   }, [category]);
@@ -180,7 +189,7 @@ const LoanCalculatorComponent = ({
         <div className="md:mb-8 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[385px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
           <div className="w-full md:w-[50%] px-5 pt-4   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
-              <div className="flex justify-between items-center mb-2">
+              <div className="flex justify-between items-center mb-2 relative">
                 <p className=" text-base sm:text-xl font-semibold text-[#e72831]">
                   Loan Amount
                 </p>
@@ -190,7 +199,18 @@ const LoanCalculatorComponent = ({
                   onChange={(e) => {
                     const value = Number(e.target.value.replace(/,/g, ""));
                     if (!isNaN(value)) {
-                      setLoanAmount(value);
+                      if (value <= maxLoanAmount) {
+                        setError((prev) => ({ ...prev, loanAmount: "" }));
+                        setLoanAmount(value);
+                      } else if (value > maxLoanAmount) {
+                        setError((prev) => ({
+                          ...prev,
+                          loanAmount: `LoanAmount must be between ${numberToIndianFormat(
+                            minLoanAmount
+                          )} and ${numberToIndianFormat(maxLoanAmount)} `,
+                        }));
+                        setLoanAmount(maxLoanAmount);
+                      }
                     }
                   }}
                   onBlur={() => {
@@ -203,6 +223,9 @@ const LoanCalculatorComponent = ({
                   min={minLoanAmount}
                   max={maxLoanAmount}
                 />
+                <p className="text-xs text-red-500 absolute right-0 -bottom-4 ">
+                  {error.loanAmount}
+                </p>
               </div>
               <RangeInput
                 min={minLoanAmount}
@@ -215,36 +238,80 @@ const LoanCalculatorComponent = ({
               />
             </div>
             <div className="mt-[15px]">
-              <div className="flex justify-between items-center mb-2">
+              <div className="flex justify-between items-center mb-2 relative">
                 <p className="text-base sm:text-xl font-semibold text-[#e72831]">
                   Loan Tenure
                 </p>
-                <input
-                  className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={loanDuration === 0 ? "" : loanDuration}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    if (
-                      value === "" ||
-                      value === "0" ||
-                      parseInt(value) >= minLoanTenure
-                    ) {
-                      setLoanDuration(value === "" ? "" : parseInt(value));
-                    }
-                  }}
-                  onBlur={() => {
-                    if (loanDuration === 0) {
-                      setLoanDuration(""); // Handle clearing here
-                    } else if (loanDuration < minLoanTenure) {
-                      setLoanDuration(minLoanTenure);
-                    } else if (loanDuration > maxLoanTenure) {
-                      setLoanDuration(maxLoanTenure);
-                    }
-                  }}
-                  type="number"
-                  min={0}
-                  max={maxLoanTenure}
-                />
+                {active === "year" && (
+                  <input
+                    className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                    value={loanDuration === 0 ? "" : loanDuration}
+                    onChange={(e) => {
+                      const value = Number(e.target.value.replace(/,/g, ""));
+                      if (!isNaN(value)) {
+                        if (value <= maxLoanTenure) {
+                          setError((prev) => ({ ...prev, loanDuration: "" }));
+                          setLoanDuration(value);
+                        } else if (value > maxLoanTenure) {
+                          setError((prev) => ({
+                            ...prev,
+                            loanDuration: `LoanDuration must be between 0 and ${maxLoanTenure} `,
+                          }));
+                          setLoanDuration(maxLoanTenure);
+                        }
+                      }
+                    }}
+                    onBlur={() => {
+                      if (loanDuration === 0) {
+                        setLoanDuration(""); // Handle clearing here
+                      } else if (loanDuration < minLoanTenure) {
+                        setLoanDuration(minLoanTenure);
+                      } else if (loanDuration > maxLoanTenure) {
+                        setLoanDuration(maxLoanTenure);
+                      }
+                    }}
+                    type="number"
+                    min={0}
+                    max={maxLoanTenure}
+                  />
+                )}
+                {active === "month" && (
+                  <input
+                    className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                    value={loanDuration === 0 ? "" : loanDuration}
+                    onChange={(e) => {
+                      const value = Number(e.target.value.replace(/,/g, ""));
+                      if (!isNaN(value)) {
+                        if (value <= maxMonLoanTenure) {
+                          setError((prev) => ({ ...prev, loanDuration: "" }));
+                          setLoanDuration(value);
+                        } else if (value > maxMonLoanTenure) {
+                          setError((prev) => ({
+                            ...prev,
+                            loanDuration: `LoanDuration must be between 0 and ${maxMonLoanTenure} `,
+                          }));
+                          setLoanDuration(maxMonLoanTenure);
+                        }
+                      }
+                    }}
+                    onBlur={() => {
+                      if (loanDuration === 0) {
+                        setLoanDuration(""); // Handle clearing here
+                      } else if (loanDuration < minMonLoanTenure) {
+                        setLoanDuration(minMonLoanTenure);
+                      } else if (loanDuration > maxMonLoanTenure) {
+                        setLoanDuration(maxMonLoanTenure);
+                      }
+                    }}
+                    type="number"
+                    min={0}
+                    max={maxMonLoanTenure}
+                  />
+                )}
+
+                <p className="text-xs text-red-500 absolute right-0 -bottom-4 ">
+                  {error.loanDuration}
+                </p>
                 <ButtonGroup active={active} setActive={setActive} />
               </div>
               {active === "year" ? (
@@ -268,7 +335,7 @@ const LoanCalculatorComponent = ({
               )}
             </div>
             <div className="mt-[15px]">
-              <div className="flex justify-between items-center mb-2">
+              <div className="flex justify-between items-center mb-2 relative">
                 <p className="text-base sm:text-xl font-semibold text-[#e72831]">
                   Interest Rate
                 </p>
@@ -276,9 +343,25 @@ const LoanCalculatorComponent = ({
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
                   value={interestRate === 0 ? "" : interestRate}
                   onChange={(e) => {
-                    const value = e.target.value;
-                    if (value === "" || !isNaN(value)) {
-                      setInterestRate(value === "" ? "" : parseFloat(value));
+                    let value = e.target.value.replace(/,/g, "");
+                    if (value.includes(".")) {
+                      const [integerPart, decimalPart] = value.split(".");
+                      if (decimalPart.length > 1) {
+                        value = `${integerPart}.${decimalPart.slice(0, 1)}`;
+                      }
+                    }
+                    value = parseFloat(value);
+                    if (!isNaN(value)) {
+                      if (value <= maxLoanRate) {
+                        setError((prev) => ({ ...prev, interestRate: "" }));
+                        setInterestRate(value);
+                      } else if (value > maxLoanRate) {
+                        setError((prev) => ({
+                          ...prev,
+                          interestRate: `LoanDuration must be between ${minLoanRate} and ${maxLoanRate}`,
+                        }));
+                        setInterestRate(maxLoanRate);
+                      }
                     }
                   }}
                   onBlur={() => {
@@ -290,15 +373,21 @@ const LoanCalculatorComponent = ({
                   }}
                   min={minLoanRate}
                   max={maxLoanRate}
+                  step={0.1}
+                  type="number"
                 />
+                <p className="text-xs text-red-500 absolute right-0 -bottom-4 ">
+                  {error.interestRate}
+                </p>
               </div>
               <RangeInput
                 min={minLoanRate}
                 max={maxLoanRate}
                 value={interestRate}
+                step={0.1}
                 onChange={setInterestRate}
-                minTitle={`${minLoanRate}% p.a. `}
-                maxTitle={`${maxLoanRate}% p.a. `}
+                minTitle={`${minLoanRate}% p.a.`}
+                maxTitle={`${maxLoanRate}% p.a.`}
               />
             </div>
             <Button
