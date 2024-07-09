@@ -5,6 +5,7 @@ import { format, parse, differenceInYears } from "date-fns";
 import commaNumber from "comma-number";
 import VyaparEligibility from "./VyaparEligibility";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
+import { RiArrowDropDownLine } from "react-icons/ri";
 const EligibilityCalculator = ({ selectedItem }) => {
   const [isOpenDropDown, setIsOpenDropDown] = useState(false);
   const [isOpenDropDown2, setIsOpenDropDown2] = useState(false);
@@ -245,18 +246,21 @@ const EligibilityCalculator = ({ selectedItem }) => {
               <div className="mb-4">
                 <label className="block text-gray-700 text-sm font-bold mb-2">
                   Nature of Business:<span style={{ color: "red" }}>*</span>
-                  <select
-                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    name="natureOfBusiness"
-                    value={formData.natureOfBusiness}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select</option>
-                    <option value="servicing">Servicing</option>
-                    <option value="manufacturing">Manufacturing</option>
-                    <option value="retailing">Retailing</option>
-                    <option value="trading">Trading</option>
-                  </select>
+                  <div className="relative">
+                    <select
+                      className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                      name="natureOfBusiness"
+                      value={formData.natureOfBusiness}
+                      onChange={handleChange}
+                    >
+                      <option value="">Select</option>
+                      <option value="servicing">Servicing</option>
+                      <option value="manufacturing">Manufacturing</option>
+                      <option value="retailing">Retailing</option>
+                      <option value="trading">Trading</option>
+                    </select>
+                    <RiArrowDropDownLine className="absolute right-0 -top-0.5 h-10 w-10" />
+                  </div>
                 </label>
               </div>
 

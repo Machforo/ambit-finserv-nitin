@@ -8,6 +8,7 @@ const RangeInput = ({
   min = 0,
   max = 100,
   value = 0,
+  step = 1,
   onChange = () => {},
 }) => {
   const [rangeValue, setRangeValue] = useState(value);
@@ -27,6 +28,7 @@ const RangeInput = ({
         min={min}
         max={max}
         value={rangeValue}
+        step={step}
         className="appearance-none  "
       />
       <div className="flex justify-between px-2">
