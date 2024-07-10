@@ -168,8 +168,7 @@ const UsedCommercialVehicle = () => {
     }
 
     if (age < 21 || age > 60) {
-      errors.dob =
-        "Please enter a valid date of birth (age should be between 21 and 60)";
+      errors.dob = "Age should be between 21 and 60";
     }
 
     if (!formData.first_name.trim()) {
@@ -395,7 +394,7 @@ const UsedCommercialVehicle = () => {
         const generatedOtp = Math.floor(1000 + Math.random() * 9000);
         setOtp(generatedOtp);
 
-        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for used commercial vehicle loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for used car loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
 
         try {
           const response = await axios.get(url);
@@ -577,7 +576,7 @@ const UsedCommercialVehicle = () => {
                           value={selectedDate}
                           onChange={handleDateChange}
                         />
-                        <p className="error absolute">{inputError.dob}</p>
+                        <p className="error absolute ">{inputError.dob}</p>
                       </div>
                       <div className="relative">
                         <SimpleInput
