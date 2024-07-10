@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4K8R8QL3W"></Script>
+        <Script id="googleTags" async src="https://www.googletagmanager.com/gtag/js?id=G-Q4K8R8QL3W"></Script>
          <Script
          id="googleTag"
          dangerouslySetInnerHTML={{
