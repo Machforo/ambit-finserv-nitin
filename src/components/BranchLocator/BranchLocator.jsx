@@ -256,7 +256,7 @@ const BranchLocator = ({ branchAddress }) => {
                 {Address && (
                   <button type="button" className=" mt-4">
                     <a
-                      href={`https://www.google.com/maps/place/?q=${Address}`}
+                      href={`https://www.google.com/maps/place/?q=Ambit Finvest Pvt. Ltd. ${Address}`}
                       target="blank"
                       className="flex justify-center items-center text-[#f30402] text-sm md:text-xl"
                     >
@@ -265,7 +265,7 @@ const BranchLocator = ({ branchAddress }) => {
                   </button>
                 )}
               </div>
-              <div className="absolute -bottom-24 -right-4 md:bottom-0 md:right-0">
+              {/* <div className="absolute -bottom-24 -right-4 md:bottom-0 md:right-0">
                 <table className="table-auto border-collapse border border-gray-300">
                   <thead>
                     <tr>
@@ -290,7 +290,7 @@ const BranchLocator = ({ branchAddress }) => {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

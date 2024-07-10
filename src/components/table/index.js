@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Table,
   Thead,
@@ -31,12 +31,15 @@ const MyTable = ({ columns, data, filterColumns }) => {
     direction: "asc",
   });
   const [filterValues, setFilterValues] = useState({});
-  const [pageLimit, setPageLimit] = useState(5);
+  const [pageLimit, setPageLimit] = useState(20);
 
-  const nextPage = () => setCurrentPage((prevPage) => prevPage + 1);
-  const prevPage = () => setCurrentPage((prevPage) => prevPage - 1);
+  const nextPage = () => {
+    setCurrentPage((prevPage) => Math.min(prevPage + 1, totalPages - 1));
+  };
+  
+  const prevPage = () => setCurrentPage((prevPage) => Math.max(prevPage - 1, 0));
 
-  const handleSort = (column) => {
+  const handleSort = useCallback((column) => {
     if (sorting.column === column) {
       setSorting((prevSorting) => ({
         ...prevSorting,
@@ -45,21 +48,23 @@ const MyTable = ({ columns, data, filterColumns }) => {
     } else {
       setSorting({ column, direction: "asc" });
     }
-  };
+  }, [sorting]);
 
-  const handleFilterChange = (column, event) => {
+  const handleFilterChange = useCallback((column, event) => {
     const { value } = event.target;
     setFilterValues((prevFilterValues) => ({
       ...prevFilterValues,
       [column.accessor]: value === "" ? undefined : value,
     }));
-  };
+  }, []);
 
   useEffect(() => {
     setCurrentPage(0);
   }, [searchQuery, pageLimit]);
 
   const filteredAndSortedData = useMemo(() => {
+    if (!data) return [];
+
     return data
       .filter((row) =>
         Object.entries(row).some(([key, value]) => {
@@ -97,10 +102,13 @@ const MyTable = ({ columns, data, filterColumns }) => {
     filterColumns.includes(column.accessor) &&
     getDistinctValues(column.accessor).length >= 2;
 
-  const handlePageLimitChange = (event) => {
+  const handlePageLimitChange = useCallback((event) => {
     const newPageLimit = parseInt(event.target.value);
     setPageLimit(newPageLimit);
-  };
+    setCurrentPage((prevPage) => Math.min(prevPage, Math.ceil(filteredAndSortedData.length / newPageLimit) - 1));
+  }, [filteredAndSortedData.length]);
+
+  const totalPages = Math.ceil(filteredAndSortedData.length / pageLimit);
 
   return (
     <Box>
@@ -117,6 +125,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
           borderRadius="md"
           px="3"
           py="2"
+          aria-label="Search input"
           _focus={{
             outline: "none",
             borderColor: "blue.300",
@@ -125,7 +134,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
           _placeholder={{ color: "gray.400" }}
           _hover={{ borderColor: "gray.300" }}
         />
-        <Flex position="absolute" right="12" color="gray.400">
+        <Flex position="absolute" right="16" color="gray.400">
           <Search2Icon />
         </Flex>
       </Flex>
@@ -147,6 +156,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
                   cursor="pointer"
                   width="auto"
                   style={{ resize: "horizontal", overflow: "auto" }}
+                  aria-label={`Sort by ${column.Header}`}
                 >
                   <Flex
                     justify="space-between"
@@ -166,6 +176,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
                       mt="1"
                       size="sm"
                       onChange={(event) => handleFilterChange(column, event)}
+                      aria-label={`Filter by ${column.Header}`}
                     >
                       <option value="">All</option>
                       {getDistinctValues(column.accessor).map(
@@ -211,18 +222,18 @@ const MyTable = ({ columns, data, filterColumns }) => {
             disabled={currentPage === 0}
             variant="outline"
             colorScheme="blue"
+            aria-label="Previous page"
           />
           <Text ml="3" mr="3" mt="1.5">
-            {currentPage + 1}
+            {currentPage + 1} of {totalPages}
           </Text>
           <IconButton
             icon={<ChevronRightIcon />}
             onClick={nextPage}
-            disabled={
-              (currentPage + 1) * pageLimit >= filteredAndSortedData.length
-            }
+            disabled={currentPage + 1 >= totalPages}
             variant="outline"
             colorScheme="blue"
+            aria-label="Next page"
           />
           <Select
             value={pageLimit}
@@ -230,8 +241,8 @@ const MyTable = ({ columns, data, filterColumns }) => {
             w="80px"
             ml="1.5rem"
             mr="1rem"
+            aria-label="Rows per page"
           >
-            <option value={5}>5</option>
             <option value={20}>20</option>
             <option value={50}>50</option>
             <option value={100}>100</option>

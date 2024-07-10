@@ -4,18 +4,31 @@ import useGetQuery from "@/src/hooks/getQuery.hook";
 import React, { useEffect, useState } from "react";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
-import { Box, Button } from "@chakra-ui/react";
+import { Box,  Input, Flex, Select } from "@chakra-ui/react";
 import xlsx from "json-as-xlsx"; 
+import moment from "moment";
+import Button from "@/src/components/button";
 
 const LoanApplications = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [loanType, setLoanType] = useState("");
   const { getQuery } = useGetQuery();
 
   const fetchedLoanApplications = async () => {
     setLoading(true);
+    const queryParams = new URLSearchParams();
+
+    if (fromDate) queryParams.append("fromDate", fromDate);
+    if (toDate) queryParams.append("toDate", toDate);
+    if (loanType) queryParams.append("loan_type", loanType);
+
+    const url = `${apiUrls?.loanApplications?.getLoanApplications}?${queryParams.toString()}`;
+
     await getQuery({
-      url: apiUrls?.loanApplications?.getLoanApplications,
+      url: url,
       onSuccess: (result) => {
         setData(result?.data);
         setLoading(false);
@@ -120,6 +133,33 @@ const LoanApplications = () => {
       Header: "Number of Years in Business",
       accessor: "number_of_years_in_business",
     },
+    {
+      Header: "Created At",
+      accessor: "createdAt",
+      render: (value) => {return(
+        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
+    {
+      Header: "Updated At",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
+    {
+      Header: "UTM Campaign",
+      accessor: "utm_campaign",
+    },
+    {
+      Header: "UTM Source",
+      accessor: "utm_source",
+    },
+    {
+      Header: "UTM Source",
+      accessor: "utm_medium",
+    },
+
   ];
 
   const handleDownloadExcel = () => {
@@ -193,16 +233,51 @@ const LoanApplications = () => {
   }
 
   return (
-    <Box background="white">
-      <Button
-        onClick={handleDownloadExcel}
-        colorScheme="blue"
-        mb="4"
-        variant="outline"
-      >
-        Download Excel
-      </Button>
-      <MyTable filterColumns={["loan_type", "state_name"]} data={data} columns={columns} />
+    <Box background="white" p="4">
+      <Flex mb="4" alignItems="center">
+        <Input
+          placeholder="From Date"
+          type="date"
+          value={fromDate}
+          onChange={(e) => setFromDate(e.target.value)}
+          maxWidth="200px"
+          mr="4"
+        />
+        <Input
+          placeholder="To Date"
+          type="date"
+          value={toDate}
+          onChange={(e) => setToDate(e.target.value)}
+          maxWidth="200px"
+          mr="4"
+        />
+        <Select
+          placeholder="Select Loan Type"
+          value={loanType}
+          onChange={(e) => setLoanType(e.target.value)}
+          maxWidth="200px"
+          mr="4"
+        >
+          <option value="Udyam Loan">Udyam Loan</option>
+          <option value="Vyapar Loan">Vyapar Loan</option>
+          <option value="Used Car Loan">Used Car Loan</option>
+          <option value="Used Commercial Vehicle Loan">Used Commercial Vehicle Loan</option>
+        </Select>
+        <Button
+          title="Apply Filters"
+          classNames="!bg-[#2c3e50]"
+          onClick={fetchedLoanApplications}
+        />
+         <Button
+          title="Download Excel"
+          classNames="!bg-[#2c3e50] ml-2"
+          onClick={handleDownloadExcel}
+        />
+
+      
+      </Flex>
+      <p>Number of Leads : {data?.length}</p>
+      <MyTable data={data} columns={columns} />
     </Box>
   );
 };
