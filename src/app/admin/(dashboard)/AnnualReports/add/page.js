@@ -1,8 +1,6 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
 import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
@@ -12,12 +10,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
-import { Loading } from "@/src/components/shared/Loading";
 import PDFPicker from "@/src/components/documentPicker";
-import { AiOutlineFilePdf } from "react-icons/ai";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useSearchParams } from "next/navigation";
 
 const schema = yup.object({
@@ -197,7 +190,7 @@ const Add = () => {
         Add Annual Reports
       </h2>
       <form
-        onSubmit={handleSubmit(editAddress?._id ? onUpdate : onSubmit)}
+        onSubmit={handleSubmit(editComplience?._id ? onUpdate : onSubmit)}
         className="grid grid-cols-1 md:grid-cols-2 gap-4"
       >
         <div className="col-span-2 flex justify-center">
