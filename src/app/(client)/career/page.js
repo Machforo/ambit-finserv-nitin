@@ -61,7 +61,17 @@ export default function CareerPage() {
   const [department, setDepartment] = useState("");
   const [stateName, setStateName] = useState([]);
   const [departmentName, setDepartmentName] = useState([]);
-  // const [list, setList] = useState(flase);
+  useEffect(() => {
+    const storedCareer = localStorage.getItem("career");
+    if (storedCareer) {
+      const parsedCareer = JSON.parse(storedCareer);
+      if (parsedCareer === "grid") {
+        setGrid(true);
+      } else {
+        setGrid(false);
+      }
+    }
+  }, []);
   const fetchAndFilterCareers = () => {
     getQuery({
       url: apiUrls?.careers?.getCareer,
@@ -85,7 +95,9 @@ export default function CareerPage() {
   }, [state, department]);
 
   const listViewHandler = () => {
-    setGrid(!grid);
+    setGrid((prev) => !prev);
+    if (grid) localStorage.setItem("career", JSON.stringify("list"));
+    else localStorage.setItem("career", JSON.stringify("grid"));
   };
   useEffect(() => {
     getQuery({
@@ -139,7 +151,7 @@ export default function CareerPage() {
     <div>
       {/* */}
       <BackToTop />
-      <HeroSection nbfc={false}  visible={false} sliderImages={sliderImages} />
+      <HeroSection nbfc={false} visible={false} sliderImages={sliderImages} />
       <div
         style={{
           backgroundColor: "#fff4dc",
