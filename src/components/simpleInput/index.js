@@ -11,6 +11,7 @@ const SimpleInput = ({
   type = "text",
   required = false,
   name = "",
+  onInput = () => {},
 }) => {
   const [inputValue, setInputValue] = useState(value);
 
@@ -24,7 +25,7 @@ const SimpleInput = ({
   };
 
   return (
-    <div className="w-full my-2">
+    <div className="w-full mb-2 mt-4">
       {label && (
         <label className="text-base  font-normal">
           {label} {required && <span style={{ color: "red" }}>*</span>}
@@ -44,6 +45,7 @@ const SimpleInput = ({
             e.preventDefault();
           }
         }}
+        onInput={onInput}
         onWheel={(e) => e.target.blur()}
         required={required}
       />
