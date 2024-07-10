@@ -47,17 +47,18 @@ const Add = () => {
       if (id) {
         try {
           const result = await getQuery({
-            url: `${apiUrls?.disclosure?.getDisclosure}`,
+            url: `${apiUrls?.policies?.getOurPolicies}`,
           });
           const singleData = result?.data.find((d) => d._id === id);
           setEditCompliance(singleData);
+          console.log(singleData, "singleData");
         } catch (error) {
           console.error("Error fetching disclosure details:", error);
         }
       }
     };
     getSingleDetails();
-  }, [id, getQuery]);
+  }, [id]);
 
   // Form handling with react-hook-form
   const {
@@ -80,23 +81,6 @@ const Add = () => {
   }, [editCompliance, reset]);
 
   // Fetch all disclosures
-  const fetchDisclosures = async () => {
-    setLoading(true);
-    try {
-      const result = await getQuery({
-        url: apiUrls?.disclosure?.getDisclosure,
-      });
-      setData(result?.data);
-    } catch (error) {
-      console.error("Error fetching disclosures:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchDisclosures();
-  }, [toggle, getQuery]);
 
   // Handle form submission
   const onSubmit = async (values) => {
@@ -117,7 +101,7 @@ const Add = () => {
       });
 
       setToggle(!toggle);
-      setOpenModal(false);
+      setEditCompliance({});
       reset();
       toast.success("Disclosure added successfully.");
     } catch (error) {
@@ -145,13 +129,14 @@ const Add = () => {
           _id: editCompliance?._id,
           title: values?.title,
           description: values?.description,
-          upload_document: uploadResult?.data || editCompliance?.upload_document,
+          upload_document:
+            uploadResult?.data || editCompliance?.upload_document,
           year: values?.year,
         },
       });
 
       setToggle(!toggle);
-      setOpenModal(false);
+      setEditCompliance({});
       reset();
       toast.success("Disclosure updated successfully.");
     } catch (error) {
@@ -174,7 +159,14 @@ const Add = () => {
 
   return (
     <Box
-      maxW="2xl" mx="auto" mt="10" p="5" borderWidth="1px" rounded="lg" shadow="lg" bg="white"
+      maxW="2xl"
+      mx="auto"
+      mt="10"
+      p="5"
+      borderWidth="1px"
+      rounded="lg"
+      shadow="lg"
+      bg="white"
     >
       <Heading as="h2" size="xl" textAlign="center" mb="5">
         {editCompliance?._id ? "Update Policies" : "Add Policies"}
@@ -187,7 +179,6 @@ const Add = () => {
               id="title"
               placeholder="Enter title"
               {...register("title")}
-              defaultValue={editCompliance?.title}
             />
             <FormErrorMessage>{errors?.title?.message}</FormErrorMessage>
           </FormControl>
@@ -197,7 +188,6 @@ const Add = () => {
               id="description"
               placeholder="Enter description"
               {...register("description")}
-              defaultValue={editCompliance?.description}
             />
             <FormErrorMessage>{errors?.description?.message}</FormErrorMessage>
           </FormControl>
@@ -208,7 +198,6 @@ const Add = () => {
               placeholder="Enter year"
               type="number"
               {...register("year")}
-              defaultValue={editCompliance?.year}
             />
             <FormErrorMessage>{errors?.year?.message}</FormErrorMessage>
           </FormControl>
@@ -229,6 +218,7 @@ const Add = () => {
             <Button
               title={editCompliance?._id ? "Update" : "Submit"}
               type="submit"
+              isLoading={addFormLoading || upDateLoading}
             />
           </Flex>
         </VStack>
