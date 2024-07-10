@@ -138,8 +138,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
         </button>
       </div>
       {/* <!-- SIDEBAR HEADER --> */}
-      {users?.role === "admin" ||
-        (true && (
+      {users?.role === "admin" &&
+        (
           <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
             {/* <!-- Sidebar Menu --> */}
             <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
@@ -701,7 +701,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
             </nav>
             {/* <!-- Sidebar Menu --> */}
           </div>
-        ))}
+        )}
 
       {users?.role === "eauction_user" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
