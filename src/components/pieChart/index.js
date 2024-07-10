@@ -6,7 +6,7 @@ export default function PieChart({ interest = 50, payable = 50 }) {
   const data = {
     datasets: [
       {
-        label: "My First Dataset",
+        label: '',
         data: [interest, payable],
         backgroundColor: ["#9E9E9E", "black"],
         hoverOffset: 4,
