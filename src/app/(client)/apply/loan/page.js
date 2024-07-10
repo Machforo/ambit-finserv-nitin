@@ -216,6 +216,8 @@ function Loans() {
     return Object.keys(errors).length === 0;
   };
   const verify = () => {
+    const errors = {};
+
     if (Number(formData.last_twelve_month_sales) < 100000) {
       errors.sales = "Last twelve month sales should be greater than 100000";
     }
@@ -520,10 +522,10 @@ function Loans() {
                       />
 
                       <SimpleInput
-                        label="Pin.Code"
+                        label="Pin Code"
                         type="number"
                         name="pin_code"
-                        placeholder="Pin code"
+                        placeholder="Pin Code"
                         value={formData.pin_code}
                         onChange={InputValue}
                       />

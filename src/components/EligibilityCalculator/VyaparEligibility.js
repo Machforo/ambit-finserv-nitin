@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import data from "./data.json";
 import { format, parse, differenceInYears } from "date-fns";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
+import { RiArrowDropDownLine } from "react-icons/ri";
 
 export default function VyaparEligibility() {
   const [formData, setFormData] = useState({
@@ -70,11 +71,17 @@ export default function VyaparEligibility() {
       return;
     }
 
-    const { annualTurnover, natureOfBusiness, propertyValue, existingmonthlyEMIObligations, propertyType } = formData;
+    const {
+      annualTurnover,
+      natureOfBusiness,
+      propertyValue,
+      existingmonthlyEMIObligations,
+      propertyType,
+    } = formData;
 
     const businessProfitMargins = {
       servicing: 0.15,
-      manufacturing: 0.10,
+      manufacturing: 0.1,
       retailing: 0.08,
       trading: 0.05,
     };
@@ -84,7 +91,9 @@ export default function VyaparEligibility() {
     const FOIR = 0.7;
 
     // Calculate Income based eligibility
-    const eligibleEMIIncomeBased = (annualTurnover * profitMargin * FOIR) / 12 - existingmonthlyEMIObligations;
+    const eligibleEMIIncomeBased =
+      (annualTurnover * profitMargin * FOIR) / 12 -
+      existingmonthlyEMIObligations;
     // Reverse calculate the Principal amount from Eligible EMI for 180 months and 12% interest
     const monthlyInterestRate12 = 0.12 / 12; // 12% annual interest rate
     const numberOfMonths180 = 180; // 180 months
@@ -198,18 +207,21 @@ export default function VyaparEligibility() {
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Nature of Business:<span style={{ color: "red" }}>*</span>
-            <select
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-              name="natureOfBusiness"
-              value={formData.natureOfBusiness}
-              onChange={handleChange}
-            >
-              <option value="">Select</option>
-              <option value="servicing">Servicing</option>
-              <option value="manufacturing">Manufacturing</option>
-              <option value="retailing">Retailing</option>
-              <option value="trading">Trading</option>
-            </select>
+            <div className="relative">
+              <select
+                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                name="natureOfBusiness"
+                value={formData.natureOfBusiness}
+                onChange={handleChange}
+              >
+                <option value="">Select</option>
+                <option value="servicing">Servicing</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="retailing">Retailing</option>
+                <option value="trading">Trading</option>
+              </select>
+              <RiArrowDropDownLine className="absolute right-0 -top-0.5 h-10 w-10" />
+            </div>
           </label>
           {errors.natureOfBusiness && (
             <p className="text-red-500 text-xs italic">
@@ -243,6 +255,8 @@ export default function VyaparEligibility() {
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Property Type:<span style={{ color: "red" }}>*</span>
+          </label>
+          <div className="relative">
             <select
               className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
               name="propertyType"
@@ -254,7 +268,9 @@ export default function VyaparEligibility() {
               <option value="commercial">Commercial</option>
               <option value="industrial">Industrial</option>
             </select>
-          </label>
+            <RiArrowDropDownLine className="absolute right-0 -top-0.5 h-10 w-10" />
+          </div>
+
           {errors.propertyType && (
             <p className="text-red-500 text-xs italic">{errors.propertyType}</p>
           )}

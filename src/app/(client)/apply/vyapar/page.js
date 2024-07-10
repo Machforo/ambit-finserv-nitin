@@ -205,6 +205,8 @@ const Vyapar = () => {
     return Object.keys(errors).length === 0;
   };
   const verify = () => {
+    const errors = {};
+
     if (Number(formData.last_twelve_month_sales) < 100000) {
       errors.sales = "Last twelve month sales should be greater than 100000";
     }
@@ -521,10 +523,10 @@ const Vyapar = () => {
                         onChange={(e) => setEnteredOtp(e.target.value)}
                       />
                       <SimpleInput
-                        label="Pin.Code"
+                        label="Pin Code"
                         type="number"
                         name="pin_code"
-                        placeholder="Pin code"
+                        placeholder="Pin Code"
                         value={formData.pin_code}
                         onChange={InputValue}
                       />
@@ -714,28 +716,26 @@ const Vyapar = () => {
                   </form>
                 </>
               )}
-              {
-                page === 2 && (
-                  <>
+              {page === 2 && (
+                <>
                   <div className="flex mb-2">
-                  <input type="checkbox" required />
-                  <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                    I agree to Terms and Conditions and authorize Ambit Finvest to
-                    contact me.
-                  </h1>
-                </div>
-  
-                <div className="flex">
-                  <input type="checkbox" required />
-  
-                  <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                    I agree to receive communications and authorize Ambit Finvest
-                    to contact me through SMS, Mail and Whatsapp.
-                  </h1>
-                </div>
+                    <input type="checkbox" required />
+                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                      I agree to Terms and Conditions and authorize Ambit
+                      Finvest to contact me.
+                    </h1>
+                  </div>
+
+                  <div className="flex">
+                    <input type="checkbox" required />
+
+                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                      I agree to receive communications and authorize Ambit
+                      Finvest to contact me through SMS, Mail and Whatsapp.
+                    </h1>
+                  </div>
                 </>
-                )
-              }
+              )}
               <div className="flex justify-center">
                 {page === 2 && (
                   <button
