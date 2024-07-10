@@ -183,8 +183,7 @@ function Loans() {
     }
 
     if (age < 21 || age > 60) {
-      errors.dob =
-        "Please enter a valid date of birth (age should be between 21 and 60)";
+      errors.dob = "Age should be between 21 and 60";
     }
     if (!formData.first_name.trim()) {
       errors.firstName = "First Name is required";
@@ -524,7 +523,7 @@ function Loans() {
                           value={selectedDate}
                           onChange={handleDateChange}
                         />
-                        <p className="error absolute">{inputError.dob}</p>
+                        <p className="error absolute ">{inputError.dob}</p>
                       </div>
                     </div>
 
