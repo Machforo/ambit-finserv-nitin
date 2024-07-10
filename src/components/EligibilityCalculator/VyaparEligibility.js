@@ -157,7 +157,6 @@ export default function VyaparEligibility() {
               name="dob"
               value={formData.dob}
               onChange={handleChange}
-              placeholder="DD/MM/YYYY"
             />
           </label>
           {errors.dob && (

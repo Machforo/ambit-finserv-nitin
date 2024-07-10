@@ -35,9 +35,7 @@ const UsedCarLoan = () => {
     return `${year}-${month}-${day}`;
   };
   const [page, setPage] = useState(1);
-  const [selectedDate, setSelectedDate] = useState(
-    getFormattedDate(new Date())
-  );
+  const [selectedDate, setSelectedDate] = useState();
   const [formData, setFormData] = useState({
     first_name: "",
     middle_name: "",
