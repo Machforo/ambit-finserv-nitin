@@ -25,6 +25,17 @@ const LoanCard = () => {
     loanDuration: "",
     interestRate: "",
   });
+  const changeError = (name) => {
+    if (name === "loanAmount") {
+      setError((prev) => ({ ...prev, loanAmount: "" }));
+    }
+    if (name === "duration") {
+      setError((prev) => ({ ...prev, loanDuration: "" }));
+    }
+    if (name === "rate") {
+      setError((prev) => ({ ...prev, interestRate: "" }));
+    }
+  };
   useEffect(() => {
     setLoanDuration(1);
     setError((prev) => ({ ...prev, loanDuration: "" }));
@@ -320,6 +331,8 @@ const LoanCard = () => {
                 min={minLoanAmount}
                 max={maxLoanAmount}
                 value={loanAmount}
+                error={changeError}
+                name="loanAmount"
                 onChange={setLoanAmount}
                 minTitle={<span>₹{numberToIndianFormat(minLoanAmount)}</span>}
                 maxTitle={<span>₹{numberToIndianFormat(maxLoanAmount)}</span>}
@@ -408,6 +421,8 @@ const LoanCard = () => {
                   min={minLoanTenure}
                   max={maxLoanTenure}
                   value={loanDuration}
+                  error={changeError}
+                  name="duration"
                   onChange={setLoanDuration}
                   minTitle={`${minLoanTenure} Year`}
                   maxTitle={`${maxLoanTenure} Years`}
@@ -417,6 +432,8 @@ const LoanCard = () => {
                   min={minMonLoanTenure}
                   max={maxMonLoanTenure}
                   value={loanDuration}
+                  error={changeError}
+                  name="duration"
                   onChange={setLoanDuration}
                   minTitle={`${minMonLoanTenure} month`}
                   maxTitle={`${maxMonLoanTenure} month`}
@@ -473,6 +490,8 @@ const LoanCard = () => {
                 min={minLoanRate}
                 max={maxLoanRate}
                 value={interestRate}
+                error={changeError}
+                name="rate"
                 step={0.1}
                 onChange={setInterestRate}
                 minTitle={`${minLoanRate}% p.a.`}

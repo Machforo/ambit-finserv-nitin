@@ -9,6 +9,8 @@ const RangeInput = ({
   max = 100,
   value = 0,
   step = 1,
+  name = "",
+  error = () => {},
   onChange = () => {},
 }) => {
   const [rangeValue, setRangeValue] = useState(value);
@@ -16,6 +18,10 @@ const RangeInput = ({
     setRangeValue(value);
   }, [value]);
   const handleChange = (e) => {
+    if (name.length > 0) {
+      console.log("erased");
+      error(name);
+    }
     setRangeValue(e.target.value);
     onChange(e.target.value);
   };
