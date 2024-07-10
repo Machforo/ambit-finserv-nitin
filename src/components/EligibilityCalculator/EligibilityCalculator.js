@@ -195,7 +195,6 @@ const EligibilityCalculator = ({ selectedItem }) => {
                     name="dob"
                     value={formData.dob}
                     onChange={handleChange}
-                    placeholder="DD/MM/YYYY"
                   />
                 </label>
                 {errors.dob && (

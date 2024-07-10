@@ -69,9 +69,7 @@ const Vyapar = () => {
     return `${year}-${month}-${day}`;
   };
   const [page, setPage] = useState(1);
-  const [selectedDate, setSelectedDate] = useState(
-    getFormattedDate(new Date())
-  );
+  const [selectedDate, setSelectedDate] = useState();
 
   const [formData, setFormData] = useState({
     first_name: "",
@@ -158,6 +156,7 @@ const Vyapar = () => {
   const handleDateChange = (event) => {
     setFormData({ ...formData, dob: event.target.value });
     setSelectedDate(event.target.value);
+
     // You can perform any additional actions here based on the updated date
   };
   const validate = () => {

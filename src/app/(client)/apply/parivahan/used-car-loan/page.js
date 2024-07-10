@@ -35,9 +35,7 @@ const UsedCarLoan = () => {
     return `${year}-${month}-${day}`;
   };
   const [page, setPage] = useState(1);
-  const [selectedDate, setSelectedDate] = useState(
-    getFormattedDate(new Date())
-  );
+  const [selectedDate, setSelectedDate] = useState();
   const [formData, setFormData] = useState({
     first_name: "",
     middle_name: "",
@@ -354,7 +352,7 @@ const UsedCarLoan = () => {
         const generatedOtp = Math.floor(1000 + Math.random() * 9000);
         setOtp(generatedOtp);
 
-        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for used car loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
 
         try {
           const response = await axios.get(url);
