@@ -32,6 +32,7 @@ export default function RootLayout({ children }) {
         </noscript>
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4K8R8QL3W"></Script>
          <Script
+         id="googleTag"
          dangerouslySetInnerHTML={{
           __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-Q4K8R8QL3W'); `,
         }}
