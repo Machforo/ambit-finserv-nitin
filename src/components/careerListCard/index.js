@@ -11,7 +11,7 @@ export default function CareerListCard({ data }) {
     setIsCareerFormOpen(!isCareerFormOpen);
   };
   return (
-    <Link href="/career/Description">
+    <Link href={`/career/Description?id=${data?._id}`}>
       <div className="border relative w-full py-6 mb-4 bg-white">
         <div className="absolute top-0 w-full h-1.5 bg-gradient-to-r to-[#f68c28] from-[#722e3e]"></div>
         <div className="px-4">

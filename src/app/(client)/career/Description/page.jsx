@@ -13,6 +13,7 @@ import useSuspenseSearchParams from "../../../../hooks/searchparams.hook"; // Ad
 import apiUrls from "@/src/apis/urls";
 import withSearchParamsSuspense from "../../../../hocs/withSearchParamsSuspense"; // Adjust the path as necessary
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const Page = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -65,15 +66,15 @@ const Page = () => {
         }}
       >
         <div className=" flex justify-center">
-          <div
-            onClick={() => router.push("/career")}
+          <Link
+            href="/career"
             className="hover:scale-110 fixed  cursor-pointer  top-36 left-8 flex items-center border pr-2 bg-[#F30402] rounded-lg"
           >
             <div>
               <MdOutlineKeyboardArrowLeft className="h-6 w-6" fill="white" />
             </div>
             <div className="text-lg -ml-1 text-white">Back</div>
-          </div>
+          </Link>
           <div className="max-w-6xl flex flex-col sm:flex-row justify-center  sm:gap-10 relative">
             <div className="  px-4 py-8 mt-28 ">
               <div className="bg-white shadow-lg mb-10 rounded-lg p-6 sm:w-[700px] w-[350px]">
