@@ -18,6 +18,7 @@ function Loans() {
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign")
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -47,6 +48,7 @@ function Loans() {
     loan_type: "Udyam Loan",
     utm_source: source,
     utm_medium: medium,
+    utm_campaign:campaign
   });
   useEffect(() => {
     console.log(formData, "used car");
