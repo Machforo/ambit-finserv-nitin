@@ -12,8 +12,12 @@ import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
+import { useSearchParams } from "next/navigation";
 
 function Loans() {
+  const searchParams = useSearchParams();
+  const source = searchParams.get("utm_source");
+  const medium = searchParams.get("utm_medium");
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -41,6 +45,8 @@ function Loans() {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Udyam Loan",
+    utm_source: source,
+    utm_medium: medium,
   });
   useEffect(() => {
     console.log(formData, "used car");
