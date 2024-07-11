@@ -12,8 +12,13 @@ import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
+import { useSearchParams } from "next/navigation";
 
 const UsedCommercialVehicle = () => {
+  const searchParams = useSearchParams();
+  const source = searchParams.get("utm_source");
+  const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign")
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -77,6 +82,9 @@ const UsedCommercialVehicle = () => {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Used Commercial Vehicle Loan",
+    utm_source: source,
+    utm_medium: medium,
+    utm_campaign:campaign
   });
   const [userInput, setUserInput] = useState({
     firstName: "",

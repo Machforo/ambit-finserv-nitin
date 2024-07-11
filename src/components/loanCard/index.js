@@ -180,7 +180,7 @@ const LoanCard = () => {
       id="loanCalculator"
       // data-aos="fade-up"
       // data-aos-duration="700"
-      className="relative  z-[2]  bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
+      className="relative   bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
       // style={{ backgroundImage: `url(${bg})` }}
     >
       <h1 className="font-medium text-2xl text-center mb-1 ">
