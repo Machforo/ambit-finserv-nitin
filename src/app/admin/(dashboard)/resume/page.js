@@ -92,17 +92,19 @@ const Resume = () => {
     },
     { Header: "Email", accessor: "email" },
     { Header: "Mobile", accessor: "mobile_number" },
+    { Header: "Branch", accessor: "branch" },
+    { Header: "Product", accessor: "product" },
+    { Header: "Department", accessor: "department" },
     { Header: "Location", accessor: "current_location" },
     { Header: "Preferred Location", accessor: "preferred_location" },
     { Header: "State", accessor: "state" },
     {
       Header: "Created At",
       accessor: "createdAt",
-      render: (value) => {return(
-        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
-      )},
+      render: (value) => {
+        return <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>;
+      },
     },
-
   ];
 
   if (loading) {
@@ -112,7 +114,6 @@ const Resume = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-      
         <Button
           title="Export to Excel"
           classNames="!bg-[#2c3e50] ml-2"

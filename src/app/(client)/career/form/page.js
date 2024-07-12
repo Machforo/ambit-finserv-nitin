@@ -6,7 +6,7 @@ import * as yup from "yup";
 import NewsLetter from "@/src/components/newsLetter";
 import "../../../../components/CareerForm/CareerForm.css";
 import Button from "@/src/components/button";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 import PDFPicker from "@/src/components/documentPicker";
 import apiUrls from "@/src/apis/urls";
@@ -23,10 +23,14 @@ const schema = yup.object().shape({
   city: yup.string().required("Current location is required"),
   number: yup.string().required("Mobile number is required"),
   state: yup.string().required("State is required"),
-  // resume: yup.mixed().required("Resume is required"),
 });
 
 const Page = () => {
+  const searchParams = useSearchParams();
+  const type = searchParams?.get("type");
+  const product = searchParams?.get("product");
+  const branch = searchParams?.get("branch");
+  const department = searchParams?.get("department");
   const router = useRouter();
   const [uploadedDocument, setUploadedDocument] = useState("");
   const { postQuery, loading } = usePostQuery();
@@ -62,6 +66,10 @@ const Page = () => {
             state: values?.state,
             preferred_location: values?.preferredLocation,
             resume: data?.data,
+            type_of_resume: type,
+            product: product ? product : values?.product,
+            branch: branch ? branch : values?.branch,
+            department: department ? department : values?.department,
           },
           onSuccess: () => {
             reset();
@@ -153,7 +161,7 @@ const Page = () => {
           <div className="text-lg -ml-1 text-white">Back</div>
         </div>
         <div className="flex justify-center items-center pt-40 top-[55px] left-0 w-full h-full">
-          <div className="bg-white mx-2 w-[800px] max-h-[550px] p-[20px] flex flex-col rounded-xl">
+          <div className="bg-white mx-2 w-[800px] max-h-[680px] p-[20px] flex flex-col rounded-xl">
             <h4 className="text-lg font-bold mb-6 text-center">
               Welcome to Ambit
             </h4>
@@ -186,25 +194,80 @@ const Page = () => {
                   <p className="text-red-600">{errors.email.message}</p>
                 )}
 
-                <label>
-                  Current Location <span style={{ color: "red" }}>*</span>
-                </label>
-                <input
-                  type="text"
-                  {...register("city")}
-                  className="border-2 rounded-md p-2 mb-4 w-full"
-                />
-                {errors.city && (
-                  <p className="text-red-600">{errors.city.message}</p>
+                {type === "adhoc" && (
+                  <>
+                    <label>
+                      Department <span style={{ color: "red" }}>*</span>
+                    </label>
+                    <input
+                      type="department"
+                      {...register("department")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                    {errors.department && (
+                      <p className="text-red-600">
+                        {errors.department.message}
+                      </p>
+                    )}
+                  </>
                 )}
-
-                <label>Preferred Job Location</label>
-                <input
-                  type="text"
-                  {...register("preferredLocation")}
-                  className="border-2 rounded-md p-2 mb-4 w-full"
-                />
+                {type === "adhoc" && (
+                  <>
+                    <label>
+                      Product Name <span style={{ color: "red" }}>*</span>
+                    </label>
+                    <input
+                      type="product"
+                      {...register("product")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                    {errors.product && (
+                      <p className="text-red-600">{errors.product.message}</p>
+                    )}
+                  </>
+                )}
+                {type === "adhoc" && (
+                  <>
+                    <label>
+                      Branch Name <span style={{ color: "red" }}>*</span>
+                    </label>
+                    <input
+                      type="branch"
+                      {...register("branch")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                    {errors.branch && (
+                      <p className="text-red-600">{errors.branch.message}</p>
+                    )}
+                  </>
+                )}
+                {type === "resume" && (
+                  <>
+                    <label>
+                      Current Location <span style={{ color: "red" }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      {...register("city")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                    {errors.city && (
+                      <p className="text-red-600">{errors.city.message}</p>
+                    )}
+                  </>
+                )}
+                {type === "resume" && (
+                  <>
+                    <label>Preferred Job Location</label>
+                    <input
+                      type="text"
+                      {...register("preferredLocation")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                  </>
+                )}
               </div>
+
               <div className="w-1/2 pl-4">
                 <label>
                   Last Name <span style={{ color: "red" }}>*</span>
@@ -246,6 +309,31 @@ const Page = () => {
                 {errors.state && (
                   <p className="text-red-600">{errors.state.message}</p>
                 )}
+                {type === "adhoc" && (
+                  <>
+                    <label>
+                      Current Location <span style={{ color: "red" }}>*</span>
+                    </label>
+                    <input
+                      type="text"
+                      {...register("city")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                    {errors.city && (
+                      <p className="text-red-600">{errors.city.message}</p>
+                    )}
+                  </>
+                )}
+                {type === "adhoc" && (
+                  <>
+                    <label>Preferred Job Location</label>
+                    <input
+                      type="text"
+                      {...register("preferredLocation")}
+                      className="border-2 rounded-md p-2 mb-4 w-full"
+                    />
+                  </>
+                )}
 
                 <label>
                   Add Resume <span style={{ color: "red" }}>*</span>
@@ -271,7 +359,7 @@ const Page = () => {
                   <p className="text-red-600">{errors.resume.message}</p>
                 )}
               </div>
-              <Button type="submit" />
+              <Button classNames="mt-10" type="submit" />
             </form>
           </div>
         </div>

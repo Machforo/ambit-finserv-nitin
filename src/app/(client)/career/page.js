@@ -336,7 +336,7 @@ export default function CareerPage() {
           <Button
             classNames="mt-2"
             onClick={() => {
-              router.push("/career/form");
+              router.push("/career/form?type=adhoc");
             }}
           />
         </div>
