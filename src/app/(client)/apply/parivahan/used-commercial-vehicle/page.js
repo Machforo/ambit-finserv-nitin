@@ -275,8 +275,8 @@ const UsedCommercialVehicle = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
-              toast.success("Loan Application added successfully");
-              toast.success("Form submitted successfully!", {
+              // toast.success("Loan Application added successfully");
+              toast.success("Thank you for submitting your details. Our sales representative will get in touch with you soon.", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -288,7 +288,7 @@ const UsedCommercialVehicle = () => {
               });
             },
             onFail: () => {
-              toast.success("Requested Submitted", {
+              toast.error("Something went wrong", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
