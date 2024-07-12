@@ -67,9 +67,10 @@ const UsedCarLoan = () => {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Used Car Loan",
-    utm_source: source,
-    utm_medium: medium,
-    utm_campaign:campaign
+    utm_source: source ? source :  " ",
+    utm_medium: medium ? medium : " ",
+    utm_campaign:campaign ? campaign : " "
+
   });
   useEffect(() => {
     console.log(formData, "used car");
