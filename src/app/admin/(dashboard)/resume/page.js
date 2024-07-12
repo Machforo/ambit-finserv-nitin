@@ -104,11 +104,11 @@ const Resume = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-        <Button
+        {/* <Button
           title="Add Resume"
           classNames="!bg-[#2c3e50]"
           onClick={() => router.push("resume/add")}
-        />
+        /> */}
         <Button
           title="Export to Excel"
           classNames="!bg-[#2c3e50] ml-2"
