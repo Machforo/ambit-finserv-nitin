@@ -95,6 +95,14 @@ const Resume = () => {
     { Header: "Location", accessor: "current_location" },
     { Header: "Preferred Location", accessor: "preferred_location" },
     { Header: "State", accessor: "state" },
+    {
+      Header: "Created At",
+      accessor: "createdAt",
+      render: (value) => {return(
+        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
+      )},
+    },
+
   ];
 
   if (loading) {
@@ -104,18 +112,14 @@ const Resume = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-        {/* <Button
-          title="Add Resume"
-          classNames="!bg-[#2c3e50]"
-          onClick={() => router.push("resume/add")}
-        /> */}
+      
         <Button
           title="Export to Excel"
           classNames="!bg-[#2c3e50] ml-2"
           onClick={handleDownloadExcel}
         />
       </div>
-
+      <p>Number of Leads : {data?.length}</p>
       <MyTable data={data} columns={columns} />
     </Box>
   );
