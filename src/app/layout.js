@@ -17,7 +17,18 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <Head>
         <title>{metadata.title}</title>
-        <meta name="description" content={metadata.description} />
+        <meta name="description" content={"Get collateral-free business loans up to ₹50 lakh easily. No collateral needed, making financing simple and accessible. Apply now!"} />
+        <meta name="description" content={"Fast business loans in India with competitive rates and quick approval. Apply online for small business loans up to ₹3 crores with Ambit Finvest."} /> 
+        <meta name="description" content={"Unsecured Udyam Loans with minimal documentation and fast processing. Apply online at Ambit Finvest for up to ₹50 Lakhs. No collateral needed!"} />
+        <meta name="description" content={"Secure up to ₹3 crores with Ambit Finvest's business loans. Ideal for expansion, equipment purchase, or cash flow management with favorable terms."} />
+        <meta name="description" content={"Get the best-used car loan for personal and commercial vehicles. Fast and simple application process ensures you get on the road quickly!"} />
+        <meta name="description" content={"Fast approval for used commercial vehicle loans with minimal documentation. Get up to ₹35 Lakhs with Ambit Finvest. Apply now!"} />
+        <meta name="description" content={"Discover Ambit Finvest's mission, values, and leadership. Providing fast loans tailored to MSMEs, focusing on excellent customer service."} />
+        <meta name="description" content={"Access our comprehensive policies, annual reports, and compliance documents, including terms for directors and grievance redressal, available in multiple languages."} />
+        <meta name="description" content={"Meet Ambit Finvest's leadership team. Our Board of Directors and key management ensure success and innovation in financial services."} />
+        <meta name="description" content={"Join Ambit Finvest's property e-auctions in India. Check schedules, prices, and inspection dates. Place your bids now!"} />
+        <meta name="description" content={"Join Ambit Finvest's property e-auctions in India. Check schedules, prices, and inspection dates. Place your bids now!"} />
+        <meta name="description" content={"Connect with Ambit Finvest for MSME support. Reach our customer care for queries and assistance. "} />
       </Head>
       <body className={jost.className}>
         {children}
