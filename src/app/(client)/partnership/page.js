@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from "react";
 import banner from "@/src/assets/images/patnership.png";
 import HeroSection from "@/src/components/heroSection";
-import ChatWithUs from "@/src/components/ChatWithUs";
 import BackToTop from "@/src/components/BackToTop";
 import PartnershipCard from "@/src/components/partnershipCard";
 import NewsLetter from "@/src/components/newsLetter";

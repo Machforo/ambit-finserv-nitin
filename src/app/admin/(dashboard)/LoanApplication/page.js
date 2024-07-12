@@ -235,6 +235,7 @@ const LoanApplications = () => {
   return (
     <Box background="white" p="4">
       <Flex mb="4" alignItems="center">
+        <label>From Date </label>
         <Input
           placeholder="From Date"
           type="date"
@@ -242,7 +243,9 @@ const LoanApplications = () => {
           onChange={(e) => setFromDate(e.target.value)}
           maxWidth="200px"
           mr="4"
+          ml="2"
         />
+        <label>To Date </label>
         <Input
           placeholder="To Date"
           type="date"
@@ -250,6 +253,7 @@ const LoanApplications = () => {
           onChange={(e) => setToDate(e.target.value)}
           maxWidth="200px"
           mr="4"
+          ml="2"
         />
         <Select
           placeholder="Select Loan Type"
