@@ -65,7 +65,7 @@ const Page = () => {
           },
           onSuccess: () => {
             reset();
-            toast.success("Form submitted successfully");
+            toast.success("Your details have been submitted successfully!");
           },
         });
       },

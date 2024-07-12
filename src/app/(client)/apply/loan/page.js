@@ -287,8 +287,8 @@ function Loans() {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
-              toast.success("Loan Application added successfully");
-              toast.success("Form submitted successfully!", {
+              // toast.success("Thank you for submitting your details. Our sales representative will get in touch with you soon.");
+              toast.success("Thank you for submitting your details. Our sales representative will get in touch with you soon.", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -301,7 +301,7 @@ function Loans() {
             },
             onFail: (error) => {
               console.log(error);
-              toast.success("Form not successfully!", {
+              toast.error("Something went wrong", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
