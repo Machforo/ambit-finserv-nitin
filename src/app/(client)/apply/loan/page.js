@@ -16,7 +16,7 @@ import { useSearchParams } from "next/navigation";
 
 function Loans() {
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source");
+  const source = searchParams.get("utm_source") ;
   const medium = searchParams.get("utm_medium");
   const campaign = searchParams.get("utm_campaign")
   const { postQuery, loading: addFormLoading } = usePostQuery();
@@ -46,9 +46,9 @@ function Loans() {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Udyam Loan",
-    utm_source: source,
-    utm_medium: medium,
-    utm_campaign:campaign
+    utm_source: source ? source :  " ",
+    utm_medium: medium ? medium : " ",
+    utm_campaign:campaign ? campaign : " "
   });
   useEffect(() => {
     console.log(formData, "used car");

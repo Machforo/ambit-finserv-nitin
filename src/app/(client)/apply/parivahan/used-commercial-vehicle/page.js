@@ -82,9 +82,10 @@ const UsedCommercialVehicle = () => {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Used Commercial Vehicle Loan",
-    utm_source: source,
-    utm_medium: medium,
-    utm_campaign:campaign
+    utm_source: source ? source :  " ",
+    utm_medium: medium ? medium : " ",
+    utm_campaign:campaign ? campaign : " "
+
   });
   const [userInput, setUserInput] = useState({
     firstName: "",
