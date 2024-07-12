@@ -156,7 +156,7 @@ const LoanApplications = () => {
       accessor: "utm_source",
     },
     {
-      Header: "UTM Source",
+      Header: "UTM Medium",
       accessor: "utm_medium",
     },
 
