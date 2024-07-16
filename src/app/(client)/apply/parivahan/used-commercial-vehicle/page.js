@@ -63,7 +63,7 @@ const UsedCommercialVehicle = () => {
   const [selectedDate, setSelectedDate] = useState();
   const [formData, setFormData] = useState({
     first_name: "",
-    middle_name: "",
+    middle_name: " ",
     last_name: "",
     email: "",
     dob: "",
