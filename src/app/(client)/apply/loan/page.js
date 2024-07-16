@@ -290,7 +290,6 @@ function Loans() {
             postData: formData,
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
-              // toast.success("Thank you for submitting your details. Our sales representative will get in touch with you soon.");
               toast.success(
                 "Thank you for submitting your details. Our sales representative will get in touch with you soon.",
                 {
