@@ -12,13 +12,15 @@ import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 function Loans() {
+  const router = useRouter();
+
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source") ;
+  const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
-  const campaign = searchParams.get("utm_campaign")
+  const campaign = searchParams.get("utm_campaign");
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -46,9 +48,9 @@ function Loans() {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Udyam Loan",
-    utm_source: source ? source :  " ",
+    utm_source: source ? source : " ",
     utm_medium: medium ? medium : " ",
-    utm_campaign:campaign ? campaign : " "
+    utm_campaign: campaign ? campaign : " ",
   });
   useEffect(() => {
     console.log(formData, "used car");
@@ -287,17 +289,22 @@ function Loans() {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
               // toast.success("Thank you for submitting your details. Our sales representative will get in touch with you soon.");
-              toast.success("Thank you for submitting your details. Our sales representative will get in touch with you soon.", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
+              toast.success(
+                "Thank you for submitting your details. Our sales representative will get in touch with you soon.",
+                {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+                }
+              );
+              router.push("/thank-you");
             },
             onFail: (error) => {
               console.log(error);
@@ -314,6 +321,7 @@ function Loans() {
             },
           });
         }
+        localStorage.setItem("thankyou", "form");
       }
     }
     if (!otpVerification) {
