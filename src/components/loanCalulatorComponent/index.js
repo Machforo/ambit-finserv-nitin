@@ -153,7 +153,7 @@ const LoanCalculatorComponent = ({
   };
   useEffect(() => {
     calculate();
-  }, []);
+  }, [loanAmount, loanDuration, interestRate]);
 
   const onClickSubmit = () => {
     router.push("/apply");

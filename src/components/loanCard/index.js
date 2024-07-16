@@ -181,7 +181,7 @@ const LoanCard = () => {
   };
   useEffect(() => {
     calculate();
-  }, []);
+  }, [loanAmount, loanDuration, interestRate]);
 
   const onClickSubmit = () => {
     router.push("/apply");
