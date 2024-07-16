@@ -1,4 +1,3 @@
-// export const apiBaseUrl = "http://localhost:8000";
 export const apiBaseUrl = "https://3.7.244.206.nip.io";
 
 const apiUrls = {

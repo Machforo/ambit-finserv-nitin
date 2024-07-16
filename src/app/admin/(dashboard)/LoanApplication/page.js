@@ -281,7 +281,7 @@ const LoanApplications = () => {
       
       </Flex>
       <p>Number of Leads : {data?.length}</p>
-      <MyTable data={data} columns={columns} />
+      <MyTable showDate={false} data={data} columns={columns} />
     </Box>
   );
 };
