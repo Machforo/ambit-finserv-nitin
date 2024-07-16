@@ -266,6 +266,7 @@ const UsedCarLoan = () => {
             postData: formData,
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
+
               // toast.success("Loan Application added successfully");
               toast.success(
                 "Thank you for submitting your details. Our sales representative will get in touch with you soon.",

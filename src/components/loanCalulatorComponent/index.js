@@ -8,6 +8,7 @@ import PieChart from "../pieChart";
 import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
+import useDebounce from "@/src/utils/useDebounce";
 
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
@@ -27,6 +28,24 @@ const LoanCalculatorComponent = ({
     loanDuration: "",
     interestRate: "",
   });
+  const loanAmountDebounce = useDebounce(loanAmount, 500);
+  useEffect(() => {
+    if (loanAmountDebounce < minLoanAmount) {
+      setLoanAmount(minLoanAmount);
+    }
+  }, [loanAmountDebounce]);
+  const loanDurationDebounce = useDebounce(loanDuration, 500);
+  useEffect(() => {
+    if (loanDurationDebounce <= 0) {
+      setLoanDuration(1);
+    }
+  }, [loanDurationDebounce]);
+  const interestRateDebounce = useDebounce(interestRate, 500);
+  useEffect(() => {
+    if (interestRateDebounce < minLoanRate) {
+      setInterestRate(minLoanRate);
+    }
+  }, [interestRateDebounce]);
   const changeError = (name) => {
     if (name === "loanAmount") {
       setError((prev) => ({ ...prev, loanAmount: "" }));
@@ -134,7 +153,7 @@ const LoanCalculatorComponent = ({
   };
   useEffect(() => {
     calculate();
-  }, []);
+  }, [loanAmount, loanDuration, interestRate]);
 
   const onClickSubmit = () => {
     router.push("/apply");
@@ -198,7 +217,7 @@ const LoanCalculatorComponent = ({
       </div>
       {selectedCal == "EMI" ? (
         <div className="md:mb-8 w-[80%] lg:w-[70%] mx-auto bg-white lg:h-[385px] shadow-inner border rounded-3xl  flex flex-col space-y-4 md:space-y-0 md:flex-row ">
-          <div className="w-full md:w-[50%] px-5 pt-4   bg-[#ffffff] shadow-inner border rounded-3xl  ">
+          <div className="w-full md:w-[50%] px-5 pt-8   bg-[#ffffff] shadow-inner border rounded-3xl  ">
             <div>
               <div className="flex justify-between items-center mb-2 relative">
                 <p className=" text-base sm:text-xl font-semibold text-[#e72831]">
@@ -224,13 +243,13 @@ const LoanCalculatorComponent = ({
                       }
                     }
                   }}
-                  onBlur={() => {
-                    if (loanAmount < minLoanAmount) {
-                      setLoanAmount(minLoanAmount);
-                    } else if (loanAmount > maxLoanAmount) {
-                      setLoanAmount(maxLoanAmount);
-                    }
-                  }}
+                  // onBlur={() => {
+                  //   if (loanAmount < minLoanAmount) {
+                  //     setLoanAmount(minLoanAmount);
+                  //   } else if (loanAmount > maxLoanAmount) {
+                  //     setLoanAmount(maxLoanAmount);
+                  //   }
+                  // }}
                   min={minLoanAmount}
                   max={maxLoanAmount}
                 />
@@ -274,15 +293,15 @@ const LoanCalculatorComponent = ({
                         }
                       }
                     }}
-                    onBlur={() => {
-                      if (loanDuration === 0) {
-                        setLoanDuration(""); // Handle clearing here
-                      } else if (loanDuration < minLoanTenure) {
-                        setLoanDuration(minLoanTenure);
-                      } else if (loanDuration > maxLoanTenure) {
-                        setLoanDuration(maxLoanTenure);
-                      }
-                    }}
+                    // onBlur={() => {
+                    //   if (loanDuration === 0) {
+                    //     setLoanDuration(""); // Handle clearing here
+                    //   } else if (loanDuration < minLoanTenure) {
+                    //     setLoanDuration(minLoanTenure);
+                    //   } else if (loanDuration > maxLoanTenure) {
+                    //     setLoanDuration(maxLoanTenure);
+                    //   }
+                    // }}
                     type="number"
                     min={0}
                     max={maxLoanTenure}
@@ -307,15 +326,15 @@ const LoanCalculatorComponent = ({
                         }
                       }
                     }}
-                    onBlur={() => {
-                      if (loanDuration === 0) {
-                        setLoanDuration(""); // Handle clearing here
-                      } else if (loanDuration < minMonLoanTenure) {
-                        setLoanDuration(minMonLoanTenure);
-                      } else if (loanDuration > maxMonLoanTenure) {
-                        setLoanDuration(maxMonLoanTenure);
-                      }
-                    }}
+                    // onBlur={() => {
+                    //   if (loanDuration === 0) {
+                    //     setLoanDuration(""); // Handle clearing here
+                    //   } else if (loanDuration < minMonLoanTenure) {
+                    //     setLoanDuration(minMonLoanTenure);
+                    //   } else if (loanDuration > maxMonLoanTenure) {
+                    //     setLoanDuration(maxMonLoanTenure);
+                    //   }
+                    // }}
                     type="number"
                     min={0}
                     max={maxMonLoanTenure}
@@ -381,13 +400,13 @@ const LoanCalculatorComponent = ({
                       }
                     }
                   }}
-                  onBlur={() => {
-                    if (interestRate === "" || interestRate < minLoanRate) {
-                      setInterestRate(minLoanRate);
-                    } else if (interestRate > maxLoanRate) {
-                      setInterestRate(maxLoanRate);
-                    }
-                  }}
+                  // onBlur={() => {
+                  //   if (interestRate === "" || interestRate < minLoanRate) {
+                  //     setInterestRate(minLoanRate);
+                  //   } else if (interestRate > maxLoanRate) {
+                  //     setInterestRate(maxLoanRate);
+                  //   }
+                  // }}
                   min={minLoanRate}
                   max={maxLoanRate}
                   step={0.1}
@@ -409,11 +428,11 @@ const LoanCalculatorComponent = ({
                 maxTitle={`${maxLoanRate}% p.a.`}
               />
             </div>
-            <Button
+            {/* <Button
               classNames="!mx-auto mb-2"
               title="Calculate"
               onClick={calculate}
-            ></Button>
+            ></Button> */}
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-1 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">

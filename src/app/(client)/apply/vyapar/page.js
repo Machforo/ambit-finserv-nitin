@@ -308,6 +308,8 @@ const Vyapar = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
+
               toast.success("Loan Application added successfully");
               toast.success("Requst submitted successfully!", {
                 position: "top-right",
