@@ -37,7 +37,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
     }
   }, []);
 
-  console.log(users?.role, "stettettte");
 
   useEffect(() => {
     const clickHandler = ({ target }) => {
