@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from "react";
 import banner from "@/src/assets/images/patnership.png";
 import HeroSection from "@/src/components/heroSection";
-import ChatWithUs from "@/src/components/ChatWithUs";
 import BackToTop from "@/src/components/BackToTop";
 import PartnershipCard from "@/src/components/partnershipCard";
 import NewsLetter from "@/src/components/newsLetter";
@@ -10,7 +9,7 @@ import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import landingCart from "@/src/assets/images/lendingkart.jpg"
 import Indifi from "@/src/assets/images/Indifi.webp";
-import bajaj from "@/src/assets/images/Bajaj-Finserv.png";
+import bajaj from "@/src/assets/images/bajaj.png";
 import smfg from "@/src/assets/images/smfg.png";
 import insurancepartner from "@/src/assets/images/pnb.gif"
 

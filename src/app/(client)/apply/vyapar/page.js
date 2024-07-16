@@ -53,6 +53,7 @@ const Vyapar = () => {
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign");
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -113,8 +114,9 @@ const Vyapar = () => {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Vyapar Loan",
-    utm_source: source,
-    utm_medium: medium,
+    utm_source: source ? source : " ",
+    utm_medium: medium ? medium : " ",
+    utm_campaign: campaign ? campaign : " ",
   });
   useEffect(() => {
     console.log(formData, "used car");
@@ -306,10 +308,8 @@ const Vyapar = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
-              localStorage.setItem("thankyou", "form");
-
               toast.success("Loan Application added successfully");
-              toast.success("Form submitted successfully!", {
+              toast.success("Requst submitted successfully!", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -322,7 +322,7 @@ const Vyapar = () => {
               router.push("/thank-you");
             },
             onFail: () => {
-              toast.success("Requested Submitted", {
+              toast.error("Something went wrong", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,

@@ -96,7 +96,7 @@ const Page = () => {
 
                 <h3 className="text-sm mb-4">Posted within last 24 hours</h3>
                 <a
-                  href="/career/form"
+                  href={`/career/form?type=resume&department=${careerDetails?.department}&product=${careerDetails?.product}&branch=${careerDetails?.location}`}
                   className="bg-[#f30402] hover:bg-[#f32902] text-white font-bold py-1 px-2 rounded"
                 >
                   Apply Now
@@ -124,7 +124,7 @@ const Page = () => {
                     })}
                 </div>
                 <a
-                  href="/career/form"
+                  href={`/career/form?type=resume&department=${careerDetails?.department}&product=${careerDetails?.product}&branch=${careerDetails?.location}`}
                   className="bg-[#f30402] hover:bg-[#f32902] text-white font-bold mt-4 py-1 px-2 rounded"
                 >
                   Apply Now

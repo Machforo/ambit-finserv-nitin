@@ -134,7 +134,7 @@ const News = () => {
             colorScheme="blue"
             aria-label="Edit"
             onClick={() => {
-              router.push(`news/add?id=${row._id}`);
+              router.push(`News/add?id=${row._id}`);
               setEditNews(row);
             }}
             mr="2"

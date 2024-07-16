@@ -21,6 +21,7 @@ const UsedCarLoan = () => {
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign");
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -68,8 +69,9 @@ const UsedCarLoan = () => {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Used Car Loan",
-    utm_source: source,
-    utm_medium: medium,
+    utm_source: source ? source : " ",
+    utm_medium: medium ? medium : " ",
+    utm_campaign: campaign ? campaign : " ",
   });
   useEffect(() => {
     console.log(formData, "used car");
@@ -264,22 +266,24 @@ const UsedCarLoan = () => {
             postData: formData,
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
-
-              toast.success("Loan Application added successfully");
-              toast.success("Form submitted successfully!", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
+              // toast.success("Loan Application added successfully");
+              toast.success(
+                "Thank you for submitting your details. Our sales representative will get in touch with you soon.",
+                {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+                }
+              );
               router.push("/thank-you");
             },
             onFail: () => {
-              toast.success("Requested Submitted", {
+              toast.error("Something went wrong", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,

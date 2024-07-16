@@ -20,6 +20,7 @@ const UsedCommercialVehicle = () => {
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign");
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -83,8 +84,9 @@ const UsedCommercialVehicle = () => {
     constitution: "",
     number_of_years_in_business: "",
     loan_type: "Used Commercial Vehicle Loan",
-    utm_source: source,
-    utm_medium: medium,
+    utm_source: source ? source : " ",
+    utm_medium: medium ? medium : " ",
+    utm_campaign: campaign ? campaign : " ",
   });
   const [userInput, setUserInput] = useState({
     firstName: "",
@@ -275,8 +277,6 @@ const UsedCommercialVehicle = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
-              localStorage.setItem("thankyou", "form");
-
               toast.success("Loan Application added successfully");
               toast.success("Form submitted successfully!", {
                 position: "top-right",
@@ -291,7 +291,7 @@ const UsedCommercialVehicle = () => {
               router.push("/thank-you");
             },
             onFail: () => {
-              toast.success("Requested Submitted", {
+              toast.error("Something went wrong", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,

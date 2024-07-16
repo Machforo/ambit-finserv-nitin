@@ -13,7 +13,6 @@ import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import * as yup from "yup";
-// import ReactQuill from 'react-quill';
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import "react-quill/dist/quill.snow.css";
