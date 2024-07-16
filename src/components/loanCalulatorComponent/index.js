@@ -8,6 +8,7 @@ import PieChart from "../pieChart";
 import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
+import useDebounce from "@/src/utils/useDebounce";
 
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
@@ -27,6 +28,24 @@ const LoanCalculatorComponent = ({
     loanDuration: "",
     interestRate: "",
   });
+  const loanAmountDebounce = useDebounce(loanAmount, 1000);
+  useEffect(() => {
+    if (loanAmountDebounce < minLoanAmount) {
+      setLoanAmount(minLoanAmount);
+    }
+  }, [loanAmountDebounce]);
+  const loanDurationDebounce = useDebounce(loanDuration, 1000);
+  useEffect(() => {
+    if (loanDurationDebounce <= 0) {
+      setLoanDuration(1);
+    }
+  }, [loanDurationDebounce]);
+  const interestRateDebounce = useDebounce(interestRate, 1000);
+  useEffect(() => {
+    if (interestRateDebounce < minLoanRate) {
+      setInterestRate(minLoanRate);
+    }
+  }, [interestRateDebounce]);
   const changeError = (name) => {
     if (name === "loanAmount") {
       setError((prev) => ({ ...prev, loanAmount: "" }));

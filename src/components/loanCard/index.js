@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import PieChart from "../pieChart";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
+import useDebounce from "@/src/utils/useDebounce";
 const LoanCard = () => {
   const [loanAmount, setLoanAmount] = useState(100000);
   const [loanDuration, setLoanDuration] = useState(1);
@@ -25,6 +26,25 @@ const LoanCard = () => {
     loanDuration: "",
     interestRate: "",
   });
+
+  const loanAmountDebounce = useDebounce(loanAmount, 1000);
+  useEffect(() => {
+    if (loanAmountDebounce < minLoanAmount) {
+      setLoanAmount(minLoanAmount);
+    }
+  }, [loanAmountDebounce]);
+  const loanDurationDebounce = useDebounce(loanDuration, 1000);
+  useEffect(() => {
+    if (loanDurationDebounce <= 0) {
+      setLoanDuration(1);
+    }
+  }, [loanDurationDebounce]);
+  const interestRateDebounce = useDebounce(interestRate, 1000);
+  useEffect(() => {
+    if (interestRateDebounce < minLoanRate) {
+      setInterestRate(minLoanRate);
+    }
+  }, [interestRateDebounce]);
   const changeError = (name) => {
     if (name === "loanAmount") {
       setError((prev) => ({ ...prev, loanAmount: "" }));
@@ -309,17 +329,18 @@ const LoanCard = () => {
                             minLoanAmount
                           )} and ${numberToIndianFormat(maxLoanAmount)} `,
                         }));
+
                         setLoanAmount(maxLoanAmount);
                       }
                     }
                   }}
-                  onBlur={() => {
-                    if (loanAmount < minLoanAmount) {
-                      setLoanAmount(minLoanAmount);
-                    } else if (loanAmount > maxLoanAmount) {
-                      setLoanAmount(maxLoanAmount);
-                    }
-                  }}
+                  // onBlur={() => {
+                  //   if (loanAmount < minLoanAmount) {
+                  //     setLoanAmount(minLoanAmount);
+                  //   } else if (loanAmount > maxLoanAmount) {
+                  //     setLoanAmount(maxLoanAmount);
+                  //   }
+                  // }}
                   min={minLoanAmount}
                   max={maxLoanAmount}
                 />
@@ -363,15 +384,15 @@ const LoanCard = () => {
                         }
                       }
                     }}
-                    onBlur={() => {
-                      if (loanDuration === 0) {
-                        setLoanDuration(""); // Handle clearing here
-                      } else if (loanDuration < minLoanTenure) {
-                        setLoanDuration(minLoanTenure);
-                      } else if (loanDuration > maxLoanTenure) {
-                        setLoanDuration(maxLoanTenure);
-                      }
-                    }}
+                    // onBlur={() => {
+                    //   if (loanDuration === 0) {
+                    //     setLoanDuration(""); // Handle clearing here
+                    //   } else if (loanDuration < minLoanTenure) {
+                    //     setLoanDuration(minLoanTenure);
+                    //   } else if (loanDuration > maxLoanTenure) {
+                    //     setLoanDuration(maxLoanTenure);
+                    //   }
+                    // }}
                     type="number"
                     min={0}
                     max={maxLoanTenure}
@@ -470,13 +491,13 @@ const LoanCard = () => {
                       }
                     }
                   }}
-                  onBlur={() => {
-                    if (interestRate === "" || interestRate < minLoanRate) {
-                      setInterestRate(minLoanRate);
-                    } else if (interestRate > maxLoanRate) {
-                      setInterestRate(maxLoanRate);
-                    }
-                  }}
+                  // onBlur={() => {
+                  //   if (interestRate === "" || interestRate < minLoanRate) {
+                  //     setInterestRate(minLoanRate);
+                  //   } else if (interestRate > maxLoanRate) {
+                  //     setInterestRate(maxLoanRate);
+                  //   }
+                  // }}
                   min={minLoanRate}
                   max={maxLoanRate}
                   step={0.1}
