@@ -12,9 +12,11 @@ import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const UsedCommercialVehicle = () => {
+  const router = useRouter();
+
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
@@ -273,6 +275,8 @@ const UsedCommercialVehicle = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
+
               toast.success("Loan Application added successfully");
               toast.success("Form submitted successfully!", {
                 position: "top-right",
@@ -284,6 +288,7 @@ const UsedCommercialVehicle = () => {
                 progress: undefined,
                 style: { marginTop: "60px" },
               });
+              router.push("/thank-you");
             },
             onFail: () => {
               toast.success("Requested Submitted", {

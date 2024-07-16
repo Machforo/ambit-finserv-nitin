@@ -12,9 +12,11 @@ import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 function Loans() {
+  const router = useRouter();
+
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
@@ -285,6 +287,8 @@ function Loans() {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
+
               toast.success("Loan Application added successfully");
               toast.success("Form submitted successfully!", {
                 position: "top-right",
@@ -296,6 +300,7 @@ function Loans() {
                 progress: undefined,
                 style: { marginTop: "60px" },
               });
+              router.push("/thank-you");
             },
             onFail: (error) => {
               console.log(error);
@@ -312,6 +317,7 @@ function Loans() {
             },
           });
         }
+        localStorage.setItem("thankyou", "form");
       }
     }
     if (!otpVerification) {

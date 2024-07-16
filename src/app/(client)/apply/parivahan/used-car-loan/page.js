@@ -13,9 +13,11 @@ import { RxCross2 } from "react-icons/rx";
 import apiUrls from "@/src/apis/urls";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import axios from "axios";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const UsedCarLoan = () => {
+  const router = useRouter();
+
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
@@ -261,6 +263,8 @@ const UsedCarLoan = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
+
               toast.success("Loan Application added successfully");
               toast.success("Form submitted successfully!", {
                 position: "top-right",
@@ -272,6 +276,7 @@ const UsedCarLoan = () => {
                 progress: undefined,
                 style: { marginTop: "60px" },
               });
+              router.push("/thank-you");
             },
             onFail: () => {
               toast.success("Requested Submitted", {

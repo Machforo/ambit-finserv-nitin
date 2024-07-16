@@ -64,8 +64,10 @@ const Page = () => {
             resume: data?.data,
           },
           onSuccess: () => {
+            localStorage.setItem("thankyou", "career");
             reset();
             toast.success("Form submitted successfully");
+            router.push("/thank-you");
           },
         });
       },

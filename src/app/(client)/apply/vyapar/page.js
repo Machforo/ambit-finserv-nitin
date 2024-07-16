@@ -16,7 +16,7 @@ import axios from "axios";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 // Define validation schema with yup
 const schemaStep1 = yup.object().shape({
   firstName: yup.string().required("First Name is required"),
@@ -292,6 +292,7 @@ const Vyapar = () => {
     const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
     return panRegex.test(pan);
   };
+  const router = useRouter();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -305,8 +306,10 @@ const Vyapar = () => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: formData,
             onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
+
               toast.success("Loan Application added successfully");
-              toast.success("Requst submitted successfully!", {
+              toast.success("Form submitted successfully!", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -316,6 +319,7 @@ const Vyapar = () => {
                 progress: undefined,
                 style: { marginTop: "60px" },
               });
+              router.push("/thank-you");
             },
             onFail: () => {
               toast.success("Requested Submitted", {
