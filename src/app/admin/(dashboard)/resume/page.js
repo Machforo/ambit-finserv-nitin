@@ -121,7 +121,7 @@ const Resume = () => {
         />
       </div>
       <p>Number of Leads : {data?.length}</p>
-      <MyTable data={data} columns={columns} />
+      <MyTable filterColumns={['product', 'department', 'branch']} data={data} columns={columns} />
     </Box>
   );
 };
