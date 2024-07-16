@@ -20,7 +20,7 @@ import {
   Search2Icon,
 } from "@chakra-ui/icons";
 
-const MyTable = ({ columns, data, filterColumns }) => {
+const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
   const textColor = useColorModeValue("secondaryGray.900", "white");
 
   const [currentPage, setCurrentPage] = useState(0);
@@ -148,6 +148,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
         <Flex position="absolute" right="16" color="gray.400">
           <Search2Icon />
         </Flex>
+       {showDate && <div>
         <Input
           type="date"
           placeholder="From Date"
@@ -190,6 +191,7 @@ const MyTable = ({ columns, data, filterColumns }) => {
           }}
           _hover={{ borderColor: "gray.300" }}
         />
+        </div>}
       </Flex>
       <Box overflowX="auto">
         <Table
