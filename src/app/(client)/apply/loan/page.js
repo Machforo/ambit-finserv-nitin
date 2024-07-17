@@ -306,8 +306,8 @@ function Loans() {
               router.push("/thank-you");
             },
             onFail: (error) => {
-              console.log(error);
-              toast.error("Something went wrong", {
+             
+              toast.error("A loan application with this mobile number already exists", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,

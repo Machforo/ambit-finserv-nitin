@@ -323,8 +323,9 @@ const Vyapar = () => {
               });
               router.push("/thank-you");
             },
-            onFail: () => {
-              toast.error("Something went wrong", {
+            onFail: (error) => {
+              console.log(error,"seterrorlog");
+              toast.error("A loan application with this mobile number already exists", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
