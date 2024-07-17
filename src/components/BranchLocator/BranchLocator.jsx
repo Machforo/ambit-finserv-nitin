@@ -13,7 +13,7 @@ const BranchLocator = ({ branchAddress }) => {
   // console.log(branchAddress);
   // Function to handle dropdown click
   const handleDropdownClick = (state) => {
-    setOpen((prevState) => ({ ...prevState, [state]: !prevState[state] }));
+    setOpen((prevState) => ({ [state]: !prevState[state] }));
   };
   const uniqueStates = Array.from(
     new Set(branchAddress.map((item) => item.state))
