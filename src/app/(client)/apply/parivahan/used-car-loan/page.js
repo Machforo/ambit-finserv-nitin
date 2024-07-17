@@ -284,7 +284,7 @@ const UsedCarLoan = () => {
               router.push("/thank-you");
             },
             onFail: () => {
-              toast.error("Something went wrong", {
+              toast.error("A loan application with this mobile number already exists", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
