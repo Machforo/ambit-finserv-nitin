@@ -75,7 +75,7 @@ const Partnership = () => {
       appStore:
         "https://apps.apple.com/in/app/bajaj-markets-instant-loan-app/id1482914241",
       email: "grievanceofficer@bajajfinservmarkets.in",
-      grievance_redressal_officer: "Meetal Kadam",
+      grievance_redressal_officer: "Rajeev Chauhan",
       grievance_redressal_designation:
         "National Manager – Customer Service & Experience",
       grievance_redressal_mobile:
