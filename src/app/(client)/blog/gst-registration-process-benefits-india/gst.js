@@ -64,13 +64,13 @@ export default function BlogDetailPage() {
                   Ease of doing Business
                 </h2>
                 <p className="mb-4">
-                  In today's digital era, everyone prefers the ease of managing
+                  In today&#39;s digital era, everyone prefers the ease of managing
                   things from the comfort of their homes and offices, then how
                   could tax compliance be left behind. This centralized platform
                   helps businesses eliminate complexities that come with
                   multiple tax registrations which facilitates ease of
                   compliance and adherence to regulatory requirements, and the
-                  best part is that it’s online!
+                  best part is that it&#39;s online!
                 </p>
                 <h2 className="text-2xl font-semibold mb-3">
                   Taxation Simplified
