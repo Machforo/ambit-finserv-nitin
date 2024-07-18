@@ -1,10 +1,15 @@
-"use client";
 import React from "react";
 import banner from "@/src/assets/images/p.png";
 import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
 import LoanCompontCard from "@/src/components/loanComponentCard";
-import Head from 'next/head';
+
+
+export const metadata = {
+  title: "Apply Business Loan without Collateral | Ambit Finvest",
+  description: "Get collateral-free business loans up to ₹50 lakh easily. No collateral needed, making financing simple and accessible. Apply now!",
+};
+
 const Loan = () => {
   const sliderImages = [
     {
@@ -14,12 +19,11 @@ const Loan = () => {
     },
   ];
 
+
+  
+
   return (
     <>
-    <Head>
-        <title>Home Page</title>
-        <meta name="description" content="Apply Business Loan without Collateral | Ambit Finvest." />
-      </Head>
       <BackToTop />
       <HeroSection sliderImages={sliderImages} link="/apply/loan" />
       <LoanCompontCard />

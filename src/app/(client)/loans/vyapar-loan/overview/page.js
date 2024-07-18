@@ -1,12 +1,14 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { images } from "@/src/assets/images";
+import React from "react";
 import banner from "@/src/assets/images/par.png";
-import LoanSection from "@/src/components/loanComponentCategory";
 import HeroSection from "@/src/components/heroSection";
 import VyaparLoanComponentCard from "@/src/components/vyaparLoanComponentCard";
-import ChatWithUs from "@/src/components/ChatWithUs";
 import BackToTop from "@/src/components/BackToTop";
+
+export const metadata = {
+  title: "Secured Business Loan Up To 3 Crore | Apply Online",
+  description: "Get secured business loans up to ₹3 crores with Ambit Finvest. Ideal for business expansion, equipment purchase, or cash flow management with favorable terms.",
+};
+
 const LoanPage = () => {
   const sliderImages = [
     {
@@ -18,7 +20,6 @@ const LoanPage = () => {
 
   return (
     <>
-      {/* */}
       <BackToTop />
       <HeroSection sliderImages={sliderImages} link="/apply/vyapar" />
       <VyaparLoanComponentCard />
