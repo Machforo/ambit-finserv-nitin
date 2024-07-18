@@ -14,6 +14,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { BsCalculatorFill } from "react-icons/bs";
 import { IoCallOutline } from "react-icons/io5";
 import { LiaUserCheckSolid } from "react-icons/lia";
+import GSTBlog from "../GST/page";
+import MSMEBlog from "../MSME/page";
+import UdyamRegistrationBlog from "../Udyam/page";
 export default function BlogDetailPage({ params }) {
   const id = params.id;
   const [blogs, setBlogs] = useState({});
@@ -34,6 +37,14 @@ export default function BlogDetailPage({ params }) {
     };
     fetchedBlogs();
   }, [id]);
+  let description;
+  if (id === "65c0a12bd526c16ae1ca9d9c") {
+    description = <GSTBlog />;
+  } else if (id === "65c0a187d526c16ae1ca9da4") {
+    description = <MSMEBlog />;
+  } else {
+    description = <UdyamRegistrationBlog />;
+  }
 
   const sliderImages = [
     {
@@ -463,9 +474,9 @@ export default function BlogDetailPage({ params }) {
             >
               {blogs.date}
             </div>
-            <h3 className=" md:text-3xl  font-semibold mt-10 mb-4 ml-[2rem]">
+            {/* <h3 className=" md:text-3xl  font-semibold mt-10 mb-4 ml-[2rem]">
               {blogs.title}
-            </h3>
+            </h3> */}
             {/* <div className="ml-[2rem] mb-4">
               <img
                 src={blogs.image}
@@ -482,10 +493,7 @@ export default function BlogDetailPage({ params }) {
             </div> */}
               <div className="lg:w-[65%] w-[90%]  mx-[2rem]">
                 {/* <img src={blogs.image} alt="" srcset="" className="mb-10 w-full h-auto" /> */}
-                <div
-                  className=" text-lg text-justify"
-                  dangerouslySetInnerHTML={{ __html: blogs?.description }}
-                />
+                {description}
               </div>
               <div className="lg:w-[25%] md:hidden inline-flex sm:mx-[2rem] mx-auto mt-2 sm:mt-0 w-[250px] sm:w-400px">
                 <div

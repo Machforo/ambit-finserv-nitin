@@ -63,7 +63,6 @@ const UsedCommercialVehicle = () => {
   const [selectedDate, setSelectedDate] = useState();
   const [formData, setFormData] = useState({
     first_name: "",
-    middle_name: " ",
     last_name: "",
     email: "",
     dob: "",
@@ -293,16 +292,19 @@ const UsedCommercialVehicle = () => {
               router.push("/thank-you");
             },
             onFail: () => {
-              toast.error("A loan application with this mobile number already exists", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
+              toast.error(
+                "A loan application with this mobile number already exists",
+                {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+                }
+              );
             },
           });
         }
@@ -554,20 +556,6 @@ const UsedCommercialVehicle = () => {
                     <div className="flex-item">
                       <div className="relative mb-7">
                         <SimpleInput
-                          label="Middle Name"
-                          type="text"
-                          name="middle_name"
-                          placeholder="Middle Name*"
-                          value={formData.middle_name}
-                          onChange={InputValue}
-                          onInput={preventInput}
-                        />
-                        <p className="error absolute">
-                          {inputError.middleName}
-                        </p>
-                      </div>
-                      <div className="relative">
-                        <SimpleInput
                           label="Email"
                           type="email"
                           name="email"
@@ -577,10 +565,7 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.Email}</p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SimpleInput
                           label="Date Of Birth"
                           type="date"
@@ -589,9 +574,12 @@ const UsedCommercialVehicle = () => {
                           value={selectedDate}
                           onChange={handleDateChange}
                         />
-                        <p className="error absolute ">{inputError.dob}</p>
+                        <p className="error absolute">{inputError.dob}</p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7">
                         <SimpleInput
                           label="One Time Password"
                           type="number"
@@ -602,10 +590,7 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute"></p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SimpleInput
                           label="Mobile"
                           type="number"
@@ -616,7 +601,10 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.Mobile}</p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7">
                         <SimpleInput
                           label="Personal PAN"
                           type="password"
@@ -627,10 +615,7 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.pan}</p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SimpleInput
                           label="Aadhar Number"
                           type="password"
@@ -641,7 +626,10 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.aadhar}</p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7">
                         <SimpleInput
                           label="Pin Code"
                           type="number"
@@ -653,10 +641,7 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.pin_code}</p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SimpleInput
                           label="Driving License"
                           type="text"
@@ -667,7 +652,10 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.driving}</p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7">
                         <SimpleInput
                           label="City"
                           type="text"
@@ -678,10 +666,7 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.city}</p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SelectionInput
                           label="State"
                           type="text"
@@ -693,7 +678,10 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.state}</p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7">
                         <SelectionInput
                           label="Loan Duration"
                           type="number"
@@ -707,10 +695,7 @@ const UsedCommercialVehicle = () => {
                           {inputError.loanDuration}
                         </p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SimpleInput
                           label="Loan Amount"
                           type="text"
@@ -723,7 +708,10 @@ const UsedCommercialVehicle = () => {
                           {inputError.loanAmount}
                         </p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7">
                         <SelectionInput
                           label="Resident Ownership"
                           type="text"
@@ -737,10 +725,7 @@ const UsedCommercialVehicle = () => {
                           {inputError.residentOwnership}
                         </p>
                       </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7">
+                      <div className="relative">
                         <SelectionInput
                           label="Customer Profile"
                           type="text"
@@ -752,18 +737,6 @@ const UsedCommercialVehicle = () => {
                         />
                         <p className="error absolute">{inputError.profile}</p>
                       </div>
-                      {/* <div className="relative ">
-      <SelectionInput
-        label="Income"
-        type="number"
-        name="Income"
-        options={incomeOptions}
-        placeholder="Income*"
-        value={formData.income}
-        onChange={InputValue}
-      />
-      <p className="error absolute">{inputError.income}</p>
-    </div> */}
                     </div>
                   </form>
                 </>
