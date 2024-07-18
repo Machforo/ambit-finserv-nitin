@@ -112,7 +112,10 @@ export default function Footer() {
                   title={"Secured Business Loan"}
                   link="/loans/vyapar-loan/overview"
                 />
-                <FooterItem title={"Unsecured Business Loan"} link="/loans/udyam-loan/overview" />
+                <FooterItem
+                  title={"Unsecured Business Loan"}
+                  link="/loans/udyam-loan/overview"
+                />
                 <FooterItem
                   title={"Used Vehicle Loan"}
                   link="/loans/parivahan-loan/overview"
@@ -134,7 +137,7 @@ export default function Footer() {
               <li className="flex items-center space-x-2">
                 <CiMail fill="black" />
                 <span className="hover:text-[#F30402] duration-600">
-                info.retail@ambit.co
+                  info.retail@ambit.co
                 </span>
               </li>
               <li className="flex items-center space-x-2">
@@ -370,12 +373,12 @@ const NachComponent = ({ setOpenModal }) => {
                 Display Details
               </button>
             </div>
-            <div className="ml-16">
+            <div className="ml-20">
               {otpSent && (
                 <input
                   type="text"
                   placeholder="Enter OTP"
-                  className="flex-1 p-3  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                  className="flex-1 p-3 ml-4  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
                   value={enteredOtp}
                   onChange={(e) => setEnteredOtp(e.target.value)}
                 />
@@ -394,8 +397,9 @@ const NachComponent = ({ setOpenModal }) => {
       </div>
       <div className="p-4 mt-4 flex justify-center">
         <button
+          disabled={!verified}
           onClick={otpSent ? submit : verifyAccount}
-          className="bg-[#F00402] text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
+          className="bg-[#F00402] disabled:cursor-not-allowed disabled:bg-gray-500 text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
         >
           {otpSent ? "Submit" : "Proceed with verification"}
         </button>
