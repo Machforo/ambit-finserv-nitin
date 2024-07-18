@@ -94,7 +94,7 @@ const Page = () => {
                   Experience Required: {careerDetails?.experience_required}
                 </h2>
 
-                <h3 className="text-sm mb-4">Posted within last 24 hours</h3>
+                {/* <h3 className="text-sm mb-4">Posted within last 24 hours</h3> */}
                 <a
                   href={`/career/form?type=resume&department=${careerDetails?.department}&product=${careerDetails?.product}&branch=${careerDetails?.location}`}
                   className="bg-[#f30402] hover:bg-[#f32902] text-white font-bold py-1 px-2 rounded"

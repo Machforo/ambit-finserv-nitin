@@ -44,11 +44,28 @@ export default function BlogPage() {
       <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
-          blogs.map((item, index) => (
+          blogs.map((item, index) => {
+            
+            let route = 'gst-registration-process-benefits-india';
+            if(item?.title === 'The Significance of GST Registration in India'){
+
+              route = 'gst-registration-process-benefits-india'
+          
+            }else if(item?.title === 'UDYAM Registration: A Simple Guide for MSMEs in India'){
+              route = 'udyam-registration-simple-guide-msmes-india'
+          
+            }else if(item?.title === 'MSME Growth Through Digital Public Infrastructure'){
+              route = 'msme-growth-digital-public-infrastructure'
+          
+            }
+
+            
+          
+            return(
             <div
               // data-aos="fade-up"
               // data-aos-duration="700"
-              onClick={() => router.push(`/blog/${item._id}`)}
+              onClick={() => router.push(`/blog/${route}`)}
               key={item._id}
               className="sm:w-96 "
             >
@@ -93,7 +110,7 @@ export default function BlogPage() {
                 </div>
               </div>
             </div>
-          ))
+          )})
         ) : (
           <button
             disabled
