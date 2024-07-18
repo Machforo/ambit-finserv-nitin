@@ -21,6 +21,7 @@ export default function BlogPage() {
           url: apiUrls?.blogs?.getAllBlogs,
         });
         setBlogs(result.data);
+        console.log(result.data, "blog data");
       } catch (error) {
         console.log(error);
       }
@@ -40,7 +41,7 @@ export default function BlogPage() {
     <div style={{ backgroundColor: "rgb(255,244,220)" }}>
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => (
