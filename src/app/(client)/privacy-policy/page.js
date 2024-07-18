@@ -1,11 +1,16 @@
 import React from "react";
 import BackToTop from "@/src/components/BackToTop";
-import ChatWithUs from "@/src/components/ChatWithUs";
-import HeroSection from "@/src/components/heroSection";
 import banner from "@/src/assets/images/banner/bannerr1.jpeg";
 import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
 import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
 import NewsLetter from "@/src/components/newsLetter";
+
+
+export const metadata = {
+  title: "Privacy Policy - Ambit Finvest",
+  description: "Learn about our privacy practices, data collection, usage, and security measures in our comprehensive privacy policy.",
+};
+
 
 const PrivacyPolicy = () => {
   const para1 =

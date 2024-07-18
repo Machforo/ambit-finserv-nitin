@@ -1,0 +1,126 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import banner from "@/src/assets/images/blog11.png";
+import HeroSection from "@/src/components/heroSection";
+import BackToTop from "@/src/components/BackToTop";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import apiUrls from "@/src/apis/urls";
+import { useRouter } from "next/navigation";
+import { IoPersonOutline } from "react-icons/io5";
+import NewsLetter from "@/src/components/newsLetter";
+export default function BlogPage() {
+  const router = useRouter();
+
+  const [blogs, setBlogs] = useState([]);
+  const { getQuery } = useGetQuery();
+
+  useEffect(() => {
+    const fetchedBlogs = async () => {
+      try {
+        const result = await getQuery({
+          url: apiUrls?.blogs?.getAllBlogs,
+        });
+        setBlogs(result.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchedBlogs();
+  }, []);
+
+  const sliderImages = [
+    {
+      image: banner,
+      heading1: "Insights: Expert Tips for",
+      heading2: "Financial Growth",
+    },
+  ];
+
+  return (
+    <div style={{ backgroundColor: "rgb(255,244,220)" }}>
+      {/* */}
+      <BackToTop />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
+      <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
+        {blogs.length > 0 ? (
+          blogs.map((item, index) => (
+            <div
+              // data-aos="fade-up"
+              // data-aos-duration="700"
+              onClick={() => router.push(`/blog/${item._id}`)}
+              key={item._id}
+              className="sm:w-96 "
+            >
+              <div
+                style={{ boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px" }}
+                className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[320px] sm:w-[350px] md:w-[400px] flex flex-col justify-between hover:rounded-none transition-all duration-100  min-h-[300px] "
+              >
+                <div className="relative ">
+                  <img
+                    style={{ height: "200px", objectFit: "cover" }}
+                    className="w-full object-cover"
+                    src={item.image}
+                    alt=""
+                  />
+                </div>
+
+                <div
+                  className=" p-5 px-8"
+                  style={{ backgroundColor: "#f5f5f5" }}
+                >
+                  <div className="flex items-center justify-between mb-2  ">
+                    <div className="flex space-x-2 items-center  font-medium text-sm">
+                      <IoPersonOutline />
+                      <span>By admin</span>
+                    </div>
+                    <div className="text-sm">{item.date}</div>
+                  </div>
+                  <h2
+                    className={`text-[#3d3d3d] font-medium text-3xl md:text-xl ${
+                      index === 1 ? "md:mr-12 mr-8" : ""
+                    }`}
+                  >
+                    {item.title}
+                  </h2>
+
+                  <div className="w-full  flex items-center justify-between mt-2 ">
+                    <div className="bg-gray-400 h-0.5 w-[200px] sm:w-[150px] "></div>
+                    <button className="font-semibold text-lg bg-gradient-to-r from-red-600  to-black inline-block text-transparent bg-clip-text">
+                      Know More
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <button
+            disabled
+            type="button"
+            class="py-2.5 px-5 me-2 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 inline-flex items-center"
+          >
+            <svg
+              aria-hidden="true"
+              role="status"
+              class="inline w-4 h-4 me-3 text-gray-200 animate-spin dark:text-gray-600"
+              viewBox="0 0 100 101"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+                fill="currentColor"
+              />
+              <path
+                d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+                fill="#1C64F2"
+              />
+            </svg>
+            Loading...
+          </button>
+        )}
+      </div>
+      <NewsLetter />
+    </div>
+  );
+}

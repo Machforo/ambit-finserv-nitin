@@ -1,0 +1,150 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import BackToTop from "@/src/components/BackToTop";
+import ChatWithUs from "@/src/components/ChatWithUs";
+import HeroSection from "@/src/components/heroSection";
+import banner from "@/src/assets/images/news11.png";
+import LoanSection from "@/src/components/loanComponentCategory";
+import NewsLetter from "@/src/components/newsLetter";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import apiUrls from "@/src/apis/urls";
+import YearSelector from "@/src/components/yearSelector";
+
+const News = () => {
+  const [selected, setSelected] = useState("News");
+  const [newsData, setNewsData] = useState([]);
+  const [mediaData, setMediaData] = useState([]);
+  const [selectedYear, setSelectedYear] = useState(2024);
+
+  const { getQuery: getNewsQuery, loading: newsLoading } = useGetQuery();
+  const { getQuery: getMediaQuery, loading: mediaLoading } = useGetQuery();
+
+  const filteredNewsData = newsData.filter((item) => {
+    // Checking if the item's year matches the selected year
+    return new Date(item.date).getFullYear() === selectedYear;
+  });
+  const handleYearChange = (year) => {
+    setSelectedYear(year);
+  };
+  useEffect(() => {
+    getNewsQuery({
+      url: apiUrls?.news?.getNews,
+      onSuccess: (result) => {
+        setNewsData(result?.data);
+      },
+    });
+
+    getMediaQuery({
+      url: apiUrls?.mediaContact?.getMediaContacts,
+      onSuccess: (result) => {
+        setMediaData(result?.data);
+      },
+    });
+  }, []);
+  // console.log(newsData);
+
+  const sliderImages = [
+    {
+      image: banner,
+      heading1: "In the Headlines: Follow",
+      heading2: "Latest Updates",
+    },
+  ];
+
+  return (
+    <div style={{ backgroundColor: "rgba(255,244,220)" }}>
+      <BackToTop />
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
+      <LoanSection
+        selected={selected}
+        items={[
+          {
+            title: "News",
+            onClick: () => {
+              setSelected("News");
+            },
+            classes: "!text-base",
+          },
+          {
+            title: "Press Release",
+            onClick: () => {
+              setSelected("Press Release");
+            },
+            classes: "!text-base",
+          },
+          // {
+          //   title: "Media Contact",
+          //   onClick: () => {
+          //     setSelected("Media Contact");
+          //   },
+          // },
+        ]}
+      />
+      <div className="sm:my-10 mb-10 mt-0 mx-6">
+        {selected == "News" && (
+          <div>
+            <YearSelector
+              data={[2023, 2024]}
+              onYearChange={handleYearChange}
+              selectedY={2024}
+            />
+            {filteredNewsData
+              ?.filter((item) => item?.news_type === "news")
+              ?.map((item, index) => (
+                <ul
+                  key={index}
+                  className="max-w-4xl mx-auto mt-4 list-decimal space-y-4"
+                >
+                  <div className="font-medium text-lg">
+                    {index + 1}. {item.title}
+                  </div>
+                  <div className="text-sm">{item.date}</div>
+                  <a target="_blank" href={item.news_link}>
+                    <div className="text-[#F30402]">Read me</div>
+                  </a>
+                </ul>
+              ))}
+          </div>
+        )}
+        {selected == "Press Release" && (
+          <div>
+            <YearSelector data={[2023, 2024]} onYearChange={handleYearChange} />
+            {filteredNewsData
+              ?.filter((item) => item?.news_type === "press-release")
+              ?.map((item, index) => (
+                <ul
+                  key={index}
+                  className="max-w-4xl mx-auto mt-4 list-decimal space-y-4"
+                >
+                  <div className="font-medium text-lg">
+                    {index + 1}. {item.title}
+                  </div>
+                  <div className="text-sm">{item.date}</div>
+                  <a target="_blank" href={item.news_link}>
+                    <div className="text-[#F30402]">Read me</div>
+                  </a>
+                </ul>
+              ))}
+          </div>
+        )}
+        {selected == "Media Contact" && (
+          <div>
+            {mediaData?.map((items, index) => {
+              return (
+                <div key={index} className="max-w-96 mx-auto mt-4">
+                  <div>{items?.name}</div>
+                  <div>{items?.address}</div>
+                  <div>{items?.email}</div>
+                  <div>{items?.designation}</div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      <NewsLetter />
+    </div>
+  );
+};
+
+export default News;
