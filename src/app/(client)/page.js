@@ -107,6 +107,7 @@ export default function Home() {
             // data-aos-duration="700"
             className="px-8  text-justify"
           >
+            <p className="text-center font-semibold mb-4">Your Success is Our Mission! </p>
             {data?.[0]?.dashboard_description}
             {/* <span className="font-medium">Ambit Finvest Pvt. Ltd.</span> is the
             systemically important Non-Banking Financial Company (NBFC) of the
