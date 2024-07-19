@@ -2,6 +2,7 @@
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import SimpleInput from "@/src/components/simpleInput";
+import SimpleSelect from "@/src/components/selectInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
@@ -11,9 +12,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
 import PDFPicker from "@/src/components/documentPicker";
-import SimpleSelect from "@/src/components/selectInput";
-import { Box, Button as ChakraButton, FormControl, FormErrorMessage, FormLabel, Grid, GridItem, Heading, Spinner, Stack } from "@chakra-ui/react";
-import { useSearchParams } from "next/navigation";
+import { Box, Button as ChakraButton, FormControl, FormErrorMessage, FormLabel, Grid, Heading, Spinner, Stack } from "@chakra-ui/react";
+import { useSearchParams, useRouter } from "next/navigation";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -22,8 +22,8 @@ const schema = yup.object({
   type: yup.string().required("Type is required"),
 });
 
-const Add = () => {
-  const [editCompliance, setEditCompliance] = useState({});
+const Disclosure = () => {
+  const [editDisclosure, setEditDisclosure] = useState({});
   const [uploadDocument, setUploadDocument] = useState("");
   const [loading, setLoading] = useState(false);
   const { getQuery } = useGetQuery();
@@ -31,6 +31,7 @@ const Add = () => {
   const { putQuery, loading: updateLoading } = usePutQuery();
   const [toggle, setToggle] = useState(false);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = searchParams.get("id");
 
   // Fetch single disclosure details if editing
@@ -42,7 +43,7 @@ const Add = () => {
             url: `${apiUrls?.disclosure?.getDisclosure}`,
           });
           const singleData = result?.data.find((d) => d._id === id);
-          setEditCompliance(singleData);
+          setEditDisclosure(singleData);
         } catch (error) {
           console.error("Error fetching disclosure details:", error);
         }
@@ -61,58 +62,44 @@ const Add = () => {
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      title: editCompliance?.title || "",
-      description: editCompliance?.description || "",
-      year: editCompliance?.year || "",
-      type: editCompliance?.type || "",
+      title: editDisclosure?.title || "",
+      description: editDisclosure?.description || "",
+      year: editDisclosure?.year || "",
+      type: editDisclosure?.type || "",
     },
   });
 
-  // Reset form when editCompliance changes
+  // Reset form when editDisclosure changes
   useEffect(() => {
-    reset(editCompliance);
-  }, [editCompliance, reset]);
-
-  // Fetch all disclosures
-  const fetchDisclosures = async () => {
-    setLoading(true);
-    try {
-      const result = await getQuery({
-        url: apiUrls?.disclosure?.getDisclosure,
-      });
-      setData(result?.data);
-    } catch (error) {
-      console.error("Error fetching disclosures:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchDisclosures();
-  }, [toggle, getQuery]);
+    reset(editDisclosure);
+  }, [editDisclosure, reset]);
 
   // Handle form submission
   const onSubmit = async (values) => {
-    if (!uploadDocument) {
+    if (!uploadDocument && !editDisclosure?.upload_document) {
       toast.error("Please add a PDF document.");
       return;
     }
 
     try {
-      const uploadResult = await postQuery({
-        url: apiUrls?.upload?.uploadDocument,
-        postData: { base64String: uploadDocument },
-      });
+      let uploadResult;
+      if (uploadDocument) {
+        uploadResult = await postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument },
+        });
+      }
 
       await postQuery({
         url: apiUrls?.disclosure?.addDisclosure,
-        postData: { ...values, upload_document: uploadResult?.data },
+        postData: { 
+          ...values, 
+          upload_document: uploadResult?.data || editDisclosure?.upload_document 
+        },
       });
 
       setToggle(!toggle);
-      setOpenModal(false);
-      reset();
+      router.back(); // Navigate back to the previous route
       toast.success("Disclosure added successfully.");
     } catch (error) {
       console.error("Error adding disclosure:", error);
@@ -120,34 +107,35 @@ const Add = () => {
     }
   };
 
-  // Handle update of existing disclosure
   const onUpdate = async (values) => {
-    if (!uploadDocument && !editCompliance?.upload_document) {
+    if (!uploadDocument && !editDisclosure?.upload_document) {
       toast.error("Please add a PDF document.");
       return;
     }
 
     try {
-      const uploadResult = await postQuery({
-        url: apiUrls?.upload?.uploadDocument,
-        postData: { base64String: uploadDocument },
-      });
+      let uploadResult;
+      if (uploadDocument) {
+        uploadResult = await postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument },
+        });
+      }
 
       await putQuery({
         url: apiUrls?.disclosure?.updateDisclosure,
         putData: {
-          _id: editCompliance?._id,
+          _id: editDisclosure?._id,
           title: values?.title,
           description: values?.description,
-          upload_document: uploadResult?.data || editCompliance?.upload_document,
+          upload_document: uploadResult?.data || editDisclosure?.upload_document,
           year: values?.year,
           type: values?.type,
         },
       });
 
       setToggle(!toggle);
-      setOpenModal(false);
-      reset();
+      router.back(); // Navigate back to the previous route
       toast.success("Disclosure updated successfully.");
     } catch (error) {
       console.error("Error updating disclosure:", error);
@@ -167,19 +155,35 @@ const Add = () => {
     }
   };
 
+  // Handle document download
+  const handleDownloadDocument = () => {
+    if (editDisclosure?.upload_document) {
+      const link = document.createElement("a");
+      link.href = editDisclosure.upload_document; // Assuming this is a URL or base64 string
+      link.download = "document.pdf"; // Change filename as needed
+      link.click();
+    } else {
+      toast.error("No document available for download.");
+    }
+  };
+
   return (
     <Box maxW="2xl" mx="auto" mt="10" p="5" borderWidth="1px" rounded="lg" shadow="lg" bg="white">
       <Heading as="h2" size="xl" textAlign="center" mb="5">
-        {editCompliance?._id ? "Update Disclosure" : "Add Disclosure"}
+        {editDisclosure?._id ? "Update Disclosure" : "Add Disclosure"}
       </Heading>
-      <form onSubmit={handleSubmit(editCompliance?._id ? onUpdate : onSubmit)}>
+      <Button
+        title="Back"
+        classNames="!bg-[#2c3e50] mb-5"
+        onClick={() => router.back()}
+      />
+      <form onSubmit={handleSubmit(editDisclosure?._id ? onUpdate : onSubmit)}>
         <Stack spacing="6">
           <FormControl isInvalid={errors.title}>
             <FormLabel htmlFor="title">Title</FormLabel>
             <SimpleInput
               id="title"
               inputProps={register("title")}
-              value={editCompliance?.title}
               placeholder="Enter title"
             />
             <FormErrorMessage>{errors.title?.message}</FormErrorMessage>
@@ -190,20 +194,19 @@ const Add = () => {
             <SimpleInput
               id="description"
               inputProps={register("description")}
-              value={editCompliance?.description}
               placeholder="Enter description"
             />
             <FormErrorMessage>{errors.description?.message}</FormErrorMessage>
           </FormControl>
 
-          <Grid  gap="4">
+          <Grid gap="4">
             <FormControl isInvalid={errors.year}>
               <FormLabel htmlFor="year">Year</FormLabel>
               <SimpleInput
                 id="year"
                 inputProps={register("year")}
-                value={editCompliance?.year}
                 placeholder="Enter year"
+                type="number"
               />
               <FormErrorMessage>{errors.year?.message}</FormErrorMessage>
             </FormControl>
@@ -213,7 +216,7 @@ const Add = () => {
               <Controller
                 name="type"
                 control={control}
-                defaultValue={editCompliance?.type}
+                defaultValue={editDisclosure?.type}
                 render={({ field }) => (
                   <SimpleSelect
                     id="type"
@@ -236,25 +239,37 @@ const Add = () => {
           <PDFPicker
             id="fileUpload"
             containerStyle={{ height: "140px", width: "100%", margin: "0 auto" }}
-            defaultPDF={editCompliance?.upload_document}
+            defaultPDF={editDisclosure?.upload_document}
             onSelect={handleUploadDocument}
           />
 
-          <ChakraButton
-            type="submit"
-            colorScheme="blue"
-            size="lg"
-            width="100%"
-            isLoading={addFormLoading || updateLoading}
-            loadingText="Submitting"
-            spinner={<Spinner color="white" size="sm" />}
-          >
-            {editCompliance?._id ? "Update Disclosure" : "Add Disclosure"}
-          </ChakraButton>
+          <Stack spacing="4">
+            {editDisclosure?._id && (
+              <ChakraButton
+                onClick={handleDownloadDocument}
+                colorScheme="blue"
+                width="full"
+              >
+                Download Current Document
+              </ChakraButton>
+            )}
+
+            <ChakraButton
+              type="submit"
+              colorScheme="blue"
+              size="lg"
+              width="full"
+              isLoading={addFormLoading || updateLoading}
+              loadingText="Submitting"
+              spinner={<Spinner color="white" size="sm" />}
+            >
+              {editDisclosure?._id ? "Update Disclosure" : "Add Disclosure"}
+            </ChakraButton>
+          </Stack>
         </Stack>
       </form>
     </Box>
   );
 };
 
-export default Add;
+export default Disclosure;
