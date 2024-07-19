@@ -25,6 +25,7 @@ import { MdOutlineFactCheck } from "react-icons/md";
 import { GiPiggyBank } from "react-icons/gi";
 import { MdSubscriptions } from "react-icons/md";
 import { CiBoxList } from "react-icons/ci";
+import { GiLaurelsTrophy } from "react-icons/gi";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
@@ -307,7 +308,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                       
+                       <GiLaurelsTrophy  size={16} />
                         Awards
                       </Link>
                       <Link

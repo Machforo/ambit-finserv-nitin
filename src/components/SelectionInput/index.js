@@ -26,7 +26,7 @@ const SelectionInput = ({
   return (
     <div className="w-full mb-2 mt-4">
       {label && (
-        <label className="text-sm font-normal">
+        <label className="text-[12px] font-normal">
           {label} {required && <span style={{ color: "red" }}>*</span>}
         </label>
       )}

@@ -134,19 +134,20 @@ const LoanApplications = () => {
       accessor: "number_of_years_in_business",
     },
     {
-      Header: "Created At",
+      Header: "Date",
       accessor: "createdAt",
       render: (value) => {return(
-        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
+        <p>{moment(value?.createdAt).format("DD MMM YYYY")}</p>
       )},
     },
     {
-      Header: "Updated At",
-      accessor: "updatedAt",
+      Header: "Time",
+      accessor: "createdAt",
       render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("DD MMM YYYY h:mm A")}</p>
+        <p>{moment(value?.createdAt).format("h:mm A")}</p>
       )},
     },
+
     {
       Header: "UTM Campaign",
       accessor: "utm_campaign",
@@ -166,7 +167,6 @@ const LoanApplications = () => {
     const dataForExcel = data.map((item) => ({
       "Loan Type": item.loan_type,
       "First Name": item.first_name,
-      "Middle Name": item.middle_name,
       "Last Name": item.last_name,
       "Email": item.email,
       "Date of Birth": item.dob,
@@ -189,9 +189,9 @@ const LoanApplications = () => {
     }));
 
     const settings = {
-      fileName: "LoanApplications", // Name of the resulting spreadsheet
-      extraLength: 3, // A bigger number means that columns will be wider
-      writeOptions: {}, // Style options from https://github.com/SheetJS/sheetjs#writing-options
+      fileName: "LoanApplications", 
+      extraLength: 3, 
+      writeOptions: {},
     };
 
     const sheetData = [
@@ -200,7 +200,6 @@ const LoanApplications = () => {
         columns: [
           { label: "Loan Type", value: "Loan Type" },
           { label: "First Name", value: "First Name" },
-          { label: "Middle Name", value: "Middle Name" },
           { label: "Last Name", value: "Last Name" },
           { label: "Email", value: "Email" },
           { label: "Date of Birth", value: "Date of Birth" },
