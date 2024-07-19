@@ -47,7 +47,7 @@ const Teams = () => {
   ];
   const director = [
     { name: "Sanjay Agarwal", post: "CEO, Ambit Finvest", src: eleventh },
-    { name: "Sanjay Dhoka", post: "COO & CFO", src: twelfth },
+    // { name: "Sanjay Dhoka", post: "COO & CFO", src: twelfth },
     { name: "Shalini Kamath", post: "Independent Director", src: fourteenth },
     { name: "Ameet Parikh", post: "Independent Director", src: first },
     {
