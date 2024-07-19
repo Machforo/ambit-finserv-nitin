@@ -6,13 +6,11 @@ import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import React, { useEffect, useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import SimpleSelect from "@/src/components/selectInput";
+import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
-import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 
 import MyTable from "@/src/components/table";
@@ -50,7 +48,11 @@ const DashboardAmeneties = () => {
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      dashboard_description: editDashboard?.dashboard_description,
+      dashboard_description: "",
+      customers_count: "",
+      states_count: "",
+      branches_count: "",
+      employees_count: "",
     },
   });
   const router = useRouter();
@@ -60,7 +62,6 @@ const DashboardAmeneties = () => {
     await getQuery({
       url: apiUrls?.dashboard?.getDashboardAmmenities,
       onSuccess: (result) => {
-        console.log(result?.data, "setLogsss");
         setData(result?.data);
         setLoading(false);
       },
@@ -163,8 +164,15 @@ const DashboardAmeneties = () => {
             colorScheme="blue"
             aria-label="Edit"
             onClick={() => {
-              console.log(row, "row");
-              router.push(`DashboardAmeneties/add?id=${row._id}`);
+              setEditDashboard(row);
+              reset({
+                dashboard_description: row.dashboard_description,
+                customers_count: row.statistics[0]?.count,
+                states_count: row.statistics[1]?.count,
+                branches_count: row.statistics[2]?.count,
+                employees_count: row.statistics[3]?.count,
+              });
+              setOpenModal(true);
             }}
             mr="2"
           />
@@ -193,7 +201,7 @@ const DashboardAmeneties = () => {
           inputProps={register("dashboard_description")}
           name="Dashboard Description"
           label="Dashboard Description :"
-          errors={errors?.description?.message}
+          errors={errors?.dashboard_description?.message}
         />
         <SimpleInput
           value={editDashboard?.statistics?.[0]?.count}
@@ -201,7 +209,7 @@ const DashboardAmeneties = () => {
           name="customers"
           type="number"
           label="Enter no. of customers :"
-          errors={errors?.customers?.message}
+          errors={errors?.customers_count?.message}
         />
 
         <SimpleInput
@@ -210,7 +218,7 @@ const DashboardAmeneties = () => {
           name="states"
           type="number"
           label="Enter no. of states :"
-          errors={errors?.states?.message}
+          errors={errors?.states_count?.message}
         />
         <SimpleInput
           value={editDashboard?.statistics?.[2]?.count}
@@ -218,7 +226,7 @@ const DashboardAmeneties = () => {
           name="branches"
           type="number"
           label="Enter no. of branches :"
-          errors={errors?.branches?.message}
+          errors={errors?.branches_count?.message}
         />
 
         <SimpleInput
@@ -227,65 +235,8 @@ const DashboardAmeneties = () => {
           name="employees"
           type="number"
           label="Enter no. of employees :"
-          errors={errors?.employees?.message}
+          errors={errors?.employees_count?.message}
         />
-
-        {/* <Controller
-          name="Loans Type"
-          control={control}
-          render={({ field: { onChange, value } }) => (
-            <SimpleSelect
-              label="Loan Type"
-              value={value}
-              options={[
-                {
-                  value: "Udyam-Loan",
-                  label: "Udyam Loan",
-                },
-                {
-                  value: "Vyapar-Loan",
-                  label: "Vyapar Loan",
-                },
-                {
-                  value: "Parivahan-Loan",
-                  label: "Parivahan Loan",
-                },
-              ]}
-              onChange={(e) => onChange(e.target.value)}
-              placeholder="Select Loan Type"
-              required={true}
-              name="type"
-            />
-          )}
-        /> */}
-        {/* <SimpleInput
-          value={editDashboard?.LoanTitle}
-          inputProps={register("Loan title")}
-          name="Loan title"
-          label="Loan title :"
-          errors={errors?.LoanTitle?.message}
-        />
-        <SimpleInput
-          value={editDashboard?.LoanImage}
-          inputProps={register("Loan image")}
-          name="Loan image"
-          label="Loan image :"
-          errors={errors?.LoanImage?.message}
-        />
-        <SimpleInput
-          value={editDashboard?.LoanTitle}
-          inputProps={register("Loan description")}
-          name="Loan description"
-          label="Loan description :"
-          errors={errors?.LoanTitle?.message}
-        />
-        <SimpleInput
-          value={editDashboard?.Description}
-          inputProps={register("Description")}
-          name="Description"
-          label="Description :"
-          errors={errors?.Description?.message}
-        /> */}
         <div className="flex justify-end mt-5">
           <Button classNames="!bg-[#2c3e50]" title="Submit" type="submit" />
         </div>
@@ -294,7 +245,13 @@ const DashboardAmeneties = () => {
   };
 
   const handleClose = () => {
-    reset();
+    reset({
+      dashboard_description: "",
+      customers_count: "",
+      states_count: "",
+      branches_count: "",
+      employees_count: "",
+    });
     setEditDashboard({});
     setOpenModal(false);
   };
@@ -306,14 +263,9 @@ const DashboardAmeneties = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-        {/* <Button
-          title="Add Dashboard Ameneties"
-          classNames="!bg-[#2c3e50]"
-          onClick={() => setOpenModal(true)}
-        /> */}
       </div>
       <MyTable data={data} columns={columns} />
-      {/* {isOpenModal && (
+      {isOpenModal && (
         <CommonModal
           onModalClose={handleClose}
           Modaltitle="Add Dashboard Amenetties"
@@ -321,7 +273,7 @@ const DashboardAmeneties = () => {
           setOpenModal={setOpenModal}
           isOpenModal={isOpenModal}
         />
-      )} */}
+      )}
       <DeleteConfirmationModal
         isOpen={isOpen}
         onClose={onClose}

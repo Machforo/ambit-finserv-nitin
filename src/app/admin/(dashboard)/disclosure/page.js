@@ -377,7 +377,7 @@ const Disclosure = () => {
           onClick={handleDownloadExcel}
         />
       </div>
-      <MyTable filterColumns={["year", "type"]} data={data} columns={columns} />
+      <MyTable filterColumns={["type"]} data={data} columns={columns} />
       {isOpenModal && (
         <CommonModal
           onModalClose={handleClose}

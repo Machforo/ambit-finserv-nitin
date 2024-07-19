@@ -20,7 +20,7 @@ import {
   Search2Icon,
 } from "@chakra-ui/icons";
 
-const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
+const MyTable = ({ columns, data, filterColumns,showDate=true,entryText='Total no. of entries : ' }) => {
   const textColor = useColorModeValue("secondaryGray.900", "white");
 
   const [currentPage, setCurrentPage] = useState(0);
@@ -30,7 +30,7 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
     direction: "asc",
   });
   const [filterValues, setFilterValues] = useState({});
-  const [pageLimit, setPageLimit] = useState(20);
+  const [pageLimit, setPageLimit] = useState(50);
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
 
@@ -65,7 +65,7 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
 
   const filteredAndSortedData = useMemo(() => {
     if (!data) return [];
-  
+
     return data
       .filter((row) =>
         Object.entries(row).some(([key, value]) => {
@@ -85,11 +85,10 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
         })
       )
       .filter((row) => {
-        // Filter by createdAt date range
         if (fromDate && toDate) {
           const createdAt = new Date(row.createdAt);
           const toDateWithTime = new Date(toDate);
-          toDateWithTime.setHours(23, 59, 59, 999); // Set the end of the toDate to the end of the day
+          toDateWithTime.setHours(23, 59, 59, 999);
           return createdAt >= new Date(fromDate) && createdAt <= toDateWithTime;
         }
         return true;
@@ -104,7 +103,7 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
         return 0;
       });
   }, [data, searchQuery, filterValues, sorting, fromDate, toDate]);
-  
+
   const getDistinctValues = (accessor) =>
     [...new Set(data.map((row) => row[accessor]))];
 
@@ -123,6 +122,7 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
 
   return (
     <Box>
+      <Text>{entryText} {filteredAndSortedData.length}</Text>
       <Flex justify="flex-end" align="center" mb="1rem">
         <Input
           placeholder="Search..."
@@ -302,9 +302,9 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
             mr="1rem"
             aria-label="Rows per page"
           >
-            <option value={20}>20</option>
             <option value={50}>50</option>
             <option value={100}>100</option>
+            <option value={500}>500</option>
           </Select>
         </Flex>
       </Flex>
