@@ -78,10 +78,6 @@ function HeroSection({
         {sliderImages.map((item, index) => (
           <SwiperSlide key={index}>
             <div
-              // style={{
-              //   backgroundImage: `url(${item.src})`,
-              //   objectFit: 'contain',
-              // }}
               className={`pt-20 sm:pb-10 pb-4  ${
                 visible && "h-48 md:h-96"
               }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
@@ -97,7 +93,7 @@ function HeroSection({
                   alt="image"
                 />
               </div>
-              <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
+              {item?.showKeys !== false &&  <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
                 {nbfc && (
                   <div className="flex items-center mt-4">
                     <img
@@ -177,7 +173,7 @@ function HeroSection({
                     )}
                   </div>
                 )}
-              </div>
+              </div>}
             </div>
           </SwiperSlide>
         ))}
