@@ -9,6 +9,7 @@ import MyTable from "@/src/components/table";
 import { Box } from "@chakra-ui/react";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
+import moment from "moment";
 
 
 const LoanDetails = () => {
@@ -49,6 +50,21 @@ const LoanDetails = () => {
     { Header: "Installment Amount", accessor: "installment_amount" },
     { Header: "Sanction Amount", accessor: "sanction_amount" },
     { Header: "UMRN", accessor: "umrn" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
   ];
 
   const onPressSubmitFile = () => {

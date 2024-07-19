@@ -19,6 +19,7 @@ import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import { useRouter } from "next/navigation";
+import moment from "moment";
 
 const schema = yup.object({
   // address: yup.string().required("address is required"),
@@ -153,6 +154,21 @@ const DashboardAmeneties = () => {
         );
       },
     },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",
