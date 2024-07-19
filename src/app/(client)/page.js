@@ -22,6 +22,8 @@ import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import HeroSectionForMobile from "@/src/components/heroSectionMobile";
+import bannerAdvisory from "../../assets/images/finvest-advisory.png"
+import bannerAdvisoryMobile from "../../assets/images/finvest-mobile.png"
 
 export default function Home() {
   const { getQuery, loading } = useGetQuery();
@@ -30,6 +32,12 @@ export default function Home() {
     console.log(data?.[0]?.statistics, "dshboard");
   }, [data]);
   const sliderImages = [
+    {
+      image: bannerAdvisory,
+      heading1: "",
+      heading2: "",
+      showKeys:false
+    },
     {
       image: banner1,
       heading1: "Achieve Your Milestones",
@@ -48,6 +56,12 @@ export default function Home() {
   ];
 
   const sliderImagesForMobile = [
+    {
+      image: bannerAdvisoryMobile,
+      heading1: "",
+      heading2: "",
+      showKeys:false
+    },
     {
       image: bannerForMobile1,
       heading1: "Achieve Your Milestones",
