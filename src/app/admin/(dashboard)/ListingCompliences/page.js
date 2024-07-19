@@ -2,7 +2,6 @@
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
 import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
@@ -179,7 +178,7 @@ const ListingCompliences = () => {
       Description: item.description,
       Year: item.year,
       "Document URL": item.upload_document,
-      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Created At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
       "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
     }));
 
@@ -224,6 +223,21 @@ const ListingCompliences = () => {
     { Header: "Title", accessor: "title" },
     { Header: "Description", accessor: "description" },
     { Header: "Year", accessor: "year" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",

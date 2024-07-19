@@ -178,7 +178,7 @@ const AnnualReports = () => {
       Description: item.description,
       Year: item.year,
       "Document URL": item.upload_document,
-      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Created At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
       "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
     }));
 
@@ -223,6 +223,21 @@ const AnnualReports = () => {
     { Header: "Title", accessor: "title" },
     { Header: "Description", accessor: "description" },
     { Header: "Year", accessor: "year" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",

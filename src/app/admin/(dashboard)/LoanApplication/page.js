@@ -133,18 +133,19 @@ const LoanApplications = () => {
       Header: "Number of Years in Business",
       accessor: "number_of_years_in_business",
     },
+    
     {
       Header: "Date",
-      accessor: "createdAt",
+      accessor: "updatedAt",
       render: (value) => {return(
-        <p>{moment(value?.createdAt).format("DD MMM YYYY")}</p>
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
       )},
     },
     {
       Header: "Time",
-      accessor: "createdAt",
+      accessor: "updatedAt",
       render: (value) => {return(
-        <p>{moment(value?.createdAt).format("h:mm A")}</p>
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
       )},
     },
 
@@ -279,7 +280,7 @@ const LoanApplications = () => {
 
       
       </Flex>
-      <MyTable showDate={false} data={data} columns={columns} />
+      <MyTable filterColumns={["loan_type","city_name","state_name"]} showDate={false} data={data} columns={columns} />
     </Box>
   );
 };

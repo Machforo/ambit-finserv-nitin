@@ -86,7 +86,7 @@ const MyTable = ({ columns, data, filterColumns,showDate=true,entryText='Total n
       )
       .filter((row) => {
         if (fromDate && toDate) {
-          const createdAt = new Date(row.createdAt);
+          const createdAt = new Date(row.updatedAt);
           const toDateWithTime = new Date(toDate);
           toDateWithTime.setHours(23, 59, 59, 999);
           return createdAt >= new Date(fromDate) && createdAt <= toDateWithTime;

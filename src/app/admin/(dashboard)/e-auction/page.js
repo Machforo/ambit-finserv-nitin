@@ -15,6 +15,7 @@ import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
+import moment from "moment";
 
 const schema = yup.object({
   city: yup?.string()?.required("City is required"),
@@ -148,6 +149,21 @@ const EAuction = () => {
     { Header: "Last Date of EMD", accessor: "last_date_of_emd" },
     { Header: "Date of Inspection", accessor: "date_of_inspection" },
     { Header: "Date of E-Auction", accessor: "date_of_eauction" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "_id", 

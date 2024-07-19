@@ -179,7 +179,7 @@ const Policies = () => {
       Description: item.description,
       Year: item.year,
       "Document URL": item.upload_document,
-      "Created At": moment(item.createdAt).format("DD/MMM/YYYY h:mm:ss A"),
+      "Created At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
       "Updated At": moment(item.updatedAt).format("DD/MMM/YYYY h:mm:ss A"),
     }));
 
@@ -227,17 +227,17 @@ const Policies = () => {
     { Header: "Description", accessor: "description" },
     { Header: "Year", accessor: "year" },
     {
-      Header: "Created At",
-      accessor: "createdAt",
+      Header: "Date",
+      accessor: "updatedAt",
       render: (value) => {return(
-        <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
       )},
     },
     {
-      Header: "Updated At",
+      Header: "Time",
       accessor: "updatedAt",
       render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("DD MMM YYYY h:mm A")}</p>
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
       )},
     },
     {

@@ -57,11 +57,19 @@ const Subscriptions = () => {
   const columns = [
     { Header: "Email", accessor: "email" },
     {
-      Header : "Subscribed At", accessor:"",
-      render:(row) => (
-      <div>{moment(row?.createdAt)?.format("DD/MM/YYYY hh:mm A")}</div>
-      )
-    }
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
   ];
 
 
