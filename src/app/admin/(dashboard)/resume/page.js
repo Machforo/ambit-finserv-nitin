@@ -92,6 +92,7 @@ const Resume = () => {
     },
     { Header: "Email", accessor: "email" },
     { Header: "Mobile", accessor: "mobile_number" },
+    {Header: "Position", accessor: "position"},
     { Header: "Branch", accessor: "branch" },
     { Header: "Product", accessor: "product" },
     { Header: "Department", accessor: "department" },

@@ -98,7 +98,7 @@ const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'T
 
   return (
     <Box>
-      <Text>{entryText} {filteredData.length}</Text>
+      <Text className="ml-4">{entryText} {filteredData.length}</Text>
       <Flex justify="flex-end" align="center" mb="1rem">
         <Input
           placeholder="Search..."
