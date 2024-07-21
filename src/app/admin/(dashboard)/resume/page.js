@@ -128,7 +128,7 @@ const Resume = () => {
           onClick={handleDownloadExcel}
         />
       </div>
-      <MyTable filterColumns={['product', 'department', 'branch']} data={data} columns={columns} />
+      <MyTable filterColumns={['position','product', 'department', 'branch']} data={data} columns={columns} />
     </Box>
   );
 };

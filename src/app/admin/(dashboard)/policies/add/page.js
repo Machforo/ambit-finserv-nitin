@@ -1,7 +1,6 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
