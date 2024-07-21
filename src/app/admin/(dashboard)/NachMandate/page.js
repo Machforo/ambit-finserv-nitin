@@ -51,14 +51,6 @@ const NachMandate = () => {
         <p>{moment(value?.updatedAt).format("h:mm A")}</p>
       )},
     },
-
-    {
-      Header: "Requested At",
-      accessor: "",
-      render: (row) => (
-        <div>{moment(row?.updatedAt)?.format("DD/MM/YYYY hh:mm A")}</div>
-      ),
-    },
   ];
 
   const handleDownloadExcel = () => {
@@ -99,7 +91,7 @@ const NachMandate = () => {
     <Box background="white">
       <div className="flex justify-end mb-5">
         <button
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          className="!bg-[#2c3e50] text-white font-bold py-2 px-4 rounded"
           onClick={handleDownloadExcel}
         >
           Download Excel

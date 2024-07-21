@@ -11,7 +11,18 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
 import PDFPicker from "@/src/components/documentPicker";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
+import {
+  Box,
+  Flex,
+  Heading,
+  FormControl,
+  FormLabel,
+  Input,
+  FormErrorMessage,
+  VStack,
+  Button as ChakraButton,
+} from "@chakra-ui/react";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -20,229 +31,227 @@ const schema = yup.object({
 });
 
 const Add = () => {
-  const [isOpenModal, setOpenModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [editComplience, setEditComplience] = useState({});
-  const [uploadDocument, setUploadImage] = useState("");
-  const [data, setData] = useState([]);
+  const [editCompliance, setEditCompliance] = useState({});
+  const [uploadDocument, setUploadDocument] = useState("");
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const [toggle, setToggle] = useState(false);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = searchParams.get("id");
 
-  const getSingleDetails = (id) => {
-    if (id) {
-      getQuery({
-        url: `${apiUrls?.annualReports?.getAnnualReports}`,
-        onSuccess: (data) => {
-          console.log(data);
-          // Filter the data array based on the provided id
-          const singleData = data?.data.find((d) => d._id === id);
-          setEditComplience(singleData);
-        },
-      });
-    }
-  };
   useEffect(() => {
-    getSingleDetails(id);
+    const getSingleDetails = async () => {
+      if (id) {
+        try {
+          const result = await getQuery({
+            url: `${apiUrls?.annualReports?.getAnnualReports}`,
+          });
+          const singleData = result?.data.find((d) => d._id === id);
+          setEditCompliance(singleData);
+        } catch (error) {
+          console.error("Error fetching complience details:", error);
+        }
+      }
+    };
+    getSingleDetails();
   }, [id]);
+
+  // Form handling with react-hook-form
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      title: editComplience?.title,
-      description: editComplience?.description,
-      year: editComplience?.year,
+      title: editCompliance?.title || "",
+      description: editCompliance?.description || "",
+      year: editCompliance?.year || "",
     },
   });
-  useEffect(() => {
-    if (editComplience) {
-      reset(editComplience);
-    }
-  }, [editComplience, reset]);
-
-  const fetchedCompliences = async () => {
-    setLoading(true);
-    await getQuery({
-      url: apiUrls?.annualReports?.getAnnualReports,
-      onSuccess: (result) => {
-        setData(result?.data);
-        setLoading(false);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
-  };
 
   useEffect(() => {
-    fetchedCompliences();
-  }, [toggle]);
+    reset(editCompliance);
+  }, [editCompliance, reset]);
 
-  const onSubmit = (values) => {
+  const onSubmit = async (values) => {
     if (!uploadDocument) {
-      toast.error("Please add pdf");
+      toast.error("Please add a PDF document.");
       return;
     }
 
-    postQuery({
-      url: apiUrls?.upload?.uploadDocument,
-      postData: {
-        base64String: uploadDocument,
-      },
-      onSuccess: (data) => {
-        postQuery({
-          url: apiUrls?.annualReports?.addAnnualReports,
-          postData: { ...values, upload_document: data?.data },
-          onSuccess: () => {
-            setToggle(!toggle);
-            setOpenModal(false);
-            reset();
-            toast.success("Report added successfully");
-          },
-        });
-      },
-    });
-  };
+    try {
+      const uploadResult = await postQuery({
+        url: apiUrls?.upload?.uploadDocument,
+        postData: { base64String: uploadDocument },
+      });
 
-  const onClickDelete = (id) => {
-    postQuery({
-      url: apiUrls?.annualReports?.deleteAnnualReports,
-      postData: {
-        id: id,
-      },
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("Report deleted successfully");
-      },
-    });
-  };
+      await postQuery({
+        url: apiUrls?.annualReports?.addAnnualReports,
+        postData: { ...values, upload_document: uploadResult?.data },
+      });
 
-  const onUpdate = (values) => {
-    if (!uploadDocument && !editComplience?.image) {
-      toast.error("Please add file");
-      return;
+      setToggle(!toggle);
+      setEditCompliance({});
+      reset();
+      toast.success("Annual reports added successfully.");
+      router.back(); // Navigate back to the previous route
+    } catch (error) {
+      console.error("Error adding disclosure:", error);
+      toast.error("Failed to add disclosure.");
     }
+  };
+
+  const onUpdate = async (values) => {
+    let updatedData = {
+      _id: editCompliance?._id,
+      title: values?.title,
+      description: values?.description,
+      year: values?.year,
+    };
 
     if (uploadDocument) {
-      postQuery({
-        url: apiUrls?.upload?.uploadDocument,
-        postData: {
-          base64String: uploadDocument,
-        },
-        onSuccess: (data) => {
-          putQuery({
-            url: apiUrls?.annualReports?.updateAnnualReports,
-            putData: {
-              _id: editComplience?._id,
-              title: values?.title,
-              description: values?.description,
-              upload_document: data?.data,
-              year: values?.year,
-            },
-            onSuccess: () => {
-              toast.success("Report update successful");
-              setToggle(!toggle);
-              setOpenModal(false);
-              reset();
-            },
-          });
-        },
-      });
+      try {
+        const uploadResult = await postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument },
+        });
+
+        updatedData.upload_document = uploadResult?.data;
+      } catch (error) {
+        console.error("Error uploading document:", error);
+        toast.error("Failed to upload document.");
+        return;
+      }
     } else {
-      putQuery({
+      updatedData.upload_document = editCompliance?.upload_document;
+    }
+
+    try {
+      await putQuery({
         url: apiUrls?.annualReports?.updateAnnualReports,
-        putData: {
-          _id: editComplience?._id,
-          ...values,
-        },
-        onSuccess: () => {
-          toast.success("Report update successful");
-          setToggle(!toggle);
-          setOpenModal(false);
-        },
+        putData: updatedData,
       });
+
+      setToggle(!toggle);
+      setEditCompliance({});
+      reset();
+      toast.success("Annual reports updated successfully.");
+      router.back(); // Navigate back to the previous route
+    } catch (error) {
+      console.error("Error updating disclosure:", error);
+      toast.error("Failed to update disclosure.");
     }
   };
 
+  // Handle file upload
   const handleUploadDocument = (selectedFile) => {
     if (selectedFile) {
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64String = reader.result.split(",")[1];
-        setUploadImage(base64String);
+        setUploadDocument(base64String);
       };
       reader.readAsDataURL(selectedFile);
     }
   };
 
+  const handleDownloadDocument = () => {
+    if (editCompliance?.upload_document) {
+      const link = document.createElement("a");
+      link.href = editCompliance.upload_document; // Assuming this is a URL or base64 string
+      link.download = "document.pdf"; // Change filename as needed
+      link.click();
+    } else {
+      toast.error("No document available for download.");
+    }
+  };
+
   return (
-    <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
-      <h2 className="text-2xl font-semibold text-center mb-5">
-        Add Annual Reports
-      </h2>
-      <form
-        onSubmit={handleSubmit(editComplience?._id ? onUpdate : onSubmit)}
-        className="grid grid-cols-1 md:grid-cols-2 gap-4"
-      >
-        <div className="col-span-2 flex justify-center">
-          <PDFPicker
-            id={"fileUpload"}
-            containerStyle={{
-              height: "140px",
-              width: "60%",
-              margin: "0 auto",
-              marginTop: "20px",
-            }}
-            defaultPDF={editComplience?.upload_document}
-            onSelect={handleUploadDocument}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            inputProps={register("title")}
-            value={editComplience?.title}
-            name="title"
-            label="Title :"
-            errors={errors?.title?.message}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editComplience?.description}
-            inputProps={register("description")}
-            name="description"
-            label="Description :"
-            errors={errors?.description?.message}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editComplience?.year}
-            inputProps={register("year")}
-            name="year"
-            label="Year :"
-            errors={errors?.year?.message}
-          />
-        </div>
-        <div className="col-span-2 flex justify-center mt-5">
-          <Button
-            classNames="!bg-[#2c3e50]"
-            title="Submit"
-            type="submit"
-            disabled={addFormLoading}
-          />
-        </div>
+    <Box
+      maxW="2xl"
+      mx="auto"
+      mt="10"
+      p="5"
+      borderWidth="1px"
+      rounded="lg"
+      shadow="lg"
+      bg="white"
+    >
+      <Heading as="h2" size="xl" textAlign="center" mb="5">
+        {editCompliance?._id ? "Update Annual Reports" : "Add Annual Reports"}
+      </Heading>
+      <Button
+        title="Back"
+        classNames="!bg-[#2c3e50] mb-5"
+        onClick={() => router.back()}
+      />
+      <form onSubmit={handleSubmit(editCompliance?._id ? onUpdate : onSubmit)}>
+        <VStack spacing="4">
+          <FormControl isInvalid={errors?.title}>
+            <FormLabel htmlFor="title">Title</FormLabel>
+            <Input
+              id="title"
+              placeholder="Enter title"
+              {...register("title")}
+            />
+            <FormErrorMessage>{errors?.title?.message}</FormErrorMessage>
+          </FormControl>
+          <FormControl isInvalid={errors?.description}>
+            <FormLabel htmlFor="description">Description</FormLabel>
+            <Input
+              id="description"
+              placeholder="Enter description"
+              {...register("description")}
+            />
+            <FormErrorMessage>{errors?.description?.message}</FormErrorMessage>
+          </FormControl>
+          <FormControl isInvalid={errors?.year}>
+            <FormLabel htmlFor="year">Year</FormLabel>
+            <Input
+              id="year"
+              placeholder="Enter year"
+              type="number"
+              {...register("year")}
+            />
+            <FormErrorMessage>{errors?.year?.message}</FormErrorMessage>
+          </FormControl>
+          <Box width="full">
+            <PDFPicker
+              id="fileUpload"
+              containerStyle={{
+                height: "140px",
+                width: "100%",
+                margin: "0 auto",
+                marginTop: "20px",
+              }}
+              defaultPDF={editCompliance?.upload_document}
+              onSelect={handleUploadDocument}
+            />
+          </Box>
+
+          <Flex justify="flex-end" width="full">
+            {editCompliance?._id && (
+              <Button
+                title="Download Current Document"
+                onClick={handleDownloadDocument}
+                colorScheme="blue"
+                containerStyle={{ marginRight: 4 }}
+              />
+            )}
+
+            <Button
+              title={editCompliance?._id ? "Update" : "Submit"}
+              type="submit"
+              isLoading={addFormLoading || upDateLoading}
+            />
+          </Flex>
+        </VStack>
       </form>
-    </div>
+    </Box>
   );
 };
 
