@@ -31,6 +31,7 @@ const Page = () => {
   const product = searchParams?.get("product");
   const branch = searchParams?.get("branch");
   const department = searchParams?.get("department");
+  const position  = searchParams?.get("position")
   const router = useRouter();
   const [uploadedDocument, setUploadedDocument] = useState("");
   const { postQuery, loading } = usePostQuery();
@@ -70,6 +71,7 @@ const Page = () => {
             product: product ? product : values?.product,
             branch: branch ? branch : values?.branch,
             department: department ? department : values?.department,
+            position: position ? position : " "
           },
           onSuccess: () => {
             localStorage.setItem("thankyou", "career");

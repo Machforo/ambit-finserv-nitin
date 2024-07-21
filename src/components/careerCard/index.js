@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import { CiStar } from "react-icons/ci";
 import CareerForm from "../CareerForm/CareerForm";
 import Link from "next/link";
 
