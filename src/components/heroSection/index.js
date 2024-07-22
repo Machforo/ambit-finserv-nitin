@@ -61,8 +61,8 @@ function HeroSection({
     <div className="overflow-y-visible relative md:pt-[115px] pt-[100px]">
       <Swiper
         autoplay={{
-          delay: 3000,
-          disableOnInteraction: false,
+          delay: 10000,
+          disableOnInteraction: true,
         }}
         loop={true}
         pagination={{
@@ -84,9 +84,9 @@ function HeroSection({
                 !visible && "md:h-96 h-48"
               }`}
             >
-              <div className="absolute top-0 left-0 w-full  ">
+              <div className="absolute top-0 left-0 w-full">
                 <img
-                  className={` w-screen object-cover  ${
+                  className={` w-screen object-contain  ${
                     !visible && "md:h-96 h-48"
                   } ${visible && "h-48 md:h-96"} `}
                   src={item?.image?.src}
