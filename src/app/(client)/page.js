@@ -22,8 +22,8 @@ import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import HeroSectionForMobile from "@/src/components/heroSectionMobile";
-import bannerAdvisory from "../../assets/images/finvest-advisory.png"
-import bannerAdvisoryMobile from "../../assets/images/finvest-mobile.png"
+import bannerAdvisory from "../../assets/images/finvest-advisory.jpg"
+import bannerAdvisoryMobile from "../../assets/images/finvest-mobile.jpg"
 
 export default function Home() {
   const { getQuery, loading } = useGetQuery();
