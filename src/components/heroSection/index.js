@@ -90,7 +90,7 @@ function HeroSection({
                     !visible && "md:h-96 h-48"
                   } ${visible && "h-48 md:h-96"} `}
                   src={item?.image?.src}
-                  alt="image"
+                  alt={item.alt | "Image"}
                 />
               </div>
               {item?.showKeys !== false &&  <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">

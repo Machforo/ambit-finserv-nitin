@@ -46,6 +46,7 @@ const News = () => {
   const sliderImages = [
     {
       image: banner,
+      alt: "A person holding tab reading News artical. Symbolic to reading Ambit Finvest news mentions.",
       heading1: "In the Headlines: Follow",
       heading2: "Latest Updates",
     },
@@ -54,7 +55,7 @@ const News = () => {
   return (
     <div style={{ backgroundColor: "rgba(255,244,220)" }}>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <LoanSection
         selected={selected}
         items={[

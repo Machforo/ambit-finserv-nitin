@@ -209,6 +209,7 @@ function RegulatoryInformation() {
       sliderImages: [
         {
           image: banner3,
+          alt: "Wooden blocks stacked in a pyramid with various icons representing regulatory information on Ambit Finevest which provides unsecured business loans, business loans without collateral, used car loan, used commercial vehicle loan and many more.",
           heading1: "Policies",
           heading2: "",
         },

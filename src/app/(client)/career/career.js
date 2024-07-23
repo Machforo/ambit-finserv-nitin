@@ -140,6 +140,7 @@ export default function CareerPage() {
   const sliderImages = [
     {
       image: banner,
+      alt: "Hand placing a wooden block in a staircase formation leading to a target, symbolizing career growth, used for Ambit Finvest's career page banner section.",
       heading1: "Advance Your Career with Us",
       heading2: "",
     },

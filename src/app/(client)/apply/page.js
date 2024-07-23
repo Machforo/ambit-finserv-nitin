@@ -40,7 +40,11 @@ const ApplyNow = () => {
           href="/apply/vyapar"
           className="h-36 hover:scale-110 duration-300 hover:rounded-none cursor-pointer w-40 flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
-          <img src={vyapar.src} className="h-16 w-16 " />
+          <img
+            src={vyapar.src}
+            alt="Secured Business Loan in India for small businesses, suitcase with rupee symbol (Vyapar Loan)"
+            className="h-16 w-16 "
+          />
           <div className="text-center">Secured Business Loan</div>
           <div className="text-[10px]">(Vyapar Loan)</div>
         </Link>
@@ -52,6 +56,7 @@ const ApplyNow = () => {
           <img
             src={udayam.src}
             style={{ filter: "invert(100%)" }}
+            alt="Unsecured Business Loan in India for small businesses, rupee between two hands, business loan without collateral (Udyam Loan)"
             className="h-16 w-16 "
           />
           <div className="text-center">Unsecured Business Loan</div>
@@ -63,7 +68,7 @@ const ApplyNow = () => {
         >
           <img
             src={paricom.src}
-           
+            alt="Used vehicle loan, small second hand commercial vehicle finance, vehicle with rupee symbol on its back (Parivahan Loan)"
             className="h-16 w-16 "
           />
           <div className="text-center">Used Vehicle Loan</div>

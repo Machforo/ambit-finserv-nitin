@@ -7,9 +7,9 @@ import React, { useState } from "react";
 import NewsLetter from "@/src/components/newsLetter";
 import LeaderShip from "@/src/components/leadership";
 import banner1 from "../../../assets/images/aboutUs.png";
-import logo1  from "../../../assets/images/quick.png";
-import logo2  from "../../../assets/images/experts.png";
-import logo3  from "../../../assets/images/partner.png";
+import logo1 from "../../../assets/images/quick.png";
+import logo2 from "../../../assets/images/experts.png";
+import logo3 from "../../../assets/images/partner.png";
 
 const VisionPage = () => {
   const [selected, setSelected] = useState("");
@@ -17,17 +17,23 @@ const VisionPage = () => {
     {
       image: banner1,
       heading1: "About Ambit Finvest",
-     
+      alt: "Smiling man in a suit working on a laptop in a modern office setting, indicates Ambit Finvest office which provide business loan without collateral, Secured loans for business, second hand commercial vehicle finance, commercial vehicle loan and many more.",
       text1: "Quick Solutions",
       text2: "Experts",
       text3: "Trusted",
     },
-  ]
+  ];
   const bg2 = "/OfferingsBg.jpeg";
 
   return (
     <main>
-     <HeroSection logo1={logo1} logo2={logo2} logo3={logo3} sliderImages={sliderImages} buttonVisible={false} />
+      <HeroSection
+        logo1={logo1}
+        logo2={logo2}
+        logo3={logo3}
+        sliderImages={sliderImages}
+        buttonVisible={false}
+      />
 
       <div className="bg-no-repeat bg-cover">
         <div

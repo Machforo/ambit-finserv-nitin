@@ -23,10 +23,9 @@ import eighteenth from "../../../assets/images/team/vikrant_narang_mgt_250_250_c
 import BackToTop from "../../../components/BackToTop";
 import HeroSection from "../../../components/heroSection";
 import NewsLetter from "../../../components/newsLetter";
-import logo1  from "../../../assets/images/quick.png";
-import logo2  from "../../../assets/images/experts.png";
-import logo3  from "../../../assets/images/partner.png";
-
+import logo1 from "../../../assets/images/quick.png";
+import logo2 from "../../../assets/images/experts.png";
+import logo3 from "../../../assets/images/partner.png";
 
 const Teams = () => {
   const [isOpenModal, setOpenModal] = useState(false);
@@ -87,7 +86,8 @@ const Teams = () => {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "About Ambit Finvest" ,
+      alt: "Smiling man in a suit working on a laptop in a modern office setting, indicates Ambit Finvest office which provide business loan without collateral, Secured loans for business, second hand commercial vehicle finance, commercial vehicle loan and many more.",
+      heading1: "About Ambit Finvest",
       text1: "Quick Solutions",
       text2: "Experts",
       text3: "Trusted",
@@ -103,7 +103,13 @@ const Teams = () => {
     <div>
       {/* */}
       <BackToTop />
-      <HeroSection logo1={logo1} logo2={logo2} logo3={logo3} sliderImages={sliderImages} buttonVisible={false} />
+      <HeroSection
+        logo1={logo1}
+        logo2={logo2}
+        logo3={logo3}
+        sliderImages={sliderImages}
+        buttonVisible={false}
+      />
       <LeaderShip />
       {/* <div className="flex  mt-10 justify-center items-center space-x-28 text-lg font-semibold ">
         <Button
