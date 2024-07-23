@@ -23,6 +23,7 @@ const Contact = () => {
   const sliderImages = [
     {
       image: banner,
+      alt: "Hands holding contact symbols representing phone, email, and mail for Ambit Finvest's contact page, offering business loans without collateral and used car loans.",
       heading1: "Connect with Us: Empowering",
       heading2: "MSMEs with Seamless Support",
     },
@@ -146,7 +147,7 @@ const Contact = () => {
       {/* <GoogleMaps /> */}
       {/* */}
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className="flex justify-center">
         <div className="mt-10 flex justify-center items-center gap-2 md:gap-10">
           {items.map((item) => (

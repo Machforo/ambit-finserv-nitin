@@ -17,7 +17,6 @@ import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
 
 export default function FAQ() {
-
   const [isOpenModal, setOpenModal] = useState(false);
   const customStyles = {
     content: {
@@ -229,10 +228,18 @@ export default function FAQ() {
       title:
         "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
       description: (
-        <p   onClick={() => setOpenModal((prev) => !prev)}>Please <span style={{
-          color:"#f30802",
-          cursor:"pointer"
-        }}>click</span> here to request to cancel/stop NACH Mandate.</p>
+        <p onClick={() => setOpenModal((prev) => !prev)}>
+          Please{" "}
+          <span
+            style={{
+              color: "#f30802",
+              cursor: "pointer",
+            }}
+          >
+            click
+          </span>{" "}
+          here to request to cancel/stop NACH Mandate.
+        </p>
       ),
     },
     {
@@ -267,6 +274,7 @@ export default function FAQ() {
   const sliderImages = [
     {
       image: banner,
+      alt: "Hand arranging wooden blocks with letters FAQ, representing frequently asked questions related to loans answered for customers on Ambit Finevest.",
       heading1: "Quick Answers for Your ",
       heading2: "Loan Queries",
       text1: "Fast",
@@ -324,7 +332,6 @@ export default function FAQ() {
           <NachComponent setOpenModal={setOpenModal} />
         </div>
       </Modal>
-
     </div>
   );
 }

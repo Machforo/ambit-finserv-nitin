@@ -3,7 +3,7 @@ import { Bars3BottomRightIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { RxCross2 } from "react-icons/rx";
 import Modal from "react-modal";
@@ -17,11 +17,25 @@ import "./Navbar.css";
 const Navbar = () => {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isOpenModal, setOpenModal] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false);
 
   const router = useRouter();
   const toggleMenu = () => {
     setMenuOpen(!isMenuOpen);
   };
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [dropdownRef]);
 
   const onClickSubmit = () => {
     router.push("/apply");
@@ -52,7 +66,6 @@ const Navbar = () => {
     { name: "Blogs", link: "/blog" },
     { name: "Contact Us", link: "/contact-us" },
   ];
-  const [showDropdown, setShowDropdown] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
 
   const toggleDropdown = () => {
@@ -129,6 +142,7 @@ const Navbar = () => {
             ))}
             <li className="md:my-0 my-7 relative">
               <div
+                ref={dropdownRef}
                 onClick={toggleDropdown}
                 onBlur={() => setShowDropdown(false)}
                 className={`text-gray-800 font-semibold  cursor-pointer hover:text-blue-400  duration-300 md:text-[1rem] lg:text-[1.1rem] whitespace-nowrap flex items-center space-x-2 
@@ -179,13 +193,19 @@ const Navbar = () => {
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
           <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
-              <Link href="/loans/vyapar-loan/overview">Secured Business Loan</Link>
+              <Link href="/loans/vyapar-loan/overview">
+                Secured Business Loan
+              </Link>
             </div>
             <div className="sm:mr-2  md:mb-0 hover:scale-110 ">
-              <Link href="/loans/udyam-loan/overview">Unsecured Business Loan</Link>
+              <Link href="/loans/udyam-loan/overview">
+                Unsecured Business Loan
+              </Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <Link href="/loans/parivahan-loan/overview">Used Vehicle Loan </Link>
+              <Link href="/loans/parivahan-loan/overview">
+                Used Vehicle Loan{" "}
+              </Link>
             </div>
           </div>
         </div>

@@ -32,6 +32,7 @@ export default function BlogPage() {
   const sliderImages = [
     {
       image: banner,
+      alt: "Laptop on a wooden desk with a blog page open on the screen, next to a tablet and documents, used for Ambit Finvest's blog page.",
       heading1: "Insights: Expert Tips for",
       heading2: "Financial Growth",
     },

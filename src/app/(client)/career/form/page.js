@@ -12,6 +12,7 @@ import PDFPicker from "@/src/components/documentPicker";
 import apiUrls from "@/src/apis/urls";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import { Loading } from "@/src/components/shared/Loading";
+import { toast } from "react-toastify";
 
 const schema = yup.object().shape({
   firstname: yup.string().required("First name is required"),
@@ -73,8 +74,11 @@ const Page = () => {
           },
           onSuccess: () => {
             localStorage.setItem("thankyou", "career");
+            toast.success("Thank you your response is submitted");
             reset();
-            toast.success("Your details have been submitted successfully!");
+          },
+          onFail: () => {
+            toast.error("Something went wrong, please try again later");
           },
         });
       },

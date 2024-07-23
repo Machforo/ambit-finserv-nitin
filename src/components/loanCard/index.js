@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import RangeInput from "../rangeInput";
 import ButtonGroup from "../buttonGroup";
 import Button from "../button";
@@ -26,7 +26,20 @@ const LoanCard = () => {
     loanDuration: "",
     interestRate: "",
   });
+  const dropdownRef = useRef(null);
 
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+        setShowSubMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [dropdownRef]);
   const loanAmountDebounce = useDebounce(loanAmount, 500);
   useEffect(() => {
     if (loanAmountDebounce < minLoanAmount) {
@@ -213,7 +226,10 @@ const LoanCard = () => {
         At Your Service!
       </h1>
       <div className="flex sm:flex-row flex-col space-y-4 sm:space-y-0  justify-center gap-x-5 md:gap-x-32 md:mb-4">
-        <div className="relative cursor-pointer w-fit mx-auto sm:mx-0">
+        <div
+          ref={dropdownRef}
+          className="relative cursor-pointer w-fit mx-auto sm:mx-0"
+        >
           <input
             type="text"
             value={selectedItem}
@@ -290,11 +306,11 @@ const LoanCard = () => {
               alert("Please select loan type");
             } else if (selectedItem === "Used Car Loan") {
               alert(
-                "Eligibility Calculater for selected type is not available"
+                "Eligibility Calculator for selected type is not available"
               );
             } else if (selectedItem === "Used Commercial Vehicle Loan") {
               alert(
-                "Eligibility Calculater for selected type is not available"
+                "Eligibility Calculator for selected type is not available"
               );
             } else setSelectedCal("Eligibility");
           }}

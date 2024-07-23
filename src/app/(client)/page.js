@@ -13,10 +13,9 @@ import banner1 from "../../assets/images/banner/H1.png";
 import banner2 from "../../assets/images/banner/h2.png";
 import banner3 from "../../assets/images/banner/H3.png";
 
-
-import bannerForMobile1 from "../../assets/images/loan1.png"
-import bannerForMobile2 from "../../assets/images/loan2.png"
-import bannerForMobile3 from "../../assets/images/loan3.png"
+import bannerForMobile1 from "../../assets/images/loan1.png";
+import bannerForMobile2 from "../../assets/images/loan2.png";
+import bannerForMobile3 from "../../assets/images/loan3.png";
 
 import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
@@ -32,16 +31,19 @@ export default function Home() {
   const sliderImages = [
     {
       image: banner1,
+      alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
       heading1: "Achieve Your Milestones",
       heading2: "with Our Business Loans",
     },
     {
       image: banner2,
+      alt: "Smiling woman standing in a store, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
       heading1: "Grow Your Business ",
       heading2: "and Maximize Profits",
     },
     {
       image: banner3,
+      alt: "Happy couple standing in front of a car, representing individuals who can benefit from used car loans and second hand commercial vehicle finance options with Ambit Finvest.",
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
     },
@@ -50,21 +52,24 @@ export default function Home() {
   const sliderImagesForMobile = [
     {
       image: bannerForMobile1,
+      alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
       heading1: "Achieve Your Milestones",
       heading2: "with Our Business Loans",
     },
     {
       image: bannerForMobile2,
+      alt: "Smiling woman standing in a store, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
+
       heading1: "Grow Your Business ",
       heading2: "and Maximize Profits",
     },
     {
+      alt: "Happy couple standing in front of a car, representing individuals who can benefit from used car loans and second hand commercial vehicle finance options with Ambit Finvest.",
       image: bannerForMobile3,
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
     },
   ];
-
 
   const fetchDashboard = async () => {
     await getQuery({
@@ -82,16 +87,14 @@ export default function Home() {
     fetchDashboard();
   }, []);
 
- 
-
   return (
     <main className="relative">
       <BackToTop />
       <div className="show-web-only">
-      <HeroSection sliderImages={sliderImages} />
+        <HeroSection sliderImages={sliderImages} />
       </div>
-      <div  className="show-mobile-only">
-<HeroSectionForMobile sliderImages={sliderImagesForMobile}/>
+      <div className="show-mobile-only">
+        <HeroSectionForMobile sliderImages={sliderImagesForMobile} />
       </div>
       {/*  */}
       <div

@@ -1,18 +1,14 @@
 "use client";
-import "./index.css";
-import React, { useEffect, useState } from "react";
-import TestimonialCard from "./testimonialCard";
-import { images } from "@/src/assets/images";
-import Avatar from "../../assets/images/testimonials/Avatar.jpg";
-import bg from "../../assets/images/Testimonial/bg.jpg";
-import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import world from "@/src/assets/images/testimonials/world.jpeg";
+import "./index.css";
+import TestimonialCard from "./testimonialCard";
 
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import { Autoplay, Pagination } from "swiper/modules";
 
 // import required modules
 const TestimonialSection = () => {

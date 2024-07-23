@@ -34,15 +34,15 @@ export default function AwardsPage() {
   const sliderImages = [
     {
       image: banner,
+      alt: "Hand holding trophy indicating achivements by Ambit Finvest in finance sector by providing business loan without collateral, Secured loans for business, used car loan, used commercial vehicle loan and many more.",
       heading1: "Awards",
-      
     },
   ];
 
   return (
     <div style={{ backgroundColor: "rgb(255,244,220)" }} className="w-screen">
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false}/>
+      <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
 
       <div className="max-w-7xl justify-center items-center flex flex-wrap mx-auto gap-6 my-10">
         {award.length > 0 ? (
