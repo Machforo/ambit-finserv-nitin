@@ -22,6 +22,7 @@ import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import xlsx from "json-as-xlsx"; // Import json-as-xlsx for Excel export
+import moment from "moment";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
@@ -124,6 +125,21 @@ const News = () => {
     { Header: "Date", accessor: "date" },
     { Header: "News Link", accessor: "news_link" },
     { Header: "News Type", accessor: "news_type" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",
@@ -268,7 +284,7 @@ const News = () => {
           onClick={handleDownloadExcel}
         />
       </div>
-      <MyTable data={data} columns={columns} />
+      <MyTable filterColumns={["news_type"]} data={data} columns={columns} />
       {isOpenModal && (
         <CommonModal
           onModalClose={handleClose}

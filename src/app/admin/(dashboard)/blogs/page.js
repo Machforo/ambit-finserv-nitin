@@ -22,6 +22,7 @@ import usePatchQuery from '@/src/hooks/patchQuery.hook';
 // import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import dynamic from 'next/dynamic';
+import moment from 'moment';
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -186,6 +187,21 @@ const Blogs = () => {
     },
     { Header: "Title", accessor: "title" },
     { Header: "Date", accessor: "date" },
+    {
+      Header: "Created At",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",

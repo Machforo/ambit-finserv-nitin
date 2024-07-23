@@ -20,17 +20,13 @@ import {
   Search2Icon,
 } from "@chakra-ui/icons";
 
-const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
+const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'Total no. of entries : ' }) => {
   const textColor = useColorModeValue("secondaryGray.900", "white");
 
   const [currentPage, setCurrentPage] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
-  const [sorting, setSorting] = useState({
-    column: null,
-    direction: "asc",
-  });
   const [filterValues, setFilterValues] = useState({});
-  const [pageLimit, setPageLimit] = useState(20);
+  const [pageLimit, setPageLimit] = useState(50);
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
 
@@ -39,17 +35,6 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
   };
 
   const prevPage = () => setCurrentPage((prevPage) => Math.max(prevPage - 1, 0));
-
-  const handleSort = useCallback((column) => {
-    if (sorting.column === column) {
-      setSorting((prevSorting) => ({
-        ...prevSorting,
-        direction: prevSorting.direction === "asc" ? "desc" : "asc",
-      }));
-    } else {
-      setSorting({ column, direction: "asc" });
-    }
-  }, [sorting]);
 
   const handleFilterChange = useCallback((column, event) => {
     const { value } = event.target;
@@ -63,9 +48,9 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
     setCurrentPage(0);
   }, [searchQuery, pageLimit, fromDate, toDate]);
 
-  const filteredAndSortedData = useMemo(() => {
+  const filteredData = useMemo(() => {
     if (!data) return [];
-  
+
     return data
       .filter((row) =>
         Object.entries(row).some(([key, value]) => {
@@ -85,26 +70,16 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
         })
       )
       .filter((row) => {
-        // Filter by createdAt date range
         if (fromDate && toDate) {
-          const createdAt = new Date(row.createdAt);
+          const createdAt = new Date(row.updatedAt);
           const toDateWithTime = new Date(toDate);
-          toDateWithTime.setHours(23, 59, 59, 999); // Set the end of the toDate to the end of the day
+          toDateWithTime.setHours(23, 59, 59, 999);
           return createdAt >= new Date(fromDate) && createdAt <= toDateWithTime;
         }
         return true;
-      })
-      .sort((a, b) => {
-        if (!sorting.column) return 0;
-        const accessor = sorting.column.accessor;
-        const valueA = a[accessor];
-        const valueB = b[accessor];
-        if (valueA < valueB) return sorting.direction === "asc" ? -1 : 1;
-        if (valueA > valueB) return sorting.direction === "asc" ? 1 : -1;
-        return 0;
       });
-  }, [data, searchQuery, filterValues, sorting, fromDate, toDate]);
-  
+  }, [data, searchQuery, filterValues, fromDate, toDate]);
+
   const getDistinctValues = (accessor) =>
     [...new Set(data.map((row) => row[accessor]))];
 
@@ -116,13 +91,14 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
   const handlePageLimitChange = useCallback((event) => {
     const newPageLimit = parseInt(event.target.value);
     setPageLimit(newPageLimit);
-    setCurrentPage((prevPage) => Math.min(prevPage, Math.ceil(filteredAndSortedData.length / newPageLimit) - 1));
-  }, [filteredAndSortedData.length]);
+    setCurrentPage((prevPage) => Math.min(prevPage, Math.ceil(filteredData.length / newPageLimit) - 1));
+  }, [filteredData.length]);
 
-  const totalPages = Math.ceil(filteredAndSortedData.length / pageLimit);
+  const totalPages = Math.ceil(filteredData.length / pageLimit);
 
   return (
     <Box>
+      <Text className="ml-4">{entryText} {filteredData.length}</Text>
       <Flex justify="flex-end" align="center" mb="1rem">
         <Input
           placeholder="Search..."
@@ -148,49 +124,49 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
         <Flex position="absolute" right="16" color="gray.400">
           <Search2Icon />
         </Flex>
-       {showDate && <div>
-        <Input
-          type="date"
-          placeholder="From Date"
-          value={fromDate}
-          onChange={(e) => setFromDate(e.target.value)}
-          w={{ base: "90%", md: "200px" }}
-          mr="1rem"
-          bg="white"
-          border="1px solid"
-          borderColor="gray.200"
-          borderRadius="md"
-          px="3"
-          py="2"
-          aria-label="From Date input"
-          _focus={{
-            outline: "none",
-            borderColor: "blue.300",
-            boxShadow: "outline",
-          }}
-          _hover={{ borderColor: "gray.300" }}
-        />
-        <Input
-          type="date"
-          placeholder="To Date"
-          value={toDate}
-          onChange={(e) => setToDate(e.target.value)}
-          w={{ base: "90%", md: "200px" }}
-          mr="1rem"
-          bg="white"
-          border="1px solid"
-          borderColor="gray.200"
-          borderRadius="md"
-          px="3"
-          py="2"
-          aria-label="To Date input"
-          _focus={{
-            outline: "none",
-            borderColor: "blue.300",
-            boxShadow: "outline",
-          }}
-          _hover={{ borderColor: "gray.300" }}
-        />
+        {showDate && <div>
+          <Input
+            type="date"
+            placeholder="From Date"
+            value={fromDate}
+            onChange={(e) => setFromDate(e.target.value)}
+            w={{ base: "90%", md: "200px" }}
+            mr="1rem"
+            bg="white"
+            border="1px solid"
+            borderColor="gray.200"
+            borderRadius="md"
+            px="3"
+            py="2"
+            aria-label="From Date input"
+            _focus={{
+              outline: "none",
+              borderColor: "blue.300",
+              boxShadow: "outline",
+            }}
+            _hover={{ borderColor: "gray.300" }}
+          />
+          <Input
+            type="date"
+            placeholder="To Date"
+            value={toDate}
+            onChange={(e) => setToDate(e.target.value)}
+            w={{ base: "90%", md: "200px" }}
+            mr="1rem"
+            bg="white"
+            border="1px solid"
+            borderColor="gray.200"
+            borderRadius="md"
+            px="3"
+            py="2"
+            aria-label="To Date input"
+            _focus={{
+              outline: "none",
+              borderColor: "blue.300",
+              boxShadow: "outline",
+            }}
+            _hover={{ borderColor: "gray.300" }}
+          />
         </div>}
       </Flex>
       <Box overflowX="auto">
@@ -206,15 +182,12 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
               {columns.map((column, index) => (
                 <Th
                   key={index}
-                  onClick={() => handleSort(column)}
-                  cursor="pointer"
                   width="auto"
                   style={{
                     resize: "horizontal",
                     overflow: "auto",
                     borderBottom: "1px solid lightgrey",
                   }}
-                  aria-label={`Sort by ${column.Header}`}
                   fontSize="sm" // reduce font size of heading
                 >
                   <Flex
@@ -224,11 +197,6 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
                     color="gray.400"
                   >
                     {column.Header}
-                    {sorting.column === column && (
-                      <Text fontSize="10px">
-                        {sorting.direction === "asc" ? "▲" : "▼"}
-                      </Text>
-                    )}
                   </Flex>
                   {shouldHaveSelectFilter(column) && (
                     <Select
@@ -252,12 +220,12 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
             </Tr>
           </Thead>
           <Tbody>
-            {filteredAndSortedData
+            {filteredData
               .slice(currentPage * pageLimit, (currentPage + 1) * pageLimit)
               .map((row, rowIndex) => (
-                <Tr key={rowIndex} style={{ borderBottom: "1px solid #a0aec0", fontSize:13 }}>
+                <Tr key={rowIndex} style={{ borderBottom: "1px solid #a0aec0", fontSize: 13 }}>
                   {columns.map((column, columnIndex) => (
-                    <Td key={columnIndex} style={{ borderBottom: "1px solid #a0aec0",fontSize:13 }} maxW="100px">
+                    <Td key={columnIndex} style={{ borderBottom: "1px solid #a0aec0", fontSize: 13 }} maxW="100px">
                       {column.render ? (
                         column.render(row)
                       ) : (
@@ -302,9 +270,9 @@ const MyTable = ({ columns, data, filterColumns,showDate=true }) => {
             mr="1rem"
             aria-label="Rows per page"
           >
-            <option value={20}>20</option>
             <option value={50}>50</option>
             <option value={100}>100</option>
+            <option value={500}>500</option>
           </Select>
         </Flex>
       </Flex>

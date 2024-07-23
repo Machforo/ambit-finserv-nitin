@@ -20,6 +20,7 @@ import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import xlsx from "json-as-xlsx"; // Import json-as-xlsx for Excel export
+import moment from "moment";
 
 const schema = yup.object({
   branch_location: yup.string().required("Location is required"),
@@ -119,6 +120,21 @@ const BranchAddress = () => {
     { Header: "Branch Location", accessor: "branch_location" },
     { Header: "State", accessor: "state" },
     { Header: "Branch Address", accessor: "branch_address" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     {
       Header: "Action",
       accessor: "actions",

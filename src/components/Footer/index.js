@@ -373,12 +373,12 @@ const NachComponent = ({ setOpenModal }) => {
                 Display Details
               </button>
             </div>
-            <div className="ml-16">
+            <div className="ml-20">
               {otpSent && (
                 <input
                   type="text"
                   placeholder="Enter OTP"
-                  className="flex-1 p-3  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                  className="flex-1 p-3 ml-4  border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
                   value={enteredOtp}
                   onChange={(e) => setEnteredOtp(e.target.value)}
                 />

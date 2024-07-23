@@ -98,7 +98,7 @@ function HeroSection({
                 />
               </div>
 
-              <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
+              {item?.showKeys !== false && <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
               {nbfc && (
                       <div className="flex items-center mt-4 mb-4">
                         <img
@@ -182,7 +182,7 @@ function HeroSection({
                     </div>
                   </div>
                 )}
-              </div>
+              </div>}
             </div>
           </SwiperSlide>
         ))}

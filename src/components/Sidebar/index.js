@@ -5,6 +5,27 @@ import Image from "next/image";
 import { images } from "@/src/assets/images";
 import { LoginContext } from "@/src/app/admin/layout";
 import { IoIosArrowDown } from "react-icons/io";
+import { MdSpaceDashboard } from "react-icons/md";
+import { IoDocuments } from "react-icons/io5";
+import { FaAddressCard, FaBlog, FaNewspaper, FaUserGraduate } from "react-icons/fa6";
+import { GrGallery } from "react-icons/gr";
+import { TbFileAnalytics } from "react-icons/tb";
+import { RiAuctionFill, RiLockPasswordFill } from "react-icons/ri";
+import { MdPolicy } from "react-icons/md";
+import { GrCompliance } from "react-icons/gr";
+import { HiOutlineDocumentReport } from "react-icons/hi";
+import { TbCopy } from "react-icons/tb";
+import { MdOutlineLocalPostOffice } from "react-icons/md";
+import { SiLibreoffice } from "react-icons/si";
+import { BsPostcard } from "react-icons/bs";
+import { AiOutlineFundProjectionScreen } from "react-icons/ai";
+import { TbGiftCard } from "react-icons/tb";
+import { FaPodcast } from "react-icons/fa";
+import { MdOutlineFactCheck } from "react-icons/md";
+import { GiPiggyBank } from "react-icons/gi";
+import { MdSubscriptions } from "react-icons/md";
+import { CiBoxList } from "react-icons/ci";
+import { GiLaurelsTrophy } from "react-icons/gi";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
@@ -115,9 +136,9 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
           <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
-              <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
+              {/* <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
-              </h3>
+              </h3> */}
               <ul className="mb-6 flex flex-col gap-1.5">
                 <li>
                   <Link
@@ -127,7 +148,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <MdSpaceDashboard size={16} /> */}
+                    <MdSpaceDashboard size={16} />
                     Dashboard
                   </Link>
                   <div
@@ -137,7 +158,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <IoDocuments size={16} /> */}
+                    <IoDocuments size={16} />
                     Investors
                     <IoIosArrowDown
                       className={`ml-2 ${RegulatoryOpen && "rotate-180"}`}
@@ -152,7 +173,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <IoDocuments size={16} /> */}
+                        <MdPolicy size={16} />
                         Policies
                       </Link>
                       <Link
@@ -162,7 +183,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <IoDocuments size={16} /> */}
+                        <TbCopy size={16} />
                         Disclosure
                       </Link>
                       <Link
@@ -172,7 +193,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <IoDocuments size={16} /> */}
+                        <GrCompliance size={16} />
                         Listing Compliences
                       </Link>
                       <Link
@@ -182,7 +203,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <IoDocuments size={16} /> */}
+                        <HiOutlineDocumentReport size={16} />
                         Annual Reports
                       </Link>
                     </div>
@@ -194,7 +215,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <FaUserGraduate size={16} /> */}
+                    <FaUserGraduate size={16} />
                     Careers
                     <IoIosArrowDown
                       className={`ml-4 ${CareerOpen && "rotate-180"}`}
@@ -209,7 +230,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaUserGraduate size={16} /> */}
+                        <MdOutlineLocalPostOffice size={16} />
                         Resume
                       </Link>
                       <Link
@@ -219,7 +240,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaUserGraduate size={16} /> */}
+                        <SiLibreoffice size={16} />
                         Adhoc Job Applications 
                       </Link>
 
@@ -230,7 +251,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaUserGraduate size={16} /> */}
+                        <BsPostcard size={16} />
                         Job Posting
                       </Link>
                       <Link
@@ -240,7 +261,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <GrGallery size={16} /> */}
+                        <AiOutlineFundProjectionScreen size={16} />
                         Fun At Work
                       </Link>
                       <Link
@@ -250,7 +271,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <GrGallery size={16} /> */}
+                        <TbGiftCard size={16} />
                         Perks & Benefits
                       </Link>
                     </div>
@@ -262,7 +283,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <FaUserGraduate size={16} /> */}
+                    <MdOutlineFactCheck size={16} />
                     About Us
                     <IoIosArrowDown
                       className={`ml-4 ${AboutOpen && "rotate-180"}`}
@@ -271,43 +292,13 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                   {AboutOpen && (
                     <div className="pl-4">
                       <Link
-                        href="/admin/leadership"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        {/* <FaUserAlt size={16} /> */}
-                        Leadership
-                      </Link>
-                      <Link
-                        href="/admin/ourValues"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        {/* <RxValueNone size={16} /> */}
-                        Values
-                      </Link>
-                      <Link
-                        href="/admin/ourJourney"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        {/* <GiJourney size={16} /> */}
-                        Our Journey
-                      </Link>
-                      <Link
                         href="/admin/testimonial"
                         className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
                           pathname.includes("calendar") &&
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaNoteSticky size={16} /> */}
+                         <FaPodcast size={16} />
                         Testimonial
                       </Link>
                       <Link
@@ -317,7 +308,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaAward size={16} /> */}
+                       <GiLaurelsTrophy  size={16} />
                         Awards
                       </Link>
                       <Link
@@ -327,7 +318,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaBlog size={16} /> */}
+                        <FaBlog size={16} />
                         Blogs
                       </Link>
                     </div>
@@ -339,7 +330,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <FaNewspaper size={16} /> */}
+                    <FaNewspaper size={16} />
                     News
                     <IoIosArrowDown
                       className={`ml-8 ${NewsOpen && "rotate-180"}`}
@@ -354,7 +345,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaNewspaper size={16} /> */}
+                        <FaNewspaper size={16} />
                         News
                       </Link>
                       <Link
@@ -364,7 +355,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <TfiLayoutMediaOverlay size={16} /> */}
+                        <TbFileAnalytics size={16} />
                         Media Contact
                       </Link>
                     </div>
@@ -376,7 +367,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <FaAddressCard size={16} /> */}
+                    <FaAddressCard size={16} />
                     Address
                     <IoIosArrowDown
                       className={`ml-2 ${AddressOpen && "rotate-180"}`}
@@ -391,7 +382,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaAddressCard size={16} /> */}
+                        <FaAddressCard size={16} />
                         Address
                       </Link>
                       <Link
@@ -401,31 +392,11 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        {/* <FaAddressCard size={16} /> */}
+                        <FaAddressCard size={16} />
                         Branch Address
                       </Link>
-                      {/* <Link
-                      href="#"
-                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                        pathname.includes("calendar") &&
-                        "bg-graydark dark:bg-meta-4"
-                      }`}
-                    >
-                      <FaNewspaper size={16} />
-                      Grievance Address
-                    </Link> */}
                     </div>
                   )}
-                  {/* <Link
-                  href="/admin/Loans"
-                  className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                    pathname.includes("calendar") &&
-                    "bg-graydark dark:bg-meta-4"
-                  }`}
-                >
-                  <FaUserGraduate size={16} />
-                  Loans
-                </Link> */}
                   <Link
                     href="/admin/LoanApplication"
                     className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
@@ -433,7 +404,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <FaUserGraduate size={16} /> */}
+                    <GiPiggyBank size={16} />
                     Loan Applications
                   </Link>
                   <Link
@@ -443,7 +414,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <RiAuctionFill size={16} /> */}
+                    <RiAuctionFill size={16} />
                     E-auction
                   </Link>
                   <Link
@@ -453,7 +424,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <RiAuctionFill size={16} /> */}
+                    <MdSubscriptions size={16} />
                     Subscriptions
                   </Link>
                   <Link
@@ -463,7 +434,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <RiAuctionFill size={16} /> */}
+                    <CiBoxList size={16} />
                     Loan Details
                   </Link>
                   <Link
@@ -473,56 +444,9 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <RiAuctionFill size={16} /> */}
+                    <RiAuctionFill size={16} />
                     Nach Mandate
                   </Link>
-                  {/* <Link
-                  href="/admin/eligibilityCalculator"
-                  className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                    pathname.includes("calendar") &&
-                    "bg-graydark dark:bg-meta-4"
-                  }`}
-                >
-                  <FaCalculator size={16} />
-                  Eligibility Calculator
-                </Link> */}
-                  {/* <div
-                  onClick={() => setMoreOpen((prev) => !prev)}
-                  className={`group cursor-pointer relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                    pathname.includes("calendar") &&
-                    "bg-graydark dark:bg-meta-4"
-                  }`}
-                >
-                  <FaNewspaper size={16} />
-                  More
-                  <IoIosArrowDown
-                    className={`ml-8 ${moreOpen && "rotate-180"}`}
-                  />
-                </div>
-                {moreOpen && (
-                  <div className="pl-4">
-                    <Link
-                      href="/admin/Partnerships"
-                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                        pathname.includes("calendar") &&
-                        "bg-graydark dark:bg-meta-4"
-                      }`}
-                    >
-                      <FaUserFriends size={16} />
-                      Partnerships
-                    </Link>
-                    <Link
-                      href="/admin/Faq"
-                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                        pathname.includes("calendar") &&
-                        "bg-graydark dark:bg-meta-4"
-                      }`}
-                    >
-                      <FaQuestionCircle size={16} />
-                      FAQs
-                    </Link>
-                  </div>
-                )} */}
 
                   <Link
                     href="/admin/update-password"
@@ -531,7 +455,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    {/* <RiLockPasswordFill size={16} /> */}
+                    <RiLockPasswordFill size={16} />
                     Update Password
                   </Link>
                 </li>

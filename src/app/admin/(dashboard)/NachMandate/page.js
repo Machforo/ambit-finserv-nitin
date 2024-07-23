@@ -38,11 +38,18 @@ const NachMandate = () => {
     { Header: "Mobile Number", accessor: "registered_mobile" },
     { Header: "Type Of Request", accessor: "type_of_request" },
     {
-      Header: "Requested At",
-      accessor: "",
-      render: (row) => (
-        <div>{moment(row?.createdAt)?.format("DD/MM/YYYY hh:mm A")}</div>
-      ),
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
     },
   ];
 
@@ -51,7 +58,7 @@ const NachMandate = () => {
       "Account Number": item.loan_account_number,
       "Mobile Number": item.registered_mobile,
       "Type Of Request": item.type_of_request,
-      "Requested At": moment(item?.createdAt)?.format("DD/MM/YYYY hh:mm A"),
+      "Requested At": moment(item?.updatedAt)?.format("DD/MM/YYYY hh:mm A"),
     }));
 
     const settings = {
@@ -84,7 +91,7 @@ const NachMandate = () => {
     <Box background="white">
       <div className="flex justify-end mb-5">
         <button
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          className="!bg-[#2c3e50] text-white font-bold py-2 px-4 rounded"
           onClick={handleDownloadExcel}
         >
           Download Excel

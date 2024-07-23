@@ -92,6 +92,7 @@ const Resume = () => {
     },
     { Header: "Email", accessor: "email" },
     { Header: "Mobile", accessor: "mobile_number" },
+    {Header: "Position", accessor: "position"},
     { Header: "Branch", accessor: "branch" },
     { Header: "Product", accessor: "product" },
     { Header: "Department", accessor: "department" },
@@ -99,11 +100,18 @@ const Resume = () => {
     { Header: "Preferred Location", accessor: "preferred_location" },
     { Header: "State", accessor: "state" },
     {
-      Header: "Created At",
-      accessor: "createdAt",
-      render: (value) => {
-        return <p>{moment(value?.createdAt).format("DD MMM YYYY h:mm A")}</p>;
-      },
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
     },
   ];
 
@@ -120,8 +128,7 @@ const Resume = () => {
           onClick={handleDownloadExcel}
         />
       </div>
-      <p>Number of Leads : {data?.length}</p>
-      <MyTable filterColumns={['product', 'department', 'branch']} data={data} columns={columns} />
+      <MyTable filterColumns={['position','product', 'department', 'branch']} data={data} columns={columns} />
     </Box>
   );
 };

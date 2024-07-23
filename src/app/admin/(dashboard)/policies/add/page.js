@@ -1,7 +1,6 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
@@ -11,7 +10,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
 import PDFPicker from "@/src/components/documentPicker";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import {
   Box,
   Flex,
@@ -21,6 +20,7 @@ import {
   Input,
   FormErrorMessage,
   VStack,
+  Button as ChakraButton,
 } from "@chakra-ui/react";
 
 const schema = yup.object({
@@ -32,16 +32,16 @@ const schema = yup.object({
 const Add = () => {
   const [loading, setLoading] = useState(false);
   const [editCompliance, setEditCompliance] = useState({});
-  const [uploadDocument, setUploadImage] = useState("");
+  const [uploadDocument, setUploadDocument] = useState("");
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const [toggle, setToggle] = useState(false);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = searchParams.get("id");
 
-  // Fetch single disclosure details if editing
   useEffect(() => {
     const getSingleDetails = async () => {
       if (id) {
@@ -75,14 +75,10 @@ const Add = () => {
     },
   });
 
-  // Reset form when editCompliance changes
   useEffect(() => {
     reset(editCompliance);
   }, [editCompliance, reset]);
 
-  // Fetch all disclosures
-
-  // Handle form submission
   const onSubmit = async (values) => {
     if (!uploadDocument) {
       toast.error("Please add a PDF document.");
@@ -96,49 +92,56 @@ const Add = () => {
       });
 
       await postQuery({
-        url: apiUrls?.disclosure?.addDisclosure,
+        url: apiUrls?.policies?.addPolicies,
         postData: { ...values, upload_document: uploadResult?.data },
       });
 
       setToggle(!toggle);
       setEditCompliance({});
       reset();
-      toast.success("Disclosure added successfully.");
+      toast.success("Policy added successfully.");
+      router.back(); // Navigate back to the previous route
     } catch (error) {
       console.error("Error adding disclosure:", error);
       toast.error("Failed to add disclosure.");
     }
   };
 
-  // Handle update of existing disclosure
   const onUpdate = async (values) => {
-    if (!uploadDocument && !editCompliance?.upload_document) {
-      toast.error("Please add a PDF document.");
-      return;
+    let updatedData = {
+      _id: editCompliance?._id,
+      title: values?.title,
+      description: values?.description,
+      year: values?.year,
+    };
+    if (uploadDocument) {
+      try {
+        const uploadResult = await postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: { base64String: uploadDocument },
+        });
+
+        updatedData.upload_document = uploadResult?.data;
+      } catch (error) {
+        console.error("Error uploading document:", error);
+        toast.error("Failed to upload document.");
+        return;
+      }
+    } else {
+      updatedData.upload_document = editCompliance?.upload_document;
     }
 
     try {
-      const uploadResult = await postQuery({
-        url: apiUrls?.upload?.uploadDocument,
-        postData: { base64String: uploadDocument },
-      });
-
       await putQuery({
-        url: apiUrls?.disclosure?.updateDisclosure,
-        putData: {
-          _id: editCompliance?._id,
-          title: values?.title,
-          description: values?.description,
-          upload_document:
-            uploadResult?.data || editCompliance?.upload_document,
-          year: values?.year,
-        },
+        url: apiUrls?.policies?.updatePolicies,
+        putData: updatedData,
       });
 
       setToggle(!toggle);
       setEditCompliance({});
       reset();
-      toast.success("Disclosure updated successfully.");
+      toast.success("Policy updated successfully.");
+      router.back(); // Navigate back to the previous route
     } catch (error) {
       console.error("Error updating disclosure:", error);
       toast.error("Failed to update disclosure.");
@@ -157,6 +160,17 @@ const Add = () => {
     }
   };
 
+  const handleDownloadDocument = () => {
+    if (editCompliance?.upload_document) {
+      const link = document.createElement("a");
+      link.href = editCompliance.upload_document; // Assuming this is a URL or base64 string
+      link.download = "document.pdf"; // Change filename as needed
+      link.click();
+    } else {
+      toast.error("No document available for download.");
+    }
+  };
+
   return (
     <Box
       maxW="2xl"
@@ -171,6 +185,11 @@ const Add = () => {
       <Heading as="h2" size="xl" textAlign="center" mb="5">
         {editCompliance?._id ? "Update Policies" : "Add Policies"}
       </Heading>
+      <Button
+        title="Back"
+        classNames="!bg-[#2c3e50] mb-5"
+        onClick={() => router.back()}
+      />
       <form onSubmit={handleSubmit(editCompliance?._id ? onUpdate : onSubmit)}>
         <VStack spacing="4">
           <FormControl isInvalid={errors?.title}>
@@ -214,7 +233,17 @@ const Add = () => {
               onSelect={handleUploadDocument}
             />
           </Box>
+
           <Flex justify="flex-end" width="full">
+            {editCompliance?._id && (
+              <Button
+                title="Download Current Document"
+                onClick={handleDownloadDocument}
+                colorScheme="blue"
+                containerStyle={{ marginRight: 4 }}
+              />
+            )}
+
             <Button
               title={editCompliance?._id ? "Update" : "Submit"}
               type="submit"

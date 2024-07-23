@@ -20,6 +20,7 @@ import { Image, Flex, IconButton, Box, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import moment from "moment";
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
@@ -186,7 +187,20 @@ const Testimonials = () => {
     },
     { Header: "Description", accessor: "description" },
     { Header: "Stars", accessor: "stars" },
-    { Header: "Date", accessor: "date" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
     {
       Header: "Action",
       accessor: "actions",

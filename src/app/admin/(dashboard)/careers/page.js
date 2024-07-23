@@ -21,6 +21,7 @@ import ImagePicker from "@/src/components/imagePicker";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import xlsx from "json-as-xlsx"; // Import json-as-xlsx for Excel export
+import moment from "moment";
 
 const schema = yup.object({
   location: yup.string().required("Location is required"),
@@ -137,6 +138,21 @@ const Careers = () => {
     { Header: "Product", accessor: "product" },
     { Header: "Department", accessor: "department" },
     { Header: "Experience Required", accessor: "experience_required" },
+    {
+      Header: "Date",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
+      )},
+    },
+    {
+      Header: "Time",
+      accessor: "updatedAt",
+      render: (value) => {return(
+        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
+      )},
+    },
+
     // { Header: "Education", accessor: "education" },
     // { Header: "JD", accessor: "jd" },
     // { Header: "Skill Set Required", accessor: "skill_set_required" },

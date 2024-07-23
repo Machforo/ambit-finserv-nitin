@@ -79,18 +79,18 @@ export default function LeaderShip() {
         "Mr. Vikrant holds B.A. (Hons.) Economics from SRCC, University of Delhi. He is also a qualified Chartered Accountant from the Institute of Chartered Accountants of India.",
       ],
     },
-    {
-      name: "SANJAY DHOKA",
-      post: "COO, CFO and Whole Time Director",
-      src: fourteen,
-      description: [
-        "Mr. Sanjay Dhoka is the Chief Operating Officer (COO) & Chief Financial Officer (CFO) of Ambit Finvest Private Limited. He is part of the senior leadership team at Ambit Finvest and plays a key role in business planning and strategic decisions. Mr. Dhoka leads the Operations, Finance & Accounts, Treasury, Admin, Regulatory Compliance, and Internal Control functions at Ambit Finvest. He also manages the company’s relationship with its various stakeholders.",
+    // {
+    //   name: "SANJAY DHOKA",
+    //   post: "COO, CFO and Whole Time Director",
+    //   src: fourteen,
+    //   description: [
+    //     "Mr. Sanjay Dhoka is the Chief Operating Officer (COO) & Chief Financial Officer (CFO) of Ambit Finvest Private Limited. He is part of the senior leadership team at Ambit Finvest and plays a key role in business planning and strategic decisions. Mr. Dhoka leads the Operations, Finance & Accounts, Treasury, Admin, Regulatory Compliance, and Internal Control functions at Ambit Finvest. He also manages the company’s relationship with its various stakeholders.",
 
-        "Mr. Dhoka has around 30 years of cross-functional expertise from NBFCs to stockbroking and manufacturing and mining industries. He has worked at major companies such as Karvy Financial Services, the Anand Rathi Group, the Aditya Birla Group, and SOCGEN-Crosby Securities. Since 2010, he has been associated with the Ambit Group.",
+    //     "Mr. Dhoka has around 30 years of cross-functional expertise from NBFCs to stockbroking and manufacturing and mining industries. He has worked at major companies such as Karvy Financial Services, the Anand Rathi Group, the Aditya Birla Group, and SOCGEN-Crosby Securities. Since 2010, he has been associated with the Ambit Group.",
 
-        "He has played an instrumental role in setting up and growing the NBFC arm of Ambit Group and has also been a member of the Board of the company since May 2011. He is a qualified Chartered Accountant from The Institute of Chartered Accountants of India and possesses a Bachelor's degree in Commerce from the University of Ajmer, Rajasthan.",
-      ],
-    },
+    //     "He has played an instrumental role in setting up and growing the NBFC arm of Ambit Group and has also been a member of the Board of the company since May 2011. He is a qualified Chartered Accountant from The Institute of Chartered Accountants of India and possesses a Bachelor's degree in Commerce from the University of Ajmer, Rajasthan.",
+    //   ],
+    // },
     {
       name: "K M JAYARAO",
       post: "Independent Director and Chairman of Risk Management Committee and IT Strategy Committee",
