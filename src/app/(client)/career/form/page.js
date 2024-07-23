@@ -78,6 +78,7 @@ const Page = () => {
             localStorage.setItem("thankyou", "career");
             toast.success("Thank you your response is submitted");
             reset();
+            router.push("/thank-you")
           },
           onFail: () => {
             toast.error("Something went wrong, please try again later");
