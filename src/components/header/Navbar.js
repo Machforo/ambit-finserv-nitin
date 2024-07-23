@@ -140,9 +140,8 @@ const Navbar = () => {
                 </Link>
               </li>
             ))}
-            <li className="md:my-0 my-7 relative">
+            <li ref={dropdownRef} className="md:my-0 my-7 relative">
               <div
-                ref={dropdownRef}
                 onClick={toggleDropdown}
                 onBlur={() => setShowDropdown(false)}
                 className={`text-gray-800 font-semibold  cursor-pointer hover:text-blue-400  duration-300 md:text-[1rem] lg:text-[1.1rem] whitespace-nowrap flex items-center space-x-2 
