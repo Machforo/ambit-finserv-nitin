@@ -75,6 +75,7 @@ const Page = () => {
           },
           onSuccess: () => {
             localStorage.setItem("thankyou", "career");
+            router.push("/thank-you")
             reset();
             toast.success("Your details have been submitted successfully!");
           },
