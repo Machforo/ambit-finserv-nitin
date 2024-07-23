@@ -114,7 +114,6 @@ const Add = () => {
       description: values?.description,
       year: values?.year,
     };
-
     if (uploadDocument) {
       try {
         const uploadResult = await postQuery({

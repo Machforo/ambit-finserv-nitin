@@ -86,7 +86,7 @@ function HeroSection({
             >
               <div className="absolute top-0 left-0 w-full">
                 <img
-                  className={` w-screen object-contain  ${
+                  className={` w-screen object-cover  ${
                     !visible && "md:h-96 h-48"
                   } ${visible && "h-48 md:h-96"} `}
                   src={item?.image?.src}
