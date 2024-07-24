@@ -23,7 +23,10 @@ const LoanPage = () => {
   return (
     <>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} link="/apply/vyapar" />
+      <HeroSection
+        sliderImages={sliderImages}
+        link="/apply/secured-business-loan"
+      />
       <VyaparLoanComponentCard />
     </>
   );

@@ -98,91 +98,93 @@ function HeroSection({
                 />
               </div>
 
-              {item?.showKeys !== false && <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
-              {nbfc && (
-                      <div className="flex items-center mt-4 mb-4">
-                        <img
-                          style={{ filter: "invert(100%)" }}
-                          src={nbfcb.src}
-                          className="h-8 w-8 md:w-8 md:h-8"
-                        />
-                        <p className="ml-2 font-normal  text-base text-[1.2rem]">
-                          {item.heading2 === ""
-                            ? ""
-                            : "Ambit Finvest is an RBI registered NBFC"}
-                        </p>
-                      </div>
-                    )}
+              {item?.showKeys !== false && (
+                <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
+                  {nbfc && (
+                    <div className="flex items-center mt-4 mb-4">
+                      <img
+                        style={{ filter: "invert(100%)" }}
+                        src={nbfcb.src}
+                        className="h-8 w-8 md:w-8 md:h-8"
+                      />
+                      <p className="ml-2 font-normal  text-base text-[1.2rem]">
+                        {item.heading2 === ""
+                          ? ""
+                          : "Ambit Finvest is an RBI registered NBFC"}
+                      </p>
+                    </div>
+                  )}
 
-                <h1 className="w-[240px] sm:font-bold font-medium text-[1.5rem] md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
-                  {item.heading1} <br /> {item.heading2}
-                  {item.heading2 === "" ? "" : <br />}
-                  {item?.heading3}
-                </h1>
-                {visible && (
-                  <div>
-                    <div className="hidden md:flex lg:flex-row flex-col lg:items-center gap-4">
-                      <div className="flex items-center gap-2">
-                        <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                          <Image
-                            alt="Logo"
-                            src={First}
-                            height={28}
-                            width={28}
-                            className="object-cover"
-                          />
+                  <h1 className="w-[240px] sm:font-bold font-medium text-[1.5rem] md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
+                    {item.heading1} <br /> {item.heading2}
+                    {item.heading2 === "" ? "" : <br />}
+                    {item?.heading3}
+                  </h1>
+                  {visible && (
+                    <div>
+                      <div className="hidden md:flex lg:flex-row flex-col lg:items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
+                            <Image
+                              alt="Logo"
+                              src={First}
+                              height={28}
+                              width={28}
+                              className="object-cover"
+                            />
+                          </div>
+                          <span className=" font-medium text-md">
+                            {item?.text1 || "Quick"}
+                          </span>
                         </div>
-                        <span className=" font-medium text-md">
-                          {item?.text1 || "Quick"}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                          <Image
-                            alt="Logo"
-                            src={second}
-                            height={28}
-                            width={28}
-                            className="object-cover "
-                          />
-                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
+                            <Image
+                              alt="Logo"
+                              src={second}
+                              height={28}
+                              width={28}
+                              className="object-cover "
+                            />
+                          </div>
 
-                        <span className=" font-medium text-md">
-                          {item?.text2 || "Easy"}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                          <Image
-                            alt="Logo"
-                            src={third}
-                            height={45}
-                            width={45}
-                            className="object-cover  "
-                          />
+                          <span className=" font-medium text-md">
+                            {item?.text2 || "Easy"}
+                          </span>
                         </div>
-                        <span className=" font-medium text-md">
-                          {item?.text3 || "Affordable"}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
+                            <Image
+                              alt="Logo"
+                              src={third}
+                              height={45}
+                              width={45}
+                              className="object-cover  "
+                            />
+                          </div>
+                          <span className=" font-medium text-md">
+                            {item?.text3 || "Affordable"}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
+                        {buttonVisible && !parivahan && (
+                          <Button
+                            onClick={onClickSubmit}
+                            classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
+                          />
+                        )}
+                        {parivahan && (
+                          <Button
+                            onClick={() => setOpenModal((prev) => !prev)}
+                            classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
+                          />
+                        )}
                       </div>
                     </div>
-                  <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
-                    {buttonVisible && !parivahan && (
-                      <Button
-                        onClick={onClickSubmit}
-                        classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
-                      />
-                    )}
-                    {parivahan && (
-                      <Button
-                        onClick={() => setOpenModal((prev) => !prev)}
-                        classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
-                      />
-                    )}
-                    </div>
-                  </div>
-                )}
-              </div>}
+                  )}
+                </div>
+              )}
             </div>
           </SwiperSlide>
         ))}
@@ -200,7 +202,7 @@ function HeroSection({
           </button>
           <div className="z-20 flex justify-center items-center space-x-16 w-full h-full">
             <Link
-              href="/apply/parivahan/used-commercial-vehicle"
+              href="/apply/parivahan/used-commercial-vehicle-loan"
               className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
             >
               <img src={paricom.src} className="h-16 w-16 " />
