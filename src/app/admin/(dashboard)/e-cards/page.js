@@ -119,34 +119,34 @@ const ECards = () => {
         return <p>{moment(value?.updatedAt).format("h:mm A")}</p>;
       },
     },
-    {
-      Header: "Action",
-      accessor: "_id",
-      render: (row) => (
-        <Flex>
-          <IconButton
-            zIndex={1}
-            icon={<EditIcon />}
-            colorScheme="blue"
-            aria-label="Edit"
-            onClick={() => {
-              //   router.push(`loan-application/edit?id=${row._id}`);
-              setEditComplience(row.original);
-            }}
-            mr="2"
-          />
-          <IconButton
-            icon={<DeleteIcon />}
-            colorScheme="red"
-            aria-label="Delete"
-            onClick={() => {
-              setDeleteId(row._id);
-              onOpen();
-            }}
-          />
-        </Flex>
-      ),
-    },
+    // {
+    //   Header: "Action",
+    //   accessor: "_id",
+    //   render: (row) => (
+    //     <Flex>
+    //       <IconButton
+    //         zIndex={1}
+    //         icon={<EditIcon />}
+    //         colorScheme="blue"
+    //         aria-label="Edit"
+    //         onClick={() => {
+    //           //   router.push(`loan-application/edit?id=${row._id}`);
+    //           setEditComplience(row.original);
+    //         }}
+    //         mr="2"
+    //       />
+    //       <IconButton
+    //         icon={<DeleteIcon />}
+    //         colorScheme="red"
+    //         aria-label="Delete"
+    //         onClick={() => {
+    //           setDeleteId(row._id);
+    //           onOpen();
+    //         }}
+    //       />
+    //     </Flex>
+    //   ),
+    // },
   ];
 
   if (loading || deleteLoading) {
@@ -156,13 +156,13 @@ const ECards = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
-        <Button
+        {/* <Button
           title="Add E-Cards"
           classNames="!bg-[#2c3e50]"
           //   onClick={() => router.push("e-auction/add")}
-        />
+        /> */}
       </div>
-      <MyTable data={data} columns={columns} />
+      <MyTable filterColumns={["loan_type"]} data={data} columns={columns} />
       <DeleteConfirmationModal
         isOpen={isOpen}
         onClose={onClose}

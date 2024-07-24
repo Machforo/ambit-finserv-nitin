@@ -18,40 +18,6 @@ export default function RootLayout({ children }) {
       <Head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
-      </Head>
-      <body className={jost.className}>
-        {children}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          ></iframe>
-        </noscript>
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=500942765698315&ev=PageView&noscript=1"
-          />
-        </noscript>
-        {/* <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-54P7077FDZ"
-        ></Script> */}
-        <Script
-          id="google-analytics"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-54P7077FDZ');
-            `,
-          }}
-        />
         <Script
           id="googleTags"
           async
@@ -96,6 +62,25 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+      </Head>
+      <body className={jost.className}>
+        {children}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=500942765698315&ev=PageView&noscript=1"
+          />
+        </noscript>
       </body>
     </html>
   );

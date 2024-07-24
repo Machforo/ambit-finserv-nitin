@@ -22,12 +22,14 @@ import {
   FormErrorMessage,
   VStack,
   Button as ChakraButton,
+  Select
 } from "@chakra-ui/react";
 
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
   year: yup.number().required("Year is required"),
+  type: yup.string().required("Type is required")
 });
 
 const Add = () => {
@@ -70,6 +72,7 @@ const Add = () => {
       title: editCompliance?.title || "",
       description: editCompliance?.description || "",
       year: editCompliance?.year || "",
+      type:editCompliance?.type || ""
     },
   });
 
@@ -111,6 +114,7 @@ const Add = () => {
       title: values?.title,
       description: values?.description,
       year: values?.year,
+      type:values?.type
     };
 
     if (uploadDocument) {
@@ -219,6 +223,28 @@ const Add = () => {
             />
             <FormErrorMessage>{errors?.year?.message}</FormErrorMessage>
           </FormControl>
+          <FormControl isInvalid={errors?.type}>
+            <FormLabel htmlFor="type">Result</FormLabel>
+
+            <Select id="type" placeholder="Select Type" {...register("type")}>
+              <option value="liquidity-risk-management-framework">liquidity risk management framework</option>
+              <option value="secured-assets-possessed-under-the-sarfaesi-act-2002">secured assets possessed under the sarfaesi act 2002</option>
+              <option value="public-notice-for-branch-closure">public notice for branch closure</option>
+              <option value="notice-of-general-meetings">notice of general meetings</option>
+              <option value="other-disclosures">other disclosures</option>
+            </Select>
+            <FormErrorMessage>{errors?.type?.message}</FormErrorMessage>
+            {/* <select
+              options={[
+                { key: "Passed", value: "Passed" },
+                { key: "Failed", value: "Failed" },
+                { key: "Improvement Needed", value: "Improvement Needed" },
+              ]}
+              {...register("result")}
+            /> */}
+            <FormErrorMessage>{errors?.reviews?.message}</FormErrorMessage>
+          </FormControl>
+
           <Box width="full">
             <PDFPicker
               id="fileUpload"
