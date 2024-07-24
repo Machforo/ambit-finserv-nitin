@@ -37,10 +37,10 @@ export default function RootLayout({ children }) {
             src="https://www.facebook.com/tr?id=500942765698315&ev=PageView&noscript=1"
           />
         </noscript>
-        <Script
+        {/* <Script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-54P7077FDZ"
-        ></Script>
+        ></Script> */}
         <Script
           id="google-analytics"
           dangerouslySetInnerHTML={{
