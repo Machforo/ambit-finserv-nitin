@@ -1,13 +1,10 @@
 "use client";
-import apiUrls from "@/src/apis/urls";
-import Button from "@/src/components/button";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
-import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
+import { Box, useDisclosure } from "@chakra-ui/react";
 import moment from "moment";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -15,7 +12,6 @@ import { useForm } from "react-hook-form";
 
 const ECards = () => {
   const [loading, setLoading] = useState(false);
-  const [editComplience, setEditComplience] = useState({});
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
