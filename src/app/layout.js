@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Jost } from "next/font/google";
-import Script from "next/script";
 import Head from "next/head";
+import Script from "next/script";
 
 const jost = Jost({
   subsets: ["latin"],
@@ -18,6 +18,9 @@ export default function RootLayout({ children }) {
       <Head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
+      </Head>
+      <body className={jost.className}>
+        {children}
         <Script
           id="googleTags"
           async
@@ -62,9 +65,6 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
-      </Head>
-      <body className={jost.className}>
-        {children}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
