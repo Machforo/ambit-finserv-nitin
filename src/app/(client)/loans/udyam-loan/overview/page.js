@@ -23,7 +23,10 @@ const Loan = () => {
   return (
     <>
       <BackToTop />
-      <HeroSection sliderImages={sliderImages} link="/apply/loan" />
+      <HeroSection
+        sliderImages={sliderImages}
+        link="/apply/unsecured-business-loan"
+      />
       <LoanCompontCard />
     </>
   );

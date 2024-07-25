@@ -48,12 +48,11 @@ const Offer = () => {
       content:
         "Expand your business and unlock its true potential. Loans up to ₹3 crores",
       navigate: "/loans/vyapar-loan/overview",
-      onCardClick:() => {
+      onCardClick: () => {
         router.push("/loans/vyapar-loan/overview");
-        
       },
       onApplyClick: () => {
-        router.push("/apply/vyapar");
+        router.push("/apply/secured-business-loan");
       },
       onLearnClick: () => {},
       onloadIcons: () => {
@@ -89,7 +88,7 @@ const Offer = () => {
         "Power your business and multiply your profits. Loans up to ₹50 lakhs",
 
       onApplyClick: () => {
-        router.push("/apply/loan");
+        router.push("/apply/unsecured-business-loan");
       },
       onLearnClick: () => {},
       onloadIcons: () => {
@@ -216,7 +215,7 @@ const Offer = () => {
         </button>
         <div className="flex justify-center items-center space-x-16 w-full h-full">
           <Link
-            href="/apply/parivahan/used-commercial-vehicle"
+            href="/apply/parivahan/used-commercial-vehicle-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
             <img src={paricom.src} className="h-16 w-16 " />

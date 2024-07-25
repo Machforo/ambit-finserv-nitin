@@ -8,7 +8,7 @@ import second from "../../../assets/images/team/Iyer_sme_250_250_crop.png";
 import third from "../../../assets/images/team/Kaushik Khanna_250_250px.jpg";
 import sixth from "../../../assets/images/team/Manas_sme_250_250_crop.jpg";
 import seventh from "../../../assets/images/team/Naina_sme_250_250_crop.png";
-import eighth from "../../../assets/images/team/Prateek_Garg_sme_250_250_crop.png";
+import eighth from "../../../assets/images/LeaderShip/Prateek Garg.png";
 import ninth from "../../../assets/images/team/Premankur_sme_250_250_crop.png";
 import tenth from "../../../assets/images/team/Sameer_sme_250_250_crop.jpg";
 import fifteenth from "../../../assets/images/team/Smitesh_sme_250_250_crop.jpg";

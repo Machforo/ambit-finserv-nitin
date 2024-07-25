@@ -300,6 +300,15 @@ function RegulatoryInformation() {
               >
                 <h2 className="text-lg ">Notice of General Meetings</h2>
               </div>
+              <div
+                onClick={() => setDisclosure(5)}
+                className={`${
+                  disclosure == 5 &&
+                  "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
+                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
+              >
+                <h2 className="text-lg ">Other Disclosures</h2>
+              </div>
             </div>
             <div
               style={{ backgroundColor: "rgba(255,244,220)" }}
@@ -391,6 +400,30 @@ function RegulatoryInformation() {
                   ?.filter(
                     (item) => item?.type === "notice-of-general-meetings"
                   )
+                  ?.map((heading, index) => (
+                    <div
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      key={index}
+                    >
+                      <div className="flex justify-between w-[100%] item-center">
+                        <div className="flex items-center ">
+                          <BiSolidFilePdf className="ml-2 text-3xl text-red-700" />
+                          <div className="font-regular text-lg capitalize mb-0 ml-3">
+                            {heading?.title}
+                          </div>
+                        </div>
+                        <MdDownloadForOffline
+                          onClick={() => {
+                            downloadPDF(heading?.upload_document);
+                          }}
+                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        />
+                      </div>
+                    </div>
+                  ))}
+              {disclosure == 5 &&
+                disclosureData
+                  ?.filter((item) => item?.type === "other-disclosures")
                   ?.map((heading, index) => (
                     <div
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"

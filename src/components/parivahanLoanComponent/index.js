@@ -580,14 +580,16 @@ const ParivahanLoanComponent = () => {
                 <div className="flex flex-col items-center md:border-r md:border-black w-full  p-5">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
-                  Maximum loan 
-                    <br />against your vehicle.
+                    Maximum loan
+                    <br />
+                    against your vehicle.
                   </p>
                 </div>
                 <div className="flex flex-col items-center      pr-4 mb-4 sm:mb-0 w-full ">
                   <Image width={100} src={Fourth} alt="attractiveImage" />
                   <p className=" text-lg font-normal leading-8">
-                  Loans for vehicles<br/> up to 15 years old.
+                    Loans for vehicles
+                    <br /> up to 15 years old.
                   </p>
                 </div>
               </div>
@@ -624,7 +626,7 @@ const ParivahanLoanComponent = () => {
                 <div className="flex flex-col items-center md:border-r md:border-black w-full  p-8">
                   <Image width={100} src={Third} alt="ColabImage" />
                   <p className=" text-lg font-normal leading-8 ">
-                    Maximum loan 
+                    Maximum loan
                     <br /> against your car.
                   </p>
                 </div>
@@ -1099,12 +1101,12 @@ const ParivahanLoanComponent = () => {
             </div>
           </div>
         </div>
-        <div
+        <divs
           className=" bg-cover bg-center  mt-[1px] absolute top-0 w-[70%] md:w-[50%] h-[273px] right-0 after:bg-red-400 after:w-full after:h-full after:absolute after:top-0 after:left-0 after:opacity-40"
           style={{
             backgroundImage: `url(${images.handShaking.src})`,
           }}
-        ></div>
+        ></divs>
       </div> */}
       <Modal
         isOpen={isOpenModal}
@@ -1120,7 +1122,7 @@ const ParivahanLoanComponent = () => {
         </button>
         <div className="z-20 flex justify-center items-center space-x-16 w-full h-full">
           <Link
-            href="/apply/parivahan/used-commercial-vehicle"
+            href="/apply/parivahan/used-commercial-vehicle-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
             <img src={paricom.src} className="h-16 w-16 " />

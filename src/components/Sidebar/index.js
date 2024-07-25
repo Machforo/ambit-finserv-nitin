@@ -7,7 +7,12 @@ import { LoginContext } from "@/src/app/admin/layout";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdSpaceDashboard } from "react-icons/md";
 import { IoDocuments } from "react-icons/io5";
-import { FaAddressCard, FaBlog, FaNewspaper, FaUserGraduate } from "react-icons/fa6";
+import {
+  FaAddressCard,
+  FaBlog,
+  FaNewspaper,
+  FaUserGraduate,
+} from "react-icons/fa6";
 import { GrGallery } from "react-icons/gr";
 import { TbFileAnalytics } from "react-icons/tb";
 import { RiAuctionFill, RiLockPasswordFill } from "react-icons/ri";
@@ -57,7 +62,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
       }
     }
   }, []);
-
 
   useEffect(() => {
     const clickHandler = ({ target }) => {
@@ -241,7 +245,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                         }`}
                       >
                         <SiLibreoffice size={16} />
-                        Adhoc Job Applications 
+                        Adhoc Job Applications
                       </Link>
 
                       <Link
@@ -298,7 +302,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                         <FaPodcast size={16} />
+                        <FaPodcast size={16} />
                         Testimonial
                       </Link>
                       <Link
@@ -308,7 +312,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                       <GiLaurelsTrophy  size={16} />
+                        <GiLaurelsTrophy size={16} />
                         Awards
                       </Link>
                       <Link
@@ -406,6 +410,16 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                   >
                     <GiPiggyBank size={16} />
                     Loan Applications
+                  </Link>
+                  <Link
+                    href="/admin/e-cards"
+                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                      pathname.includes("calendar") &&
+                      "bg-graydark dark:bg-meta-4"
+                    }`}
+                  >
+                    <GiPiggyBank size={16} />
+                    E-Cards
                   </Link>
                   <Link
                     href="/admin/e-auction"

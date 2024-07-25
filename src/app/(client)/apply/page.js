@@ -37,7 +37,7 @@ const ApplyNow = () => {
       </div>
       <div className=" flex space-x-14 justify-center ">
         <Link
-          href="/apply/vyapar"
+          href="/apply/secured-business-loan"
           className="h-36 hover:scale-110 duration-300 hover:rounded-none cursor-pointer w-40 flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
           <img
@@ -50,7 +50,7 @@ const ApplyNow = () => {
         </Link>
 
         <Link
-          href="/apply/loan"
+          href="/apply/unsecured-business-loan"
           className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
           <img
@@ -89,7 +89,7 @@ const ApplyNow = () => {
         </button>
         <div className="z-20 flex justify-center items-center space-x-16 w-full h-full">
           <Link
-            href="/apply/parivahan/used-commercial-vehicle"
+            href="/apply/parivahan/used-commercial-vehicle-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
             <img src={paricom.src} className="h-16 w-16 " />
