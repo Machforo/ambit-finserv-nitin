@@ -59,8 +59,9 @@ export default function FAQ() {
       description: (
         <ul>
           <li>Call us on: +91 22 68410001</li>
+          <li>Loan Enquiry: 9015790157</li>
           <li>Email us at: info.retail@ambit.co</li>
-          <li> Our Branch network</li>
+          <li> Our Branch network: <a target="_blank" className="text-red-500" href="https://finvest.ambit.co/contact-us">https://finvest.ambit.co/contact-us</a></li>
         </ul>
       ),
     },
