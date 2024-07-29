@@ -74,7 +74,7 @@ const TestimonialSection = () => {
       <div className="max-w-7xl mx-auto px-8">
         <div className=" mx-auto">
           <h2 className="uppercase text-center text-4xl font-bold mb-3 pl-12 lg:pl-0 ">
-            Clients Testimonials
+            CLIENTS TESTIMONIALS
           </h2>
           <p className="text-xl  text-center pl-12 lg:pl-0 mb-10 ">
             Unleashing the power of your business! Success stories of our happy

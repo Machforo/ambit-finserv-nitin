@@ -314,7 +314,7 @@ const VyaparLoanComponentCard = () => {
       >
         <div className="pt-8">
           <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-            <span>ELIGIBILITY CRITERIA</span>
+            <span>EASY ELIGIBILITY CRITERIA & DOCUMENTATION</span>
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
             Easy to qualify and minimal paperwork!
@@ -407,7 +407,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Basic KYC Information of the applicant and the business entity
+                KYC of Applicant
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -422,7 +422,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Proof of ownership of the business
+                Business Ownership Proof
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -437,7 +437,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Bank Account Statements of 6-12 months
+                6-12 Months of Bank Statements
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -451,7 +451,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Financial documents
+                Financial Documents
               </p>
             </div>
             <div className="text-black flex flex-col text-xl  items-center">
@@ -465,7 +465,7 @@ const VyaparLoanComponentCard = () => {
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                Property papers
+                Property Papers
               </p>
             </div>
           </div>
@@ -485,7 +485,7 @@ const VyaparLoanComponentCard = () => {
             <p className="text-white  text-4xl">Get a </p>
             <p className="text-white font-medium text-2xl">
               <span className="font-bold text-3xl capitalize">
-                Secured Business Loan
+                Secured Business Loan!
               </span>
             </p>
           </div>

@@ -81,7 +81,7 @@ export default function FAQ() {
       title: "Do you charge a processing fee? If yes, how much?",
       description: (
         <p>
-          We charge processing fees of a minimum of upto 2% of loan amount +
+          We charge processing fees of a minimum of up to 2% of loan amount +
           applicable taxes for processing an application.
         </p>
       ),
@@ -131,11 +131,11 @@ export default function FAQ() {
           <ul className="list-disc">
             <li>
               For Udyam Loans (Unsecured Business Loan): You can avail loan
-              amount upto Rs.25 Lakhs*
+              amount up to Rs.25 Lakhs*
             </li>
             <li>
               For Vyapar Loans (Secured Business Loan): You can avail loan
-              amount upto Rs.3 Crore*
+              amount up to Rs.3 Crore*
             </li>
           </ul>
           <>* Terms and Conditions apply</>

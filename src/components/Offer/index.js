@@ -163,7 +163,7 @@ const Offer = () => {
       <div className=" py-4 ">
         <div className="flex flex-col items-center">
           <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
-            Our Offerings
+            OUR OFFERINGS
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
             Committed to empowering you and your business, we have a diverse

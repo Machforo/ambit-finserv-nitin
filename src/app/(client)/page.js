@@ -21,8 +21,8 @@ import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import HeroSectionForMobile from "@/src/components/heroSectionMobile";
-import bannerAdvisory from "../../assets/images/finvest-advisory.jpg"
-import bannerAdvisoryMobile from "../../assets/images/finvest-mobile.jpg"
+import bannerAdvisory from "../../assets/images/finvest-advisory.jpg";
+import bannerAdvisoryMobile from "../../assets/images/finvest-mobile.jpg";
 
 export default function Home() {
   const { getQuery, loading } = useGetQuery();
@@ -35,12 +35,12 @@ export default function Home() {
       image: bannerAdvisory,
       heading1: "",
       heading2: "",
-      showKeys:false
+      showKeys: false,
     },
     {
       image: banner1,
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
-      heading1: "Achieve Your Milestones",
+      heading1: "Achieve Your Milestones ",
       heading2: "with Our Business Loans",
     },
     {
@@ -62,7 +62,7 @@ export default function Home() {
       image: bannerAdvisoryMobile,
       heading1: "",
       heading2: "",
-      showKeys:false
+      showKeys: false,
     },
     {
       image: bannerForMobile1,
@@ -124,7 +124,9 @@ export default function Home() {
             // data-aos-duration="700"
             className="px-8  text-justify"
           >
-            <p className="text-center font-semibold mb-4">Your Success is Our Mission! </p>
+            <p className="text-center font-semibold mb-4">
+              Your Success is Our Mission!{" "}
+            </p>
             {data?.[0]?.dashboard_description}
             {/* <span className="font-medium">Ambit Finvest Pvt. Ltd.</span> is the
             systemically important Non-Banking Financial Company (NBFC) of the

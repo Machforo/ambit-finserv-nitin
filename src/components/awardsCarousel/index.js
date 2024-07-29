@@ -83,7 +83,7 @@ const AwardsCarousel = () => {
       className="z-20 pt-8 bg-no-repeat bg-cover "
     >
       <h2 className="text-5xl pb-8 md:pb-0 md:text-5xl lg:text-5xl font-bold text-center uppercase text-[rgb(0,0,0)]  ">
-        Awards
+        AWARDS
       </h2>
       <div className="max-w-screen-xl mx-auto">
         <Swiper

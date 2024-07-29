@@ -687,7 +687,7 @@ const ParivahanLoanComponent = () => {
       <div id="documents" className="bg-no-repeat bg-cover">
         <div className="pt-8">
           <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-            <span>ELIGIBILITY CRITERIA</span>
+            <span>EASY ELIGIBILITY CRITERIA & DOCUMENTATION</span>
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
             Easy to qualify and minimal paperwork!
@@ -1003,7 +1003,7 @@ const ParivahanLoanComponent = () => {
                   />
                 </div>
                 <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
-                  3 months’ salary slip for salaried applicants.
+                  3 months salary slip for salaried applicants.
                 </p>
               </div>
               <div className="text-black flex flex-col text-xl  items-center">
