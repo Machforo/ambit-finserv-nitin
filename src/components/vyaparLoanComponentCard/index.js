@@ -251,7 +251,7 @@ const VyaparLoanComponentCard = () => {
             <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
               <Image width={100} src={First} alt="LoaImage" />
               <p className="text-base font-normal leading-6">
-                Loans upto <br />
+                Loans up to <br />
                 ₹3 Crores
               </p>
             </div>
@@ -263,7 +263,7 @@ const VyaparLoanComponentCard = () => {
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
-                Tenure upto <br />
+                Tenure up to <br />
                 15 Years
               </p>
             </div>

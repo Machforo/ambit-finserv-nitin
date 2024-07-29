@@ -560,7 +560,7 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Loans upto
+                    Loans up to
                     <br /> ₹3 Crores
                   </p>
                 </div>
@@ -572,7 +572,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure up to <br />
                     48 months.
                   </p>
                 </div>
@@ -606,7 +606,7 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Loans upto <br />
+                    Loans up to <br />
                     ₹25 Lakhs
                   </p>{" "}
                 </div>
@@ -618,7 +618,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure up to <br />
                     48 months.
                   </p>
                 </div>
@@ -656,7 +656,7 @@ const ParivahanLoanComponent = () => {
                     // style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Loans upto <br />
+                    Loans up to <br />
                     ₹10 Lakhs.
                   </p>{" "}
                 </div>
@@ -668,7 +668,7 @@ const ParivahanLoanComponent = () => {
                     style={{ filter: "invert(100%)" }}
                   />
                   <p className=" text-lg font-normal leading-8">
-                    Tenure upto <br />
+                    Tenure up to <br />
                     48 months.
                   </p>
                 </div>
