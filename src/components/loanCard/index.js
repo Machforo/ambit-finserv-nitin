@@ -220,7 +220,7 @@ const LoanCard = () => {
         Discover Your Financial Fit
       </h1>
       <h2 className="uppercase text-5xl font-bold text-center text-[rgb(0,0,0)]">
-        <span className="text-[rgb(0,0,0)] font-bold">Loan</span> Calculator
+        <span className="text-[rgb(0,0,0)] font-bold">LOAN</span> CALCULATOR
       </h2>
       <h1 className="text-2xl font-medium text-center mb-3">
         At Your Service!

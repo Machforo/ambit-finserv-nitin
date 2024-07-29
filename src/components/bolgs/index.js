@@ -49,7 +49,7 @@ const BlogSection = () => {
   return (
     <div id="blog" className="mt-8  bg-white ">
       <h2 className="uppercase text-5xl font-bold text-center text-[rgb(0,0,0)] mb-8">
-        Blogs
+        BLOGS
       </h2>
 
       <div className="  max-w-6xl mx-auto">

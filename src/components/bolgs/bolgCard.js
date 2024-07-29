@@ -6,16 +6,15 @@ import { IoPersonOutline } from "react-icons/io5";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = 'gst-registration-process-benefits-india';
-  if(title === 'The Significance of GST Registration in India'){
-    route = 'gst-registration-process-benefits-india'
-
-  }else if(title === 'UDYAM Registration: A Simple Guide for MSMEs in India'){
-    route = 'udyam-registration-simple-guide-msmes-india'
-
-  }else if(title === 'MSME Growth Through Digital Public Infrastructure'){
-    route = 'msme-growth-digital-public-infrastructure'
-
+  let route = "gst-registration-process-benefits-india";
+  if (title === "The Significance of GST Registration in India") {
+    route = "gst-registration-process-benefits-india";
+  } else if (
+    title === "UDYAM Registration: A Simple Guide for MSMEs in India"
+  ) {
+    route = "udyam-registration-simple-guide-msmes-india";
+  } else if (title === "MSME Growth Through Digital Public Infrastructure") {
+    route = "msme-growth-digital-public-infrastructure";
   }
 
   return (
@@ -43,7 +42,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
               <span>By Admin</span>
             </div>
           </div>
-          <h2 className="text-[#3d3d3d] font-medium text-3xl md:text-xl">
+          <h2 className="text-[#3d3d3d] capitalize font-medium text-3xl md:text-xl">
             {title}
           </h2>
           <div className="w-full  flex items-center justify-between mt-2 ">
