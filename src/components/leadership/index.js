@@ -234,7 +234,7 @@ export default function LeaderShip() {
     },
     {
       name: "SANJAY DHOKA",
-      post: "COO, CFO",
+      post: "COO & CFO",
       src: fourteen,
       description: [
         "Mr. Sanjay Dhoka is the Chief Operating Officer (COO) & Chief Financial Officer (CFO) of Ambit Finvest Private Limited. He is part of the senior leadership team at Ambit Finvest and plays a key role in business planning and strategic decisions. Mr. Dhoka leads the Operations, Finance & Accounts, Treasury, Admin, Regulatory Compliance, and Internal Control functions at Ambit Finvest. He also manages the company’s relationship with its various stakeholders.",
