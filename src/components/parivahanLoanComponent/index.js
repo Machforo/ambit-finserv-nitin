@@ -842,8 +842,8 @@ const ParivahanLoanComponent = () => {
                         business experience required.
                       </li>
                       <li>
-                        For Self-Employed Applicants: Minimum of 2 years of
-                        business experience required.
+                      For salaried applicants: At least three years of work experience, 
+                      with one year at the current organization.
                       </li>
                     </ul>
                     <br />
