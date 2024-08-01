@@ -6,14 +6,17 @@ import { IoPersonOutline } from "react-icons/io5";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = "gst-registration-process-benefits-india";
-  if (title === "The Significance of GST Registration in India") {
+  let route = "top-5-changes-union-budget-2024-impacting-msmes";
+  if (title === "Top 5 Union Budget 2024 Highlights for MSMEs") {
+    route = "top-5-changes-union-budget-2024-impacting-msmes";
+  }
+  if (title === "The Significance of GST Registration in India ") {
     route = "gst-registration-process-benefits-india";
-  } else if (
-    title === "UDYAM Registration: A Simple Guide for MSMEs in India"
-  ) {
+  }
+  if (title === "UDYAM Registration: A Simple Guide for MSMEs in India") {
     route = "udyam-registration-simple-guide-msmes-india";
-  } else if (title === "MSME Growth Through Digital Public Infrastructure") {
+  }
+  if (title === "MSME Growth Through Digital Public Infrastructure") {
     route = "msme-growth-digital-public-infrastructure";
   }
 
