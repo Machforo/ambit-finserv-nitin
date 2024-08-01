@@ -842,7 +842,7 @@ const ParivahanLoanComponent = () => {
                         business experience required.
                       </li>
                       <li>
-                      For salaried applicants: At least three years of work experience, 
+                      For Salaried Applicants: At least three years of work experience, 
                       with one year at the current organization.
                       </li>
                     </ul>
