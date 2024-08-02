@@ -19,7 +19,7 @@ const Resume = () => {
   const fetchedResume = async () => {
     setLoading(true);
     await getQuery({
-      url: apiUrls?.careers?.getJobResume,
+      url: `${apiUrls?.careers?.getJobResume}?type_of_resume=resume`,
       onSuccess: (result) => {
         setData(result?.data);
         setLoading(false);
@@ -38,6 +38,7 @@ const Resume = () => {
   const handleDownloadExcel = () => {
     const dataForExcel = data.map((item) => ({
       Resume: item.resume,
+      Position: item.position,
       Name: `${item.first_name} ${item.last_name}`,
       Email: item.email,
       Mobile: item.mobile_number,
@@ -59,6 +60,7 @@ const Resume = () => {
         sheet: "Resumes",
         columns: [
           { label: "Resume", value: "Resume" },
+          { label: "Position", value: "Position" },
           { label: "Name", value: "Name" },
           { label: "Email", value: "Email" },
           { label: "Mobile", value: "Mobile" },
