@@ -44,6 +44,8 @@ const Resume = () => {
       Location: item.current_location,
       PreferredLocation: item.preferred_location,
       State: item.state,
+      Date: moment(item.updatedAt).format("DD MMM YYYY"),
+      Time: moment(item.updatedAt).format("h:mm A"),
     }));
 
     const settings = {
@@ -63,6 +65,8 @@ const Resume = () => {
           { label: "Location", value: "Location" },
           { label: "Preferred Location", value: "PreferredLocation" },
           { label: "State", value: "State" },
+          { label: "Date", value: "Date" },
+          { label: "Time", value: "Time" },
         ],
         content: dataForExcel,
       },

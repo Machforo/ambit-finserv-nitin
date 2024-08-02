@@ -4,8 +4,8 @@ import useGetQuery from "@/src/hooks/getQuery.hook";
 import React, { useEffect, useState } from "react";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
-import { Box,  Input, Flex, Select } from "@chakra-ui/react";
-import xlsx from "json-as-xlsx"; 
+import { Box, Input, Flex, Select } from "@chakra-ui/react";
+import xlsx from "json-as-xlsx";
 import moment from "moment";
 import Button from "@/src/components/button";
 
@@ -25,7 +25,9 @@ const LoanApplications = () => {
     if (toDate) queryParams.append("toDate", toDate);
     if (loanType) queryParams.append("loan_type", loanType);
 
-    const url = `${apiUrls?.loanApplications?.getLoanApplications}?${queryParams.toString()}`;
+    const url = `${
+      apiUrls?.loanApplications?.getLoanApplications
+    }?${queryParams.toString()}`;
 
     await getQuery({
       url: url,
@@ -133,20 +135,20 @@ const LoanApplications = () => {
       Header: "Number of Years in Business",
       accessor: "number_of_years_in_business",
     },
-    
+
     {
       Header: "Date",
       accessor: "updatedAt",
-      render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
-      )},
+      render: (value) => {
+        return <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>;
+      },
     },
     {
       Header: "Time",
       accessor: "updatedAt",
-      render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
-      )},
+      render: (value) => {
+        return <p>{moment(value?.updatedAt).format("h:mm A")}</p>;
+      },
     },
 
     {
@@ -161,7 +163,6 @@ const LoanApplications = () => {
       Header: "UTM Medium",
       accessor: "utm_medium",
     },
-
   ];
 
   const handleDownloadExcel = () => {
@@ -169,7 +170,7 @@ const LoanApplications = () => {
       "Loan Type": item.loan_type,
       "First Name": item.first_name,
       "Last Name": item.last_name,
-      "Email": item.email,
+      Email: item.email,
       "Date of Birth": item.dob,
       "Mobile Number": item.mobile_number,
       "PAN Number": item.pan_number,
@@ -185,13 +186,18 @@ const LoanApplications = () => {
       "Business Name": item.business_name,
       "Business Pin Code": item.business_pincode,
       "Last Twelve Month Sales": item.last_twelve_month_sales,
-      "Constitution": item.constitution,
+      Constitution: item.constitution,
       "Number of Years in Business": item.number_of_years_in_business,
+      Date: moment(item.updatedAt).format("DD MMM YYYY"),
+      Time: moment(item.updatedAt).format("h:mm A"),
+      "UTM Campaign": item.utm_campaign,
+      "UTM Source": item.utm_source,
+      "UTM Medium": item.utm_medium,
     }));
 
     const settings = {
-      fileName: "LoanApplications", 
-      extraLength: 3, 
+      fileName: "LoanApplications",
+      extraLength: 3,
       writeOptions: {},
     };
 
@@ -217,9 +223,20 @@ const LoanApplications = () => {
           { label: "Customer Profile", value: "Customer Profile" },
           { label: "Business Name", value: "Business Name" },
           { label: "Business Pin Code", value: "Business Pin Code" },
-          { label: "Last Twelve Month Sales", value: "Last Twelve Month Sales" },
+          {
+            label: "Last Twelve Month Sales",
+            value: "Last Twelve Month Sales",
+          },
           { label: "Constitution", value: "Constitution" },
-          { label: "Number of Years in Business", value: "Number of Years in Business" },
+          {
+            label: "Number of Years in Business",
+            value: "Number of Years in Business",
+          },
+          { label: "Date", value: "Date" },
+          { label: "Time", value: "Time" },
+          { label: "UTM Campaign", value: "UTM Campaign" },
+          { label: "UTM Source", value: "UTM Source" },
+          { label: "UTM Medium", value: "UTM Medium" },
         ],
         content: dataForExcel,
       },
@@ -265,22 +282,27 @@ const LoanApplications = () => {
           <option value="Udyam Loan">Udyam Loan</option>
           <option value="Vyapar Loan">Vyapar Loan</option>
           <option value="Used Car Loan">Used Car Loan</option>
-          <option value="Used Commercial Vehicle Loan">Used Commercial Vehicle Loan</option>
+          <option value="Used Commercial Vehicle Loan">
+            Used Commercial Vehicle Loan
+          </option>
         </Select>
         <Button
           title="Apply Filters"
           classNames="!bg-[#2c3e50]"
           onClick={fetchedLoanApplications}
         />
-         <Button
+        <Button
           title="Download Excel"
           classNames="!bg-[#2c3e50] ml-2"
           onClick={handleDownloadExcel}
         />
-
-      
       </Flex>
-      <MyTable filterColumns={["loan_type","city_name","state_name"]} showDate={false} data={data} columns={columns} />
+      <MyTable
+        filterColumns={["loan_type", "city_name", "state_name"]}
+        showDate={false}
+        data={data}
+        columns={columns}
+      />
     </Box>
   );
 };
