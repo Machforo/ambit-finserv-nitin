@@ -47,7 +47,7 @@ export default function BlogDetailPage() {
                   Small, and Medium Enterprises (MSMEs). These changes are meant
                   to help these businesses grow, stay strong, and find new
                   opportunities. Curious to know how these changes could impact
-                  your business? Let's find out!
+                  your business? Let&#39;s find out!
                 </p>
                 <h2 className="text-2xl font-semibold mb-3">
                 Key Takeaways
@@ -55,7 +55,7 @@ export default function BlogDetailPage() {
                 <ul className={style.listDisc}>
                   <li>
                     <strong>Increased Mudra Loan Limit:</strong> The Mudra
-                    scheme's TARUN loan limit is now doubled to ₹20 lakhs for
+                    scheme&#39;s TARUN loan limit is now doubled to ₹20 lakhs for
                     MSMEs.
                   </li>
                   <li>
@@ -87,10 +87,10 @@ export default function BlogDetailPage() {
                 </h2>
                 <p className="mb-4">
                   <strong>Doubling the Loan Limit:</strong> The loan limit under
-                  the Mudra scheme's TARUN category has been increased from ₹10
+                  the Mudra scheme&#39;s TARUN category has been increased from ₹10
                   lakhs to ₹20 lakhs. This means MSMEs can now borrow more
-                  money, especially if they've successfully paid off previous
-                  loans availed under the ‘Tarun’ category.
+                  money, especially if they&#39;ve successfully paid off previous
+                  loans availed under the &#39;Tarun&#39; category.
                   <br />
                   <br />
                   This initiative aims to give more credit access to MSMEs. The
@@ -103,8 +103,8 @@ export default function BlogDetailPage() {
                 <h3 className="text-2xl font-semibold mb-3">What is MUDRA?</h3>
                 <p className="mb-4">
                   MUDRA (Micro Units Development & Refinance Agency Limited) is
-                  an institution that helps provide funds. It doesn't lend money
-                  directly to individuals or small business owners. MUDRA's main
+                  an institution that helps provide funds. It doesn&#39;t lend money
+                  directly to individuals or small business owners. MUDRA&#39;s main
                   scheme, the Pradhan Mantri Mudra Yojana (PMMY), offers loans
                   in three categories: Shishu, Kishor, and Tarun. You can apply
                   for these loans at a nearby bank, Non-Banking Financial
@@ -137,13 +137,13 @@ export default function BlogDetailPage() {
                 <p className="mb-4">
                   Trade receivables refer to the money its customers owe a
                   business for services or products that have been provided or
-                  delivered but not yet paid for. In other words, it's when a
+                  delivered but not yet paid for. In other words, it&#39;s when a
                   company sells something to a customer and lets them pay
                   later—this unpaid amount is called a trade receivable. This is
                   pretty common in business-to-business (B2B) deals, where
                   companies often give their customers a little time to pay the
                   bill. Trade receivables are listed as an asset on the
-                  company's balance sheet because they represent money that the
+                  company&#39;s balance sheet because they represent money that the
                   company is expected to receive in the future.
                 </p>
 
@@ -153,7 +153,7 @@ export default function BlogDetailPage() {
                 <p className="mb-4">
                   <strong>Tailored Credit Assessment:</strong> Public Sector
                   Banks will develop a new way to give loans to small
-                  businesses, especially those that don't have formal accounts.
+                  businesses, especially those that don&#39;t have formal accounts.
                   This new method of evaluating MSME credit will help small
                   businesses get the money they need to keep running, pay their
                   employees, and manage their finances, even during difficult
@@ -162,7 +162,7 @@ export default function BlogDetailPage() {
                   <br />
                   <strong>You can understand it this way:</strong> A small
                   family-run farm or agriculture supply store that mostly deals
-                  with cash and doesn’t keep formal records can now get loans
+                  with cash and doesn&#39;t keep formal records can now get loans
                   with the new system. This will help the store buy more stock,
                   improve services, and keep helping local farmers, even in
                   difficult times.
@@ -231,7 +231,7 @@ export default function BlogDetailPage() {
                 </ol>
                 <p className="mb-4">
                   Overall, these changes will help small businesses thrive,
-                  create jobs, and boost India’s economy. If you want to grow
+                  create jobs, and boost India&#39;s economy. If you want to grow
                   your business and increase profits, check out our options for
                   <a href="https://finvest.ambit.co/apply/unsecured-business-loan">
                     &nbsp;secured and unsecured business loans.
