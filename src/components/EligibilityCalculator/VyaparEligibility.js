@@ -36,12 +36,16 @@ export default function VyaparEligibility() {
 
     // Validate Date of Birth and compute age
     if (formData.dob) {
-      const dob = parse(formData.dob, "dd/MM/yyyy", new Date());
-      const currentAge = differenceInYears(new Date(), dob);
-      setAge(currentAge);
+      console.log(formData.dob, "dobs");
+      const age = new Date(formData.dob);
+      console.log(age.getFullYear());
+      const currentyear = new Date();
 
-      if (currentAge < 23) {
-        newErrors.dob = "The age should not be less than 23 years";
+      if (currentyear.getFullYear() - age.getFullYear() > 60) {
+        newErrors.dob = "The age should not be more than 60 years";
+      }
+      if (currentyear.getFullYear() - age.getFullYear() < 21) {
+        newErrors.dob = "The age should not be less than 21 years";
       }
     } else {
       newErrors.dob = "Date of Birth is required";
