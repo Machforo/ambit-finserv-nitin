@@ -918,7 +918,7 @@ const UsedCommercialVehicle = () => {
           <p>
             I/We hereby also confirm that all the documents submitted and also
             the information furnished to the Company to process my/our loan
-            application are true, correct and complete and upto date in all
+            application are true, correct and complete and up to date in all
             respects and I/We have not suppressed and/ or withheld any
             information provided otherwise whether in writing or orally for the
             Credit Facility applied for.

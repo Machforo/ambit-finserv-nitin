@@ -43,6 +43,7 @@ const Resume = () => {
       Mobile: item.mobile_number,
       Location: item.current_location,
       PreferredLocation: item.preferred_location,
+      Position:item.position,
       State: item.state,
     }));
 
@@ -61,6 +62,7 @@ const Resume = () => {
           { label: "Email", value: "Email" },
           { label: "Mobile", value: "Mobile" },
           { label: "Location", value: "Location" },
+          { label: "Position", value: "Position" },
           { label: "Preferred Location", value: "PreferredLocation" },
           { label: "State", value: "State" },
         ],

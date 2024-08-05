@@ -40,78 +40,85 @@ export default function BlogPage() {
 
   return (
     <div style={{ backgroundColor: "rgb(255,244,220)" }}>
-      {/* */}
       <BackToTop />
       <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            
-            let route = 'gst-registration-process-benefits-india';
-            if(item?.title === 'The Significance of GST Registration in India'){
-
-              route = 'gst-registration-process-benefits-india'
-          
-            }else if(item?.title === 'UDYAM Registration: A Simple Guide for MSMEs in India'){
-              route = 'udyam-registration-simple-guide-msmes-india'
-          
-            }else if(item?.title === 'MSME Growth Through Digital Public Infrastructure'){
-              route = 'msme-growth-digital-public-infrastructure'
-          
+            let route = "top-5-changes-union-budget-2024-impacting-msmes";
+            if (
+              item?.title === "Top 5 Union Budget 2024 Highlights for MSMEs"
+            ) {
+              route = "top-5-changes-union-budget-2024-impacting-msmes";
             }
-
-            
-          
-            return(
-            <div
-              // data-aos="fade-up"
-              // data-aos-duration="700"
-              onClick={() => router.push(`/blog/${route}`)}
-              key={item._id}
-              className="sm:w-96 "
-            >
+            if (
+              item?.title === "The Significance of GST Registration in India "
+            ) {
+              route = "gst-registration-process-benefits-india";
+            }
+            if (
+              item?.title ===
+              "UDYAM Registration: A Simple Guide for MSMEs in India"
+            ) {
+              route = "udyam-registration-simple-guide-msmes-india";
+            }
+            if (
+              item?.title ===
+              "MSME Growth Through Digital Public Infrastructure"
+            ) {
+              route = "msme-growth-digital-public-infrastructure";
+            }
+            return (
               <div
-                style={{ boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px" }}
-                className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[320px] sm:w-[350px] md:w-[400px] flex flex-col justify-between hover:rounded-none transition-all duration-100  min-h-[300px] "
+                // data-aos="fade-up"
+                // data-aos-duration="700"
+                onClick={() => router.push(`/blog/${route}`)}
+                key={item._id}
+                className="sm:w-96 "
               >
-                <div className="relative ">
-                  <img
-                    style={{ height: "200px", objectFit: "cover" }}
-                    className="w-full object-cover"
-                    src={item.image}
-                    alt=""
-                  />
-                </div>
-
                 <div
-                  className=" p-5 px-8"
-                  style={{ backgroundColor: "#f5f5f5" }}
+                  style={{ boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px" }}
+                  className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[320px] sm:w-[350px] md:w-[400px] flex flex-col justify-between hover:rounded-none transition-all duration-100  min-h-[300px] "
                 >
-                  <div className="flex items-center justify-between mb-2  ">
-                    <div className="flex space-x-2 items-center  font-medium text-sm">
-                      <IoPersonOutline />
-                      <span>By admin</span>
-                    </div>
-                    <div className="text-sm">{item.date}</div>
+                  <div className="relative ">
+                    <img
+                      style={{ height: "200px", objectFit: "cover" }}
+                      className="w-full object-cover"
+                      src={item.image}
+                      alt=""
+                    />
                   </div>
-                  <h2
-                    className={`text-[#3d3d3d] font-medium text-3xl md:text-xl ${
-                      index === 1 ? "md:mr-12 mr-8" : ""
-                    }`}
-                  >
-                    {item.title}
-                  </h2>
 
-                  <div className="w-full  flex items-center justify-between mt-2 ">
-                    <div className="bg-gray-400 h-0.5 w-[200px] sm:w-[150px] "></div>
-                    <button className="font-semibold text-lg bg-gradient-to-r from-red-600  to-black inline-block text-transparent bg-clip-text">
-                      Know More
-                    </button>
+                  <div
+                    className=" p-5 px-8"
+                    style={{ backgroundColor: "#f5f5f5" }}
+                  >
+                    <div className="flex items-center justify-between mb-2  ">
+                      <div className="flex space-x-2 items-center  font-medium text-sm">
+                        <IoPersonOutline />
+                        <span>By admin</span>
+                      </div>
+                      <div className="text-sm">{item.date}</div>
+                    </div>
+                    <h2
+                      className={`text-[#3d3d3d] font-medium text-3xl md:text-xl ${
+                        index === 1 ? "md:mr-12 mr-8" : ""
+                      }`}
+                    >
+                      {item.title}
+                    </h2>
+
+                    <div className="w-full  flex items-center justify-between mt-2 ">
+                      <div className="bg-gray-400 h-0.5 w-[200px] sm:w-[150px] "></div>
+                      <button className="font-semibold text-lg bg-gradient-to-r from-red-600  to-black inline-block text-transparent bg-clip-text">
+                        Know More
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          )})
+            );
+          })
         ) : (
           <button
             disabled
