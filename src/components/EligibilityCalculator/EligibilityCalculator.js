@@ -73,7 +73,9 @@ const EligibilityCalculator = ({ selectedItem }) => {
   const [errors, setErrors] = useState({});
   const [age, setAge] = useState(null);
   const [eligibility, setEligibility] = useState(0);
-
+  useEffect(() => {
+    setErrors((prev) => ({ ...prev, dob: "" }));
+  }, [formData.dob]);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -81,18 +83,23 @@ const EligibilityCalculator = ({ selectedItem }) => {
       [name]: value,
     });
   };
+  console.log(errors, "errors");
 
   const validateForm = () => {
     const newErrors = {};
 
     // Validate Date of Birth and compute age
     if (formData.dob) {
-      const dob = parse(formData.dob, "dd/MM/yyyy", new Date());
-      const currentAge = differenceInYears(new Date(), dob);
-      setAge(currentAge);
+      console.log(formData.dob, "dobs");
+      const age = new Date(formData.dob);
+      console.log(age.getFullYear());
+      const currentyear = new Date();
 
-      if (currentAge < 23) {
-        newErrors.dob = "The age should not be less than 23 years";
+      if (currentyear.getFullYear() - age.getFullYear() > 21) {
+        newErrors.dob = "The age should not be more than 21 years";
+      }
+      if (currentyear.getFullYear() - age.getFullYear() < 18) {
+        newErrors.dob = "The age should not be less than 18 years";
       }
     } else {
       newErrors.dob = "Date of Birth is required";

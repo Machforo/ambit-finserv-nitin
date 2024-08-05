@@ -40,6 +40,7 @@ const LoanCard = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [dropdownRef]);
+
   const loanAmountDebounce = useDebounce(loanAmount, 500);
   useEffect(() => {
     if (loanAmountDebounce < minLoanAmount) {
@@ -262,7 +263,9 @@ const LoanCard = () => {
               >
                 Parivahan Loan
                 <RiArrowDownSFill
-                  onClick={() => setIsOpen(!isOpen)}
+                  onClick={(e) => {
+                    setShowSubMenu(!showSubMenu);
+                  }}
                   size={24}
                   className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-700"
                 />
