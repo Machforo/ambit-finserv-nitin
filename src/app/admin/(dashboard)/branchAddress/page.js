@@ -30,10 +30,12 @@ const schema = yup.object({
 
 const BranchAddress = () => {
   const [isOpenModal, setOpenModal] = useState(false);
+  const [isMassUploadOpenModal, setIsMassUploadOpenModel] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editNews, setEditNews] = useState({});
   const [data, setData] = useState([]);
   const { getQuery } = useGetQuery();
+  const [selectedFile, setSelectedFile] = useState();
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const { putQuery, loading: upDateLoading } = usePutQuery();
   const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
@@ -164,6 +166,33 @@ const BranchAddress = () => {
     },
   ];
 
+  const onPressSubmitFile = () => {
+    console.log("Selected File:", selectedFile);
+
+    if (!selectedFile) {
+      console.log("No file selected");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+
+    postQuery({
+      url: apiUrls?.branchAddress?.uploadBranchAddress,
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+      postData: formData,
+      onSuccess: () => {
+        setToggle(!toggle)
+        setIsMassUploadOpenModel(false);
+        toast.success("Documents update successful");
+        fetchNews();
+      },
+    });
+  };
+
+
   const handleDownloadExcel = () => {
     const dataForExcel = data.map((item) => ({
       "Branch Location": item.branch_location,
@@ -239,6 +268,53 @@ const BranchAddress = () => {
     return <Loading />;
   }
 
+  const getModalContentForMassUpload = () => {
+    const downloadExcel = () => {
+      const downloadLink = document.createElement("a");
+      downloadLink.href = "/branchaddress.xlsx";
+      downloadLink.download = "branchaddress.xlsx";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+    };
+
+    return (
+      <div>
+        <div className="flex justify-between items-center mt-2">
+          <input
+            type="file"
+            accept=".xlsx"
+            onChange={(e) => {
+              setSelectedFile(e.target.files[0]);
+              console.log("Selected File:", e.target.files[0]);
+            }}
+          />
+          <button
+            className="bg-[#2c3e50] text-white font-bold py-2 px-4 rounded"
+            onClick={onPressSubmitFile}
+          >
+            Submit
+          </button>
+        </div>
+        <div className="flex justify-between mt-5">
+          <button
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+            onClick={downloadExcel}
+          >
+            Download Excel
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+
+  const handleCloseMassUploadModel = () => {
+    setEditNews({});
+    setIsMassUploadOpenModel(false)
+  };
+
+
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
@@ -251,6 +327,11 @@ const BranchAddress = () => {
           title="Export to Excel"
           classNames="!bg-[#2c3e50] ml-2"
           onClick={handleDownloadExcel}
+        />
+          <Button
+          title="Mass Upload Branch Address"
+          classNames="!bg-[#2c3e50] mr-2 ml-2"
+          onClick={() => setIsMassUploadOpenModel(true)}
         />
       </div>
       <MyTable data={data} columns={columns} />
@@ -269,6 +350,16 @@ const BranchAddress = () => {
         onConfirm={onClickDelete}
         id={deleteId}
       />
+    {isMassUploadOpenModal && (
+        <CommonModal
+          onModalClose={handleCloseMassUploadModel}
+          Modaltitle="Upload Branch Address"
+          renderContent={getModalContentForMassUpload}
+          setOpenModal={setIsMassUploadOpenModel}
+          isOpenModal={isMassUploadOpenModal}
+        />
+      )}
+
     </Box>
   );
 };

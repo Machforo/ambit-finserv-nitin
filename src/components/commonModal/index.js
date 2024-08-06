@@ -12,7 +12,7 @@ const customStyles = {
     marginRight: "-250px", // Half of width
     transform: "translate(-50%, -50%)",
     padding: 0,
-    width: "400px", // Set width to 500px
+    width: "500px", // Set width to 500px
     maxHeight: "600px", // Set height to 500px
     overflow: "auto", // Add this line for overflow scrolling
   },
