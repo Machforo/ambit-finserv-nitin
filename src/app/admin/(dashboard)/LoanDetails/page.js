@@ -97,7 +97,7 @@ const LoanDetails = () => {
     const downloadExcel = () => {
       const downloadLink = document.createElement("a");
       downloadLink.href = "/loandetails.xlsx";
-      downloadLink.download = "careers.xlsx";
+      downloadLink.download = "loandetails.xlsx";
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
@@ -136,7 +136,6 @@ const LoanDetails = () => {
 
 
   const handleCloseMassUploadModel = () => {
-    reset();
     setEditNews({});
     setIsMassUploadOpenModel(false)
   };
@@ -168,7 +167,7 @@ const LoanDetails = () => {
       {isMassUploadOpenModal && (
         <CommonModal
           onModalClose={handleCloseMassUploadModel}
-          Modaltitle="Upload Careers"
+          Modaltitle="Upload Loan Details"
           renderContent={getModalContentForMassUpload}
           setOpenModal={setIsMassUploadOpenModel}
           isOpenModal={isMassUploadOpenModal}
