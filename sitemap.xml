@@ -18,7 +18,7 @@
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/RegulatoryInformation</loc>
+  <loc>https://finvest.ambit.co/regulatory-information</loc>
   <lastmod>2024-07-05T10:33:57+00:00</lastmod>
   <priority>0.80</priority>
 </url>
@@ -43,17 +43,17 @@
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/loans/vyapar-loan/overview</loc>
+  <loc>https://finvest.ambit.co/secured-business-loan</loc>
   <lastmod>2024-07-05T10:33:57+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/loans/udyam-loan/overview</loc>
+  <loc>https://finvest.ambit.co/unsecured-business-loan</loc>
   <lastmod>2024-07-05T10:33:57+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/loans/parivahan-loan/overview</loc>
+  <loc>https://finvest.ambit.co/used-commercial-vehicle-loan</loc>
   <lastmod>2024-07-05T10:33:57+00:00</lastmod>
   <priority>0.80</priority>
 </url>

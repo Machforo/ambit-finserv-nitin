@@ -47,9 +47,9 @@ const Offer = () => {
       subTitle: "Vyapar Loan",
       content:
         "Expand your business and unlock its true potential. Loans up to ₹3 crores",
-      navigate: "/loans/vyapar-loan/overview",
+      navigate: "/secured-business-loan",
       onCardClick: () => {
-        router.push("/loans/vyapar-loan/overview");
+        router.push("/secured-business-loan");
       },
       onApplyClick: () => {
         router.push("/apply/secured-business-loan");
@@ -82,7 +82,7 @@ const Offer = () => {
     {
       title: "Unsecured Business Loan",
       subTitle: "Udyam Loan",
-      navigate: "/loans/udyam-loan/overview",
+      navigate: "/unsecured-business-loan",
 
       content:
         "Power your business and multiply your profits. Loans up to ₹50 lakhs",
@@ -112,7 +112,7 @@ const Offer = () => {
       title: "Used Vehicle Loan",
       subTitle: "Parivahan Loan",
       content: "Drive your dream car or expand your fleet with quick loans.",
-      navigate: "/loans/parivahan-loan/overview",
+      navigate: "/used-commercial-vehicle-loan",
       onApplyClick: () => {
         setOpenModal(true);
       },

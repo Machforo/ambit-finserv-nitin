@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
-      <loc>https://finvest.ambit.co/loans/udyam-loan/overview</loc>
+      <loc>https://finvest.ambit.co/unsecured-business-loan</loc>
       <lastmod>2024-07-24</lastmod>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://finvest.ambit.co/loans/vyapar-loan/overview</loc>
+      <loc>https://finvest.ambit.co/secured-business-loan</loc>
       <lastmod>2024-07-24</lastmod>
       <priority>0.8</priority>
    </url>
@@ -16,7 +16,7 @@
       <priority>1.0</priority>
    </url>
    <url>
-      <loc>https://finvest.ambit.co/RegulatoryInformation</loc>
+      <loc>https://finvest.ambit.co/regulatory-information</loc>
       <lastmod>2024-07-24</lastmod>
       <priority>0.5</priority>
    </url>
@@ -61,7 +61,7 @@
       <priority>0.6</priority>
    </url>
    <url>
-      <loc>https://finvest.ambit.co/loans/parivahan-loan/overview</loc>
+      <loc>https://finvest.ambit.co/used-commercial-vehicle-loan</loc>
       <lastmod>2024-07-24</lastmod>
       <priority>0.8</priority>
    </url>

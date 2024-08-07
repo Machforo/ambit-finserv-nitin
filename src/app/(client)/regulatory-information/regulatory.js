@@ -605,7 +605,7 @@ function RegulatoryInformation() {
         <div className="mt-10 flex justify-center items-center gap-2 md:gap-10">
           {items.map((item) => (
             <Link
-              href={`/RegulatoryInformation/#${item.title}`}
+              href={`/regulatory-information/#${item.title}`}
               key={item.title}
               onClick={item.onClick}
               title={item.title}
