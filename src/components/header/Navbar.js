@@ -60,7 +60,7 @@ const Navbar = () => {
 
   let Links = [
     { name: "About Us", link: "/about-us" },
-    { name: "Investors", link: "/RegulatoryInformation" },
+    { name: "Investors", link: "/regulatory-information" },
     { name: "News and Media", link: "/news" },
     { name: "Career", link: "/career" },
     { name: "Blogs", link: "/blog" },
@@ -192,17 +192,17 @@ const Navbar = () => {
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
           <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
-              <Link href="/loans/vyapar-loan/overview">
+              <Link href="/secured-business-loan">
                 Secured Business Loan
               </Link>
             </div>
             <div className="sm:mr-2  md:mb-0 hover:scale-110 ">
-              <Link href="/loans/udyam-loan/overview">
+              <Link href="/unsecured-business-loan">
                 Unsecured Business Loan
               </Link>
             </div>
             <div className=" md:mb-0 hover:scale-110 ">
-              <Link href="/loans/parivahan-loan/overview">
+              <Link href="/used-commercial-vehicle-loan">
                 Used Vehicle Loan{" "}
               </Link>
             </div>

@@ -83,7 +83,7 @@ export default function Footer() {
             <div>
               <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
                 <FooterItem title={"About Us"} link="/about-us" />
-                <FooterItem title={"Investors"} link="/RegulatoryInformation" />
+                <FooterItem title={"Investors"} link="/regulatory-information" />
                 <FooterItem title={"Leadership Team"} link="/team" />
                 <FooterItem title={"News"} link="/news" />
                 <FooterItem title={"Blogs"} link="/blog" />
@@ -110,15 +110,15 @@ export default function Footer() {
               <ul className="text-md space-y-2 md:list-disc">
                 <FooterItem
                   title={"Secured Business Loan"}
-                  link="/loans/vyapar-loan/overview"
+                  link="/secured-business-loan"
                 />
                 <FooterItem
                   title={"Unsecured Business Loan"}
-                  link="/loans/udyam-loan/overview"
+                  link="/unsecured-business-loan"
                 />
                 <FooterItem
                   title={"Used Vehicle Loan"}
-                  link="/loans/parivahan-loan/overview"
+                  link="/used-commercial-vehicle-loan"
                 />
               </ul>
             </div>
