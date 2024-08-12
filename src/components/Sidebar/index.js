@@ -698,7 +698,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                         <BsPostcard size={16} />
                         Job Posting
                       </Link>
-                      {/* <Link
+                      <Link
                         href="/admin/funAtWork"
                         className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
                           pathname.includes("calendar") &&
@@ -717,7 +717,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       >
                         <TbGiftCard size={16} />
                         Perks & Benefits
-                      </Link> */}
+                      </Link>
                     </div>
                   )}
               </ul>
