@@ -43,6 +43,37 @@ const BranchAddress = () => {
   const router = useRouter();
   const { isOpen, onOpen, onClose } = useDisclosure();
   const [deleteId, setDeleteId] = useState(null);
+  const [selectedRows, setSelectedRows] = useState([]);
+
+const handleSelectRow = (id) => {
+  setSelectedRows((prevSelected) =>
+    prevSelected.includes(id)
+      ? prevSelected.filter((rowId) => rowId !== id)
+      : [...prevSelected, id]
+  );
+};
+
+const handleSelectAll = (selectAll) => {
+  setSelectedRows(selectAll ? data.map((item) => item._id) : []);
+};
+
+const handleDeleteAll = () => {
+  if (selectedRows.length === 0) {
+    toast.info("No items selected");
+    return;
+  }
+
+  postQuery({
+    url: apiUrls?.branchAddress?.deleteMultiBranchAddress,
+    postData: { ids: selectedRows },
+    onSuccess: () => {
+      setToggle(!toggle);
+      setSelectedRows([]);
+      toast.success("Selected branch addresses deleted successfully");
+    },
+  });
+};
+
 
   const {
     register,
@@ -119,24 +150,36 @@ const BranchAddress = () => {
   };
 
   const columns = [
+    {
+      Header: (
+        <input
+          type="checkbox"
+          onChange={(e) => handleSelectAll(e.target.checked)}
+          checked={data.length > 0 && selectedRows.length === data.length}
+        />
+      ),
+      accessor: "select",
+      render: ({ _id }) => (
+        <input
+          type="checkbox"
+          checked={selectedRows.includes(_id)}
+          onChange={() => handleSelectRow(_id)}
+        />
+      ),
+    },
     { Header: "Branch Location", accessor: "branch_location" },
     { Header: "State", accessor: "state" },
     { Header: "Branch Address", accessor: "branch_address" },
     {
       Header: "Date",
       accessor: "updatedAt",
-      render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
-      )},
+      render: (value) => <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>,
     },
     {
       Header: "Time",
       accessor: "updatedAt",
-      render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
-      )},
+      render: (value) => <p>{moment(value?.updatedAt).format("h:mm A")}</p>,
     },
-
     {
       Header: "Action",
       accessor: "actions",
@@ -165,7 +208,7 @@ const BranchAddress = () => {
       ),
     },
   ];
-
+  
   const onPressSubmitFile = () => {
     console.log("Selected File:", selectedFile);
 
@@ -328,10 +371,15 @@ const BranchAddress = () => {
           classNames="!bg-[#2c3e50] ml-2"
           onClick={handleDownloadExcel}
         />
-          <Button
+        <Button
           title="Mass Upload Branch Address"
           classNames="!bg-[#2c3e50] mr-2 ml-2"
           onClick={() => setIsMassUploadOpenModel(true)}
+        />
+        <Button
+          title="Delete All Selected"
+          classNames="!bg-red-500"
+          onClick={handleDeleteAll}
         />
       </div>
       <MyTable data={data} columns={columns} />
@@ -350,7 +398,7 @@ const BranchAddress = () => {
         onConfirm={onClickDelete}
         id={deleteId}
       />
-    {isMassUploadOpenModal && (
+      {isMassUploadOpenModal && (
         <CommonModal
           onModalClose={handleCloseMassUploadModel}
           Modaltitle="Upload Branch Address"
@@ -359,9 +407,8 @@ const BranchAddress = () => {
           isOpenModal={isMassUploadOpenModal}
         />
       )}
-
     </Box>
   );
-};
+  };
 
 export default BranchAddress;
