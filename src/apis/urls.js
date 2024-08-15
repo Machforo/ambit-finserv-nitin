@@ -144,7 +144,8 @@ const apiUrls = {
     getBranchAddress: "/api/v1/branchAddress/get",
     updateBranchAddress: "/api/v1/branchAddress/update",
     deleteBranchAddress: "/api/v1/branchAddress/delete",
-    uploadBranchAddress :"/api/v1/branchAddress/upload"
+    uploadBranchAddress :"/api/v1/branchAddress/upload",
+    deleteMultiBranchAddress: "/api/v1/branchAddress/multidelete"
   },
   dashboard: {
     addDashboardAmmenities: "/api/v1/dashboard-ammenities/add",
