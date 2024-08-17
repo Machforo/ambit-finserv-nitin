@@ -286,7 +286,7 @@ const Navbar = () => {
             <img
               src={udayam.src}
               style={{ filter: "invert(100%)" }}
-              className="h-16 w-16 "
+              className="h-16 w-16"
             />
             <div className="text-center">Used Commercial Vehicle Loan</div>
           </Link>

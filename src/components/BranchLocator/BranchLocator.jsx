@@ -100,7 +100,7 @@ const BranchLocator = ({ branchAddress }) => {
                 <img
                   src={`/map_new_india.png`}
                   alt=""
-                  className="md:min-w-[740px] md:min-h-[810px] xs:min-w-[540px] xs:min-h-[610px] min-w-[360px] min-h-[410px] max-w-[361px] max-h-[411px] "
+                  className="md:min-w-[740px] md:min-h-[810px] xs:min-w-[540px] xs:min-h-[610px] min-w-[360px] min-h-[410px] max-w-[361px] max-h-[411px]"
                 />
                 {/* <div className="w-[250px]">
                 {branchAddress.map((branch, index) => (

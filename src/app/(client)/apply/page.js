@@ -8,6 +8,7 @@ import Modal from "react-modal";
 import Link from "next/link";
 import NewsLetter from "@/src/components/newsLetter";
 import paricom from "@/src/assets/images/ucl.png";
+import Image from "next/image";
 
 const ApplyNow = () => {
   const [isOpenModal, setOpenModal] = useState(false);
@@ -40,8 +41,8 @@ const ApplyNow = () => {
           href="/apply/secured-business-loan"
           className="h-36 hover:scale-110 duration-300 hover:rounded-none cursor-pointer w-40 flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
-          <img
-            src={vyapar.src}
+          <Image
+            src={vyapar}
             alt="Secured Business Loan in India for small businesses, suitcase with rupee symbol (Vyapar Loan)"
             className="h-16 w-16 "
           />
@@ -53,8 +54,8 @@ const ApplyNow = () => {
           href="/apply/unsecured-business-loan"
           className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
-          <img
-            src={udayam.src}
+          <Image
+            src={udayam}
             style={{ filter: "invert(100%)" }}
             alt="Unsecured Business Loan in India for small businesses, rupee between two hands, business loan without collateral (Udyam Loan)"
             className="h-16 w-16 "
@@ -66,8 +67,8 @@ const ApplyNow = () => {
           onClick={() => setOpenModal(true)}
           className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
         >
-          <img
-            src={paricom.src}
+          <Image
+            src={paricom}
             alt="Used vehicle loan, small second hand commercial vehicle finance, vehicle with rupee symbol on its back (Parivahan Loan)"
             className="h-16 w-16 "
           />
@@ -92,15 +93,15 @@ const ApplyNow = () => {
             href="/apply/parivahan/used-commercial-vehicle-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <img src={paricom.src} className="h-16 w-16 " />
+            <Image src={paricom} className="h-16 w-16 " />
             <div className="text-center">Used Commercial Vehicle Loan</div>
           </Link>
           <Link
             href="/apply/parivahan/used-car-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <img
-              src={parivahan.src}
+            <Image
+              src={parivahan}
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16 "
             />

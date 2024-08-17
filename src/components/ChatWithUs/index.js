@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import "./index.css";
 import React, { useState } from "react";
 import { Fa0, FaChevronRight } from "react-icons/fa6";
@@ -11,7 +12,9 @@ export default function ChatWithUs() {
       {open ? (
         <div className="flex space-y-2 flex-col justify-center items-center">
           <div className="relative">
-            <img
+            <Image
+              width={100}
+              height={100}
               className="w-20 h-20 mr-2"
               src={chatWithUsImage}
               alt="Chat with Us"

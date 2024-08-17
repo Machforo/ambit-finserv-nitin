@@ -12,6 +12,7 @@ import Indifi from "@/src/assets/images/Indifi.webp";
 import bajaj from "@/src/assets/images/bajaj.png";
 import smfg from "@/src/assets/images/smfg.png";
 import insurancepartner from "@/src/assets/images/pnb.gif";
+import Image from "next/image";
 
 const Partnership = () => {
   const [partnerships, setPartnerships] = useState([]);
@@ -123,8 +124,10 @@ const Partnership = () => {
           INSURANCE PARTNER
         </h1>
 
-        <img
-          src={insurancepartner.src}
+        <Image
+          width={666}
+          height={486}
+          src={insurancepartner}
           className="max-h-[486px] w-[666px] mx-auto "
         />
       </div>

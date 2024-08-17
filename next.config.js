@@ -3,6 +3,9 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
+  images: {
+    domains: ['ambittestbucket.s3.eu-north-1.amazonaws.com'],
+  },
   async redirects() {
     return [
       {
