@@ -8,6 +8,8 @@ import apiUrls from "@/src/apis/urls";
 import { useRouter } from "next/navigation";
 import { IoPersonOutline } from "react-icons/io5";
 import NewsLetter from "@/src/components/newsLetter";
+import Image from "next/image";
+
 export default function BlogPage() {
   const router = useRouter();
 
@@ -81,7 +83,9 @@ export default function BlogPage() {
                   className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[320px] sm:w-[350px] md:w-[400px] flex flex-col justify-between hover:rounded-none transition-all duration-100  min-h-[300px] "
                 >
                   <div className="relative ">
-                    <img
+                    <Image
+                      width={200}
+                      height={200}
                       style={{ height: "200px", objectFit: "cover" }}
                       className="w-full object-cover"
                       src={item.image}

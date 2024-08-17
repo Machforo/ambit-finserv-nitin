@@ -4,6 +4,7 @@ import BackToTop from "@/src/components/BackToTop";
 import NewsLetter from "@/src/components/newsLetter";
 import { useRouter } from "next/navigation";
 import style from "./index.module.css"
+import Image from "next/image";
 
 export default function BlogDetailPage() {
   const router = useRouter();
@@ -19,10 +20,11 @@ export default function BlogDetailPage() {
             <div className="absolute top-0 left-0 w-full bg-gradient-to-r  from-[#722e3e]/80 via-[#f68c28]/80 to-white/80 h-full z-10  inset-0 "></div>
 
             <div className="absolute top-0 left-0 w-full h-[20rem]">
-              <img
+              <Image
                 className=" w-screen object-cover h-[28rem]"
                 src={banner.src}
                 alt="image"
+                layout="fill"
               />
             </div>
             <div className="z-[20] w-[500px]  md:-mt-50 ml-8 text-white text-[2rem] font-bold">

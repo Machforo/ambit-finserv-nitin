@@ -13,6 +13,7 @@ import apiUrls from "@/src/apis/urls";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 
 const UsedCarLoan = () => {
   const router = useRouter();
@@ -466,7 +467,7 @@ const UsedCarLoan = () => {
     <div className="pt-[65px]">
       <div className=" md:flex w-screen  relative">
         <div className="  md:w-[50%] py-4    ">
-          <img src={ParivahanLoanApply.src} className=" h-full object-cover" />
+          <Image src={ParivahanLoanApply} className=" h-full object-cover" />
         </div>
         <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
           <div className="apply-container ">

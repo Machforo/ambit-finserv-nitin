@@ -8,6 +8,7 @@ import { Navigation } from "swiper/modules";
 import "./styles.css";
 import { useState } from "react";
 import AwardCard from "../awards/awardsCard";
+import Image from "next/image";
 
 export default function LifeAtAmbit({
   title,
@@ -64,9 +65,11 @@ function HoverComponent({ image, award, title }) {
           onMouseLeave={() => setHover(false)}
           className="w-96 h-96 border relative rounded-xl"
         >
-          <img
+          <Image
             src={image}
             alt="img"
+            
+            layout="fill"
             className="w-96 h-96 object-cover absolute rounded-xl"
           />
           <div

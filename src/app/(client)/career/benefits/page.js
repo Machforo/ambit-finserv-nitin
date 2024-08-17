@@ -13,6 +13,7 @@ import {
 import { LiaGiftsSolid } from "react-icons/lia";
 import { useRouter } from "next/navigation";
 import useGetQuery from "@/src/hooks/getQuery.hook";
+import Image from "next/image";
 
 export default function Benefits() {
   const { getQuery, loading } = useGetQuery();
@@ -91,7 +92,7 @@ export default function Benefits() {
             >
               <div className="flex items-start justify-start mb-6 gap-4">
                 <div className="">
-                  <img src={item?.icon} style={{ width: "50px" }} />
+                  <Image width={50} height={50} src={item?.icon} style={{ width: "50px" }} />
                 </div>
                 <h2 className="text-xl font-semibold mb-2">{item?.name}</h2>
               </div>

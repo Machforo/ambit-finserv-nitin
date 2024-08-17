@@ -13,10 +13,10 @@ import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
-import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 // Define validation schema with yup
 const schemaStep1 = yup.object().shape({
   firstName: yup.string().required("First Name is required"),
@@ -487,7 +487,7 @@ const Vyapar = () => {
     <div className="pt-[65px]">
       <div className="md:flex w-screen relative">
         <div className="md:w-[50%] py-4">
-          <img src={VyaparLoanApply.src} className="h-full object-cover" />
+          <Image src={VyaparLoanApply} className="h-full object-cover" />
         </div>
         <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
           <div className="apply-container">

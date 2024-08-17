@@ -52,7 +52,7 @@ const AwardCard = ({
         </p>
         <p className="text-sm text-center font-medium">{descriptions}</p>
         <div className="relative flex items-center justify-center  w-[300px] md:h-[400px] h-[200px] md:overflow-hidden rounded-lg shadow-lg  ">
-          <img
+          <Image
             src={image}
             layout="fill"
             objectFit="cover"

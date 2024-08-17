@@ -2,14 +2,12 @@
 import React, { useEffect, useState } from "react";
 import HeroSection from "@/src/components/heroSection";
 import banner from "@/src/assets/images/award11.png";
-
-import ChatWithUs from "@/src/components/ChatWithUs";
 import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import { useRouter } from "next/navigation";
 import NewsLetter from "@/src/components/newsLetter";
-import LoanSection from "@/src/components/loanComponentCategory";
+import Image from "next/image";
 
 export default function AwardsPage() {
   const router = useRouter();
@@ -64,7 +62,7 @@ export default function AwardsPage() {
                   {item.description}
                 </p>
                 <div className="absolute bottom-0 w-[340px] sm:w-[300px] h-[400px] overflow-hidden rounded-lg shadow-lg">
-                  <img
+                  <Image
                     src={item.image}
                     layout="fill"
                     alt={item.title}

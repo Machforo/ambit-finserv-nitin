@@ -13,6 +13,7 @@ import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 
 const UsedCommercialVehicle = () => {
   const router = useRouter();
@@ -508,7 +509,7 @@ const UsedCommercialVehicle = () => {
           height={500}
           priority
         /> */}
-          <img src={ParivahanLoanApply.src} className=" h-full object-cover" />
+          <Image src={ParivahanLoanApply} className=" h-full object-cover" />
         </div>
         <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
           <div className="apply-container ">

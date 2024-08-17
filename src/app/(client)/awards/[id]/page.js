@@ -9,6 +9,7 @@ import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import NewsLetter from "@/src/components/newsLetter";
+import Image from "next/image";
 
 export default function AwardDetailPage({ params }) {
   const id = params.id;
@@ -63,7 +64,7 @@ export default function AwardDetailPage({ params }) {
           </h1>
           <div>
             <div>
-              <img
+              <Image
                 // data-aos="fade-up"
                 // data-aos-duration="700"
                 src={award.image}

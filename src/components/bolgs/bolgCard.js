@@ -3,6 +3,7 @@ import React from "react";
 import Button from "../button";
 import { useRouter } from "next/navigation";
 import { IoPersonOutline } from "react-icons/io5";
+import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
@@ -30,7 +31,9 @@ const BlogCard = ({ image, title, desc, date, id }) => {
         className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[300px] md:w-[350px]  hover:rounded-none transition-all duration-100  "
       >
         <div className="relative ">
-          <img
+          <Image
+            width={200}
+            height={200}
             style={{ height: "200px", objectFit: "cover" }}
             className="w-full object-cover"
             src={image}
