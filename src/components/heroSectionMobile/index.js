@@ -89,11 +89,11 @@ function HeroSection({
               }`}
             >
               <div className="absolute top-0 left-0 w-full">
-                <img
+                <Image
                   className={` w-screen object-cover  ${
                     !visible && "md:h-9 h-[38rem]"
                   } ${visible && "h-[38rem] md:h-96"} `}
-                  src={item?.image?.src}
+                  src={item?.image}
                   alt="image"
                 />
               </div>
@@ -102,9 +102,9 @@ function HeroSection({
                 <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
                   {nbfc && (
                     <div className="flex items-center mt-4 mb-4">
-                      <img
+                      <Image
                         style={{ filter: "invert(100%)" }}
-                        src={nbfcb.src}
+                        src={nbfcb}
                         className="h-8 w-8 md:w-8 md:h-8"
                       />
                       <p className="ml-2 font-normal  text-base text-[1.2rem]">
@@ -205,15 +205,15 @@ function HeroSection({
               href="/apply/parivahan/used-commercial-vehicle-loan"
               className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
             >
-              <img src={paricom.src} className="h-16 w-16 " />
+              <Image src={paricom} className="h-16 w-16 " />
               <div className="text-center">Used Commercial Vehicle Loan</div>
             </Link>
             <Link
               href="/apply/parivahan/used-car-loan"
               className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
             >
-              <img
-                src={parivahans.src}
+              <Image
+                src={parivahans}
                 style={{ filter: "invert(100%)" }}
                 className="h-16 w-16 "
               />
@@ -230,7 +230,7 @@ function HeroSection({
             className={`h-[35rem] md:h-[32rem]  lg:h-[40rem] xl:h-[45rem] w-full bg-no-repeat bg-cover lg:bg-cover md:px-[20px] pl-10 flex items-center after:bg-black after:absolute after:top-0 after:left-0 after:w-full after:h-full after:opacity-30 relative`}
           >
             <div className="absolute top-0 left-0 w-full h-[32rem] md:h-[45rem]  lg:h-[40rem] xl:h-[50rem] md:-mt-[4rem]">
-              <img
+              <Image
                 className="w-full h-full object-cover"
                 src={sliderImages[0].src}
                 alt=""
@@ -302,7 +302,7 @@ function HeroSection({
             className={`h-[35rem] md:h-[32rem]  lg:h-[40rem] xl:h-[45rem] w-full bg-no-repeat bg-cover lg:bg-cover md:px-[20px] pl-10 flex items-center after:bg-black after:absolute after:top-0 after:left-0 after:w-full after:h-full after:opacity-30 relative`}
           >
             <div className="absolute top-0 left-0 w-full h-[32rem] md:h-[45rem]  lg:h-[40rem] xl:h-[50rem] md:-mt-[4rem]">
-              <img
+              <Image
                 className="w-full h-full object-cover"
                 src={sliderImages[1].src}
                 alt=""
@@ -373,7 +373,7 @@ function HeroSection({
             className={`h-[35rem] md:h-[32rem]  lg:h-[40rem] xl:h-[45rem] w-full bg-no-repeat bg-cover lg:bg-cover md:px-[20px] pl-10 flex items-center after:bg-black after:absolute after:top-0 after:left-0 after:w-full after:h-full after:opacity-30 relative`}
           >
             <div className="absolute top-0 left-0 w-full h-[32rem] md:h-[45rem]  lg:h-[40rem] xl:h-[50rem] md:-mt-[4rem]">
-              <img
+              <Image
                 className="w-full h-full object-cover"
                 src={sliderImages[2].src}
                 alt=""
