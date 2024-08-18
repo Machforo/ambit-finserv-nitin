@@ -78,7 +78,7 @@ const Resume = () => {
       Header: "Resumes",
       accessor: "resume",
       render: (value) => (
-        <a className="cursor-pointer" target="_blank" href={value?.resume}>
+        <a aria-label="resume" className="cursor-pointer" target="_blank" href={value?.resume}>
           <AiOutlineFilePdf />
         </a>
       ),

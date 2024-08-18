@@ -100,7 +100,7 @@ const News = () => {
                     {index + 1}. {item.title}
                   </div>
                   <div className="text-sm">{item.date}</div>
-                  <a target="_blank" href={item.news_link}>
+                  <a aria-label="news-link" target="_blank" href={item.news_link}>
                     <div className="text-[#F30402]">Read me</div>
                   </a>
                 </ul>
@@ -121,7 +121,7 @@ const News = () => {
                     {index + 1}. {item.title}
                   </div>
                   <div className="text-sm">{item.date}</div>
-                  <a target="_blank" href={item.news_link}>
+                  <a aria-label="news-link" target="_blank" href={item.news_link}>
                     <div className="text-[#F30402]">Read me</div>
                   </a>
                 </ul>

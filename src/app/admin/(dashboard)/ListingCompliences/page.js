@@ -212,6 +212,7 @@ const ListingCompliences = () => {
       accessor: "upload_document",
       render: (value) => (
         <a
+          aria-label="upload_document"
           className="cursor-pointer"
           target="_blank"
           href={value?.upload_document}

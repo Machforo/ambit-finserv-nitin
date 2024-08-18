@@ -20,6 +20,7 @@ import second from "../../assets/images/heroIcons/minimum.png";
 import First from "../../assets/images/heroIcons/quickk.png";
 import Button from "../button";
 import Link from "next/link";
+
 function HeroSection({
   sliderImages = [],
   visible = true,
@@ -101,6 +102,7 @@ function HeroSection({
                         style={{ filter: "invert(100%)" }}
                         src={nbfcb}
                         className="h-6 w-6 md:w-8 md:h-8"
+                        alt="nbfc"
                       />
                       <p className="ml-2 font-normal  text-base sm:text-xl">
                         {item.heading2 === ""
@@ -196,7 +198,7 @@ function HeroSection({
               href="/apply/parivahan/used-commercial-vehicle-loan"
               className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
             >
-              <Image src={paricom} className="h-16 w-16 " />
+              <Image src={paricom} className="h-16 w-16 " alt="used-commercial-vehicle-loan" />
               <div className="text-center">Used Commercial Vehicle Loan</div>
             </Link>
             <Link
@@ -207,6 +209,7 @@ function HeroSection({
                 src={parivahans}
                 style={{ filter: "invert(100%)" }}
                 className="h-16 w-16 "
+                alt="used-car-loan"
               />
               <div className="text-center">Used Car Loan</div>
             </Link>

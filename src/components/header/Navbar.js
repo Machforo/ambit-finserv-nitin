@@ -91,6 +91,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between pt-2 pl-2  bg-white ">
           {/* Logo 2 for desktop only */}
           <a
+            aria-label="logo"
             href={"/"}
             style={{ height: "", width: "" }}
             className=" cursor-pointer  "
@@ -215,6 +216,7 @@ const Navbar = () => {
           className="flex items-center text-sm md:text-lg space-x-2 md:space-x-4 md:text-center md:ml-2"
         >
           <a
+            aria-label="facebook"
             className="hidden md:inline-flex"
             target="_blank"
             href="https://www.facebook.com/ambitfinvest"
@@ -228,7 +230,8 @@ const Navbar = () => {
               <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
             </svg>
           </a>
-          <a
+          <a 
+            aria-label="instagram"
             className="hidden md:inline-flex"
             target="_blank"
             href="https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA%3D%3D"
@@ -244,6 +247,7 @@ const Navbar = () => {
           </a>
 
           <a
+            aria-label="linkedin"
             className="hidden md:inline-flex"
             target="_blank"
             href="https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in"
@@ -283,8 +287,8 @@ const Navbar = () => {
             href="/parivahan-loan/used-commercial-vehicle"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <img
-              src={udayam.src}
+            <Image
+              src={udayam}
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16"
             />
@@ -295,8 +299,8 @@ const Navbar = () => {
             href="/parivahan-loan/used-car-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <img
-              src={parivahan.src}
+            <Image
+              src={parivahan}
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16 "
             />
