@@ -101,7 +101,8 @@ const EAuction = () => {
       Header: "Pdf_1",
       accessor: "publication_paper_one", 
       render: (value) => (
-        <a
+        <a 
+          aria-label="publication_paper_one"
           className="cursor-pointer"
           target="_blank"
           href={value?.publication_paper_one}
@@ -116,6 +117,7 @@ const EAuction = () => {
       accessor: "publication_paper_two", 
       render: (value) => (
         <a
+          aria-label="publication_paper_two"
           className="cursor-pointer"
           target="_blank"
           href={value?.publication_paper_two}
@@ -130,6 +132,7 @@ const EAuction = () => {
       accessor: "publication_paper_three", 
       render: (value) => (
         <a
+           aria-label="publication_paper_three"
           className="cursor-pointer"
           target="_blank"
           href={value?.publication_paper_three}

@@ -213,7 +213,8 @@ const Policies = () => {
       accessor: "upload_document",
       render: (value) => {
         return (
-          <a
+          <a 
+            aria-label="upload_document"
             className="cursor-pointer"
             target="_blank"
             href={value?.upload_document}

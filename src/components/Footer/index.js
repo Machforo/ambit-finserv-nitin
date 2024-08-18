@@ -50,13 +50,13 @@ export default function Footer() {
           </Link>
 
           <div className="flex md:justify-start space-x-5 md:pl-8">
-            <a target="_blank" href="https://www.facebook.com/ambitfinvest">
+            <a aria-label="facebook" target="_blank" href="https://www.facebook.com/ambitfinvest">
               <FaFacebook
                 size={30}
                 className="hover:scale-110 transition-all duration-150 cursor-pointer"
               />
             </a>
-            <a
+            <a aria-label="instagram"
               target="_blank"
               href="https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA%3D%3D"
             >
@@ -65,7 +65,8 @@ export default function Footer() {
                 className="hover:scale-110 transition-all duration-150 cursor-pointer"
               />
             </a>
-            <a
+            <a 
+              aria-label="linkedin"
               target="_blank"
               href="https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in"
             >

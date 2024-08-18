@@ -99,7 +99,7 @@ const BranchLocator = ({ branchAddress }) => {
               <div className="relative">
                 <img
                   src={`/map_new_india.png`}
-                  alt=""
+                  alt="Map logo"
                   className="md:min-w-[740px] md:min-h-[810px] xs:min-w-[540px] xs:min-h-[610px] min-w-[360px] min-h-[410px] max-w-[361px] max-h-[411px]"
                 />
                 {/* <div className="w-[250px]">
@@ -255,7 +255,7 @@ const BranchLocator = ({ branchAddress }) => {
                 <p class="text-sm md:text-lg font-medium mt-1">{Address}</p>
                 {Address && (
                   <button type="button" className=" mt-4">
-                    <a
+                    <a aria-label="address"
                       href={`https://www.google.com/maps/place/?q=Ambit Finvest Pvt. Ltd. ${Address}`}
                       target="blank"
                       className="flex justify-center items-center text-[#f30402] text-sm md:text-xl"

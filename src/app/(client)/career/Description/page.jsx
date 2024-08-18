@@ -95,7 +95,7 @@ const Page = () => {
                 </h2>
 
                 {/* <h3 className="text-sm mb-4">Posted within last 24 hours</h3> */}
-                <a
+                <a 
                   href={`/career/form?type=resume&department=${careerDetails?.department}&product=${careerDetails?.product}&branch=${careerDetails?.location}&position=${careerDetails?.position}`}
                   className="bg-[#f30402] hover:bg-[#f32902] text-white font-bold py-1 px-2 rounded"
                 >
@@ -123,7 +123,7 @@ const Page = () => {
                       );
                     })}
                 </div>
-                <a
+                <a aria-label="carerr-details"
                   href={`/career/form?type=resume&department=${careerDetails?.department}&product=${careerDetails?.product}&branch=${careerDetails?.location}&position=${careerDetails?.position}`}
                   className="bg-[#f30402] hover:bg-[#f32902] text-white font-bold mt-4 py-1 px-2 rounded"
                 >

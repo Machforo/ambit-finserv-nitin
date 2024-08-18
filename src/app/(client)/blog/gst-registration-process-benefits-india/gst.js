@@ -115,6 +115,7 @@ export default function BlogDetailPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-blue-500 underline"
+                      aria-label="gst-portal"
                     >
                       www.gst.gov.in
                     </a>

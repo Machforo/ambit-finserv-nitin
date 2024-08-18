@@ -211,7 +211,8 @@ const AnnualReports = () => {
       Header: "Pdf",
       accessor: "upload_document",
       render: (value) => (
-        <a
+        <a 
+        araia-label="upload-document"
           className="cursor-pointer"
           target="_blank"
           href={value?.upload_document}

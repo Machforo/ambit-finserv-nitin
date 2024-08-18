@@ -119,7 +119,7 @@ export default function BlogDetailPage() {
                   The Trade Receivables Discounting System (TReDS) is a platform
                   that helps MSMEs get working capital quickly, which improves
                   their cash flow and financial health. As announced in the
-                  <a href="https://www.indiabudget.gov.in/doc/Key_to_Budget_Document_2024.pdf">
+                  <a aria-label="indiabudget" href="https://www.indiabudget.gov.in/doc/Key_to_Budget_Document_2024.pdf">
                     Union Budget 2024,
                   </a>
                   a new change has been made to lower the requirement for
@@ -235,7 +235,7 @@ export default function BlogDetailPage() {
                   Overall, these changes will help small businesses thrive,
                   create jobs, and boost India&#39;s economy. If you want to grow
                   your business and increase profits, check out our options for
-                  <a href="https://finvest.ambit.co/apply/unsecured-business-loan">
+                  <a aria-label="unsecured-business-loan"  href="https://finvest.ambit.co/apply/unsecured-business-loan">
                     &nbsp;secured and unsecured business loans.
                   </a>
                 </p>
