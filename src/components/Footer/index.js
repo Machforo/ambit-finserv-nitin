@@ -45,8 +45,8 @@ export default function Footer() {
     <div className="relative pt-16 md:pt-24 md:max-h-screen  md:max-w-screen bg-[#fdf2de] flex flex-col justify-center items-center">
       <div className="h-full md:h-[80%] w-full m-auto space-y-4 md:space-y-0 md:flex justify-center p-5 pt-10 pb-4">
         <div className="space-y-10 md:mr-28 md:mt-0 text-center md:text-left">
-          <Link href="https://www.ambit.co.">
-            <Image className="w-48" src={logo} style={{ width: "" }} />
+          <Link aria-label="ambit-logo" href="https://www.ambit.co.">
+            <Image alt="ambit-logo" className="w-48" src={logo} style={{ width: "" }} />
           </Link>
 
           <div className="flex md:justify-start space-x-5 md:pl-8">

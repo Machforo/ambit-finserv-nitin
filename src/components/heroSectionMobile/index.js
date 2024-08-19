@@ -95,6 +95,7 @@ function HeroSection({
                   } ${visible && "h-[38rem] md:h-96"} `}
                   src={item?.image}
                   alt="image"
+                  priority={true}
                 />
               </div>
 

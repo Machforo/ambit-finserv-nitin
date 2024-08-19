@@ -173,7 +173,7 @@ const Navbar = () => {
             </li>
           </ul>
           {/* Logo 1 for both desktop and mobile */}
-          <Link
+          <Link aria-label="ambit-logo"
             href="https://www.ambit.co."
             className="cursor-pointer hidden  md:block mr-8 ml-8"
           >
