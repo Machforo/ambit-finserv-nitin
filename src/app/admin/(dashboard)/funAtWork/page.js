@@ -19,10 +19,10 @@ import { DeleteIcon, EditIcon, InfoIcon } from "@chakra-ui/icons";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
 import moment from "moment";
+
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
-  image_text: yup.string().required("Image text is required"),
 });
 
 const FunAtWork = () => {
@@ -143,7 +143,7 @@ const FunAtWork = () => {
         },
         onSuccess: (data) => {
           putQuery({
-            url: apiUrls?.funAtWork?.updateFunAtWork,
+            url: apiUrls?.funAtWork?.updateV2,
             putData: {
               _id: editTestimonial?._id,
               title: values?.title,
@@ -160,7 +160,7 @@ const FunAtWork = () => {
       });
     } else {
       putQuery({
-        url: apiUrls?.funAtWork?.updateFunAtWork,
+        url: apiUrls?.funAtWork?.updateV2,
         putData: {
           _id: editTestimonial?._id,
           ...values,
@@ -231,8 +231,8 @@ const FunAtWork = () => {
             colorScheme="blue"
             aria-label="Edit"
             onClick={() => {
-              // setOpenModal(true);
-              router.push(`funAtWork/add?id=${row._id}`);
+              setOpenModal(true);
+              // router.push(`funAtWork/add?id=${row._id}`);
               setEditTestimonial(row);
             }}
             mr="2"
@@ -283,27 +283,6 @@ const FunAtWork = () => {
           label="Description :"
           errors={errors?.description?.message}
           placeholder="Enter Description"
-        />
-
-        <ImagePicker
-          id={"fileUpload"}
-          containerStyle={{
-            height: "140px",
-            width: "60%",
-            margin: "0 auto",
-            marginTop: "20px",
-          }}
-          defaultImage={editTestimonial?.image}
-          onSelect={handleUploadImage}
-          errors={errors?.image?.message}
-        />
-        <SimpleInput
-          inputProps={register("image_text")}
-          value={editTestimonial?.description}
-          name="Image Text"
-          label="Image Text :"
-          errors={errors?.image_text?.message}
-          placeholder="Enter image description"
         />
 
         <div className="flex justify-end mt-5">

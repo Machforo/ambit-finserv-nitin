@@ -132,6 +132,7 @@ const apiUrls = {
     deleteSingleImage: "/api/v1/funAtWork/deleteImage",
     getSingleFunAtWork: "/api/v1/funAtWork/getSingle",
     addSingleImage: "/api/v1/funAtWork/add",
+    updateV2: "/api/v1/funAtWork/update/v2"
   },
   perks: {
     addPerks: "/api/v1/perks/add",

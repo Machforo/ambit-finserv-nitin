@@ -91,21 +91,20 @@ export default function LeaderShip() {
         "He has played an instrumental role in setting up and growing the NBFC arm of Ambit Group and has also been a member of the Board of the company since May 2011. He is a qualified Chartered Accountant from The Institute of Chartered Accountants of India and possesses a Bachelor's degree in Commerce from the University of Ajmer, Rajasthan.",
       ],
     },
-    {
-      name: "K M JAYARAO",
-      post: "Independent Director and Chairman of Risk Management Committee and IT Strategy Committee",
-      src: seven,
-      description: [
-        "Mr. K M Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
+    // {
+    //   name: "K M JAYARAO",
+    //   post: "Independent Director and Chairman of Risk Management Committee and IT Strategy Committee",
+    //   src: seven,
+    //   description: [
+    //     "Mr. K M Jayarao is a career banker and held various senior positions at ICICI Bank Limited. He superannuated from ICICI Bank in 2017 after serving the institution for about 35 years. Post his retirement, he joined Ambit Flowers Asset Reconstruction Company Limited (a joint venture company of Ambit Pvt. Ltd. and JC Flowers, USA) as Executive Vice Chairman to spearhead the company’s plans to raise an offshore fund, acquire assets from banks, and help create value through various resolution strategies.",
 
-        "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk Management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
+    //     "Mr. Jayarao has vast experience in Corporate Banking, Project Finance, Corporate Debt Restructuring, and Risk Management. He headed the Special Asset Management Group (SAMG) in ICICI Bank and was involved in several Corporate Debt Restructurings, one-time settlements, asset sales, and recoveries through courts. Mr. Jayarao was also a member of the sub-committee of the RBI that issued the operational guidelines for ARCs. He headed the Risk Management Group of the bank and its banking subsidiaries, significantly expanding the role of risk management during this period. Mr. Jayarao was also appointed as a Nominee Director of the bank on several corporate boards. He retired from the services of the bank on 31st March 2017.",
 
-        "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
+    //     "Currently, Mr. Jayarao is a member of the Board of Directors of Ambit Finvest Private Limited and a member of the expert committee of ICICI Prudential Real Estate Fund and Corporate Credit Opportunities Fund.",
 
-        "Mr. K M Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
-      ],
-    },
-
+    //     "Mr. K M Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
+    //   ],
+    // },
     {
       name: "SHALINI KAMATH",
       post: "Independent Director and Chairperson of Nomination and Remuneration Committee and Corporate Social Responsibility Committee",
@@ -391,10 +390,10 @@ export default function LeaderShip() {
     },
     {
       name: "Navin Mishra",
-      post: "Head - Human Resource",
+      post: "Head - Human Resources",
       src: ten,
       description: [
-        "Mr. Navin heads the Human Resource function at Ambit Finvest.",
+        "Mr. Navin heads the Human Resources function at Ambit Finvest.",
         "He has over 18 years of extensive experience across Banking and Financial Services, Fintech, Technology & IT/ITES space, with expertise in Talent Acquisition, Talent Management, Performance Management, Employee Relations, and Learning and Development. He has been instrumental in designing and implementing retention programs to optimise the talent pipeline and providing value advisory in various aspects of talent and people strategy.",
         "Before joining Ambit Finvest, he held significant positions with Fedbank Financial Services Ltd, DMI Finance Pvt Ltd, Sun Life Financial Services, Metlife, and GE Capital.",
         "Mr. Mishra holds an MBA from Jaipur National University and a Bachelor of Arts degree from Delhi University.",
