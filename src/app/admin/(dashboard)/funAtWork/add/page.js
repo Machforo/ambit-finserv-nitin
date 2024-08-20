@@ -1,22 +1,19 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import CommonModal from "@/src/components/commonModal";
 import ImagePicker from "@/src/components/imagePicker";
 import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import React, { useEffect, useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
-import { Loading } from "@/src/components/shared/Loading";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton, Image } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon, InfoIcon } from "@chakra-ui/icons";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+
 const schema = yup.object({
   title: yup.string().required("Title is required"),
   description: yup.string().required("Description is required"),
@@ -27,18 +24,14 @@ const Add = () => {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const [isOpenModal, setOpenModal] = useState(false);
-  const [isOpenModalTwo, setIsModalTwoOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editTestimonial, setEditTestimonial] = useState({});
   const [uploadImage, setUploadImage] = useState("");
-  const [funAtWorkDetailId, setFunAtWorkDetailId] = useState("");
-  const [uploadSecondImage, setUploadSecondImage] = useState("");
-  const [imageText, setImageText] = useState("");
   const [data, setData] = useState([]);
-  const [funAtWorkDetails, setFunAtWorkDetails] = useState({});
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const { putQuery, loading: upDateLoading } = usePutQuery();
+  const router = useRouter();
 
   const [toggle, setToggle] = useState(false);
 
@@ -121,22 +114,10 @@ const Add = () => {
             setToggle(!toggle);
             setOpenModal(false);
             reset();
+            router.push("/admin/funAtWork")
             toast.success("Image added successfully");
           },
         });
-      },
-    });
-  };
-
-  const onClickDelete = (id) => {
-    postQuery({
-      url: apiUrls?.funAtWork?.deleteFunAtWork,
-      postData: {
-        id: id,
-      },
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("Image deleted successfully");
       },
     });
   };
@@ -188,17 +169,6 @@ const Add = () => {
       reader.onloadend = () => {
         const base64String = reader.result.split(",")[1];
         setUploadImage(base64String);
-      };
-      reader.readAsDataURL(selectedFile);
-    }
-  };
-
-  const handleSecondImageUpload = (selectedFile) => {
-    if (selectedFile) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const base64String = reader.result.split(",")[1];
-        setUploadSecondImage(base64String);
       };
       reader.readAsDataURL(selectedFile);
     }

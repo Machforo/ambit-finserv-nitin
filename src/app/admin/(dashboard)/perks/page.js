@@ -113,11 +113,6 @@ const Testimonials = () => {
   };
 
   const onUpdate = (values) => {
-    if (!uploadImage && !editTestimonial?.image) {
-      toast.error("Please add image");
-      return;
-    }
-
     if (uploadImage) {
       postQuery({
         url: apiUrls?.upload?.uploadImage,
@@ -209,7 +204,8 @@ const Testimonials = () => {
             colorScheme="blue"
             aria-label="Edit"
             onClick={() => {
-              router.push(`perks/add?id=${row._id}`);
+             setOpenModal(true)
+              // router.push(`perks/add?id=${row._id}`);
               setEditTestimonial(row);
             }}
             mr="2"
@@ -234,20 +230,6 @@ const Testimonials = () => {
         onSubmit={handleSubmit(editTestimonial?._id ? onUpdate : onSubmit)}
         className="w-[350px]"
       >
-        <div className="flex justify-center">
-          <ImagePicker
-            id={"fileUpload"}
-            containerStyle={{
-              height: "140px",
-              width: "60%",
-              margin: "0 auto",
-              marginTop: "20px",
-            }}
-            defaultImage={editTestimonial?.image}
-            onSelect={handleUploadImage}
-            errors={errors?.image?.message}
-          />
-        </div>
         <SimpleInput
           inputProps={register("name")}
           value={editTestimonial?.name}
