@@ -1,187 +1,179 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { toast } from "react-toastify";
-import { useRouter, useSearchParams } from "next/navigation";
 import apiUrls from "@/src/apis/urls";
-import SimpleInput from "@/src/components/simpleInput";
-import SimpleSelect from "@/src/components/selectInput";
 import Button from "@/src/components/button";
-import CommonModal from "@/src/components/commonModal";
-import CommonTable from "@/src/components/commonTable";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
-import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
-import { Loading } from "@/src/components/shared/Loading";
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+import { toast } from "react-toastify";
+import { useSearchParams, useRouter } from "next/navigation";
+import {
+  Box,
+  Flex,
+  Heading,
+  FormControl,
+  FormLabel,
+  Input,
+  FormErrorMessage,
+  VStack,
+  Button as ChakraButton,
+} from "@chakra-ui/react";
 
 const schema = yup.object({
   branch_location: yup.string().required("Location is required"),
   state: yup.string().required("State Name is required"),
   branch_address: yup.string().required("Address Role is required"),
 });
+
 const Add = () => {
-  const [editDashboard, setEditDashboard] = useState({});
-  const [isOpenModal, setOpenModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [editNews, setEditNews] = useState({});
-  const [data, setData] = useState([]);
+  const [editCompliance, setEditCompliance] = useState({});
   const { getQuery } = useGetQuery();
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const { putQuery, loading: upDateLoading } = usePutQuery();
-  const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
   const [toggle, setToggle] = useState(false);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = searchParams.get("id");
 
-  const getSingleDetails = (id) => {
-    if (id) {
-      getQuery({
-        url: `${apiUrls?.branchAddress?.getBranchAddress}`,
-        onSuccess: (data) => {
-          console.log(data);
-          // Filter the data array based on the provided id
-          const singleData = data?.data.find((d) => d._id === id);
-          setEditNews(singleData);
-        },
-      });
-    }
-  };
   useEffect(() => {
-    getSingleDetails(id);
+    const getSingleDetails = async () => {
+      if (id) {
+        try {
+          const result = await getQuery({
+            url: `${apiUrls?.branchAddress?.getBranchAddress}`,
+          });
+          const singleData = result?.data.find((d) => d._id === id);
+          setEditCompliance(singleData);
+          console.log(singleData, "singleData");
+        } catch (error) {
+          console.error("Error fetching disclosure details:", error);
+        }
+      }
+    };
+    getSingleDetails();
   }, [id]);
+
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
-      branch_location: editNews?.branch_location,
-      state: editNews?.state,
-      branch_address: editNews?.branch_address,
+      branch_location: editCompliance?.branch_location || "",
+      state: editCompliance?.state || "",
+      branch_address: editCompliance?.branch_address || "",
     },
   });
+
   useEffect(() => {
-    if (editNews) {
-      reset(editNews);
+    reset(editCompliance);
+  }, [editCompliance, reset]);
+
+  const onSubmit = async (values) => {
+    try {
+      await postQuery({
+        url: apiUrls?.branchAddress?.addBranchAddress,
+        postData: { ...values},
+      });
+      setToggle(!toggle);
+      setEditCompliance({});
+      reset();
+      toast.success("Branch Address added successfully.");
+      router.back();
+    } catch (error) {
+      console.error("Error adding branch:", error);
+      toast.error("Failed to add branch.");
     }
-  }, [editNews, reset]);
-
-  const fetchNews = async () => {
-    setLoading(true);
-    await getQuery({
-      url: apiUrls?.branchAddress?.getBranchAddress,
-      onSuccess: (result) => {
-        setData(result?.data);
-        setLoading(false);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
   };
 
-  useEffect(() => {
-    fetchNews();
-  }, [toggle]);
+  const onUpdate = async (values) => {
+    let updatedData = {
+      _id: editCompliance?._id,
+      branch_location: values?.branch_location,
+      state: values?.state,
+      branch_address: values?.branch_address,
+    };
+    try {
+      await putQuery({
+        url: apiUrls?.branchAddress?.updateBranchAddress,
+        putData: updatedData,
+      });
 
-  const onSubmit = (values) => {
-    postQuery({
-      url: apiUrls?.branchAddress?.addBranchAddress,
-      postData: { ...values },
-      onSuccess: () => {
-        setToggle(!toggle);
-        setOpenModal(false);
-        reset();
-        toast.success("Branch address added successfully");
-      },
-    });
+      setToggle(!toggle);
+      setEditCompliance({});
+      reset();
+      toast.success("Address updated successfully.");
+      router.back(); // Navigate back to the previous route
+    } catch (error) {
+      console.error("Error updating address:", error);
+      toast.error("Failed to update address.");
+    }
   };
-
-  const onClickDelete = (id) => {
-    postQuery({
-      url: apiUrls?.branchAddress?.deleteBranchAddress,
-      postData: {
-        id: id,
-      },
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("Branch address deleted successfully");
-      },
-    });
-  };
-
-  const onUpdate = (values) => {
-    putQuery({
-      url: apiUrls?.branchAddress?.updateBranchAddress,
-      putData: { ...values, _id: editNews?._id },
-      onSuccess: () => {
-        toast.success("Branch Address update successful");
-        setToggle(!toggle);
-        setOpenModal(false);
-        reset();
-        handleClose();
-      },
-    });
-  };
-
-  const router = useRouter();
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
-      <h2 className="text-2xl font-semibold text-center mb-5">
-        Add Branch Address
-      </h2>
-      <form
-        onSubmit={() => handleSubmit(id ? onUpdate : onSubmit)}
-        className="grid grid-cols-1 md:grid-cols-2 gap-4"
-      >
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editNews?.branch_location}
-            inputProps={register("branch_location")}
-            name="Branch Location"
-            label="Branch Location :"
-            errors={errors?.branch_location?.message}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editNews?.state}
-            inputProps={register("state")}
-            name="State"
-            label="State :"
-            errors={errors?.state?.message}
-          />
-        </div>
-        <div className="md:col-span-2">
-          <SimpleInput
-            value={editNews?.branch_address}
-            inputProps={register("branch_address")}
-            name="Branch Address"
-            label="Branch Address :"
-            errors={errors?.branch_address?.message}
-          />
-        </div>
-        <div className="col-span-2 flex justify-center mt-5">
-          <Button
-            classNames="!bg-[#2c3e50]"
-            title="Submit"
-            type="submit"
-            disabled={addFormLoading}
-          />
-        </div>
+    <Box
+      maxW="2xl"
+      mx="auto"
+      mt="10"
+      p="5"
+      borderWidth="1px"
+      rounded="lg"
+      shadow="lg"
+      bg="white"
+    >
+      <Heading as="h2" size="xl" textAlign="center" mb="5">
+        {editCompliance?._id ? "Update Policies" : "Add Policies"}
+      </Heading>
+      <Button
+        title="Back"
+        classNames="!bg-[#2c3e50] mb-5"
+        onClick={() => router.back()}
+      />
+      <form onSubmit={handleSubmit(editCompliance?._id ? onUpdate : onSubmit)}>
+        <VStack spacing="4">
+          <FormControl isInvalid={errors?.branch_location}>
+            <FormLabel htmlFor="branch_location">Branch Location</FormLabel>
+            <Input
+              id="branch_location"
+              placeholder="Enter branch location"
+              {...register("branch_location")}
+            />
+            <FormErrorMessage>{errors?.branch_location?.message}</FormErrorMessage>
+          </FormControl>
+          <FormControl isInvalid={errors?.state}>
+            <FormLabel htmlFor="state">State</FormLabel>
+            <Input
+              id="state"
+              placeholder="Enter state"
+              {...register("state")}
+            />
+            <FormErrorMessage>{errors?.state?.message}</FormErrorMessage>
+          </FormControl>
+          <FormControl isInvalid={errors?.branch_address}>
+            <FormLabel htmlFor="branch_address">Branch Address</FormLabel>
+            <Input
+              id="branch_address"
+              placeholder="Enter branch address"
+              {...register("branch_address")}
+            />
+            <FormErrorMessage>{errors?.branch_address?.message}</FormErrorMessage>
+          </FormControl>
+
+          <Flex justify="flex-end" width="full">
+            <Button
+              title={editCompliance?._id ? "Update" : "Submit"}
+              type="submit"
+              isLoading={addFormLoading || upDateLoading}
+            />
+          </Flex>
+        </VStack>
       </form>
-    </div>
+    </Box>
   );
 };
 
