@@ -127,7 +127,7 @@ const Add = () => {
       bg="white"
     >
       <Heading as="h2" size="xl" textAlign="center" mb="5">
-        {editCompliance?._id ? "Update Policies" : "Add Policies"}
+        {editCompliance?._id ? "Update Branch Address" : "Add Branch Address"}
       </Heading>
       <Button
         title="Back"
