@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import one from "@/src/assets/images/LeaderShip/Abhijeet Kumar Singh.jpg";
 import two from "@/src/assets/images/LeaderShip/Abhishek Lohia.jpg";
 import three from "@/src/assets/images/LeaderShip/Ameet Parikh.jpg";
-import four from "@/src/assets/images/LeaderShip/Amit Shukla.jpg";
+import four from "@/src/assets/images/LeaderShip/Amit Shukla.png";
 import five from "@/src/assets/images/LeaderShip/Dwijal Dave.jpg";
 import six from "@/src/assets/images/LeaderShip/Hansraj Thakur.jpg";
 import seven from "@/src/assets/images/LeaderShip/KM.png";
