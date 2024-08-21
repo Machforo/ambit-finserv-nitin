@@ -2,8 +2,8 @@
 import UsedCarLoan from './usedCarLoan';
 
 export const metadata = {
-  title: "Used Car Loan: Apply for Second-Hand Commercial Vehicle Loan",
-  description: "Get the best-used car loan for personal and commercial vehicles. Fast and simple application process ensures you get on the road quickly!",
+  title: "Used Car Loan Application | Apply Online",
+  description: "Complete your used car loan application online. Fast approval with simple steps. Secure your loan and hit the road sooner!",
 };
 
 export default function UsedCarLoans() {
