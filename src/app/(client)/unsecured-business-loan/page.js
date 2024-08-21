@@ -28,7 +28,7 @@ const Loan = () => {
     },
   ];
 
-  const schemaData = {
+  const productSchema = {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: "Unsecured Business Loans",
@@ -54,6 +54,9 @@ const Loan = () => {
         name: "Ambit Finvest",
       },
     },
+  };
+
+  const articleSchema = {
     "@context": "https://schema.org/",
     "@type": "Article",
     headline: "Unsecured Business Loan in India: Get Funds Without Collateral",
@@ -78,6 +81,9 @@ const Loan = () => {
       "Unsecured business loans are essential for small businesses needing finance without collateral. Ambit Finvest provides unsecured loans with competitive interest rates and quick approval. Whether you're looking for unsecured finance for expansion or working capital, our loans offer flexible repayment options and a seamless application process.",
     keywords:
       "unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
+  };
+
+  const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -100,6 +106,9 @@ const Loan = () => {
         item: "https://finvest.ambit.co/unsecured-business-loan",
       },
     ],
+  };
+
+  const reviewSchema = {
     "@context": "https://schema.org/",
     "@type": "Review",
     itemReviewed: {
@@ -136,9 +145,24 @@ const Loan = () => {
   return (
     <>
       <Script
-        id="schema-unsecured-business-loan"
+        id="product-schema-unsecured-business-loan"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <Script
+        id="article-schema-unsecured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <Script
+        id="bredcrumb-schema-unsecured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="review-schema-unsecured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
       <BackToTop />
       <HeroSection

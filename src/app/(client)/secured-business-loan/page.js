@@ -27,7 +27,7 @@ const LoanPage = () => {
     },
   ];
 
-  const schemaData = {
+  const productSchema = {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: "Secured Business Loans",
@@ -53,6 +53,9 @@ const LoanPage = () => {
         name: "Ambit Finvest",
       },
     },
+  };
+
+  const articleSchema = {
     "@context": "https://schema.org/",
     "@type": "Article",
     headline: "Secured Business Loans in India",
@@ -77,6 +80,9 @@ const LoanPage = () => {
       "Secured business loans are a reliable way to finance your business, using property or assets as collateral. Ambit Finvest offers competitive secured commercial loan rates and flexible terms to help your business thrive. Whether you're looking for a Vyapar loan or a loan secured against assets, our quick approval process and minimal documentation make it easier for you to get the funding you need.",
     keywords:
       "secured business loans, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans, Vyapar Loan",
+  };
+
+  const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -99,6 +105,9 @@ const LoanPage = () => {
         item: "https://finvest.ambit.co/secured-business-loan",
       },
     ],
+  };
+
+  const reviewSchema = {
     "@context": "https://schema.org/",
     "@type": "Review",
     itemReviewed: {
@@ -132,6 +141,27 @@ const LoanPage = () => {
 
   return (
     <>
+      <Script
+        id="product-schema-secured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <Script
+        id="article-schema-secured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <Script
+        id="bredcrumb-schema-secured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="review-schema-secured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+      />
+
       <BackToTop />
       <HeroSection
         sliderImages={sliderImages}

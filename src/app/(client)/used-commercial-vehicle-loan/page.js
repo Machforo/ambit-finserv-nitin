@@ -28,7 +28,7 @@ export default function ParivahanLoan() {
     },
   ];
 
-  const schemaData = {
+  const productSchema = {
     "@context": "https://schema.org/",
     "@type": "Product",
     name: "Commercial Vehicle Loans",
@@ -54,6 +54,9 @@ export default function ParivahanLoan() {
         name: "Ambit Finvest",
       },
     },
+  };
+
+  const articleSchema = {
     "@context": "https://schema.org/",
     "@type": "Article",
     headline: "Second Hand Commercial Vehicle Finance",
@@ -78,6 +81,9 @@ export default function ParivahanLoan() {
       "Second hand commercial vehicle finance is crucial for businesses aiming to expand their fleet with affordable options. Ambit Finvest provides customized financing solutions for second hand commercial vehicles, offering competitive interest rates and flexible repayment plans. Whether you’re replacing an aging vehicle or growing your fleet, our second hand commercial vehicle finance ensures a seamless process with quick approvals and minimal documentation.",
     keywords:
       "Second Hand Commercial Vehicle Finance, Commercial Vehicle Loans, Commercial Vehicle Financing, Commercial Vehicle Loan Rates, Used Commercial Vehicle Loans, Commercial Vehicle Loan Application, Low Interest Commercial Vehicle Loans, Financing for Commercial Vehicles, Best Commercial Vehicle Loans, Commercial Auto Loans, Flexible Commercial Vehicle Loans, Quick Commercial Vehicle Loans, Commercial Truck Loans, Loan for Commercial Vehicles, Commercial Vehicle Finance Solutions, New and Used Commercial Vehicle Loans, Business Vehicle Loans",
+  };
+
+  const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -100,6 +106,9 @@ export default function ParivahanLoan() {
         item: "https://finvest.ambit.co/used-commercial-vehicle-loan",
       },
     ],
+  };
+
+  const reviewSchema = {
     "@context": "https://schema.org/",
     "@type": "Review",
     itemReviewed: {
@@ -134,9 +143,24 @@ export default function ParivahanLoan() {
   return (
     <>
       <Script
-        id="schema-used-commercial-vehicle-loan"
+        id="product-schema-unsecured-business-loan"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <Script
+        id="article-schema-unsecured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <Script
+        id="bredcrumb-schema-unsecured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <Script
+        id="review-schema-unsecured-business-loan"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
 
       <BackToTop />
