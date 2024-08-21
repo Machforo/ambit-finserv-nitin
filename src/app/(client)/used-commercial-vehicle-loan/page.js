@@ -129,6 +129,7 @@ export default function ParivahanLoan() {
   return (
     <>
       <Script
+        id="schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
