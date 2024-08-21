@@ -11,6 +11,11 @@ export const metadata = {
     "Apply for a used commercial vehicle loan up to ₹3 Crores with Ambit Finvest. Enjoy low interest rates, quick approval, flexible terms, and minimal documentation.",
   keywords:
     "Commercial Vehicle Loans, Commercial Vehicle Financing, Commercial Vehicle Loan Rates, Used Commercial Vehicle Loans, Commercial Vehicle Loan Application, Low Interest Commercial Vehicle Loans, Financing for Commercial Vehicles, Best Commercial Vehicle Loans, Commercial Auto Loans, Flexible Commercial Vehicle Loans, Quick Commercial Vehicle Loans, Commercial Truck Loans, second hand commercial vehicle finance",
+  ogTitle: "Second Hand Commercial Vehicle Finance - Ambit Finvest",
+  ogDescription:
+    "Get the best deals on second hand commercial vehicle finance. Easy application process and competitive interest rates tailored to your needs.",
+  ogKeywords:
+    "second hand commercial vehicle loan, second hand commercial vehicle finance",
 };
 
 export default function ParivahanLoan() {
@@ -129,7 +134,7 @@ export default function ParivahanLoan() {
   return (
     <>
       <Script
-        id="schema"
+        id="schema-used-commercial-vehicle-loan"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
