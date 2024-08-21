@@ -3,6 +3,7 @@ import banner from "@/src/assets/images/par.png";
 import HeroSection from "@/src/components/heroSection";
 import VyaparLoanComponentCard from "@/src/components/vyaparLoanComponentCard";
 import BackToTop from "@/src/components/BackToTop";
+import Script from "next/script";
 
 export const metadata = {
   title: "Secured Business Loan Up To 3 Crore | Apply Online",
