@@ -143,22 +143,22 @@ export default function ParivahanLoan() {
   return (
     <>
       <Script
-        id="product-schema-unsecured-business-loan"
+        id="product-schema-used-commercial-vehicle-loan"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
       <Script
-        id="article-schema-unsecured-business-loan"
+        id="article-schema-used-commercial-vehicle-loan"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <Script
-        id="bredcrumb-schema-unsecured-business-loan"
+        id="bredcrumb-schema-used-commercial-vehicle-loan"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Script
-        id="review-schema-unsecured-business-loan"
+        id="review-schema-used-commercial-vehicle-loan"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
