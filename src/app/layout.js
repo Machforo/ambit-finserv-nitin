@@ -73,15 +73,6 @@ export default function RootLayout({ children }) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
-        {/* <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=500942765698315&ev=PageView&noscript=1"
-          />
-        </noscript> */}
-        {/* Meta Pixel Code */}
         <Script
           id="facebook-pixel"
           dangerouslySetInnerHTML={{
@@ -99,12 +90,6 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
-        {/* <noscript>
-          <img height="1" width="1" style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=500942765698315&ev=PageView&noscript=1"
-          />
-        </noscript> */}
-        {/* End Meta Pixel Code */}
       </body>
     </html>
   );

@@ -2,8 +2,8 @@
 import LoanPage from './loan';
 
 export const metadata = {
-  title: "Apply Online for Udyam Loan | Unsecured Business Loans",
-  description: "Unsecured Business Loans with minimal documentation and fast processing. Apply online at Ambit Finvest for up to ₹50 Lakhs. No collateral needed!",
+  title: "Apply Online for Udyam Loan - Fast Approval",
+  description: "Need a fast Udyam loan? Apply online with Ambit Finvest. Benefit from quick processing, minimum documentation, and personalized support. Start now!",
 };
 
 export default function AboutPage() {
