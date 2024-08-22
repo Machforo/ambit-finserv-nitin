@@ -1,77 +1,104 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
+﻿<?xml version="1.0" encoding="UTF-8"?>
+		<!--	created with www.mysitemapgenerator.com	-->
+		<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-  <loc>https://finvest.ambit.co/</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>1.00</priority>
+	<loc>https://finvest.ambit.co/</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.2</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/about-us</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/about-us</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/regulatory-information</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/regulatory-information</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/news</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/news</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/career</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/career</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/blog</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/blog</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/contact-us</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/contact-us</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/secured-business-loan</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/secured-business-loan</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/unsecured-business-loan</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/unsecured-business-loan</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/used-commercial-vehicle-loan</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/used-commercial-vehicle-loan</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/team</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/team</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/e-auction</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/e-auction</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
 <url>
-  <loc>https://finvest.ambit.co/privacy-policy</loc>
-  <lastmod>2024-07-05T10:33:57+00:00</lastmod>
-  <priority>0.80</priority>
+	<loc>https://finvest.ambit.co/privacy-policy</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
 </url>
-
-
+<url>
+	<loc>https://finvest.ambit.co/apply/parivahan/used-commercial-vehicle-loan</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.6</priority>
+</url>
+<url>
+	<loc>https://finvest.ambit.co/apply/parivahan/used-car-loan</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.6</priority>
+</url>
+<url>
+	<loc>https://finvest.ambit.co/partnership</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
+</url>
+<url>
+	<loc>https://finvest.ambit.co/awards</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
+</url>
+<url>
+	<loc>https://finvest.ambit.co/FAQ</loc>
+	<lastmod>2024-08-22T08:23:53+01:00</lastmod>
+	<priority>0.1</priority>
+</url>
+<url>
+	<loc>https://finvest.ambit.co/apply/secured-business-loan</loc>
+	<lastmod>2024-08-22T08:23:59+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
+<url>
+	<loc>https://finvest.ambit.co/apply/unsecured-business-loan</loc>
+	<lastmod>2024-08-22T08:24:01+01:00</lastmod>
+	<priority>0.8</priority>
+</url>
 </urlset>

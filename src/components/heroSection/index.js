@@ -77,7 +77,6 @@ function HeroSection({
         className=""
       >
         {sliderImages.map((item, index) => {
-          console.log(item?.image, "innnnnnnn");
           return (
             <SwiperSlide key={index}>
               <div
@@ -92,8 +91,8 @@ function HeroSection({
                     className={` w-screen  ${
                       item?.image?.src ===
                       "/_next/static/media/finvest-advisory.1d4a602c.jpg"
-                        ? "object-contain"
-                        : "object-cover"
+                        ? "object-contain md:h-[23rem] h-48"
+                        : "object-cover md:h-96 h-48"
                     }      ${!visible && "md:h-96 h-48"} ${
                       visible && "h-48 md:h-96"
                     } `}
