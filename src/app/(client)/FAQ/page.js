@@ -354,6 +354,7 @@ const NachComponent = ({ setOpenModal }) => {
   };
 
   const handleInputChange = (e) => {
+    setVerified(false);
     setError(false);
     setLoanAccountNumber(e.target.value);
   };
@@ -494,7 +495,7 @@ const NachComponent = ({ setOpenModal }) => {
             info.retail@ambit.co
           </p>
         )}
-        {verified && (
+        {verified && !error  && (
           <>
             <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
               <input

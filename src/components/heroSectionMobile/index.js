@@ -107,6 +107,7 @@ function HeroSection({
                         style={{ filter: "invert(100%)" }}
                         src={nbfcb}
                         className="h-8 w-8 md:w-8 md:h-8"
+                        alt="nbfc-logo"
                       />
                       <p className="ml-2 font-normal  text-base text-[1.2rem]">
                         {item.heading2 === ""
