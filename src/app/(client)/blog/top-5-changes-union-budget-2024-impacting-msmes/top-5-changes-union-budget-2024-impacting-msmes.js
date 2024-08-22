@@ -193,7 +193,7 @@ export default function BlogDetailPage() {
                   stronger. A system backed by the government will be created to
                   make it easier for MSMEs to get loans.
                 </p>
-                <h2 className="text-2xl font-semibold mb-3">
+                {/* <h2 className="text-2xl font-semibold mb-3">
                   5. Support for Struggling MSMEs
                 </h2>
                 <p className="mb-4">
@@ -205,7 +205,7 @@ export default function BlogDetailPage() {
                   becoming non-performing assets (NPAs) and to make them
                   stronger. A system backed by the government will be created to
                   make it easier for MSMEs to get loans.
-                </p>
+                </p> */}
                 <h2 className="text-2xl font-semibold mb-3">
                   The Ripple Effect on the MSME Sector
                 </h2>
