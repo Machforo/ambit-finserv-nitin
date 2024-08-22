@@ -2,8 +2,8 @@
 import Partnerships from './partnership';
 
 export const metadata = {
-  title: "Ambit Finvest - MSME Loan Solutions",
-  description: "Discover Ambit Finvest's mission, values, and leadership. Providing fast loans tailored to MSMEs, focusing on excellent customer service.",
+  title: "Ambit Finvest's Trusted Partners",
+  description: "oin Ambit Finvest and collaborate with industry-leading partners like Lendingkart and Bajaj. Empower your business with our trusted financial and insurance solutions.",
 };
 
 export default function PartnerShipPage() {
