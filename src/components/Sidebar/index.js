@@ -36,6 +36,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
   const [NewsOpen, setNewsOpen] = useState(false);
   const [CareerOpen, setCareerOpen] = useState(false);
+  const [nachMandateOpen, setNachMandate] = useState(false);
   const [AboutOpen, setAboutOpen] = useState(false);
   const [AddressOpen, setAddressOpen] = useState(false);
   const [users, setUsers] = useState({});
@@ -441,26 +442,43 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     <MdSubscriptions size={16} />
                     Subscriptions
                   </Link>
-                  <Link
-                    href="/admin/LoanDetails"
-                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                  <div
+                    onClick={() => setNachMandate((prev) => !prev)}
+                    className={`group cursor-pointer relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
                       pathname.includes("calendar") &&
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <CiBoxList size={16} />
-                    Loan Details
-                  </Link>
-                  <Link
-                    href="/admin/NachMandate"
-                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                      pathname.includes("calendar") &&
-                      "bg-graydark dark:bg-meta-4"
-                    }`}
-                  >
-                    <RiAuctionFill size={16} />
+                    <FaUserGraduate size={16} />
                     Nach Mandate
-                  </Link>
+                    <IoIosArrowDown
+                      className={`ml-4 ${nachMandateOpen && "rotate-180"}`}
+                    />
+                  </div>
+                  {nachMandateOpen && (
+                    <div>
+                      <Link
+                        href="/admin/LoanDetails"
+                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                          pathname.includes("calendar") &&
+                          "bg-graydark dark:bg-meta-4"
+                        }`}
+                      >
+                        <CiBoxList size={16} />
+                        Upload Loan Details
+                      </Link>
+                      <Link
+                        href="/admin/NachMandate"
+                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                          pathname.includes("calendar") &&
+                          "bg-graydark dark:bg-meta-4"
+                        }`}
+                      >
+                        <RiAuctionFill size={16} />
+                        Nach Mandate Status
+                      </Link>
+                    </div>
+                  )}
 
                   <Link
                     href="/admin/update-password"
@@ -632,18 +650,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
         </div>
       )}
 
-
-
-
-
-
-
-
-
-
-
-
-{users?.role === "career_user" && (
+      {users?.role === "career_user" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
           <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
@@ -652,74 +659,74 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
               </h3>
 
               <ul className="mb-6 flex flex-col gap-1.5">
-              <div
-                    onClick={() => setCareerOpen((prev) => !prev)}
-                    className={`group cursor-pointer relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                      pathname.includes("calendar") &&
-                      "bg-graydark dark:bg-meta-4"
-                    }`}
-                  >
-                    <FaUserGraduate size={16} />
-                    Careers
-                    <IoIosArrowDown
-                      className={`ml-4 ${CareerOpen && "rotate-180"}`}
-                    />
-                  </div>
-                  {CareerOpen && (
-                    <div className="pl-4">
-                      <Link
-                        href="/admin/resume"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        <MdOutlineLocalPostOffice size={16} />
-                        Resume
-                      </Link>
-                      <Link
-                        href="/admin/adhocApplications"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        <SiLibreoffice size={16} />
-                        Adhoc Job Applications
-                      </Link>
+                <div
+                  onClick={() => setCareerOpen((prev) => !prev)}
+                  className={`group cursor-pointer relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                    pathname.includes("calendar") &&
+                    "bg-graydark dark:bg-meta-4"
+                  }`}
+                >
+                  <FaUserGraduate size={16} />
+                  Careers
+                  <IoIosArrowDown
+                    className={`ml-4 ${CareerOpen && "rotate-180"}`}
+                  />
+                </div>
+                {CareerOpen && (
+                  <div className="pl-4">
+                    <Link
+                      href="/admin/resume"
+                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                        pathname.includes("calendar") &&
+                        "bg-graydark dark:bg-meta-4"
+                      }`}
+                    >
+                      <MdOutlineLocalPostOffice size={16} />
+                      Resume
+                    </Link>
+                    <Link
+                      href="/admin/adhocApplications"
+                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                        pathname.includes("calendar") &&
+                        "bg-graydark dark:bg-meta-4"
+                      }`}
+                    >
+                      <SiLibreoffice size={16} />
+                      Adhoc Job Applications
+                    </Link>
 
-                      <Link
-                        href="/admin/careers"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        <BsPostcard size={16} />
-                        Job Posting
-                      </Link>
-                      <Link
-                        href="/admin/funAtWork"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        <AiOutlineFundProjectionScreen size={16} />
-                        Fun At Work
-                      </Link>
-                      <Link
-                        href="/admin/perks"
-                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
-                          pathname.includes("calendar") &&
-                          "bg-graydark dark:bg-meta-4"
-                        }`}
-                      >
-                        <TbGiftCard size={16} />
-                        Perks & Benefits
-                      </Link>
-                    </div>
-                  )}
+                    <Link
+                      href="/admin/careers"
+                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                        pathname.includes("calendar") &&
+                        "bg-graydark dark:bg-meta-4"
+                      }`}
+                    >
+                      <BsPostcard size={16} />
+                      Job Posting
+                    </Link>
+                    <Link
+                      href="/admin/funAtWork"
+                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                        pathname.includes("calendar") &&
+                        "bg-graydark dark:bg-meta-4"
+                      }`}
+                    >
+                      <AiOutlineFundProjectionScreen size={16} />
+                      Fun At Work
+                    </Link>
+                    <Link
+                      href="/admin/perks"
+                      className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                        pathname.includes("calendar") &&
+                        "bg-graydark dark:bg-meta-4"
+                      }`}
+                    >
+                      <TbGiftCard size={16} />
+                      Perks & Benefits
+                    </Link>
+                  </div>
+                )}
               </ul>
               <button
                 onClick={() => {
@@ -755,7 +762,6 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
           {/* <!-- Sidebar Menu --> */}
         </div>
       )}
-
     </aside>
   );
 };

@@ -11,11 +11,18 @@ export const metadata = {
     "Get unsecured business loans up to ₹50 Lakhs with no collateral. Enjoy attractive interest rates, quick processing, and minimal documentation. Apply today!",
   keywords:
     "udyam loan apply online, udyam loans, unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
-  ogTitle: "Apply Udyam Loan Online | Unsecured Loans up to ₹50 Lakh",
-  ogDescription:
-    "Apply for an Udyam loan online through Ambit Finvest. Get unsecured business loans up to ₹50 lakh with minimal documentation and quick processing.",
-  ogKeywords:
-    "udyam loan apply online, udyam loans, unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
+  alternates: {
+    canonical: "https://finvest.ambit.co/unsecured-business-loan", 
+  },
+  openGraph: {
+    title: "Apply Udyam Loan Online | Unsecured Loans up to ₹50 Lakh",
+    description:
+      "Apply for an Udyam loan online through Ambit Finvest. Get unsecured business loans up to ₹50 lakh with minimal documentation and quick processing.",
+    keywords:
+      "udyam loan apply online, udyam loans, unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
+    url: "https://finvest.ambit.co/unsecured-business-loan",
+    siteName: "Ambit Finvest",
+  },
 };
 
 const Loan = () => {

@@ -11,11 +11,18 @@ export const metadata = {
     "Secure your business’s future with loans up to ₹3 Crores from Ambit Finvest. Enjoy quick processing, maximum loan against property, and flexible repayment up to 15 years.",
   keywords:
     "secured business loans, secured business loans in India, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans",
-  ogTitle: "Secured Business Loan Up To 3 Crore | Apply Online",
-  ogDescription:
-    "Secure your business’s future with loans up to ₹3 Crores from Ambit Finvest. Enjoy quick processing, maximum loan against property, and flexible repayment up to 15 years.",
-  ogKeywords:
-    "secured business loans, secured business loans in India, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans",
+  alternates: {
+    canonical: "https://finvest.ambit.co/secured-business-loan",
+  },
+  openGraph: {
+    title: "Secured Business Loan Up To 3 Crore | Apply Online",
+    description:
+      "Secure your business’s future with loans up to ₹3 Crores from Ambit Finvest. Enjoy quick processing, maximum loan against property, and flexible repayment up to 15 years.",
+    keywords:
+      "secured business loans, secured business loans in India, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans",
+    url: "https://finvest.ambit.co/secured-business-loan",
+    siteName: "Ambit Finvest",
+  },
 };
 
 const LoanPage = () => {
