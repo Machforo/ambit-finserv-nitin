@@ -28,9 +28,6 @@ function HeroSection({
   buttonVisible = true,
   parivahan = false,
 }) {
-  const [firstIcon, setFirstIcon] = useState(false);
-  const [secondIcon, setSecondIcon] = useState(false);
-  const [thirdIcon, setThirdIcon] = useState(false);
   const [call, setCall] = useState(false);
   const [eligibility, setEligibility] = useState(false);
   const [contact, setContact] = useState(false);

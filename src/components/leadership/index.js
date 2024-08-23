@@ -462,7 +462,7 @@ export default function LeaderShip() {
             <div key={index}>
               <div className="md:flex md:space-x-10 space-y-4 md:space-y-0 w-full mt-10">
                 <div className="w-full md:w-fit flex justify-center">
-                  <img src={item.src?.src} className="h-[250px] w-[250px] " />
+                  <img src={item.src?.src} className="h-[250px] w-[250px] " alt="img"/>
                 </div>
                 <div className="md:w-[60%] space-y-2 md:px-0 px-6">
                   <div className="text-3xl font-semibold uppercase">

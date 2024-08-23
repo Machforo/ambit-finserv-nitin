@@ -107,7 +107,7 @@ display: block;
     z-index: 20;
   }
 
-  &:after {
+  /* &:after {
     background: #fff;
 
     content: "";
@@ -121,7 +121,7 @@ display: block;
     z-index: -10;
 
     animation: slideAnimation 4s linear infinite;
-  }
+  } */
 }
 
 @keyframes slideAnimation {
