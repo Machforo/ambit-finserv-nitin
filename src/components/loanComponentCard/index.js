@@ -307,7 +307,12 @@ const VyaparLoanComponentCard = () => {
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-0 place-items-center">
             <div className="flex flex-col items-center md:border-r md:border-b md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
-              <Image width={80} src={First} alt="LoaImage" />
+              <Image
+                width={80}
+                src={First}
+                alt="Approved unsecured business loans without collateral in India."
+                title="Collateral-Free Business Loans"
+              />
               <p className="text-lg font-normal leading-7">
                 Loans up to <br />
                 ₹50 Lakhs
@@ -317,7 +322,8 @@ const VyaparLoanComponentCard = () => {
               <Image
                 width={80}
                 src={Second}
-                alt="tenureImage"
+                alt="Flexible tenure options for unsecured business loans."
+                title="Flexible Loan Tenure"
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-lg font-normal leading-7">
@@ -343,7 +349,8 @@ const VyaparLoanComponentCard = () => {
               <Image
                 width={80}
                 src={Fifth}
-                alt="maxImage"
+               alt="Minimal documentation for business loans without collateral."
+                title="Business Loans with Minimal Documentation"
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-lg font-normal leading-7">
@@ -479,7 +486,8 @@ const VyaparLoanComponentCard = () => {
                   width={100}
                   height={100}
                   src={Applicant.src}
-                  alt="rightIcon"
+                  alt="Unsecured business loan options"
+                  title="Unsecured business loan options"
                   className="scale-110"
                   // style={{ filter: "invert(100%)" }}
                 />
@@ -495,8 +503,8 @@ const VyaparLoanComponentCard = () => {
                   height={90}
                   src={Icon.src}
                   className="scale-110"
-                  alt="rightIcon"
-                  // style={{ filter: "invert(100%)" }}
+                 alt="No ownership proof required for unsecured business loans."
+                  title="No Ownership Proof Needed for Loans"
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">

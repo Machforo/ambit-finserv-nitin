@@ -249,7 +249,12 @@ const VyaparLoanComponentCard = () => {
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-0 place-items-center">
             <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
-              <Image width={100} src={First} alt="LoaImage" />
+              <Image
+                width={100}
+                src={First}
+                alt="Secure your business with a property-backed loan"
+                title="Property-backed secured business loans"
+              />
               <p className="text-base font-normal leading-6">
                 Loans up to <br />
                 ₹3 Crores
@@ -259,7 +264,8 @@ const VyaparLoanComponentCard = () => {
               <Image
                 width={100}
                 src={Second}
-                alt="tenureImage"
+                alt="Flexible tenure options for secured business loans"
+                title="Choose your tenure with secured business loans"
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
@@ -268,7 +274,12 @@ const VyaparLoanComponentCard = () => {
               </p>
             </div>
             <div className="flex flex-col items-center  md:border-b  md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
-              <Image width={100} src={Third} alt="ColabImage" />
+              <Image
+                width={100}
+                src={Third}
+                alt="Third-party secured business loans"
+                title="Explore third-party secured loans for business"
+              />
               <p className="text-base font-normal leading-6">
                 Maximum Loan <br /> Against Property
               </p>
@@ -283,7 +294,8 @@ const VyaparLoanComponentCard = () => {
               <Image
                 width={100}
                 src={Fifth}
-                alt="maxImage"
+                alt="Minimal documentation for secured business loans"
+                title="Streamlined secured business loan process"
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
@@ -401,7 +413,8 @@ const VyaparLoanComponentCard = () => {
                   width={100}
                   height={100}
                   src={Applicant.src}
-                  alt="rightIcon"
+                  alt="Secured loans for business success"
+                  title="Learn about secured loans for business"
                   className="scale-110"
                   // style={{ filter: "invert(100%)" }}
                 />

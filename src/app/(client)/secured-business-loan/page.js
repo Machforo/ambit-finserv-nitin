@@ -29,9 +29,10 @@ const LoanPage = () => {
   const sliderImages = [
     {
       image: banner,
-      alt: "Smiling businessman in an orange shirt with folded fabric, representing small business loans in India, secured business loans (Vyapar Loan) by Ambit Finvest",
+      alt: "Flexible secured commercial loan rates",
       heading1: "Fuel Your Business",
       heading2: " Growth with Our Quick Loans",
+      title: "Discover flexible secured commercial loan rates",
     },
   ];
 

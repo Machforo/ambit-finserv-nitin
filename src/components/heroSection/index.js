@@ -97,7 +97,8 @@ function HeroSection({
                       visible && "h-48 md:h-96"
                     } `}
                     src={item?.image}
-                    alt={item.alt | "Image"}
+                    alt={item.alt || "Image"}
+                    title={item.title || ""}
                   />
                 </div>
                 {item?.showKeys !== false && (
