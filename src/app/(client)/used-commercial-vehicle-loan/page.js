@@ -30,9 +30,10 @@ export default function ParivahanLoan() {
   const sliderImages = [
     {
       image: banner,
-      alt: "Smiling man in orange shirt standing confidently in front of commercial vehicles, benefited by Ambit Finevest taking a used commercial vehicle loan.",
+      alt: "User-focused commercial vehicle loan services.",
       heading1: "Your Vehicle, Your Success, ",
       heading2: "Our Support!",
+      title: "User-Centric Commercial Vehicle Loan Solutions"
     },
   ];
 
