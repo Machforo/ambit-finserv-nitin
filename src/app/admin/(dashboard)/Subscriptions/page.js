@@ -7,10 +7,12 @@ import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-import moment from 'moment';
+import moment from "moment";
 import MyTable from "@/src/components/table";
-import { Box,  useDisclosure } from "@chakra-ui/react";
+import { Box, useDisclosure } from "@chakra-ui/react";
 import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import xlsx from "json-as-xlsx";
+import Button from "@/src/components/button";
 
 const Subscriptions = () => {
   const [loading, setLoading] = useState(false);
@@ -42,7 +44,6 @@ const Subscriptions = () => {
     fetchFaq();
   }, [toggle]);
 
-
   const onClickDelete = (id) => {
     deleteQuery({
       url: apiUrls?.faq.deleteFaq(id),
@@ -53,25 +54,50 @@ const Subscriptions = () => {
     });
   };
 
+  const handleExport = () => {
+    const columns = [
+      { label: "Email", value: "email" },
+      {
+        label: "Date",
+        value: (row) => moment(row?.updatedAt).format("DD MMM YYYY"),
+      },
+      {
+        label: "Time",
+        value: (row) => moment(row?.updatedAt).format("h:mm A"),
+      },
+    ];
+
+    const xlsxData = [
+      {
+        sheet: "Subscriptions",
+        columns: columns,
+        content: data,
+      },
+    ];
+
+    xlsx(xlsxData, {
+      fileName: "Subscriptions",
+      extraLength: 3, // A bigger number means that columns are wider
+    });
+  };
 
   const columns = [
     { Header: "Email", accessor: "email" },
     {
       Header: "Date",
       accessor: "updatedAt",
-      render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>
-      )},
+      render: (value) => {
+        return <p>{moment(value?.updatedAt).format("DD MMM YYYY")}</p>;
+      },
     },
     {
       Header: "Time",
       accessor: "updatedAt",
-      render: (value) => {return(
-        <p>{moment(value?.updatedAt).format("h:mm A")}</p>
-      )},
+      render: (value) => {
+        return <p>{moment(value?.updatedAt).format("h:mm A")}</p>;
+      },
     },
   ];
-
 
   if (loading || addFormLoading || patchQueryLoading || deleteQueryLoading) {
     return <Loading />;
@@ -80,6 +106,11 @@ const Subscriptions = () => {
   return (
     <Box background="white">
       <div className="flex justify-end mb-5">
+        <Button
+          classNames="!bg-[#2c3e50]"
+          title="Export as Excel"
+          onClick={handleExport}
+        />
       </div>
       <MyTable data={data} columns={columns} />
       <DeleteConfirmationModal
