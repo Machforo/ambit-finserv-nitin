@@ -38,6 +38,18 @@ export default function RootLayout({ children }) {
           }}
         />
         <Script
+          id="conversion-tracking"
+          dangerouslySetInnerHTML={{
+            __html: `
+              gtag('event', 'conversion', {
+                'send_to': 'AW-11050235143/WFRPCILUnccZEIfqlJUp',
+                'value': 1.0,
+                'currency': 'INR'
+              });
+            `,
+          }}
+        />
+        <Script
           id="clarity-script"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
