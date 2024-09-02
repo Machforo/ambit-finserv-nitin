@@ -1,13 +1,15 @@
 "use client";
 import React from "react";
-import Button from "../button";
 import { useRouter } from "next/navigation";
 import { IoPersonOutline } from "react-icons/io5";
 import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = "top-5-changes-union-budget-2024-impacting-msmes";
+  let route = "how-to-improve-cibil-score-quickly-2024-tips";
+  if (title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024") {
+    route = "how-to-improve-cibil-score-quickly-2024-tips";
+  }
   if (title === "Top 5 Union Budget 2024 Highlights for MSMEs") {
     route = "top-5-changes-union-budget-2024-impacting-msmes";
   }
