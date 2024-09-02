@@ -47,7 +47,12 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "top-5-changes-union-budget-2024-impacting-msmes";
+            let route = "how-to-improve-cibil-score-quickly-2024-tips";
+            if (
+              item?.title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024"
+            ) {
+              route = "how-to-improve-cibil-score-quickly-2024-tips";
+            }
             if (
               item?.title === "Top 5 Union Budget 2024 Highlights for MSMEs"
             ) {
