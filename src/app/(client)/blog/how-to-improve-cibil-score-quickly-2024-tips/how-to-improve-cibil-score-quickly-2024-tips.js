@@ -77,7 +77,7 @@ export default function BlogDetailPage() {
                 <p className="mb-4">
                   For anyone in India, especially those running small businesses
                   or looking to get a loan, a good CIBIL score is significant.
-                  Here's why:
+                  Here&#39;s why:
                 </p>
                 <ul className={style.listDisc}>
                   <li>
@@ -199,7 +199,7 @@ export default function BlogDetailPage() {
                   2. Clear any outstanding debts
                 </h3>
                 <p className="mb-4">If your question is how to increase your CIBIL score
-                immediately, it's important to understand that building a good
+                immediately, it&#39;s important to understand that building a good
                 credit score takes proper planning and time. Start by clearing
                 any pending debts and paying your credit bills on time.
                 Regularly paying off debts reduces your overall liabilities and
@@ -224,7 +224,7 @@ export default function BlogDetailPage() {
                   2. Pay On Time, Every Time:
                 </h4>
                 <ul className={style.listDisc}>
-                  <li>Paying bills on time shows you're good with money.</li>
+                  <li>Paying bills on time shows you&#39;re good with money.</li>
                   <li>Set reminders or automate payments to stay on track.</li>
                   <li>Missing payments hurts your Cibil score.</li>
                 </ul>
@@ -299,7 +299,7 @@ export default function BlogDetailPage() {
                   </li>
                   <li>
                     <strong>Hard Inquiries:</strong> Each time you apply for new
-                    credit, a "hard inquiry" is recorded on your report, causing
+                    credit, a &#39;hard inquiry&#39; is recorded on your report, causing
                     a temporary dip in your credit score.
                   </li>
                   <li>
@@ -344,7 +344,7 @@ export default function BlogDetailPage() {
                   </li>
                 </ul>
                 <p className="mb-4">
-                  If you're finding it tough to improve your CIBIL score, think
+                  If you&#39;re finding it tough to improve your CIBIL score, think
                   about getting help from a financial advisor. They can provide
                   strategies that fit your situation. It’s okay to ask for help.
                   Professional advice can improve your credit quickly and help
