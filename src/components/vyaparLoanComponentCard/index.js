@@ -1,10 +1,7 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import LoanCalculatorComponent from "../loanCalulatorComponent";
 import Image from "next/image";
-import useGetQuery from "@/src/hooks/getQuery.hook";
-import apiUrls from "@/src/apis/urls";
-import { Loading } from "../shared/Loading";
 import First from "../../assets/images/loan.png";
 import Second from "../../assets/images/tenure.png";
 import Third from "../../assets/images/thirdd.png";
@@ -22,53 +19,11 @@ import LoanSection from "../loanComponentCategory";
 const VyaparLoanComponentCard = () => {
   const [selected, setSelected] = useState("Overview");
 
-  const onClickSubmit = () => {
-    window.location.href = "/apply";
-  };
-
-  const { getQuery } = useGetQuery();
-  const [loading, setLoading] = useState(true);
-  const [data, setData] = useState({});
-
-  const getLoanType = async () => {
-    setLoading(true);
-    await getQuery({
-      url: apiUrls?.loanType?.getLoanType,
-      onSuccess: (result) => {
-        const data = result?.data?.filter((item) => item?.name === "Vyapar");
-        setData(data?.[0]);
-        setLoading(false);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
-  };
-
-  useEffect(() => {
-    getLoanType();
-  }, []);
-
-  if (loading) {
-    return <Loading />;
-  }
-
   const bg2 = "/OfferingsBg.jpeg";
-  const penWriting = "/penWriting.webp";
 
   return (
     <>
-      <div
-        // style={{
-        //   backgroundImage: `url(${images.newBG.src})`,
-        //   backgroundSize: "cover",
-        //   marginTop: "",
-        //   backgroundPosition: "center",
-        //   backgroundRepeat: "no-repeat",
-        // }}
-        className="bg-no-repeat bg-cover "
-      >
+      <div className="bg-no-repeat bg-cover ">
         <div
           style={{
             backgroundImage: `url(${bg2})`,
@@ -189,26 +144,6 @@ const VyaparLoanComponentCard = () => {
             <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
               (Vyapar Loan)
             </h4>
-            {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
-            Vyapar loans are tailored for businesses, supporting their financial
-            needs. Whether you're a small enterprise or a thriving startup,
-            Vyapar loans offer flexible solutions to boost working capital,
-            purchase inventory, and expand operations. Streamlined application
-            processes and competitive interest rates make Vyapar loans a
-            reliable choice for entrepreneurs seeking financial growth.
-          </p>
-          <br />
-          <p className="text-[#434343] font-semimedium text-xl leading-8">
-            Vyapar loans are tailored for businesses, supporting their financial
-            needs. Whether you're a small enterprise or a thriving startup,
-            Vyapar loans offer flexible solutions to boost working capital
-          </p>
-          <br />
-          <p className="text-[#434343] font-semimedium text-xl leading-8">
-            Streamlined application processes and competitive interest rates
-            make Vyapar loans a reliable choice for entrepreneurs seeking
-            financial growth.
-          </p> */}
             <p className="text-[#434343] text-justify text-xl font-semimedium leading-8">
               Are you ready to elevate your business? Whether you&#39;re an
               established enterprise or a thriving startup, we recognize the
@@ -231,8 +166,6 @@ const VyaparLoanComponentCard = () => {
       </div>
 
       <div
-        // data-aos="fade-up"
-        // data-aos-duration="700"
         id="features"
         style={{
           backgroundImage: `url(${bg2})`,

@@ -1,14 +1,11 @@
 "use client";
-import apiUrls from "@/src/apis/urls";
 import Applicant from "@/src/assets/images/1.png";
 import Financial from "@/src/assets/images/financial.png";
 import Icon from "@/src/assets/images/ownership.png";
-import Property from "@/src/assets/images/propertyyy.png";
 import Bank from "@/src/assets/images/statementss.png";
-import useGetQuery from "@/src/hooks/getQuery.hook";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import First from "../../assets/images/loan.png";
 import Fifth from "../../assets/images/minimum-documnetation.png";
 import Sixth from "../../assets/images/quick-processing-.png";
@@ -17,56 +14,15 @@ import Second from "../../assets/images/tenure.png";
 import Third from "../../assets/images/thirdd.png";
 import LoanCalculatorComponent from "../loanCalulatorComponent";
 import LoanSection from "../loanComponentCategory";
-import { Loading } from "../shared/Loading";
+
 const VyaparLoanComponentCard = () => {
   const [selected, setSelected] = useState("Overview");
 
-  const onClickSubmit = () => {
-    window.location.href = "/apply";
-  };
-
-  const { getQuery } = useGetQuery();
-  const [loading, setLoading] = useState(true);
-  const [data, setData] = useState({});
-
-  const getLoanType = async () => {
-    setLoading(true);
-    await getQuery({
-      url: apiUrls?.loanType?.getLoanType,
-      onSuccess: (result) => {
-        console.log(result, "LoanType");
-        const data = result?.data?.filter((item) => item?.name === "UDYAM");
-        setData(data?.[0]);
-        setLoading(false);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
-  };
-
-  useEffect(() => {
-    getLoanType();
-  }, []);
-
-  if (loading) {
-    return <Loading />;
-  }
-
   const bg2 = "/OfferingsBg.jpeg";
-  const penWriting = "/penWriting.webp";
 
   return (
     <>
       <div
-        // style={{
-        //   backgroundImage: `url(${images.newBG.src})`,
-        //   backgroundSize: "cover",
-        //   marginTop: "",
-        //   backgroundPosition: "center",
-        //   backgroundRepeat: "no-repeat",
-        // }}
         className="bg-no-repeat bg-cover "
       >
         <div
@@ -189,28 +145,16 @@ const VyaparLoanComponentCard = () => {
             <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
               (UDYAM LOAN)
             </h4>
-            {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
-            Vyapar loans are tailored for businesses, supporting their financial
-            needs. Whether you're a small enterprise or a thriving startup,
-            Vyapar loans offer flexible solutions to boost working capital,
-            purchase inventory, and expand operations. Streamlined application
-            processes and competitive interest rates make Vyapar loans a
-            reliable choice for entrepreneurs seeking financial growth.
-          </p>
-          <br />
-          <p className="text-[#434343] font-semimedium text-xl leading-8">
-            Vyapar loans are tailored for businesses, supporting their financial
-            needs. Whether you're a small enterprise or a thriving startup,
-            Vyapar loans offer flexible solutions to boost working capital
-          </p>
-          <br />
-          <p className="text-[#434343] font-semimedium text-xl leading-8">
-            Streamlined application processes and competitive interest rates
-            make Vyapar loans a reliable choice for entrepreneurs seeking
-            financial growth.
-          </p> */}
             <p className="text-[#434343] text-xl text-justify font-semimedium leading-8">
-              {data?.description}
+              We offer unsecured Udyam loans to empower MSMEs aiming to grow big
+              and maximize more profits. Udyam loans provide fast funding for
+              business expansion, technology adoption, and skill development,
+              catering specifically to the needs of micro and small enterprises
+              in India. If you are an aspiring business owner, our unsecured
+              business loans offers minimal documentation, a simplified approval
+              process, and excellent customer service to help your business
+              expand and increase gains significantly. Avail funding without
+              mortgaging your property for sustainable business growth!
             </p>
           </div>
         </div>
@@ -349,7 +293,7 @@ const VyaparLoanComponentCard = () => {
               <Image
                 width={80}
                 src={Fifth}
-               alt="Minimal documentation for business loans without collateral."
+                alt="Minimal documentation for business loans without collateral."
                 title="Business Loans with Minimal Documentation"
                 style={{ filter: "invert(100%)" }}
               />
@@ -503,7 +447,7 @@ const VyaparLoanComponentCard = () => {
                   height={90}
                   src={Icon.src}
                   className="scale-110"
-                 alt="No ownership proof required for unsecured business loans."
+                  alt="No ownership proof required for unsecured business loans."
                   title="No Ownership Proof Needed for Loans"
                 />
               </div>
