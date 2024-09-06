@@ -6,7 +6,11 @@ import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
+  let route = "tips-for-msme-cash-flow-management";
+
+  if (title === "7 Proven Strategies for Effective MSME Cash Flow Management") {
+    route = "tips-for-msme-cash-flow-management";
+  }
 
   if (
     title === "8 Smart Strategies to Grow and Scale Your Enterprise in 2024"
