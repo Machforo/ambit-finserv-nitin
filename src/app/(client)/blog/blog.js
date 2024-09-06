@@ -47,7 +47,15 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
+            let route = "tips-for-msme-cash-flow-management";
+
+            if (
+              item?.title ===
+              "7 Proven Strategies for Effective MSME Cash Flow Management"
+            ) {
+              route = "tips-for-msme-cash-flow-management";
+            }
+
             if (
               item?.title ===
               "8 Smart Strategies to Grow and Scale Your Enterprise in 2024"
@@ -55,7 +63,9 @@ export default function BlogPage() {
               route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
             }
 
-            if (item?.title === "Types of Business Loans: Secured vs. Unsecured") {
+            if (
+              item?.title === "Types of Business Loans: Secured vs. Unsecured"
+            ) {
               route = "types-of-business-loans-secured-vs-unsecured";
             }
 
