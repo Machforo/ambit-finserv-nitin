@@ -158,7 +158,7 @@ export default function BlogDetailPage() {
                   sales by 30%.
                   <br/>
                   <strong>Avoid Missing Out:</strong> Without a loan, you might
-                  miss these chances, which can slow your business's growth.
+                  miss these chances, which can slow your business&#39;s growth.
                   Research shows that 35% of businesses that missed out reported
                   slower growth.
                 </p>
