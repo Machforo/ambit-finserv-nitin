@@ -43,7 +43,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
     >
       <div
         style={{ boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px" }}
-        className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[300px] md:w-[350px]  hover:rounded-none transition-all duration-100  "
+        className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[300px] md:w-[350px]  hover:rounded-none transition-all duration-100  h-[380px]"
       >
         <div className="relative ">
           <Image
