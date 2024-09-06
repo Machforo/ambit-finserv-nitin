@@ -6,8 +6,21 @@ import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = "how-to-improve-cibil-score-quickly-2024-tips";
-  if (title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024") {
+  let route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
+
+  if (
+    title === "8 Smart Strategies to Grow and Scale Your Enterprise in 2024"
+  ) {
+    route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
+  }
+
+  if (title === "Types of Business Loans: Secured vs. Unsecured") {
+    route = "types-of-business-loans-secured-vs-unsecured";
+  }
+
+  if (
+    title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024"
+  ) {
     route = "how-to-improve-cibil-score-quickly-2024-tips";
   }
   if (title === "Top 5 Union Budget 2024 Highlights for MSMEs") {

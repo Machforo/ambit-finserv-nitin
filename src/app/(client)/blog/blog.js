@@ -47,9 +47,21 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "how-to-improve-cibil-score-quickly-2024-tips";
+            let route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
             if (
-              item?.title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024"
+              item?.title ===
+              "8 Smart Strategies to Grow and Scale Your Enterprise in 2024"
+            ) {
+              route = "8-smart-strategies-to-grow-scale-your-enterprise-2024";
+            }
+
+            if (item?.title === "Types of Business Loans: Secured vs. Unsecured") {
+              route = "types-of-business-loans-secured-vs-unsecured";
+            }
+
+            if (
+              item?.title ===
+              "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024"
             ) {
               route = "how-to-improve-cibil-score-quickly-2024-tips";
             }
