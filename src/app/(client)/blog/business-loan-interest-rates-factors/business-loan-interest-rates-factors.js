@@ -89,11 +89,11 @@ export default function BlogDetailPage() {
                   Examples
                 </h2>
                 <p className="mb-4">
-                  Business loan interest rates might seem confusing, but it's
+                  Business loan interest rates might seem confusing, but it&#39;s
                   important to know how they work to make smart financial
-                  choices. In this blog, we'll explain the key things that
+                  choices. In this blog, we&#39;ll explain the key things that
                   affect these rates, like the state of the economy and your
-                  credit score. Whether you're running a small business or a
+                  credit score. Whether you&#39;re running a small business or a
                   bigger company, understanding how your industry, location, and
                   loan type influence interest rates can help you get a better
                   deal. Keep reading for simple examples and tips that could
@@ -178,7 +178,7 @@ export default function BlogDetailPage() {
                 </h2>
                 <h3 className="text-xl font-semibold mb-3">Credit Score</h3>
                 <p className="mb-4">
-                  A business's credit score reflects its creditworthiness and
+                  A business&#39;s credit score reflects its creditworthiness and
                   influences the interest rates offered.
                   <br />A business with a CIBIL score of 800 might secure a loan
                   at 9%, while a business with a score of 650 could face a rate
@@ -254,7 +254,7 @@ export default function BlogDetailPage() {
                   sources like the Reserve Bank of India, financial
                   institutions, or talk to a financial advisor. Knowing these
                   factors well will help you get the best terms for your
-                  business loan, ensuring your business's long-term success and
+                  business loan, ensuring your business&#39;s long-term success and
                   financial stability.
                 </p>
 
@@ -326,7 +326,7 @@ export default function BlogDetailPage() {
                     Collateral is something valuable you offer to the bank to
                     get the loan. If you provide collateral, the bank feels
                     safer, so they give you a lower interest rate. Without
-                    collateral, the bank charges more interest because it's
+                    collateral, the bank charges more interest because it&#39;s
                     riskier for them.
                   </li>
                   <li>

@@ -275,7 +275,7 @@ export default function BlogDetailPage() {
                   interest rates, repayment terms, and collateral requirements
                   before opting for secured or unsecured business loans. Compare
                   loans from different banks to find the best deal. Also, review
-                  the lender's reputation.
+                  the lender&#39;s reputation.
                 </p>
 
                 <h2 className="text-2xl font-semibold mb-3">
