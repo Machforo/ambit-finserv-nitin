@@ -110,7 +110,7 @@ export default function BlogDetailPage() {
                   <li>
                     <strong>Bank Overdraft Facility:</strong>
                     Ability to withdraw funds more than what is available in the
-                    company's current account.
+                    company&#39;s current account.
                   </li>
                 </ul>
                 <p className="mb-4">
@@ -352,7 +352,7 @@ export default function BlogDetailPage() {
                   choice. It is imperative to carefully assess your financial
                   needs and explore loan options that align with your business
                   goals; this will help ensure you make the best decision for
-                  your company's future.
+                  your company&#39;s future.
                 </p>
               </div>
             </div>

@@ -122,7 +122,7 @@ export default function BlogDetailPage() {
                 </h2>
                 <p className="mb-4">
                   To understand the difference between flat and reducing
-                  interest rates, let's consider an example where a loan of Rs.
+                  interest rates, let&#39;s consider an example where a loan of Rs.
                   5 lakhs is taken for a period of 5 years (60 months) at an
                   interest rate of 10%. Now let&#39;s compare the total interest
                   paid and the monthly EMIs for both scenarios.
