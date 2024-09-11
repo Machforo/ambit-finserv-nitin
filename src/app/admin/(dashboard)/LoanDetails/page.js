@@ -50,6 +50,13 @@ const LoanDetails = () => {
     { Header: "Installment Amount", accessor: "installment_amount" },
     { Header: "Sanction Amount", accessor: "sanction_amount" },
     { Header: "UMRN", accessor: "umrn" },
+    { Header: "EMI Due Date", accessor: "emi_due_date" },
+    { Header: "Next EMI Due Date", accessor: "next_emi_due_date" },
+    { Header: "Bank Name", accessor: "bank_name" },
+    { Header: "Bank Account No.", accessor: "bank_account_no" },
+    { Header: "Bank IFSC Code", accessor: "bank_ifsc_code" },
+    { Header: "Bank MICR No", accessor: "bank_micr_no" },
+    { Header: "Bank Branch", accessor: "bank_branch" },
     {
       Header: "Date",
       accessor: "updatedAt",

@@ -1,8 +1,26 @@
 "use client";
+import axios from "axios";
 import FAQComponent from "@/src/components/FAQComponent";
 import usePostQuery from "@/src/hooks/postQuery.hook";
-import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import apiUrls from "@/src/apis/urls";
+import { toast } from "react-toastify";
+
+const Modal = ({ onClose, children }) => {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+      <div className="bg-white p-6 rounded-lg shadow-lg relative w-full max-w-lg">
+        <button
+          className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+          onClick={onClose}
+        >
+          &times;
+        </button>
+        {children}
+      </div>
+    </div>
+  );
+};
 
 const NachComponent = () => {
   const [error, setError] = useState(false);
@@ -12,10 +30,13 @@ const NachComponent = () => {
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
+  const [showAccountForm, setAccountForm] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
   const [mobile, setMobile] = useState("");
   const [userDetail, setUserDetail] = useState(null);
+  const [formType, setFormType] = useState("");
+  const [bankDetailsData, setBankDetailsData] = useState([]);
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
   };
@@ -24,14 +45,23 @@ const NachComponent = () => {
     setError(false);
     setLoanAccountNumber(e.target.value);
   };
+
+  console.log(showAccountForm, "showAccountForm");
+
   const sendOtp = async () => {
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
     setOtp(generatedOtp);
     let url;
     if (nachMandate === "cancel") {
       url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    } else {
+    }
+    if (nachMandate === "stop") {
       url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Stopping NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    }
+    if (nachMandate === "amend") {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Amend NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    } else {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
     }
 
     try {
@@ -61,11 +91,13 @@ const NachComponent = () => {
       onSuccess: () => {
         setVerified(true);
       },
-      onFail: () => {
+      onFail: (err) => {
         setError(true);
+        console.log(err?.message, "NUPAY");
       },
     });
   };
+
   const ViewDetails = async () => {
     postQuery({
       url: apiUrls?.loandetails.validate,
@@ -74,13 +106,22 @@ const NachComponent = () => {
         registered_mobile: mobile,
       },
       onSuccess: (data) => {
-        console.log(data, "dataNach");
         setUserDetail(data?.data);
       },
       onFail: () => {},
     });
   };
+
+  const handleFormOption = (option) => {
+    setFormType(option); // Set the form type to "E-mandate" or "E-Sign"
+  };
+
   const submit = () => {
+    if (nachMandate === "create") {
+      setAccountForm(true);
+
+      return;
+    }
     if (enteredOtp == otp) {
       try {
         postQuery({
@@ -108,9 +149,144 @@ const NachComponent = () => {
       }
     }
   };
+
+  useEffect(() => {
+    const fetchBankList = async () => {
+      try {
+        const response = await axios.get('https://cors-anywhere.herokuapp.com/https://nupaybiz.com/uat/api/EMandate/getBankList', {
+            headers: {
+              "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        setBankDetailsData(response?.data?.banks);
+      } catch (e) {
+        console.error("Error fetching bank list", e);
+      }
+    };
+
+    fetchBankList();
+  }, []);
+
+  console.log(bankDetailsData, "setData");
+
+  const renderFormContent = () => {
+    const handleSubmit = () => {
+      // You can add any form validation logic here if needed.
+      toast.success("NACH Mandate created successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
+      setAccountForm(false);
+    };
+
+    return formType === "E-mandate" || formType === "E-Sign" ? (
+      <div>
+        <h3>{formType} Form</h3>
+        <form>
+          {/* Account Name */}
+          <div className="mb-4">
+            <label className="block mb-2">Account Name</label>
+            <input
+              type="text"
+              className="w-full p-2 border rounded"
+              placeholder="Enter your account name"
+            />
+          </div>
+
+          {/* Customer Bank Account Number */}
+          <div className="mb-4">
+            <label className="block mb-2">Customer Bank Account Number</label>
+            <input
+              type="text"
+              className="w-full p-2 border rounded"
+              placeholder="Enter your bank account number"
+            />
+          </div>
+
+          {/* Confirm Customer Bank Account Number */}
+          <div className="mb-4">
+            <label className="block mb-2">Confirm Bank Account Number</label>
+            <input
+              type="text"
+              className="w-full p-2 border rounded"
+              placeholder="Confirm your bank account number"
+            />
+          </div>
+
+          {/* Account Type */}
+          <div className="mb-4">
+            <label className="block mb-2">Account Type</label>
+            <input
+              type="text"
+              className="w-full p-2 border rounded"
+              placeholder="Add account type"
+            />
+          </div>
+
+          {/* Bank Name */}
+          <div className="mb-4">
+            <label className="block mb-2">Bank Name</label>
+            <select className="w-full p-2 border rounded">
+              <option value="">Select Bank</option>
+              <option value="sbi">State Bank of India (SBI)</option>
+              <option value="hdfc">HDFC Bank</option>
+              <option value="icici">ICICI Bank</option>
+              <option value="axis">Axis Bank</option>
+              <option value="pnb">Punjab National Bank (PNB)</option>
+              {/* Add more bank options as required */}
+            </select>
+          </div>
+
+          {/* IFSC Code */}
+          <div className="mb-4">
+            <label className="block mb-2">IFSC Code</label>
+            <input
+              type="text"
+              className="w-full p-2 border rounded"
+              placeholder="Enter IFSC Code"
+            />
+          </div>
+
+          {/* Submit Button */}
+          <div className="flex justify-end">
+            <button
+              type="button"
+              className="bg-red-600 text-white px-4 py-2 rounded-md"
+              onClick={handleSubmit}
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    ) : (
+      <div className="flex justify-between">
+        <button
+          className="bg-blue-500 text-white px-4 py-2 rounded-md"
+          onClick={() => handleFormOption("E-mandate")}
+        >
+          E-mandate
+        </button>
+        <button
+          className="bg-green-500 text-white px-4 py-2 rounded-md"
+          onClick={() => handleFormOption("E-Sign")}
+        >
+          E-Sign
+        </button>
+      </div>
+    );
+  };
   const verifyAccount = async () => {
     await sendOtp();
   };
+
   const FAQ = [
     {
       title: "What is the National Automated Clearing House?",
@@ -282,7 +458,7 @@ const NachComponent = () => {
 
   return (
     <div>
-      <div className="flex flex-col p-4 bg-white rounded-lg shadow-inner border mt-40 mb-8 mx-2 md:max-w-2xl md:mx-auto">
+      <div className="flex flex-col p-4 bg-white rounded-lg shadow-inner border mt-40 mb-8 mx-2 md:max-w-5xl md:mx-auto">
         <div className="relative flex justify-between items-center bg-[#722e3e] text-white p-4 rounded-t-lg">
           <h2 className="text-lg font-bold">
             Nach Mandate - Please fill in your Details
@@ -309,9 +485,32 @@ const NachComponent = () => {
                   onChange={handleRadioChange}
                   checked={nachMandate === "stop"}
                 />
-                <span>Stop NACH Mandate</span>
+                <span>Suspend/Revoke NACH Mandate</span>
+              </label>
+
+              <label className="flex items-center space-x-2">
+                <input
+                  type="radio"
+                  name="nach_mandate"
+                  value="amend"
+                  onChange={handleRadioChange}
+                  checked={nachMandate === "amend"}
+                />
+                <span>Amend NACH Mandate</span>
+              </label>
+
+              <label className="flex items-center space-x-2">
+                <input
+                  type="radio"
+                  name="nach_mandate"
+                  value="create"
+                  onChange={handleRadioChange}
+                  checked={nachMandate === "create"}
+                />
+                <span>Create/Register NACH Mandate</span>
               </label>
             </div>
+
             <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
               <input
                 type="text"
@@ -345,14 +544,16 @@ const NachComponent = () => {
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                   />
-                  <button
-                    onClick={ViewDetails}
-                    className="bg-[#F00402] text-white w-[180px] py-2 rounded-md hover:bg-red-700 transition duration-200"
-                  >
-                    Display Details
-                  </button>
+                  {(nachMandate === "cancel" || nachMandate === "stop") && (
+                    <button
+                      onClick={ViewDetails}
+                      className="bg-[#F00402] text-white w-[180px] py-2 rounded-md hover:bg-red-700 transition duration-200"
+                    >
+                      Display Details
+                    </button>
+                  )}{" "}
                 </div>
-                <div className="ml-20">
+                <div className="ml-[15rem]">
                   {otpSent && (
                     <input
                       type="text"
@@ -365,14 +566,15 @@ const NachComponent = () => {
                 </div>
               </>
             )}
-            {userDetail && (
-              <div>
-                <p>Name : {userDetail?.customer_name}</p>
-                <p>Installment Amount : {userDetail?.installment_amount}</p>
-                <p>Sanction Amount : {userDetail?.sanction_amount}</p>
-                <p>UMRN : {userDetail?.umrn}</p>
-              </div>
-            )}
+            {userDetail &&
+              (nachMandate === "cancel" || nachMandate === "stop") && (
+                <div>
+                  <p>Name : {userDetail?.customer_name}</p>
+                  <p>Installment Amount : {userDetail?.installment_amount}</p>
+                  <p>Sanction Amount : {userDetail?.sanction_amount}</p>
+                  <p>UMRN : {userDetail?.umrn}</p>
+                </div>
+              )}
           </div>
           <div className="p-4 mt-4 flex justify-center">
             <button
@@ -385,8 +587,15 @@ const NachComponent = () => {
           </div>
         </div>
       </div>
+
+      {showAccountForm && (
+        <Modal onClose={() => setAccountForm(false)}>
+          <div className="modal-content">{renderFormContent()}</div>
+        </Modal>
+      )}
+
       <div className="my-10">
-        <div className="w-full md:max-w-2xl mx-auto ">
+        <div className="w-full md:max-w-5xl mx-auto ">
           <div className="space-y-4">
             <div className="space-y-2">
               <h2 className="text-3xl font-bold tracking-tight">
