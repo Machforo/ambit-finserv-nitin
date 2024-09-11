@@ -6,7 +6,29 @@ import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = "tips-for-msme-cash-flow-management";
+
+  let route = "business-loan-interest-rates-factors";
+
+
+  if(title === "Key Elements Influencing Business Loan Interest Rates in 2024"){
+    route = "business-loan-interest-rates-factors"
+  }
+
+
+  if(title === "Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely"){
+    route = "business-loan-interest-rates-flat-vs-reducing-how-to-choose"
+  }
+
+
+  if(title === "How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs"){
+    route = "commercial-and-business-loans-comprehensive-guide"
+  }
+
+
+  if(title === "How to Choose the Right Business Loan for Your Business"){
+    route = "how-to-choose-the-right-business-loan-in-india"
+  }
+
 
   if (title === "7 Proven Strategies for Effective MSME Cash Flow Management") {
     route = "tips-for-msme-cash-flow-management";
