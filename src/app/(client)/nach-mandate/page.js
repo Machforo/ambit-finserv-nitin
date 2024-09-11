@@ -411,7 +411,7 @@ const NachComponent = () => {
             authorize recurring payments from their bank accounts to a service
             provider or lender. It&#39;s a standing instruction that&#39;s
             provided to the bank and other institutions, which then
-            automatically deducts the specified amount from the customer's
+            automatically deducts the specified amount from the customer&#39;s
             account. Here are some benefits of e-mandates:
           </p>
           <ul className="list-disc">
@@ -441,7 +441,7 @@ const NachComponent = () => {
             </li>
             <li>
               <strong>OTP : </strong>The Aadhaar-based eMandate process sends an
-              OTP to the customer's Aadhaar-linked mobile number.
+              OTP to the customer&#39;s Aadhaar-linked mobile number.
             </li>
             <li>
               <strong>Registration process : </strong>The e-Mandate registration
