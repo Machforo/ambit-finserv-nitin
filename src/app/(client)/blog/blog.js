@@ -47,7 +47,36 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "tips-for-msme-cash-flow-management";
+            let route = "business-loan-interest-rates-factors";
+
+            if (
+              item?.title ===
+              "Key Elements Influencing Business Loan Interest Rates in 2024"
+            ) {
+              route = "business-loan-interest-rates-factors";
+            }
+
+            if (
+              item?.title ===
+              "Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely"
+            ) {
+              route =
+                "business-loan-interest-rates-flat-vs-reducing-how-to-choose";
+            }
+
+            if (
+              item?.title ===
+              "How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs"
+            ) {
+              route = "commercial-and-business-loans-comprehensive-guide";
+            }
+
+            if (
+              item?.title ===
+              "How to Choose the Right Business Loan for Your Business"
+            ) {
+              route = "how-to-choose-the-right-business-loan-in-india";
+            }
 
             if (
               item?.title ===
