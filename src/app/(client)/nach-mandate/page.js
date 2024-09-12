@@ -29,7 +29,6 @@ const NachComponent = () => {
   const [verified, setVerified] = useState(false);
   const { postQuery, loading: addFormLoading } = usePostQuery();
   const [otp, setOtp] = useState();
-  const [otpVerification, setOtpVerification] = useState(false);
   const [showAccountForm, setAccountForm] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
@@ -153,8 +152,11 @@ const NachComponent = () => {
   useEffect(() => {
     const fetchBankList = async () => {
       try {
-        const response = await axios.get('https://cors-anywhere.herokuapp.com/https://nupaybiz.com/uat/api/EMandate/getBankList', {
+        const response = await axios.get(
+          "https://nupaybiz.com/uat/api/EMandate/getBankList",
+          {
             headers: {
+              "Token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6Ik5qWmxZbVE1WWpCa1lqWTBORGRqTkdRMU9ERTRNalpoT1RCbVl6SmtPRE09IiwidGltZXN0YW1wIjoxNzI2MDg4Mzk0fQ.7EFvk0dNMLqPwePGE6EKLgvgWV7VUzLn2p61zAkRVHQ",
               "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
               "Content-Type": "application/json",
             },
