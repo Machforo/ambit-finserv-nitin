@@ -96,7 +96,7 @@ export default function BlogDetailPage() {
                 <h3 className="text-2xl font-semibold mb-3">
                   Commercial Loans
                 </h3>
-                <ul className={style.listDisc}>
+                <ol className={style.listDecimal}>
                   <li>
                     <strong>Equipment Loans:</strong> Used to purchase machinery
                     or equipment, where the bank has the right to seize in case
@@ -112,13 +112,13 @@ export default function BlogDetailPage() {
                     Ability to withdraw funds more than what is available in the
                     company&#39;s current account.
                   </li>
-                </ul>
+                </ol>
                 <p className="mb-4">
                   <strong>Commercial loan rates</strong> vary based on the type
                   and terms of the loan.
                 </p>
                 <h2 className="text-2xl font-semibold mb-3">Business loans</h2>
-                <ul className={style.listDisc}>
+                <ol className={style.listDecimal}>
                   <li>
                     <strong>Working Capital Loans: </strong> Provide funds to
                     cover day-to-day operational costs.
@@ -143,7 +143,7 @@ export default function BlogDetailPage() {
                     funding guarantee to enterprises that deal in international
                     trade. It is utilized for both import and export purposes.
                   </li>
-                </ul>
+                </ol>
 
                 <p className="mb-4">
                   The Government of India has also initiated various loan
@@ -268,30 +268,36 @@ export default function BlogDetailPage() {
                     Prepare financial statements, business plans, tax returns,
                     and any other required documents.
                   </li>
+                  <br/>
                   <li>
                     <strong>Understand Factors Affecting Approval: </strong>
                     Creditworthiness, collateral, and business viability are
                     crucial.
                   </li>
+                  <br/>
                   <li>
                     <strong>Submit Application: </strong>
                     Complete the loan application form with accurate details and
                     submit it along with the required documentation.
                   </li>
+                  <br/>
                   <li>
                     <strong>
                       How do you ensure increasing your chances of approval?
                     </strong>
                   </li>
+                  <br/>
                   <li>
                     <strong>Improve Credit Score: </strong>
                     Ensure your credit score is in good standing
                   </li>
+                  <br/>
                   <li>
                     <strong>Prepare a Solid Business Plan: </strong>A detailed
                     and convincing business plan can significantly enhance your
                     chances of approval.
                   </li>
+                  <br/>
                   <li>
                     <strong>Maintain Clear Financial Records: </strong>
                     Transparent and organized financial records reflect
@@ -311,11 +317,13 @@ export default function BlogDetailPage() {
                     <strong>Interest Rates: </strong>Compare rates from
                     different lenders to find the most competitive option.
                   </li>
+                  <br/>
                   <li>
                     <strong>Repayment Terms: </strong>
                     Look for terms that suit your financial situation and cash
                     flow.
                   </li>
+                  <br/>
                   <li>
                     <strong>Hidden Fees: </strong>
                     Be aware of any additional charges that may not be
@@ -323,7 +331,7 @@ export default function BlogDetailPage() {
                   </li>
                 </ul>
 
-                <h2 className="text-2xl font-semibold mb-3">
+                <h2 className="text-2xl font-semibold mb-4 mt-4">
                   Benefits of Commercial and Business Loans
                 </h2>
                 <ul>
@@ -331,11 +339,13 @@ export default function BlogDetailPage() {
                     <strong>Enhanced Working Capital:</strong> Provides the
                     necessary funds to manage day-to-day operations smoothly.
                   </li>
+                  <br/>
                   <li>
                     <strong>Business Expansion Opportunities: </strong>
                     Enables businesses to invest in growth opportunities, such
                     as new markets or product lines.
                   </li>
+                  <br/>
                   <li>
                     <strong>Credit Building: </strong>
                     Successfully managing a loan can improve your business

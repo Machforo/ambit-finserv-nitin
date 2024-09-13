@@ -167,6 +167,8 @@ export default function BlogDetailPage() {
                   rates for customers. Regulators may add risk weights to loans,
                   increasing interest rates for riskier loans to offset
                   potential losses.
+                  <br/>
+                  <br/>
                   <strong>Example:</strong> If the RBI increases the Repo Rate
                   from 4% to 5%, banks might raise loan interest rates from 10%
                   to 11%. For a ₹50 lakh loan, this translates to an additional
@@ -189,7 +191,7 @@ export default function BlogDetailPage() {
                 <h3 className="text-xl font-semibold mb-3">
                   2. Repayment Track Record
                 </h3>
-                <p>
+                <p className="mb-4">
                   Lenders look at your past repayment history to assess
                   reliability.
                   <br />A business with a clean repayment history might get an
@@ -225,7 +227,7 @@ export default function BlogDetailPage() {
                 <h3 className="text-xl font-semibold mb-3">
                   5. Type of Business Loan - Unsecured or Secured Business Loan
                 </h3>
-                <p>
+                <p className="mb-4">
                   The presence of collateral can significantly influence loan
                   terms. A secured business loan with collateral might have an
                   interest rate of 7%, compared to 13% for an unsecured business

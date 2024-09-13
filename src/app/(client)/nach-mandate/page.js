@@ -35,7 +35,15 @@ const NachComponent = () => {
   const [mobile, setMobile] = useState("");
   const [userDetail, setUserDetail] = useState(null);
   const [formType, setFormType] = useState("");
+  const [token, setToken] = useState("");
   const [bankDetailsData, setBankDetailsData] = useState([]);
+  const [accountName, setAccountName] = useState("");
+  const [bankAccountNo, setBankAccountNo] = useState("");
+  const [confirmBankAccountNo, setConfirmBankAccountNo] = useState("");
+  const [accountType, setAccountType] = useState("");
+  const [bankName, setBankName] = useState("");
+  const [ifscCode, setIfscCode] = useState("");
+
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
   };
@@ -87,11 +95,30 @@ const NachComponent = () => {
     postQuery({
       url: apiUrls?.loandetails.validate,
       postData: { loan_account_number: loanAccountNumber },
-      onSuccess: () => {
+      onSuccess: async () => {
         setVerified(true);
+        try {
+          const response = await fetch("/api/getToken", {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+
+          const data = await response.json();
+          setToken(data?.token);
+        } catch (error) {
+          console.error("There was a problem with the fetch operation:", error);
+        }
       },
       onFail: (err) => {
         setError(true);
+
         console.log(err?.message, "NUPAY");
       },
     });
@@ -149,114 +176,172 @@ const NachComponent = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchBankList = async () => {
-      try {
-        const response = await axios.get(
-          "https://nupaybiz.com/uat/api/EMandate/getBankList",
-          {
-            headers: {
-              "Token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6Ik5qWmxZbVE1WWpCa1lqWTBORGRqTkdRMU9ERTRNalpoT1RCbVl6SmtPRE09IiwidGltZXN0YW1wIjoxNzI2MDg4Mzk0fQ.7EFvk0dNMLqPwePGE6EKLgvgWV7VUzLn2p61zAkRVHQ",
-              "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
-              "Content-Type": "application/json",
-            },
-          }
-        );
+  const fetchBankList = async () => {
+    try {
+      const response = await fetch("/api/getBankList", {
+        method: "GET", // or 'POST' if the endpoint requires POST method
+        headers: {
+          "Content-Type": "application/json",
+          "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
+        },
+      });
 
-        setBankDetailsData(response?.data?.banks);
-      } catch (e) {
-        console.error("Error fetching bank list", e);
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
       }
-    };
 
+      const data = await response.json();
+      console.log(data);
+    } catch (error) {
+      console.error("There was a problem with the fetch operation:", error);
+    }
+  };
+
+  useEffect(() => {
     fetchBankList();
   }, []);
 
-  console.log(bankDetailsData, "setData");
-
   const renderFormContent = () => {
-    const handleSubmit = () => {
-      // You can add any form validation logic here if needed.
-      toast.success("NACH Mandate created successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-      });
+    // Form state
+  
+    const handleSubmit = async () => {
+      // Check if account numbers match
+      if (bankAccountNo !== confirmBankAccountNo) {
+        alert("Bank account numbers do not match");
+        return;
+      }
+  
+      const requestBody = {
+        loan_no: "NUPAYEST",
+        seq_tp: "RCUR",
+        frqcy: "ADHO",
+        frst_colltn_dt: "2024-10-09",
+        fnl_colltn_dt: "2024-10-25",
+        start_date: "2024-10-19",
+        colltn_until_cncl: false,
+        colltn_amt: 105,
+        debit_type: false,
+        mobile_no: "8777350601",
+        tel_no: "",
+        email: "",
+        category_id: 15,
+        account_holder_name: accountName,
+        customer_name: "Harsh",
+        bank_id: bankName, // Assuming bankName is mapped to bank_id in your logic
+        auth_type: "",
+        account_type: accountType,
+        ifsc_code: ifscCode,
+        bank_account_no: bankAccountNo,
+        bank_account_no_confirmation: confirmBankAccountNo,
+        addnl2: "",
+        addnl3: "",
+        addnl4: "",
+        addnl5: ""
+      };
+  
+      const headers = {
+        Cookie: "ci_session=i05fhbi66vkakirelj02n6dfgt1",
+        Token:
+          "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6Ik5qWmxZbVE1WWpCa1lqWTBORGRqTkdRMU9ERTRNalpoT1RCbVl6SmtPRE09IiwidGltZXN0YW1wIjoxNzI1OTYwNTI3fQ.yb7WlwZkHYQgHMk-pPd6GzHgYaqiiHX2_YDK-KoMlbQ",
+        "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+        "Content-Type": "application/json"
+      };
+  
+      try {
+        const response = await fetch("/api/RegisterMandate/collectMandateDetails", {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(requestBody)
+        });
+  
+        if (!response.ok) {
+          throw new Error("Error submitting the form");
+        }
+  
+        const result = await response.json();
+        console.log("Form submission successful:", result);
+      } catch (error) {
+        console.error("Error:", error);
+      }
+  
       setAccountForm(false);
     };
-
+  
     return formType === "E-mandate" || formType === "E-Sign" ? (
       <div>
-        <h3>{formType} Form</h3>
+        <h3 className="text-center font-bold mb-4">{formType} Form</h3>
         <form>
-          {/* Account Name */}
           <div className="mb-4">
             <label className="block mb-2">Account Name</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Enter your account name"
+              value={accountName}
+              onChange={(e) => setAccountName(e.target.value)}
             />
           </div>
-
-          {/* Customer Bank Account Number */}
+  
           <div className="mb-4">
             <label className="block mb-2">Customer Bank Account Number</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Enter your bank account number"
+              value={bankAccountNo}
+              onChange={(e) => setBankAccountNo(e.target.value)}
             />
           </div>
-
-          {/* Confirm Customer Bank Account Number */}
+  
           <div className="mb-4">
             <label className="block mb-2">Confirm Bank Account Number</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Confirm your bank account number"
+              value={confirmBankAccountNo}
+              onChange={(e) => setConfirmBankAccountNo(e.target.value)}
             />
           </div>
-
-          {/* Account Type */}
+  
           <div className="mb-4">
             <label className="block mb-2">Account Type</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Add account type"
+              value={accountType}
+              onChange={(e) => setAccountType(e.target.value)}
             />
           </div>
-
-          {/* Bank Name */}
+  
           <div className="mb-4">
             <label className="block mb-2">Bank Name</label>
-            <select className="w-full p-2 border rounded">
+            <select
+              className="w-full p-2 border rounded"
+              value={bankName}
+              onChange={(e) => setBankName(e.target.value)}
+            >
               <option value="">Select Bank</option>
-              <option value="sbi">State Bank of India (SBI)</option>
-              <option value="hdfc">HDFC Bank</option>
-              <option value="icici">ICICI Bank</option>
-              <option value="axis">Axis Bank</option>
-              <option value="pnb">Punjab National Bank (PNB)</option>
-              {/* Add more bank options as required */}
+              <option value="7">State Bank of India (SBI)</option>
+              <option value="8">HDFC Bank</option>
+              <option value="9">ICICI Bank</option>
+              <option value="10">Axis Bank</option>
+              <option value="11">Punjab National Bank (PNB)</option>
             </select>
           </div>
-
-          {/* IFSC Code */}
+  
           <div className="mb-4">
             <label className="block mb-2">IFSC Code</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Enter IFSC Code"
+              value={ifscCode}
+              onChange={(e) => setIfscCode(e.target.value)}
             />
           </div>
-
-          {/* Submit Button */}
+  
           <div className="flex justify-end">
             <button
               type="button"
@@ -269,23 +354,22 @@ const NachComponent = () => {
         </form>
       </div>
     ) : (
-      <div className="flex justify-between">
+      <div className="flex justify-center gap-4 h-[200px] items-center">
         <button
-          className="bg-blue-500 text-white px-4 py-2 rounded-md"
+          className="bg-blue-500 text-white px-4 py-2 rounded-md h-[40px]"
           onClick={() => handleFormOption("E-mandate")}
         >
           E-mandate
         </button>
         <button
-          className="bg-green-500 text-white px-4 py-2 rounded-md"
+          className="bg-green-500 text-white px-4 py-2 rounded-md h-[40px]"
           onClick={() => handleFormOption("E-Sign")}
         >
           E-Sign
         </button>
       </div>
     );
-  };
-  const verifyAccount = async () => {
+  };  const verifyAccount = async () => {
     await sendOtp();
   };
 
