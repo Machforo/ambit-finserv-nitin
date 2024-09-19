@@ -4,7 +4,14 @@ import FAQComponent from "@/src/components/FAQComponent";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import { useEffect, useState } from "react";
 import apiUrls from "@/src/apis/urls";
-import { toast } from "react-toastify";
+import { toast,ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import { Loading } from "@/src/components/shared/Loading";
+
+
+// "You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ending {#var#} for {#var#} with {#var#} frequency. Please click here {#var#}{#var#} to proceed."
+ 
+// Your request for {#var#} of mandate with number {#var#} registered with Ambit Finvest Pvt. Ltd. in your Loan account {#var#} has been received successfully. Our team will reach out to you at the earliest.
 
 const Modal = ({ onClose, children }) => {
   return (
@@ -36,7 +43,8 @@ const NachComponent = () => {
   const [userDetail, setUserDetail] = useState(null);
   const [formType, setFormType] = useState("");
   const [token, setToken] = useState("");
-  const [bankDetailsData, setBankDetailsData] = useState([]);
+  const [bankList, setBankList] = useState([]);
+  const [selectedBankId, setSelectedBankId] = useState("");
   const [accountName, setAccountName] = useState("");
   const [bankAccountNo, setBankAccountNo] = useState("");
   const [confirmBankAccountNo, setConfirmBankAccountNo] = useState("");
@@ -53,7 +61,35 @@ const NachComponent = () => {
     setLoanAccountNumber(e.target.value);
   };
 
-  console.log(showAccountForm, "showAccountForm");
+  const banks = [
+    {
+      id: 665,
+      name: "THE ADARSH CO OP URBAN BANK LTD",
+      bank_code: "ACUX",
+      mode: "debit card",
+    },
+    {
+      id: 639,
+      name: "AIRTEL PAYMENTS BANK LTD",
+      bank_code: "AIRP",
+      mode: "netbanking, debit card",
+    },
+    {
+      id: 666,
+      name: "THE AKOLA URBAN CO OP BANK LTD",
+      bank_code: "AKOX",
+      mode: "netbanking, aadhaar",
+    },
+    // ... Add more banks here
+  ];
+  useEffect(() => {
+    // Set the list of banks
+    setBankList(banks);
+  }, []);
+
+  const handleBankChange = (e) => {
+    setSelectedBankId(e.target.value); // Bank ID will be set here
+  };
 
   const sendOtp = async () => {
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
@@ -74,6 +110,7 @@ const NachComponent = () => {
     try {
       const response = await axios.get(url);
       console.log("OTP sent successfully:", response);
+      setOtpSent(true);
     } catch (error) {
       console.log(error, "nachotp");
     } finally {
@@ -91,6 +128,9 @@ const NachComponent = () => {
       });
     }
   };
+  
+console.log(verified,"Verified")
+  
   const verifyHandler = () => {
     postQuery({
       url: apiUrls?.loandetails.validate,
@@ -191,7 +231,7 @@ const NachComponent = () => {
       }
 
       const data = await response.json();
-      console.log(data);
+      setBankList(data?.data?.banks);
     } catch (error) {
       console.error("There was a problem with the fetch operation:", error);
     }
@@ -203,14 +243,14 @@ const NachComponent = () => {
 
   const renderFormContent = () => {
     // Form state
-  
+
     const handleSubmit = async () => {
       // Check if account numbers match
       if (bankAccountNo !== confirmBankAccountNo) {
         alert("Bank account numbers do not match");
         return;
       }
-  
+
       const requestBody = {
         loan_no: "NUPAYEST",
         seq_tp: "RCUR",
@@ -221,13 +261,13 @@ const NachComponent = () => {
         colltn_until_cncl: false,
         colltn_amt: 105,
         debit_type: false,
-        mobile_no: "8777350601",
+        mobile_no: "7668012882",
         tel_no: "",
         email: "",
         category_id: 15,
         account_holder_name: accountName,
         customer_name: "Harsh",
-        bank_id: bankName, // Assuming bankName is mapped to bank_id in your logic
+        bank_id: selectedBankId,
         auth_type: "",
         account_type: accountType,
         ifsc_code: ifscCode,
@@ -236,37 +276,76 @@ const NachComponent = () => {
         addnl2: "",
         addnl3: "",
         addnl4: "",
-        addnl5: ""
+        addnl5: "",
       };
-  
+
       const headers = {
         Cookie: "ci_session=i05fhbi66vkakirelj02n6dfgt1",
-        Token:
-          "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6Ik5qWmxZbVE1WWpCa1lqWTBORGRqTkdRMU9ERTRNalpoT1RCbVl6SmtPRE09IiwidGltZXN0YW1wIjoxNzI1OTYwNTI3fQ.yb7WlwZkHYQgHMk-pPd6GzHgYaqiiHX2_YDK-KoMlbQ",
+        Token: token,
+        "Content-Type": "application/json",
         "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
-        "Content-Type": "application/json"
       };
-  
+
       try {
-        const response = await fetch("/api/RegisterMandate/collectMandateDetails", {
-          method: "POST",
-          headers: headers,
-          body: JSON.stringify(requestBody)
-        });
-  
+        const response = await fetch(
+          "/api/RegisterMandate/collectMandateDetails",
+          {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(requestBody),
+          }
+        );
+
         if (!response.ok) {
           throw new Error("Error submitting the form");
         }
-  
+
         const result = await response.json();
+        postQuery({
+          url: apiUrls?.email?.send,
+          postData: {
+            email: "amit.pawar@ambit.co",
+            name: "Amit Pawar",
+            date: "13/Sep/2024",
+            loan_no: "EHA000000004321",
+            link: result?.data?.url,
+          },
+          onSuccess: async () => {
+            postQuery({
+              url: apiUrls?.nachMandate.addNachMandate,
+              postData: {
+                type_of_request: nachMandate,
+                loan_account_number: loanAccountNumber,
+                registered_mobile: mobile,
+              },
+              onSuccess: () => {
+                toast.success("Requested submitted successfully", {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+                });
+
+
+              },
+            });
+            const response = await axios.get(
+              `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is :&dlr-mask=19&password=tion8922&dlr-url=null.`
+            );
+            console.log("OTP sent successfully:", response);
+          },
+        });
         console.log("Form submission successful:", result);
       } catch (error) {
         console.error("Error:", error);
       }
-  
       setAccountForm(false);
     };
-  
+
     return formType === "E-mandate" || formType === "E-Sign" ? (
       <div>
         <h3 className="text-center font-bold mb-4">{formType} Form</h3>
@@ -281,7 +360,7 @@ const NachComponent = () => {
               onChange={(e) => setAccountName(e.target.value)}
             />
           </div>
-  
+
           <div className="mb-4">
             <label className="block mb-2">Customer Bank Account Number</label>
             <input
@@ -292,7 +371,7 @@ const NachComponent = () => {
               onChange={(e) => setBankAccountNo(e.target.value)}
             />
           </div>
-  
+
           <div className="mb-4">
             <label className="block mb-2">Confirm Bank Account Number</label>
             <input
@@ -303,7 +382,7 @@ const NachComponent = () => {
               onChange={(e) => setConfirmBankAccountNo(e.target.value)}
             />
           </div>
-  
+
           <div className="mb-4">
             <label className="block mb-2">Account Type</label>
             <input
@@ -314,23 +393,24 @@ const NachComponent = () => {
               onChange={(e) => setAccountType(e.target.value)}
             />
           </div>
-  
+
           <div className="mb-4">
-            <label className="block mb-2">Bank Name</label>
+            <label htmlFor="bank">Bank Name:</label>
             <select
-              className="w-full p-2 border rounded"
-              value={bankName}
-              onChange={(e) => setBankName(e.target.value)}
+              id="bank"
+              value={selectedBankId}
+              onChange={handleBankChange}
+              required
             >
               <option value="">Select Bank</option>
-              <option value="7">State Bank of India (SBI)</option>
-              <option value="8">HDFC Bank</option>
-              <option value="9">ICICI Bank</option>
-              <option value="10">Axis Bank</option>
-              <option value="11">Punjab National Bank (PNB)</option>
+              {bankList.map((bank) => (
+                <option key={bank.id} value={bank.id}>
+                  {bank.name}
+                </option>
+              ))}
             </select>
           </div>
-  
+
           <div className="mb-4">
             <label className="block mb-2">IFSC Code</label>
             <input
@@ -341,7 +421,7 @@ const NachComponent = () => {
               onChange={(e) => setIfscCode(e.target.value)}
             />
           </div>
-  
+
           <div className="flex justify-end">
             <button
               type="button"
@@ -369,7 +449,8 @@ const NachComponent = () => {
         </button>
       </div>
     );
-  };  const verifyAccount = async () => {
+  };
+  const verifyAccount = async () => {
     await sendOtp();
   };
 
@@ -542,8 +623,15 @@ const NachComponent = () => {
   const text =
     "Have a question? Check out our FAQ. If you still can't find the answer you're looking for, feel free to contact our supportteam.";
 
+
+    if (addFormLoading) {
+      return <Loading />;
+    }
+  
+
   return (
     <div>
+      <ToastContainer />
       <div className="flex flex-col p-4 bg-white rounded-lg shadow-inner border mt-40 mb-8 mx-2 md:max-w-5xl md:mx-auto">
         <div className="relative flex justify-between items-center bg-[#722e3e] text-white p-4 rounded-t-lg">
           <h2 className="text-lg font-bold">
@@ -630,14 +718,16 @@ const NachComponent = () => {
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                   />
-                  {(nachMandate === "cancel" || nachMandate === "stop") && (
+                  {(nachMandate === "cancel" ||
+                    nachMandate === "stop" ||
+                    nachMandate === "amend") && (
                     <button
                       onClick={ViewDetails}
                       className="bg-[#F00402] text-white w-[180px] py-2 rounded-md hover:bg-red-700 transition duration-200"
                     >
                       Display Details
                     </button>
-                  )}{" "}
+                  )}
                 </div>
                 <div className="ml-[15rem]">
                   {otpSent && (
@@ -653,7 +743,9 @@ const NachComponent = () => {
               </>
             )}
             {userDetail &&
-              (nachMandate === "cancel" || nachMandate === "stop") && (
+              (nachMandate === "cancel" ||
+                nachMandate === "stop" ||
+                nachMandate === "amend") && (
                 <div>
                   <p>Name : {userDetail?.customer_name}</p>
                   <p>Installment Amount : {userDetail?.installment_amount}</p>
@@ -702,6 +794,7 @@ const NachComponent = () => {
           </div>
         </div>
       </div>
+     
     </div>
   );
 };
