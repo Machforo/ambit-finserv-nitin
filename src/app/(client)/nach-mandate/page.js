@@ -4,13 +4,12 @@ import FAQComponent from "@/src/components/FAQComponent";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import { useEffect, useState } from "react";
 import apiUrls from "@/src/apis/urls";
-import { toast,ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { Loading } from "@/src/components/shared/Loading";
 
-
 // "You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ending {#var#} for {#var#} with {#var#} frequency. Please click here {#var#}{#var#} to proceed."
- 
+
 // Your request for {#var#} of mandate with number {#var#} registered with Ambit Finvest Pvt. Ltd. in your Loan account {#var#} has been received successfully. Our team will reach out to you at the earliest.
 
 const Modal = ({ onClose, children }) => {
@@ -30,7 +29,7 @@ const Modal = ({ onClose, children }) => {
 };
 
 const NachComponent = () => {
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const [nachMandate, setNachMandate] = useState("cancel");
   const [loanAccountNumber, setLoanAccountNumber] = useState("");
   const [verified, setVerified] = useState(false);
@@ -51,13 +50,15 @@ const NachComponent = () => {
   const [accountType, setAccountType] = useState("");
   const [bankName, setBankName] = useState("");
   const [ifscCode, setIfscCode] = useState("");
+  const [validationContent, setValidationContent] = useState("");
+  const [showValidationContent, setShowValidationContent] = useState(false);
 
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
   };
 
   const handleInputChange = (e) => {
-    setError(false);
+    setError("");
     setLoanAccountNumber(e.target.value);
   };
 
@@ -80,15 +81,13 @@ const NachComponent = () => {
       bank_code: "AKOX",
       mode: "netbanking, aadhaar",
     },
-    // ... Add more banks here
   ];
   useEffect(() => {
-    // Set the list of banks
     setBankList(banks);
   }, []);
 
   const handleBankChange = (e) => {
-    setSelectedBankId(e.target.value); // Bank ID will be set here
+    setSelectedBankId(e.target.value);
   };
 
   const sendOtp = async () => {
@@ -128,14 +127,19 @@ const NachComponent = () => {
       });
     }
   };
-  
-console.log(verified,"Verified")
-  
+
   const verifyHandler = () => {
     postQuery({
       url: apiUrls?.loandetails.validate,
       postData: { loan_account_number: loanAccountNumber },
-      onSuccess: async () => {
+      onSuccess: async (data) => {
+        if (!data?.data?.umrn && nachMandate !== "create") {
+          setError(
+            "We regret to inform you that NACH Is Not Registered In Your Loan Account. For further queries, write to us at info.retail@ambit.co."
+          );
+          return;
+        }
+
         setVerified(true);
         try {
           const response = await fetch("/api/getToken", {
@@ -157,8 +161,9 @@ console.log(verified,"Verified")
         }
       },
       onFail: (err) => {
-        setError(true);
-
+        setError(
+          "The LAN entered by you doesn’t exist in the database of valid mandate, request you to reenter the correct LAN no or you may reach out to your local branch manager or contact us at: info.retail@ambit.co"
+        );
         console.log(err?.message, "NUPAY");
       },
     });
@@ -174,7 +179,10 @@ console.log(verified,"Verified")
       onSuccess: (data) => {
         setUserDetail(data?.data);
       },
-      onFail: () => {},
+      onFail: (err) => {
+        setShowValidationContent(true);
+        setValidationContent(err?.data?.message);
+      },
     });
   };
 
@@ -242,10 +250,7 @@ console.log(verified,"Verified")
   }, []);
 
   const renderFormContent = () => {
-    // Form state
-
     const handleSubmit = async () => {
-      // Check if account numbers match
       if (bankAccountNo !== confirmBankAccountNo) {
         alert("Bank account numbers do not match");
         return;
@@ -329,8 +334,6 @@ console.log(verified,"Verified")
                   progress: undefined,
                   style: { marginTop: "60px" },
                 });
-
-
               },
             });
             const response = await axios.get(
@@ -450,6 +453,15 @@ console.log(verified,"Verified")
       </div>
     );
   };
+
+  const renderModelValidationCondtion = () => {
+    return (
+      <div>
+        <p className="text-red-500 text-sm">{validationContent}</p>
+      </div>
+    );
+  };
+
   const verifyAccount = async () => {
     await sendOtp();
   };
@@ -623,11 +635,9 @@ console.log(verified,"Verified")
   const text =
     "Have a question? Check out our FAQ. If you still can't find the answer you're looking for, feel free to contact our supportteam.";
 
-
-    if (addFormLoading) {
-      return <Loading />;
-    }
-  
+  if (addFormLoading) {
+    return <Loading />;
+  }
 
   return (
     <div>
@@ -700,14 +710,7 @@ console.log(verified,"Verified")
                 Validate
               </button>
             </div>
-            {error && (
-              <p className="text-red-500 text-sm">
-                The LAN entered by you doesn’t exist in the database of valid
-                mandate, request you to reenter the correct LAN no or you may
-                reach out to your local branch manager or contact us at:
-                info.retail@ambit.co
-              </p>
-            )}
+            {error && <p className="text-red-500 text-sm">{error}</p>}
             {verified && (
               <>
                 <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
@@ -772,6 +775,12 @@ console.log(verified,"Verified")
         </Modal>
       )}
 
+      {showValidationContent && (
+        <Modal>
+          <div className="modal-content">{renderModelValidationCondtion()}</div>
+        </Modal>
+      )}
+
       <div className="my-10">
         <div className="w-full md:max-w-5xl mx-auto ">
           <div className="space-y-4">
@@ -794,7 +803,6 @@ console.log(verified,"Verified")
           </div>
         </div>
       </div>
-     
     </div>
   );
 };
