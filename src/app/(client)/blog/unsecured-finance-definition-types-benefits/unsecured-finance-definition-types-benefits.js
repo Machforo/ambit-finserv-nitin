@@ -95,12 +95,12 @@ export default function BlogDetailPage() {
                     expenses, personal loans can be a flexible option for
                     business owners who need quick funding for operations,
                     equipment, or unexpected costs. The loan amount and interest
-                    rate typically depend on the borrower's creditworthiness.
+                    rate typically depend on the borrower&#39;s creditworthiness.
                   </li>
                   <li>
                     <strong>Student Loans:</strong> Designed for educational
                     purposes, student loans are unsecured but come with specific
-                    repayment terms based on the borrower's income and ability
+                    repayment terms based on the borrower&#39;s income and ability
                     to pay.
                   </li>
                   <li>
@@ -116,7 +116,7 @@ export default function BlogDetailPage() {
                     specifically designed for businesses and do not require any
                     collateral. They are often used to finance operations,
                     growth, or other business needs and are based on the
-                    business's cash flow and creditworthiness.
+                    business&#39;s cash flow and creditworthiness.
                   </li>
                 </ul>
 
@@ -125,20 +125,20 @@ export default function BlogDetailPage() {
                 </h2>
                 <p className="mb-4">
                   Unsecured loans operate on the premise of trust in the
-                  borrower&#39;s ability to repay. Here's a breakdown of the
+                  borrower&#39;s ability to repay. Here&#39;s a breakdown of the
                   typical mechanics:
                 </p>
                 <ul className={style.listDisc}>
                   <li>
                     <strong>Approval Process: </strong>
-                    Lenders evaluate the borrower's credit score, income,
+                    Lenders evaluate the borrower&#39;s credit score, income,
                     financial history, and the ability to repay the loan. For
                     businesses, lenders also look at cash flow, financial
                     statements, and the business&#39;s credit profile.
                   </li>
                   <li>
                     <strong>Creditworthiness Criteria: </strong>
-                    Since there's no collateral involved, the borrower&#39;s
+                    Since there&#39;s no collateral involved, the borrower&#39;s
                     credit score plays a significant role in the loan approval
                     process. A high credit score indicates reliability and low
                     risk to the lender, increasing the chances of approval and

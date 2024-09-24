@@ -92,7 +92,7 @@ export default function BlogDetailPage() {
                   that prove the trip was for business purposes. Avoid using
                   personal travel as a deduction, as this can lead to penalties
                   if audited. Combining business and personal trips can also be
-                  tricky, so it's best to allocate expenses properly and only
+                  tricky, so it&#39;s best to allocate expenses properly and only
                   claim the portion related to the business.
                 </p>
                 <h2 className="text-2xl font-semibold mb-3">
