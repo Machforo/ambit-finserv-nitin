@@ -187,7 +187,7 @@ export default function BlogDetailPage() {
                   costs, potentially delaying or even jeopardising the
                   installation and proper setup of the machine.
                 </p>
-                <p>
+                <p className="mb-4">
                   <strong>Tip:</strong> Always calculate the total cost
                   thoroughly, including all associated expenses, to avoid
                   borrowing too much or too little. This ensures that you&#39;re
@@ -379,7 +379,7 @@ export default function BlogDetailPage() {
                 <h2 className="text-2xl font-semibold mb-3">
                   Take the Next Step with Confidence
                 </h2>
-                <p>
+                <p className="mb-4">
                   Choosing the right loan for your business can be a
                   game-changer. Whether you&#39;re gearing up for a big
                   expansion or managing day-to-day operations, the right
@@ -414,9 +414,9 @@ export default function BlogDetailPage() {
                       <th className="border border-black p-2 w-[50%]">
                         Initial Interest Rate
                       </th>
-                      <th>EMI (1st Year)</th>
-                      <th>EMI (If Rate Increases)</th>
-                      <th>Flat Rate Calculation</th>
+                      <th className="border border-black p-2 w-[50%]">EMI (1st Year)</th>
+                      <th className="border border-black p-2 w-[50%]">EMI (If Rate Increases)</th>
+                      <th className="border border-black p-2 w-[50%]">Flat Rate Calculation</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -424,16 +424,17 @@ export default function BlogDetailPage() {
                       <td className="border border-black p-2">Fixed Rate</td>
                       <td className="border border-black p-2">₹5,00,000</td>
                       <td className="border border-black p-2">8% per year</td>
-                      <td>₹15,624</td>
-                      <td>₹15,624</td>
-                      <td>-</td>
+                      <td className="border border-black p-2">₹15,624</td>
+                      <td className="border border-black p-2">₹15,624</td>
+                      <td className="border border-black p-2">-</td>
                     </tr>
                     <tr>
                       <td className="border border-black p-2">Floating Rate</td>
                       <td className="border border-black p-2">₹5,00,000</td>
                       <td className="border border-black p-2">7% per year</td>
-                      <td>₹14,973</td>
-                      <td>₹16,239 (If Rate Increases to 9%)</td>
+                      <td className="border border-black p-2">₹14,973</td>
+                      <td className="border border-black p-2">₹16,239 (If Rate Increases to 9%)</td>
+                      <td className="border border-black p-2">-</td>
                     </tr>
                     <tr>
                       <td className="border border-black p-2">550 - 649</td>
@@ -442,15 +443,18 @@ export default function BlogDetailPage() {
                         You might face challenges in getting loans; higher
                         interest rates likely.
                       </td>
+                      <td className="border border-black p-2">-</td>
+                      <td className="border border-black p-2">-</td>
+                      <td className="border border-black p-2">-</td>
                     </tr>
 
                     <tr>
                       <td className="border border-black p-2">Flat Rate</td>
                       <td className="border border-black p-2">₹5,00,000</td>
                       <td className="border border-black p-2">8% per year</td>
-                      <td>₹18,333</td>
-                      <td>₹18,333</td>
-                      <td>Total Interest: ₹2,50,000 for 5 years</td>
+                      <td className="border border-black p-2">₹18,333</td>
+                      <td className="border border-black p-2">₹18,333</td>
+                      <td className="border border-black p-2">Total Interest: ₹2,50,000 for 5 years</td>
                     </tr>
                   </tbody>
                 </table>

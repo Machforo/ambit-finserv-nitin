@@ -4,7 +4,14 @@ import FAQComponent from "@/src/components/FAQComponent";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import { useEffect, useState } from "react";
 import apiUrls from "@/src/apis/urls";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { Loading } from "@/src/components/shared/Loading";
+import moment from "moment";
+
+// "You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ending {#var#} for {#var#} with {#var#} frequency. Please click here {#var#}{#var#} to proceed."
+
+// Your request for {#var#} of mandate with number {#var#} registered with Ambit Finvest Pvt. Ltd. in your Loan account {#var#} has been received successfully. Our team will reach out to you at the earliest.
 
 const Modal = ({ onClose, children }) => {
   return (
@@ -23,7 +30,7 @@ const Modal = ({ onClose, children }) => {
 };
 
 const NachComponent = () => {
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
   const [nachMandate, setNachMandate] = useState("cancel");
   const [loanAccountNumber, setLoanAccountNumber] = useState("");
   const [verified, setVerified] = useState(false);
@@ -35,17 +42,54 @@ const NachComponent = () => {
   const [mobile, setMobile] = useState("");
   const [userDetail, setUserDetail] = useState(null);
   const [formType, setFormType] = useState("");
-  const [bankDetailsData, setBankDetailsData] = useState([]);
+  const [token, setToken] = useState("");
+  const [bankList, setBankList] = useState([]);
+  const [selectedBankId, setSelectedBankId] = useState("");
+  const [accountName, setAccountName] = useState("");
+  const [bankAccountNo, setBankAccountNo] = useState("");
+  const [confirmBankAccountNo, setConfirmBankAccountNo] = useState("");
+  const [accountType, setAccountType] = useState("");
+  const [bankName, setBankName] = useState("");
+  const [ifscCode, setIfscCode] = useState("");
+  const [validationContent, setValidationContent] = useState("");
+  const [showValidationContent, setShowValidationContent] = useState(false);
+
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
   };
 
   const handleInputChange = (e) => {
-    setError(false);
+    setError("");
     setLoanAccountNumber(e.target.value);
   };
 
-  console.log(showAccountForm, "showAccountForm");
+  const banks = [
+    {
+      id: 665,
+      name: "THE ADARSH CO OP URBAN BANK LTD",
+      bank_code: "ACUX",
+      mode: "debit card",
+    },
+    {
+      id: 639,
+      name: "AIRTEL PAYMENTS BANK LTD",
+      bank_code: "AIRP",
+      mode: "netbanking, debit card",
+    },
+    {
+      id: 666,
+      name: "THE AKOLA URBAN CO OP BANK LTD",
+      bank_code: "AKOX",
+      mode: "netbanking, aadhaar",
+    },
+  ];
+  useEffect(() => {
+    setBankList(banks);
+  }, []);
+
+  const handleBankChange = (e) => {
+    setSelectedBankId(e.target.value);
+  };
 
   const sendOtp = async () => {
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
@@ -66,6 +110,7 @@ const NachComponent = () => {
     try {
       const response = await axios.get(url);
       console.log("OTP sent successfully:", response);
+      setOtpSent(true);
     } catch (error) {
       console.log(error, "nachotp");
     } finally {
@@ -83,16 +128,41 @@ const NachComponent = () => {
       });
     }
   };
+
   const verifyHandler = () => {
     postQuery({
       url: apiUrls?.loandetails.validate,
       postData: { loan_account_number: loanAccountNumber },
-      onSuccess: () => {
+      onSuccess: async (data) => {
+        if (!data?.data?.umrn && nachMandate !== "create") {
+          setError(
+            "We regret to inform you that NACH Is Not Registered In Your Loan Account. For further queries, write to us at info.retail@ambit.co."
+          );
+          return;
+        }
+
         setVerified(true);
+        try {
+          const response = await fetch("/api/getToken", {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+              "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+
+          const data = await response.json();
+          setToken(data?.token);
+        } catch (error) {
+          console.error("There was a problem with the fetch operation:", error);
+        }
       },
       onFail: (err) => {
-        setError(true);
-        console.log(err?.message, "NUPAY");
+        setError(err?.data?.message);
       },
     });
   };
@@ -107,7 +177,10 @@ const NachComponent = () => {
       onSuccess: (data) => {
         setUserDetail(data?.data);
       },
-      onFail: () => {},
+      onFail: (err) => {
+        setShowValidationContent(true);
+        setValidationContent(err?.data?.message);
+      },
     });
   };
 
@@ -149,114 +222,249 @@ const NachComponent = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchBankList = async () => {
-      try {
-        const response = await axios.get(
-          "https://nupaybiz.com/uat/api/EMandate/getBankList",
-          {
-            headers: {
-              "Token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6Ik5qWmxZbVE1WWpCa1lqWTBORGRqTkdRMU9ERTRNalpoT1RCbVl6SmtPRE09IiwidGltZXN0YW1wIjoxNzI2MDg4Mzk0fQ.7EFvk0dNMLqPwePGE6EKLgvgWV7VUzLn2p61zAkRVHQ",
-              "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
-              "Content-Type": "application/json",
-            },
-          }
-        );
+  const fetchBankList = async () => {
+    try {
+      const response = await fetch("/api/getBankList", {
+        method: "GET", // or 'POST' if the endpoint requires POST method
+        headers: {
+          "Content-Type": "application/json",
+          "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
+        },
+      });
 
-        setBankDetailsData(response?.data?.banks);
-      } catch (e) {
-        console.error("Error fetching bank list", e);
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
       }
-    };
 
+      const data = await response.json();
+      setBankList(data?.data?.banks);
+    } catch (error) {
+      console.error("There was a problem with the fetch operation:", error);
+    }
+  };
+
+  useEffect(() => {
     fetchBankList();
   }, []);
 
-  console.log(bankDetailsData, "setData");
-
   const renderFormContent = () => {
-    const handleSubmit = () => {
-      // You can add any form validation logic here if needed.
-      toast.success("NACH Mandate created successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-      });
+    const handleSubmit = async () => {
+      if (bankAccountNo !== confirmBankAccountNo) {
+        alert("Bank account numbers do not match");
+        return;
+      }
+      const requestBody = {
+        loan_no: loanAccountNumber,
+        seq_tp: "RCUR",
+        frqcy: "ADHO",
+        frst_colltn_dt: userDetail?.emi_due_date || "2029-10-17",
+        fnl_colltn_dt: 60267,
+        start_date: "2029-10-19",
+        colltn_until_cncl: false,
+        colltn_amt: 105,
+        debit_type: false,
+        mobile_no: userDetail?.registered_mobile,
+        tel_no: "",
+        email: userDetail?.registered_email,
+        category_id: 7,
+        account_holder_name: accountName,
+        customer_name: "Harsh",
+        bank_id: selectedBankId,
+        auth_type: "",
+        account_type: accountType,
+        ifsc_code: ifscCode,
+        bank_account_no: bankAccountNo,
+        bank_account_no_confirmation: confirmBankAccountNo,
+        addnl2: "",
+        addnl3: "",
+        addnl4: "",
+        addnl5: "",
+      };
+
+      const headers = {
+        Cookie: "ci_session=i05fhbi66vkakirelj02n6dfgt1",
+        Token: token,
+        "Content-Type": "application/json",
+        "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+      };
+
+      try {
+        const response = await fetch(
+          "/api/RegisterMandate/collectMandateDetails",
+          {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(requestBody),
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Error submitting the form");
+        }
+        const result = await response.json();
+
+        const header = {
+          Authorization:
+            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTY5NjQyMDQyNSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.jHQwN4ZHaiJfSVmcshlMQXgde_gaQkVJYU80U4GR200",
+          "x-client-id": "AmbitFin_infbw19li53wxdn",
+          "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+          "Content-Type": "application/json",
+        };
+        const body = {
+          apiver: "1.0",
+          email: {
+            ver: "1.0",
+            dlr: {
+              url: "",
+            },
+            messages: [
+              {
+                id: "messageId1",
+                addresses: [
+                  {
+                    subject: "Request-NACH updation with Ambit Finvest Private Limited",
+                    address_seq_id: "addressSeq1",
+                    to: [
+                      {
+                        emailid: userDetail?.registered_email,
+                        name: "Harsh",
+                        seq: "optional-seq-id",
+                      },
+                    ],
+                    personalization_data: {
+                      name: "Sample",
+                    },
+                  },
+                ],
+                subject: "Request-NACH updation with Ambit Finvest Private Limited",
+                content: [
+                  {
+                    type: "text/html",
+                    value: `Dear ${userDetail?.customer_name}<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>We refer to your request dated ${moment(new Date()).format("DD MM YYYY")}, regarding your loan account no.${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and shall get back to you within 7 working days .We appreciate your patience/support.<br/>For further queries or clarifications, please feel free to call us at +9115998000 or write to us at info.retail@ambit.co<br/>Sincerely,<br/>Customer Service Team,<br/>Ambit Finvest Private Limited`,
+                  },
+                ],
+                from: {
+                  emailid: "info@afplinfo.ambit.co",
+                  name: "Ambit",
+                },
+                reply_to: {
+                  emailid: userDetail?.registered_email,
+                  name: userDetail?.customer_name,
+                },
+                category: "Marketing Category",
+              },
+            ],
+          },
+        };
+        try {
+          const result = await axios.post("/api/send-email", body, { header });
+          console.log(result);
+          const response = await axios.get(
+            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${userDetail?.registered_mobile}&from=AMBITF&text=Your request for ${nachMandate === 'create' ? 'creation' : nachMandate === 'amend' ? 'amendment' : nachMandate === 'cancel' ? 'cancelling' : 'stopping'} of mandate with number ${userDetail?.umrn} registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
+          );
+        } catch (error) {}
+        postQuery({
+          url: apiUrls?.nachMandate.addNachMandate,
+          postData: {
+            type_of_request: nachMandate,
+            loan_account_number: loanAccountNumber,
+            registered_mobile: mobile,
+          },
+          onSuccess: () => {
+            toast.success("Requested submitted successfully", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          },
+        });
+      } catch (error) {
+        console.error("Error:", error);
+      }
       setAccountForm(false);
     };
 
     return formType === "E-mandate" || formType === "E-Sign" ? (
       <div>
-        <h3>{formType} Form</h3>
+        <h3 className="text-center font-bold mb-4">{formType} Form</h3>
         <form>
-          {/* Account Name */}
           <div className="mb-4">
             <label className="block mb-2">Account Name</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Enter your account name"
+              value={accountName}
+              onChange={(e) => setAccountName(e.target.value)}
             />
           </div>
 
-          {/* Customer Bank Account Number */}
           <div className="mb-4">
             <label className="block mb-2">Customer Bank Account Number</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Enter your bank account number"
+              value={bankAccountNo}
+              onChange={(e) => setBankAccountNo(e.target.value)}
             />
           </div>
 
-          {/* Confirm Customer Bank Account Number */}
           <div className="mb-4">
             <label className="block mb-2">Confirm Bank Account Number</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Confirm your bank account number"
+              value={confirmBankAccountNo}
+              onChange={(e) => setConfirmBankAccountNo(e.target.value)}
             />
           </div>
 
-          {/* Account Type */}
           <div className="mb-4">
             <label className="block mb-2">Account Type</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Add account type"
+              value={accountType}
+              onChange={(e) => setAccountType(e.target.value)}
             />
           </div>
 
-          {/* Bank Name */}
           <div className="mb-4">
-            <label className="block mb-2">Bank Name</label>
-            <select className="w-full p-2 border rounded">
+            <label htmlFor="bank">Bank Name:</label>
+            <select
+              id="bank"
+              value={selectedBankId}
+              onChange={handleBankChange}
+              required
+            >
               <option value="">Select Bank</option>
-              <option value="sbi">State Bank of India (SBI)</option>
-              <option value="hdfc">HDFC Bank</option>
-              <option value="icici">ICICI Bank</option>
-              <option value="axis">Axis Bank</option>
-              <option value="pnb">Punjab National Bank (PNB)</option>
-              {/* Add more bank options as required */}
+              {bankList.map((bank) => (
+                <option key={bank.id} value={bank.id}>
+                  {bank.name}
+                </option>
+              ))}
             </select>
           </div>
 
-          {/* IFSC Code */}
           <div className="mb-4">
             <label className="block mb-2">IFSC Code</label>
             <input
               type="text"
               className="w-full p-2 border rounded"
               placeholder="Enter IFSC Code"
+              value={ifscCode}
+              onChange={(e) => setIfscCode(e.target.value)}
             />
           </div>
 
-          {/* Submit Button */}
           <div className="flex justify-end">
             <button
               type="button"
@@ -269,15 +477,15 @@ const NachComponent = () => {
         </form>
       </div>
     ) : (
-      <div className="flex justify-between">
+      <div className="flex justify-center gap-4 h-[200px] items-center">
         <button
-          className="bg-blue-500 text-white px-4 py-2 rounded-md"
+          className="bg-blue-500 text-white px-4 py-2 rounded-md h-[40px]"
           onClick={() => handleFormOption("E-mandate")}
         >
           E-mandate
         </button>
         <button
-          className="bg-green-500 text-white px-4 py-2 rounded-md"
+          className="bg-green-500 text-white px-4 py-2 rounded-md h-[40px]"
           onClick={() => handleFormOption("E-Sign")}
         >
           E-Sign
@@ -285,6 +493,15 @@ const NachComponent = () => {
       </div>
     );
   };
+
+  const renderModelValidationCondtion = () => {
+    return (
+      <div>
+        <p className="text-red-500 text-sm">{validationContent}</p>
+      </div>
+    );
+  };
+
   const verifyAccount = async () => {
     await sendOtp();
   };
@@ -304,6 +521,57 @@ const NachComponent = () => {
         </p>
       ),
     },
+    {
+      title: "What is e-Mandate?",
+      description: (
+        <>
+          <p>
+            An e-mandate is a digital payment service that allows customers to
+            authorize recurring payments from their bank accounts to a service
+            provider or lender. It&#39;s a standing instruction that&#39;s
+            provided to the bank and other institutions, which then
+            automatically deducts the specified amount from the customer&#39;s
+            account. Here are some benefits of e-mandates:
+          </p>
+          <ul className="list-disc">
+            <li>
+              Faster and more efficient: E-mandates eliminate the need for
+              physical paperwork, making the process faster and more efficient.
+            </li>
+            <li>The NACH will be activated on a real time base</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      title: "What is E-sign Mandate?",
+      description: (
+        <>
+          <p>
+            An e-Sign mandate is a system-generated mandate that is digitally
+            signed by an Aadhaar holder. It&#39;s a form of mandate registration
+            that allows customers to authenticate mandates using Aadhaar eSign.
+            Here are some things to know about e-Sign mandates:
+          </p>
+          <ul>
+            <li>
+              <strong>Authentication : </strong>Customers can authenticate
+              mandates with Aadhaar KYC from any device and anywhere.
+            </li>
+            <li>
+              <strong>OTP : </strong>The Aadhaar-based eMandate process sends an
+              OTP to the customer&#39;s Aadhaar-linked mobile number.
+            </li>
+            <li>
+              <strong>Registration process : </strong>The e-Mandate registration
+              process may vary depending on the bank or service provider and
+              will take 5 working days for registration.
+            </li>
+          </ul>
+        </>
+      ),
+    },
+
     {
       title: "Are there any Charges for the registration/hold/Cancel?",
       description: (
@@ -404,62 +672,17 @@ const NachComponent = () => {
         </>
       ),
     },
-    {
-      title: "What is e-Mandate?",
-      description: (
-        <>
-          <p>
-            An e-mandate is a digital payment service that allows customers to
-            authorize recurring payments from their bank accounts to a service
-            provider or lender. It&#39;s a standing instruction that&#39;s
-            provided to the bank and other institutions, which then
-            automatically deducts the specified amount from the customer&#39;s
-            account. Here are some benefits of e-mandates:
-          </p>
-          <ul className="list-disc">
-            <li>
-              Faster and more efficient: E-mandates eliminate the need for
-              physical paperwork, making the process faster and more efficient.
-            </li>
-            <li>The NACH will be activated on a real time base</li>
-          </ul>
-        </>
-      ),
-    },
-    {
-      title: "What is E-sign Mandate?",
-      description: (
-        <>
-          <p>
-            An e-Sign mandate is a system-generated mandate that is digitally
-            signed by an Aadhaar holder. It&#39;s a form of mandate registration
-            that allows customers to authenticate mandates using Aadhaar eSign.
-            Here are some things to know about e-Sign mandates:
-          </p>
-          <ul>
-            <li>
-              <strong>Authentication : </strong>Customers can authenticate
-              mandates with Aadhaar KYC from any device and anywhere.
-            </li>
-            <li>
-              <strong>OTP : </strong>The Aadhaar-based eMandate process sends an
-              OTP to the customer&#39;s Aadhaar-linked mobile number.
-            </li>
-            <li>
-              <strong>Registration process : </strong>The e-Mandate registration
-              process may vary depending on the bank or service provider and
-              will take 5 working days for registration.
-            </li>
-          </ul>
-        </>
-      ),
-    },
   ];
   const text =
     "Have a question? Check out our FAQ. If you still can't find the answer you're looking for, feel free to contact our supportteam.";
 
+  if (addFormLoading) {
+    return <Loading />;
+  }
+
   return (
     <div>
+      <ToastContainer />
       <div className="flex flex-col p-4 bg-white rounded-lg shadow-inner border mt-40 mb-8 mx-2 md:max-w-5xl md:mx-auto">
         <div className="relative flex justify-between items-center bg-[#722e3e] text-white p-4 rounded-t-lg">
           <h2 className="text-lg font-bold">
@@ -528,14 +751,7 @@ const NachComponent = () => {
                 Validate
               </button>
             </div>
-            {error && (
-              <p className="text-red-500 text-sm">
-                The LAN entered by you doesn’t exist in the database of valid
-                mandate, request you to reenter the correct LAN no or you may
-                reach out to your local branch manager or contact us at:
-                info.retail@ambit.co
-              </p>
-            )}
+            {error && <p className="text-red-500 text-sm">{error}</p>}
             {verified && (
               <>
                 <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
@@ -546,14 +762,16 @@ const NachComponent = () => {
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                   />
-                  {(nachMandate === "cancel" || nachMandate === "stop") && (
+                  {(nachMandate === "cancel" ||
+                    nachMandate === "stop" ||
+                    nachMandate === "amend") && (
                     <button
                       onClick={ViewDetails}
                       className="bg-[#F00402] text-white w-[180px] py-2 rounded-md hover:bg-red-700 transition duration-200"
                     >
                       Display Details
                     </button>
-                  )}{" "}
+                  )}
                 </div>
                 <div className="ml-[15rem]">
                   {otpSent && (
@@ -569,7 +787,9 @@ const NachComponent = () => {
               </>
             )}
             {userDetail &&
-              (nachMandate === "cancel" || nachMandate === "stop") && (
+              (nachMandate === "cancel" ||
+                nachMandate === "stop" ||
+                nachMandate === "amend") && (
                 <div>
                   <p>Name : {userDetail?.customer_name}</p>
                   <p>Installment Amount : {userDetail?.installment_amount}</p>
@@ -593,6 +813,12 @@ const NachComponent = () => {
       {showAccountForm && (
         <Modal onClose={() => setAccountForm(false)}>
           <div className="modal-content">{renderFormContent()}</div>
+        </Modal>
+      )}
+
+      {showValidationContent && (
+        <Modal>
+          <div className="modal-content">{renderModelValidationCondtion()}</div>
         </Modal>
       )}
 

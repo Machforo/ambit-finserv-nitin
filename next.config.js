@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const { createProxyMiddleware } = require('http-proxy-middleware');
+
 const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
@@ -11,25 +13,44 @@ const nextConfig = {
       {
         source: '/RegulatoryInformation',
         destination: '/regulatory-information',
-        permanent: true, // Set to true for a 301 redirect, or false for a 302 redirect
+        permanent: true,
       },
       {
         source: '/loans/udyam-loan/overview',
         destination: '/unsecured-business-loan',
-        permanent: true, // Set to true for a 301 redirect, or false for a 302 redirect
+        permanent: true,
       },
       {
         source: '/loans/vyapar-loan/overview',
         destination: '/secured-business-loan',
-        permanent: true, // Set to true for a 301 redirect, or false for a 302 redirect
+        permanent: true,
       },
       {
         source: '/loans/parivahan-loan/overview',
         destination: '/used-commercial-vehicle-loan',
-        permanent: true, // Set to true for a 301 redirect, or false for a 302 redirect
+        permanent: true,
       },
-
-
+    ];
+  },
+  
+  async rewrites() {
+    return [
+      {
+        source: '/api/getBankList',
+        destination: 'https://nupaybiz.com/uat/api/EMandate/getBankList'
+      },
+      {
+        source: '/api/getToken',
+        destination: 'https://nupaybiz.com/uat/Auth/token'
+      },
+      {
+        source: '/api/RegisterMandate/collectMandateDetails',
+        destination: 'https://nupaybiz.com/uat/api/RegisterMandate/collectMandateDetails'
+      },
+      {
+        source: '/unified/v2/send',
+        destination: 'https://api.goinfinito.com/unified/v2/send'
+      },
     ];
   },
 };
