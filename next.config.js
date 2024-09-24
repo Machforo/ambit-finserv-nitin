@@ -47,6 +47,10 @@ const nextConfig = {
         source: '/api/RegisterMandate/collectMandateDetails',
         destination: 'https://nupaybiz.com/uat/api/RegisterMandate/collectMandateDetails'
       },
+      {
+        source: '/unified/v2/send',
+        destination: 'https://api.goinfinito.com/unified/v2/send'
+      },
     ];
   },
 };

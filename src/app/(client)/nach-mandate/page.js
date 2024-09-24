@@ -7,6 +7,7 @@ import apiUrls from "@/src/apis/urls";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Loading } from "@/src/components/shared/Loading";
+import moment from "moment";
 
 // "You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ending {#var#} for {#var#} with {#var#} frequency. Please click here {#var#}{#var#} to proceed."
 
@@ -161,10 +162,7 @@ const NachComponent = () => {
         }
       },
       onFail: (err) => {
-        setError(
-          "The LAN entered by you doesn’t exist in the database of valid mandate, request you to reenter the correct LAN no or you may reach out to your local branch manager or contact us at: info.retail@ambit.co"
-        );
-        console.log(err?.message, "NUPAY");
+        setError(err?.data?.message);
       },
     });
   };
@@ -255,21 +253,20 @@ const NachComponent = () => {
         alert("Bank account numbers do not match");
         return;
       }
-
       const requestBody = {
-        loan_no: "NUPAYEST",
+        loan_no: loanAccountNumber,
         seq_tp: "RCUR",
         frqcy: "ADHO",
-        frst_colltn_dt: "2024-10-09",
-        fnl_colltn_dt: "2024-10-25",
-        start_date: "2024-10-19",
+        frst_colltn_dt: userDetail?.emi_due_date || "2029-10-17",
+        fnl_colltn_dt: 60267,
+        start_date: "2029-10-19",
         colltn_until_cncl: false,
         colltn_amt: 105,
         debit_type: false,
-        mobile_no: "7668012882",
+        mobile_no: userDetail?.registered_mobile,
         tel_no: "",
-        email: "",
-        category_id: 15,
+        email: userDetail?.registered_email,
+        category_id: 7,
         account_holder_name: accountName,
         customer_name: "Harsh",
         bank_id: selectedBankId,
@@ -304,45 +301,88 @@ const NachComponent = () => {
         if (!response.ok) {
           throw new Error("Error submitting the form");
         }
-
         const result = await response.json();
-        postQuery({
-          url: apiUrls?.email?.send,
-          postData: {
-            email: "amit.pawar@ambit.co",
-            name: "Amit Pawar",
-            date: "13/Sep/2024",
-            loan_no: "EHA000000004321",
-            link: result?.data?.url,
+
+        const header = {
+          Authorization:
+            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTY5NjQyMDQyNSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.jHQwN4ZHaiJfSVmcshlMQXgde_gaQkVJYU80U4GR200",
+          "x-client-id": "AmbitFin_infbw19li53wxdn",
+          "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+          "Content-Type": "application/json",
+        };
+        const body = {
+          apiver: "1.0",
+          email: {
+            ver: "1.0",
+            dlr: {
+              url: "",
+            },
+            messages: [
+              {
+                id: "messageId1",
+                addresses: [
+                  {
+                    subject: "Request-NACH updation with Ambit Finvest Private Limited",
+                    address_seq_id: "addressSeq1",
+                    to: [
+                      {
+                        emailid: userDetail?.registered_email,
+                        name: "Harsh",
+                        seq: "optional-seq-id",
+                      },
+                    ],
+                    personalization_data: {
+                      name: "Sample",
+                    },
+                  },
+                ],
+                subject: "Request-NACH updation with Ambit Finvest Private Limited",
+                content: [
+                  {
+                    type: "text/html",
+                    value: `Dear ${userDetail?.customer_name}<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>We refer to your request dated ${moment(new Date()).format("DD MM YYYY")}, regarding your loan account no.${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and shall get back to you within 7 working days .We appreciate your patience/support.<br/>For further queries or clarifications, please feel free to call us at +9115998000 or write to us at info.retail@ambit.co<br/>Sincerely,<br/>Customer Service Team,<br/>Ambit Finvest Private Limited`,
+                  },
+                ],
+                from: {
+                  emailid: "info@afplinfo.ambit.co",
+                  name: "Ambit",
+                },
+                reply_to: {
+                  emailid: userDetail?.registered_email,
+                  name: userDetail?.customer_name,
+                },
+                category: "Marketing Category",
+              },
+            ],
           },
-          onSuccess: async () => {
-            postQuery({
-              url: apiUrls?.nachMandate.addNachMandate,
-              postData: {
-                type_of_request: nachMandate,
-                loan_account_number: loanAccountNumber,
-                registered_mobile: mobile,
-              },
-              onSuccess: () => {
-                toast.success("Requested submitted successfully", {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                });
-              },
+        };
+        try {
+          const result = await axios.post("/api/send-email", body, { header });
+          console.log(result);
+          const response = await axios.get(
+            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${userDetail?.registered_mobile}&from=AMBITF&text=Your request for ${nachMandate === 'create' ? 'creation' : nachMandate === 'amend' ? 'amendment' : nachMandate === 'cancel' ? 'cancelling' : 'stopping'} of mandate with number ${userDetail?.umrn} registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
+          );
+        } catch (error) {}
+        postQuery({
+          url: apiUrls?.nachMandate.addNachMandate,
+          postData: {
+            type_of_request: nachMandate,
+            loan_account_number: loanAccountNumber,
+            registered_mobile: mobile,
+          },
+          onSuccess: () => {
+            toast.success("Requested submitted successfully", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
             });
-            const response = await axios.get(
-              `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is :&dlr-mask=19&password=tion8922&dlr-url=null.`
-            );
-            console.log("OTP sent successfully:", response);
           },
         });
-        console.log("Form submission successful:", result);
       } catch (error) {
         console.error("Error:", error);
       }
@@ -482,6 +522,57 @@ const NachComponent = () => {
       ),
     },
     {
+      title: "What is e-Mandate?",
+      description: (
+        <>
+          <p>
+            An e-mandate is a digital payment service that allows customers to
+            authorize recurring payments from their bank accounts to a service
+            provider or lender. It&#39;s a standing instruction that&#39;s
+            provided to the bank and other institutions, which then
+            automatically deducts the specified amount from the customer&#39;s
+            account. Here are some benefits of e-mandates:
+          </p>
+          <ul className="list-disc">
+            <li>
+              Faster and more efficient: E-mandates eliminate the need for
+              physical paperwork, making the process faster and more efficient.
+            </li>
+            <li>The NACH will be activated on a real time base</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      title: "What is E-sign Mandate?",
+      description: (
+        <>
+          <p>
+            An e-Sign mandate is a system-generated mandate that is digitally
+            signed by an Aadhaar holder. It&#39;s a form of mandate registration
+            that allows customers to authenticate mandates using Aadhaar eSign.
+            Here are some things to know about e-Sign mandates:
+          </p>
+          <ul>
+            <li>
+              <strong>Authentication : </strong>Customers can authenticate
+              mandates with Aadhaar KYC from any device and anywhere.
+            </li>
+            <li>
+              <strong>OTP : </strong>The Aadhaar-based eMandate process sends an
+              OTP to the customer&#39;s Aadhaar-linked mobile number.
+            </li>
+            <li>
+              <strong>Registration process : </strong>The e-Mandate registration
+              process may vary depending on the bank or service provider and
+              will take 5 working days for registration.
+            </li>
+          </ul>
+        </>
+      ),
+    },
+
+    {
       title: "Are there any Charges for the registration/hold/Cancel?",
       description: (
         <p>
@@ -577,56 +668,6 @@ const NachComponent = () => {
               Mobile no.
             </li>
             <li>Step 5:Click on the link and complete the procedure</li>
-          </ul>
-        </>
-      ),
-    },
-    {
-      title: "What is e-Mandate?",
-      description: (
-        <>
-          <p>
-            An e-mandate is a digital payment service that allows customers to
-            authorize recurring payments from their bank accounts to a service
-            provider or lender. It&#39;s a standing instruction that&#39;s
-            provided to the bank and other institutions, which then
-            automatically deducts the specified amount from the customer&#39;s
-            account. Here are some benefits of e-mandates:
-          </p>
-          <ul className="list-disc">
-            <li>
-              Faster and more efficient: E-mandates eliminate the need for
-              physical paperwork, making the process faster and more efficient.
-            </li>
-            <li>The NACH will be activated on a real time base</li>
-          </ul>
-        </>
-      ),
-    },
-    {
-      title: "What is E-sign Mandate?",
-      description: (
-        <>
-          <p>
-            An e-Sign mandate is a system-generated mandate that is digitally
-            signed by an Aadhaar holder. It&#39;s a form of mandate registration
-            that allows customers to authenticate mandates using Aadhaar eSign.
-            Here are some things to know about e-Sign mandates:
-          </p>
-          <ul>
-            <li>
-              <strong>Authentication : </strong>Customers can authenticate
-              mandates with Aadhaar KYC from any device and anywhere.
-            </li>
-            <li>
-              <strong>OTP : </strong>The Aadhaar-based eMandate process sends an
-              OTP to the customer&#39;s Aadhaar-linked mobile number.
-            </li>
-            <li>
-              <strong>Registration process : </strong>The e-Mandate registration
-              process may vary depending on the bank or service provider and
-              will take 5 working days for registration.
-            </li>
           </ul>
         </>
       ),
