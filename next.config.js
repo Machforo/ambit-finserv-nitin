@@ -1,56 +1,70 @@
 /** @type {import('next').NextConfig} */
-const { createProxyMiddleware } = require('http-proxy-middleware');
+const { createProxyMiddleware } = require("http-proxy-middleware");
 
 const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
   images: {
-    domains: ['ambittestbucket.s3.eu-north-1.amazonaws.com'],
+    domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com"],
   },
+  webpack: (config) => {
+    config.resolve.alias.canvas = false;
+
+    return config;
+  },
+
   async redirects() {
     return [
       {
-        source: '/RegulatoryInformation',
-        destination: '/regulatory-information',
+        source: "/RegulatoryInformation",
+        destination: "/regulatory-information",
         permanent: true,
       },
       {
-        source: '/loans/udyam-loan/overview',
-        destination: '/unsecured-business-loan',
+        source: "/loans/udyam-loan/overview",
+        destination: "/unsecured-business-loan",
         permanent: true,
       },
       {
-        source: '/loans/vyapar-loan/overview',
-        destination: '/secured-business-loan',
+        source: "/loans/vyapar-loan/overview",
+        destination: "/secured-business-loan",
         permanent: true,
       },
       {
-        source: '/loans/parivahan-loan/overview',
-        destination: '/used-commercial-vehicle-loan',
+        source: "/loans/parivahan-loan/overview",
+        destination: "/used-commercial-vehicle-loan",
         permanent: true,
       },
     ];
   },
-  
+
   async rewrites() {
     return [
       {
-        source: '/api/getBankList',
-        destination: 'https://nupaybiz.com/uat/api/EMandate/getBankList'
+        source: "/api/getBankList",
+        // destination: "https://nupaybiz.com/uat/api/EMandate/getBankList",
+        destination: "https://nupaybiz.com/autonach/api/EMandate/getBankList"
       },
       {
-        source: '/api/getToken',
-        destination: 'https://nupaybiz.com/uat/Auth/token'
+        source: "/api/getToken",
+        // destination: "https://nupaybiz.com/uat/Auth/token",
+        destination: "https://nupaybiz.com/autonach/Auth/token"
       },
       {
-        source: '/api/RegisterMandate/collectMandateDetails',
-        destination: 'https://nupaybiz.com/uat/api/RegisterMandate/collectMandateDetails'
+        source: "/api/RegisterMandate/collectMandateDetails",
+        // destination: "https://nupaybiz.com/uat/api/EMandate/eManadate",
+        // destination: "https://nupaybiz.com/uat/api/RegisterMandate/collectMandateDetails",
+        destination: "https://nupaybiz.com/autonach/api/EMandate/eManadate"
       },
       {
-        source: '/unified/v2/send',
-        destination: 'https://api.goinfinito.com/unified/v2/send'
+        source: "/api/unified/v2/send",
+        destination: "https://api.goinfinito.com/unified/v2/send",
       },
+      {
+        source: "/api/user-manual",
+        destination:"https://ambittestbucket.s3.eu-north-1.amazonaws.com/FAQs+related+to+your+loan+account.pdf"
+      }
     ];
   },
 };

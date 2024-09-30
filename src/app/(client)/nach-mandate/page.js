@@ -5,18 +5,19 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import { useEffect, useState } from "react";
 import apiUrls from "@/src/apis/urls";
 import { toast, ToastContainer } from "react-toastify";
+
 import "react-toastify/dist/ReactToastify.css";
 import { Loading } from "@/src/components/shared/Loading";
 import moment from "moment";
-
-// "You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ending {#var#} for {#var#} with {#var#} frequency. Please click here {#var#}{#var#} to proceed."
-
-// Your request for {#var#} of mandate with number {#var#} registered with Ambit Finvest Pvt. Ltd. in your Loan account {#var#} has been received successfully. Our team will reach out to you at the earliest.
+import NewsLetter from "@/src/components/newsLetter";
+import { Box, Flex, Text, Icon } from "@chakra-ui/react";
+import { useRouter } from "next/navigation";
+import { FaVideo } from "react-icons/fa"; // Example using FontAwesome icons
 
 const Modal = ({ onClose, children }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="bg-white p-6 rounded-lg shadow-lg relative w-full max-w-lg">
+      <div className="bg-white p-6 rounded-lg shadow-lg relative w-full max-w-2xl">
         <button
           className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
           onClick={onClose}
@@ -30,6 +31,7 @@ const Modal = ({ onClose, children }) => {
 };
 
 const NachComponent = () => {
+  const router = useRouter();
   const [error, setError] = useState("");
   const [nachMandate, setNachMandate] = useState("cancel");
   const [loanAccountNumber, setLoanAccountNumber] = useState("");
@@ -53,9 +55,45 @@ const NachComponent = () => {
   const [ifscCode, setIfscCode] = useState("");
   const [validationContent, setValidationContent] = useState("");
   const [showValidationContent, setShowValidationContent] = useState(false);
+  const [successContent, setSuccessContent] = useState("");
+  const [showSuccessContent, setShowSuccessContent] = useState(false);
+  const [showUserDetails, setShowUserDetails] = useState(false);
+  const [showVideoContent, setShowVideoContent] = useState(false);
+
+  const sendMail = async () => {
+    const responses = await axios.get(
+      `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending in ${loanAccountNumber
+        ?.toString()
+        ?.slice(
+          -4
+        )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
+    );
+    // setShowSuccessContent(true);
+    // setSuccessContent(
+    //   `https://uat-customers.emandate.in/enach/7cc980b7d64c5b9dca0f61c14083253f`
+    // );
+    // try {
+    //   function removeHttps(url) {
+    //     // Check if the URL starts with 'https://', and remove it
+    //     if (url.startsWith("https://")) {
+    //       return url.slice(8); // Slice starting from the 8th character
+    //     }
+    //     return url; // If 'https://' is not found, return the original URL
+    //   }
+    //   const value = removeHttps(
+    //     "https://uat-customers.emandate.in/enach/019facb36bb841c2b60ad153e2eae0d8"
+    //   );
+    //   const responses = await axios.get(
+    //     `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=7977318015&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : 9080&dlr-mask=19&password=tion8922&dlr-url=null`
+    //   );
+    //   console.log(responses, "setResponse");
+    // } catch (e) {}
+  };
 
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
+    setVerified(false);
+    setLoanAccountNumber("");
   };
 
   const handleInputChange = (e) => {
@@ -90,6 +128,9 @@ const NachComponent = () => {
   const handleBankChange = (e) => {
     setSelectedBankId(e.target.value);
   };
+  const handleAccountTypeChange = (e) => {
+    setAccountType(e.target.value);
+  };
 
   const sendOtp = async () => {
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
@@ -117,8 +158,8 @@ const NachComponent = () => {
       setOtpSent(true);
 
       toast.success("OTP Sent Successfully!", {
-        position: "top-right",
-        autoClose: 3000,
+        position: "top-center",
+        autoClose: 6000,
         hideProgressBar: false,
         closeOnClick: true,
         pauseOnHover: true,
@@ -140,14 +181,24 @@ const NachComponent = () => {
           );
           return;
         }
+        if (data?.data?.umrn && nachMandate === "create") {
+          setError(
+            "There is an existing NACH active in your Loan account"
+          );
+          return;
+        }
 
+        setUserDetail(data?.data);
         setVerified(true);
+        setError("");
         try {
           const response = await fetch("/api/getToken", {
             method: "GET",
             headers: {
               "Content-Type": "application/json",
-              "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+              // "api-key":"yOTZhMDY3YTM3NTYzMzcQaGVkMDVmNWEzYmmN="
+              // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+              "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="
             },
           });
 
@@ -163,6 +214,8 @@ const NachComponent = () => {
       },
       onFail: (err) => {
         setError(err?.data?.message);
+        setVerified(false);
+        setMobile("");
       },
     });
   };
@@ -175,6 +228,7 @@ const NachComponent = () => {
         registered_mobile: mobile,
       },
       onSuccess: (data) => {
+        setShowUserDetails(true);
         setUserDetail(data?.data);
       },
       onFail: (err) => {
@@ -185,7 +239,7 @@ const NachComponent = () => {
   };
 
   const handleFormOption = (option) => {
-    setFormType(option); // Set the form type to "E-mandate" or "E-Sign"
+    setFormType(option);
   };
 
   const submit = () => {
@@ -203,10 +257,10 @@ const NachComponent = () => {
             loan_account_number: loanAccountNumber,
             registered_mobile: mobile,
           },
-          onSuccess: () => {
+          onSuccess: async () => {
             toast.success("Requested submitted successfully", {
-              position: "top-right",
-              autoClose: 3000,
+              position: "top-center",
+              autoClose: 6000,
               hideProgressBar: false,
               closeOnClick: true,
               pauseOnHover: true,
@@ -214,6 +268,170 @@ const NachComponent = () => {
               progress: undefined,
               style: { marginTop: "60px" },
             });
+            const header = {
+              Authorization:
+                "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTY5NjQyMDQyNSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.jHQwN4ZHaiJfSVmcshlMQXgde_gaQkVJYU80U4GR200",
+              "x-client-id": "AmbitFin_infbw19li53wxdn",
+              "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+              "Content-Type": "application/json",
+            };
+            const body = {
+              apiver: "1.0",
+              email: {
+                ver: "1.0",
+                dlr: {
+                  url: "",
+                },
+                messages: [
+                  {
+                    id: "messageId1",
+                    addresses: [
+                      {
+                        subject:
+                          "Request-NACH updation with Ambit Finvest Private Limited",
+                        address_seq_id: "addressSeq1",
+                        to: [
+                          {
+                            emailid: userDetail?.registered_email,
+                            name: "Harsh",
+                            seq: "optional-seq-id",
+                          },
+                        ],
+                        personalization_data: {
+                          name: "Sample",
+                        },
+                      },
+                    ],
+                    subject:
+                      "Request-NACH updation with Ambit Finvest Private Limited",
+                    content: [
+                      {
+                        type: "text/html",
+                        value: `Dear ${
+                          userDetail?.customer_name
+                        }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>This is in reference to your request dated ${moment(
+                          new Date()
+                        ).format(
+                          "DD/MM/YYYY"
+                        )} regarding your loan account no. ${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and will get back to you within 7 working days. We appreciate your patience and support.<br/><br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
+                      },
+                    ],
+                    from: {
+                      emailid: "info.retailSME@afplinfo.ambit.co",
+                      name: "Ambit Finvest",
+                    },
+                    reply_to: {
+                      emailid: userDetail?.registered_email,
+                      name: userDetail?.customer_name,
+                    },
+                    category: "Marketing Category",
+                  },
+                ],
+              },
+            };
+
+            const bodies = {
+              apiver: "1.0",
+              email: {
+                ver: "1.0",
+                dlr: {
+                  url: "",
+                },
+                messages: [
+                  {
+                    id: "messageId1",
+                    addresses: [
+                      {
+                        subject:
+                          "Request-NACH updation with Ambit Finvest Private Limited",
+                        address_seq_id: "addressSeq1",
+                        to: [
+                          {
+                            emailid: "info.retail@ambit.co",
+                            name: "AMBIT",
+                            seq: "optional-seq-id",
+                          },
+                        ],
+                        personalization_data: {
+                          name: "Sample",
+                        },
+                      },
+                    ],
+                    subject:
+                      "Request-NACH updation with Ambit Finvest Private Limited",
+                    content: [
+                      {
+                        type: "text/html",
+                        value: `Dear ${
+                          userDetail?.customer_name
+                        }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>We refer to your request dated ${moment(
+                          new Date()
+                        ).format(
+                          "DD/MM/YYYY"
+                        )}, regarding your loan account no.${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and shall get back to you within 7 working days. We appreciate your patience/support.<br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team,<br/>Ambit Finvest Private Limited`,
+                      },
+                    ],
+                    from: {
+                      emailid: "info.retailSME@afplinfo.ambit.co",
+                      name: "Ambit Finvest",
+                    },
+                    reply_to: {
+                      emailid: "info.retail@ambit.co",
+                      name: "AMBIT FINVEST",
+                    },
+                    category: "Marketing Category",
+                  },
+                ],
+              },
+            };
+
+            try {
+              const response = await fetch("/api/unified/v2/send", {
+                method: "POST",
+                headers: header,
+                body: JSON.stringify(bodies),
+              });
+              if (!response.ok) {
+                throw new Error("Error submitting the form");
+              }
+              const result = await response.json();
+              console.log(result);
+            } catch (error) {}
+
+            try {
+              const response = await fetch("/api/unified/v2/send", {
+                method: "POST",
+                headers: header,
+                body: JSON.stringify(body),
+              });
+              if (!response.ok) {
+                throw new Error("Error submitting the form");
+              }
+              const result = await response.json();
+              console.log(result);
+              const responses = await axios.get(
+                `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${
+                  userDetail?.registered_mobile
+                }&from=AMBITF&text=Your request for ${
+                  nachMandate === "create"
+                    ? "creation"
+                    : nachMandate === "amend"
+                    ? "amendment"
+                    : nachMandate === "cancel"
+                    ? "cancellation"
+                    : nachMandate === "stop"
+                    ? "suspension"
+                    : ""
+                } of mandate with number ${
+                  userDetail?.umrn
+                } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
+              );
+              setTimeout(() => {
+                if (typeof window !== "undefined") {
+                  window.location.reload();
+                }
+              }, 3000);
+            } catch (error) {}
           },
         });
       } catch (error) {
@@ -228,7 +446,9 @@ const NachComponent = () => {
         method: "GET", // or 'POST' if the endpoint requires POST method
         headers: {
           "Content-Type": "application/json",
-          "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
+          // "api-key":"yOTZhMDY3YTM3NTYzMzcQaGVkMDVmNWEzYmmN="
+          // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
+          "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="  
         },
       });
 
@@ -258,19 +478,19 @@ const NachComponent = () => {
         seq_tp: "RCUR",
         frqcy: "ADHO",
         frst_colltn_dt: userDetail?.emi_due_date || "2029-10-17",
-        fnl_colltn_dt: 60267,
+        fnl_colltn_dt: "2030-10-20",
         start_date: "2029-10-19",
         colltn_until_cncl: false,
-        colltn_amt: 105,
+        colltn_amt: userDetail?.installment_amount,
         debit_type: false,
-        mobile_no: userDetail?.registered_mobile,
+        mobile_no: mobile,
         tel_no: "",
-        email: userDetail?.registered_email,
+        email: userDetail?.registered_email || "amit.pawar@ambit.co",
         category_id: 7,
         account_holder_name: accountName,
         customer_name: "Harsh",
         bank_id: selectedBankId,
-        auth_type: "",
+        auth_type: formType === "E-mandate" ? "" : "",
         account_type: accountType,
         ifsc_code: ifscCode,
         bank_account_no: bankAccountNo,
@@ -285,7 +505,9 @@ const NachComponent = () => {
         Cookie: "ci_session=i05fhbi66vkakirelj02n6dfgt1",
         Token: token,
         "Content-Type": "application/json",
-        "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+        // "api-key":"yOTZhMDY3YTM3NTYzMzcQaGVkMDVmNWEzYmmN="
+        // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
+        "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="
       };
 
       try {
@@ -301,7 +523,17 @@ const NachComponent = () => {
         if (!response.ok) {
           throw new Error("Error submitting the form");
         }
-        const result = await response.json();
+        const resp = await response.json();
+
+        function removeHttps(url) {
+          // Check if the URL starts with 'https://', and remove it
+          if (url.startsWith("https://")) {
+            return url.slice(8); // Slice starting from the 8th character
+          }
+          return url; // If 'https://' is not found, return the original URL
+        }
+
+        const newUrl = removeHttps(resp?.data?.url);
 
         const header = {
           Authorization:
@@ -310,6 +542,64 @@ const NachComponent = () => {
           "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
           "Content-Type": "application/json",
         };
+
+        const bodies = {
+          apiver: "1.0",
+          email: {
+            ver: "1.0",
+            dlr: {
+              url: "",
+            },
+            messages: [
+              {
+                id: "messageId1",
+                addresses: [
+                  {
+                    subject:
+                      "Request-NACH updation with Ambit Finvest Private Limited",
+                    address_seq_id: "addressSeq1",
+                    to: [
+                      {
+                        emailid: "info.retail@ambit.co",
+                        name: "AMBIT FINVEST",
+                        seq: "optional-seq-id",
+                      },
+                    ],
+                    personalization_data: {
+                      name: "Sample",
+                    },
+                  },
+                ],
+                subject:
+                  "Request-NACH updation with Ambit Finvest Private Limited",
+                content: [
+                  {
+                    type: "text/html",
+                    value: `Dear ${
+                      userDetail?.customer_name
+                    }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>This is in reference to your request dated ${moment(
+                      new Date()
+                    ).format(
+                      "DD/MM/YYYY"
+                    )} regarding your loan account no. ${loanAccountNumber}<br/><br/>We would like to inform you that you have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. Please click here - ${
+                      resp?.data?.url
+                    } to proceed.<br/><br/>For any further queries or clarifications, please feel free to call us at 9115998000 or write to us at info.retail@ambit.co.<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
+                  },
+                ],
+                from: {
+                  emailid: "info.retailSME@afplinfo.ambit.co",
+                  name: "Ambit Finvest",
+                },
+                reply_to: {
+                  emailid: "info.retail@ambit.co",
+                  name: "AMBIT",
+                },
+                category: "Marketing Category",
+              },
+            ],
+          },
+        };
+
         const body = {
           apiver: "1.0",
           email: {
@@ -322,12 +612,13 @@ const NachComponent = () => {
                 id: "messageId1",
                 addresses: [
                   {
-                    subject: "Request-NACH updation with Ambit Finvest Private Limited",
+                    subject:
+                      "Request for NACH Creation/Registration with Ambit Finvest Pvt Ltd",
                     address_seq_id: "addressSeq1",
                     to: [
                       {
                         emailid: userDetail?.registered_email,
-                        name: "Harsh",
+                        name: userDetail?.customer_name,
                         seq: "optional-seq-id",
                       },
                     ],
@@ -336,16 +627,25 @@ const NachComponent = () => {
                     },
                   },
                 ],
-                subject: "Request-NACH updation with Ambit Finvest Private Limited",
+                subject:
+                  "Request for NACH Creation/Registration with Ambit Finvest Pvt Ltd",
                 content: [
                   {
                     type: "text/html",
-                    value: `Dear ${userDetail?.customer_name}<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>We refer to your request dated ${moment(new Date()).format("DD MM YYYY")}, regarding your loan account no.${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and shall get back to you within 7 working days .We appreciate your patience/support.<br/>For further queries or clarifications, please feel free to call us at +9115998000 or write to us at info.retail@ambit.co<br/>Sincerely,<br/>Customer Service Team,<br/>Ambit Finvest Private Limited`,
+                    value: `Dear ${
+                      userDetail?.customer_name
+                    }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>This is in reference to your request dated ${moment(
+                      new Date()
+                    ).format(
+                      "DD/MM/YYYY"
+                    )} regarding your loan account no. ${loanAccountNumber}<br/><br/>We would like to inform you that you have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. Please click here - ${
+                      resp?.data?.url
+                    } to proceed.<br/><br/>For any further queries or clarifications, please feel free to call us at 9115998000 or write to us at info.retail@ambit.co.<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
                   },
                 ],
                 from: {
-                  emailid: "info@afplinfo.ambit.co",
-                  name: "Ambit",
+                  emailid: "info.retailSME@afplinfo.ambit.co",
+                  name: "Ambit Finvest",
                 },
                 reply_to: {
                   emailid: userDetail?.registered_email,
@@ -356,13 +656,45 @@ const NachComponent = () => {
             ],
           },
         };
+
         try {
-          const result = await axios.post("/api/send-email", body, { header });
+          const response = await fetch("/api/unified/v2/send", {
+            method: "POST",
+            headers: header,
+            body: JSON.stringify(bodies),
+          });
+          if (!response.ok) {
+            throw new Error("Error submitting the form");
+          }
+          const result = await response.json();
           console.log(result);
-          const response = await axios.get(
-            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${userDetail?.registered_mobile}&from=AMBITF&text=Your request for ${nachMandate === 'create' ? 'creation' : nachMandate === 'amend' ? 'amendment' : nachMandate === 'cancel' ? 'cancelling' : 'stopping'} of mandate with number ${userDetail?.umrn} registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
+        } catch (error) {}
+ 
+        try {
+          const respons = await fetch("/api/unified/v2/send", {
+            method: "POST",
+            headers: header,
+            body: JSON.stringify(body),
+          });
+          if (!respons.ok) {
+            throw new Error("Error submitting the form");
+          }
+          const res = await respons.json();
+          console.log(res);
+        } catch (e) {
+          console.log(e);
+        }
+
+        try {
+          const responses = await axios.get(
+            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending with ${loanAccountNumber
+              ?.toString()
+              ?.slice(
+                -4
+              )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
           );
         } catch (error) {}
+
         postQuery({
           url: apiUrls?.nachMandate.addNachMandate,
           postData: {
@@ -371,16 +703,34 @@ const NachComponent = () => {
             registered_mobile: mobile,
           },
           onSuccess: () => {
-            toast.success("Requested submitted successfully", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
+            setShowSuccessContent(true);
+            setSuccessContent(resp?.data?.url);
+            // setShowValidationContent(true);
+            // setValidationContent(
+            //   `You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ${loanAccountNumber}. Please click here ${resp?.data?.url} to proceed`
+            // );
+
+            // toast.success(
+            //   `Your request for ${
+            //     nachMandate === "create"
+            //       ? "creation"
+            //       : nachMandate === "amend"
+            //       ? "amendment"
+            //       : nachMandate === "cancel"
+            //       ? "cancellation"
+            //       : "stop"
+            //   } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.`,
+            //   {
+            //     position: "top-center",
+            //     autoClose: 10000,
+            //     hideProgressBar: false,
+            //     closeOnClick: true,
+            //     pauseOnHover: true,
+            //     draggable: true,
+            //     progress: undefined,
+            //     style: { marginTop: "60px" },
+            //   }
+            // );
           },
         });
       } catch (error) {
@@ -390,85 +740,122 @@ const NachComponent = () => {
     };
 
     return formType === "E-mandate" || formType === "E-Sign" ? (
-      <div>
-        <h3 className="text-center font-bold mb-4">{formType} Form</h3>
+      <div className="max-w-2xl mx-auto bg-white p-6 rounded-lg">
+        <h3 className="text-center text-2xl font-bold mb-6">{formType} Form</h3>
         <form>
-          <div className="mb-4">
-            <label className="block mb-2">Account Name</label>
-            <input
-              type="text"
-              className="w-full p-2 border rounded"
-              placeholder="Enter your account name"
-              value={accountName}
-              onChange={(e) => setAccountName(e.target.value)}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Left Column */}
+            <div>
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">
+                  Account Name
+                </label>
+                <input
+                  type="text"
+                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500"
+                  placeholder="Enter your account name"
+                  value={accountName}
+                  onChange={(e) => setAccountName(e.target.value)}
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">
+                  Confirm Bank Account Number
+                </label>
+                <input
+                  type="text"
+                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500"
+                  placeholder="Confirm your bank account number"
+                  value={confirmBankAccountNo}
+                  onChange={(e) => setConfirmBankAccountNo(e.target.value)}
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">
+                  Account Type
+                </label>
+                <select
+                  id="account"
+                  value={accountType}
+                  onChange={handleAccountTypeChange}
+                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500"
+                >
+                  <option value="">Select Account Type</option>
+                  <option id="Cash Credit" value={"CC"}>
+                    Cash Credit
+                  </option>
+                  <option id="Saving Account" value={"Savings"}>
+                    Saving Account
+                  </option>
+                  <option id="Current account" value={"Current"}>
+                    Current account
+                  </option>
+                  <option id="KKC account" value={"OTHER"}>
+                    KKC account
+                  </option>
+                  <option id="Overdraft Account" value={"OTHER"}>
+                    Overdraft Account
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            {/* Right Column */}
+            <div>
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">
+                  Customer Bank Account Number
+                </label>
+                <input
+                  type="text"
+                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500"
+                  placeholder="Enter your bank account number"
+                  value={bankAccountNo}
+                  onChange={(e) => setBankAccountNo(e.target.value)}
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">
+                  Bank Name
+                </label>
+                <select
+                  id="bank"
+                  value={selectedBankId}
+                  onChange={handleBankChange}
+                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500"
+                  required
+                >
+                  <option value="">Select Bank</option>
+                  {bankList.map((bank) => (
+                    <option key={bank.id} value={bank.id}>
+                      {bank.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">
+                  IFSC Code
+                </label>
+                <input
+                  type="text"
+                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500"
+                  placeholder="Enter IFSC Code"
+                  value={ifscCode}
+                  onChange={(e) => setIfscCode(e.target.value)}
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="mb-4">
-            <label className="block mb-2">Customer Bank Account Number</label>
-            <input
-              type="text"
-              className="w-full p-2 border rounded"
-              placeholder="Enter your bank account number"
-              value={bankAccountNo}
-              onChange={(e) => setBankAccountNo(e.target.value)}
-            />
-          </div>
-
-          <div className="mb-4">
-            <label className="block mb-2">Confirm Bank Account Number</label>
-            <input
-              type="text"
-              className="w-full p-2 border rounded"
-              placeholder="Confirm your bank account number"
-              value={confirmBankAccountNo}
-              onChange={(e) => setConfirmBankAccountNo(e.target.value)}
-            />
-          </div>
-
-          <div className="mb-4">
-            <label className="block mb-2">Account Type</label>
-            <input
-              type="text"
-              className="w-full p-2 border rounded"
-              placeholder="Add account type"
-              value={accountType}
-              onChange={(e) => setAccountType(e.target.value)}
-            />
-          </div>
-
-          <div className="mb-4">
-            <label htmlFor="bank">Bank Name:</label>
-            <select
-              id="bank"
-              value={selectedBankId}
-              onChange={handleBankChange}
-              required
-            >
-              <option value="">Select Bank</option>
-              {bankList.map((bank) => (
-                <option key={bank.id} value={bank.id}>
-                  {bank.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="mb-4">
-            <label className="block mb-2">IFSC Code</label>
-            <input
-              type="text"
-              className="w-full p-2 border rounded"
-              placeholder="Enter IFSC Code"
-              value={ifscCode}
-              onChange={(e) => setIfscCode(e.target.value)}
-            />
-          </div>
-
-          <div className="flex justify-end">
+          <div className="flex justify-center mt-6">
             <button
               type="button"
-              className="bg-red-600 text-white px-4 py-2 rounded-md"
+              className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-md transition-colors duration-300"
               onClick={handleSubmit}
             >
               Submit
@@ -477,19 +864,69 @@ const NachComponent = () => {
         </form>
       </div>
     ) : (
-      <div className="flex justify-center gap-4 h-[200px] items-center">
-        <button
-          className="bg-blue-500 text-white px-4 py-2 rounded-md h-[40px]"
-          onClick={() => handleFormOption("E-mandate")}
-        >
-          E-mandate
-        </button>
-        <button
-          className="bg-green-500 text-white px-4 py-2 rounded-md h-[40px]"
-          onClick={() => handleFormOption("E-Sign")}
-        >
-          E-Sign
-        </button>
+      <div className="flex flex-col justify-center items-center bg-white rounded-lg max-w-2xl mx-auto">
+        <h2 className="text-xl font-semibold text-gray-800 mb-6">
+          Please select an option
+        </h2>
+
+        <div className="flex gap-6">
+          <button
+            className="bg-[#f30402] text-white px-6 py-2 h-[45px] shadow-md rounded-[5px] transition-transform transform hover:scale-105"
+            onClick={() => handleFormOption("E-mandate")}
+          >
+            E-mandate
+          </button>
+
+          <button
+            className="border-2 border-[#853047e6] text-[#fff] px-6 py-2 rounded-[5px] h-[45px] bg-[#853047e6] transition-colors duration-300 shadow-md hover:shadow-lg hover:scale-105"
+            onClick={() => handleFormOption("E-Sign")}
+          >
+            e-Sign
+          </button>
+        </div>
+
+        <div className="w-full mt-4">
+          <div className="font-semibold cursor-pointer ">
+            What is e-Mandate?
+          </div>
+        </div>
+        <div className="text-sm text-gray-500 dark:text-gray-400">
+          An e-Mandate is a digital payment service that allows customers to
+          authorize recurring payments from their bank accounts to a service
+          provider or lender. It&#39;s a standing instruction that&#39;s
+          provided to the bank and other institutions, which then automatically
+          deducts the specified amount from the customer&#39;s account. Here are
+          some benefits of e-mandates:
+        </div>
+
+        <div className="w-full mt-4">
+          <div className="font-semibold cursor-pointer">
+            What is e-Sign Mandate?
+          </div>
+        </div>
+        <div className="text-sm text-gray-500 dark:text-gray-400">
+          <p>
+            An e-Sign mandate is a system-generated mandate that is digitally
+            signed by an Aadhaar holder. It&#39;s a form of mandate registration
+            that allows customers to authenticate mandates using Aadhaar eSign.
+            Here are some things to know about e-Sign mandates:
+          </p>
+          <ul>
+            <li>
+              <strong>Authentication : </strong>Customers can authenticate
+              mandates with Aadhaar KYC from any device and anywhere.
+            </li>
+            <li>
+              <strong>OTP : </strong>The Aadhaar-based eMandate process sends an
+              OTP to the customer&#39;s Aadhaar-linked mobile number.
+            </li>
+            <li>
+              <strong>Registration process : </strong>The e-Mandate registration
+              process may vary depending on the bank or service provider and
+              will take 5 working days for registration.
+            </li>
+          </ul>
+        </div>
       </div>
     );
   };
@@ -498,6 +935,115 @@ const NachComponent = () => {
     return (
       <div>
         <p className="text-red-500 text-sm">{validationContent}</p>
+      </div>
+    );
+  };
+
+  const renderVideoContent = () => {
+    return (
+      <Flex
+        p={6}
+        maxW="1000px"
+        mx="auto"
+        justify="space-between"
+        align="center"
+        wrap="wrap"
+        gap={6}
+      >
+        {/* First video box */}
+        <Box
+          onClick={() => {
+            router.push("/nach-mandate/video-guide-for-creation");
+          }}
+          as="button"
+          w="100%"
+          maxW="620px"
+          p={16}
+          bg="white"
+          rounded="2xl"
+          shadow="lg"
+          borderWidth="2px"
+          borderColor="gray.100"
+          _hover={{ shadow: "2xl", transform: "scale(1.05)" }}
+          transition="all 0.3s ease"
+        >
+          <Icon as={FaVideo} boxSize={24} color="blue.500" mr={4} />
+          <Text fontSize="lg" fontWeight="bold" color="gray.800">
+            Watch video for creating NACH Mandate
+          </Text>
+        </Box>
+
+        <Box
+          onClick={() => {
+            router.push("/nach-mandate/video-guide-for-creation");
+          }}
+          as="button"
+          w="100%"
+          maxW="620px"
+          p={16}
+          bg="white"
+          rounded="2xl"
+          shadow="lg"
+          borderWidth="2px"
+          borderColor="gray.100"
+          _hover={{ shadow: "2xl", transform: "scale(1.05)" }}
+          transition="all 0.3s ease"
+        >
+          <Icon as={FaVideo} boxSize={24} color="red.500" mr={4} />
+          <Text fontSize="lg" fontWeight="bold" color="gray.800">
+            Watch video for cancelling, amending, and suspending NACH Mandate
+          </Text>
+        </Box>
+      </Flex>
+    );
+  };
+
+  const renderSuccessModal = () => {
+    return (
+      <div className="bg-white rounded-lg p-3 max-w-2xl mx-auto">
+        <div className="flex flex-col items-center">
+          <div className="bg-green-100 p-4 rounded-full">
+            <svg
+              className="w-16 h-16 text-green-500"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1"
+                d="M9 12l2 2l4-4M7 12l2 2l8-8"
+              />
+            </svg>
+          </div>
+
+          <h2 className="text-2xl font-bold text-gray-800 mt-4">
+            {formType} Registration Initiated!
+          </h2>
+
+          <p className="text-gray-600 text-center mt-2">
+            You have successfully initiated an {formType} registration with
+            Ambit Finvest Pvt Ltd for your account Number
+            <br />
+            <span className="font-semibold text-gray-800">
+              {loanAccountNumber}
+            </span>
+            <br />
+            Please click the link below to proceed. The same link has also been
+            sent to your registered email address and via SMS for completion.
+          </p>
+
+          {/* Displaying the URL directly */}
+          <a
+            target="_blank"
+            href={successContent}
+            className="mt-4 text-[13px] text-blue-500 font-semibold border-b-2 border-blue-500 hover:text-blue-700 hover:border-blue-700 transition duration-300 ease-in-out"
+          >
+            {successContent}
+          </a>
+        </div>
       </div>
     );
   };
@@ -745,6 +1291,7 @@ const NachComponent = () => {
                 onChange={handleInputChange}
               />
               <button
+                // onClick={sendMail}
                 onClick={verifyHandler}
                 className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200"
               >
@@ -787,6 +1334,7 @@ const NachComponent = () => {
               </>
             )}
             {userDetail &&
+              showUserDetails &&
               (nachMandate === "cancel" ||
                 nachMandate === "stop" ||
                 nachMandate === "amend") && (
@@ -807,11 +1355,38 @@ const NachComponent = () => {
               {otpSent ? "Submit" : "Proceed with verification"}
             </button>
           </div>
+          <div className="p-6 bg-white  rounded-lg max-w-md ">
+            <p className="text-md font-semibold text-gray-700 mb-4">
+              Need Help?
+            </p>
+            <ul className="space-y-2">
+              <li className="text-[#f30402] font-medium">
+                1.{" "}
+                <a
+                  target="_blank"
+                  href="https://ambittestbucket.s3.eu-north-1.amazonaws.com/User+Manual.docx+(1).pdf"
+                  className="text-[#f30402] font-medium text-[14px] hover:underline hover:text-[#f30402] transition duration-200 ease-in-out"
+                >
+                  Click here to view user manual
+                </a>
+              </li>
+              <li className="text-[#f30402] font-medium">
+                2.{" "}
+                <span
+                  onClick={() => setShowVideoContent(true)}
+                  href="#"
+                  className="text-[#f30402] text-[14px] cursor-pointer font-medium hover:underline hover:text-[#f30402] transition duration-200 ease-in-out"
+                >
+                  Click here to view video guide
+                </span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
       {showAccountForm && (
-        <Modal onClose={() => setAccountForm(false)}>
+        <Modal onClose={() => setFormType("")}>
           <div className="modal-content">{renderFormContent()}</div>
         </Modal>
       )}
@@ -822,8 +1397,20 @@ const NachComponent = () => {
         </Modal>
       )}
 
+      {showSuccessContent && (
+        <Modal>
+          <div className="modal-content">{renderSuccessModal()}</div>
+        </Modal>
+      )}
+
+      {showVideoContent && (
+        <Modal onClose={() => setShowVideoContent(false)}>
+          <div className="modal-content">{renderVideoContent()}</div>
+        </Modal>
+      )}
+
       <div className="my-10">
-        <div className="w-full md:max-w-5xl mx-auto ">
+        <div className="w-full md:max-w-5xl mx-auto">
           <div className="space-y-4">
             <div className="space-y-2">
               <h2 className="text-3xl font-bold tracking-tight">
@@ -841,6 +1428,7 @@ const NachComponent = () => {
                 />
               ))}
             </div>
+            <NewsLetter />
           </div>
         </div>
       </div>
