@@ -196,7 +196,6 @@ const NachComponent = () => {
             method: "GET",
             headers: {
               "Content-Type": "application/json",
-              // "api-key":"yOTZhMDY3YTM3NTYzMzcQaGVkMDVmNWEzYmmN="
               // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
               "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="
             },
@@ -426,11 +425,13 @@ const NachComponent = () => {
                   userDetail?.umrn
                 } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
               );
-              setTimeout(() => {
-                if (typeof window !== "undefined") {
-                  window.location.reload();
-                }
-              }, 3000);
+              setVerified(false);
+              setLoanAccountNumber("");
+              // setTimeout(() => {
+              //   if (typeof window !== "undefined") {
+              //     window.location.reload();
+              //   }
+              // }, 3000);
             } catch (error) {}
           },
         });
@@ -446,9 +447,8 @@ const NachComponent = () => {
         method: "GET", // or 'POST' if the endpoint requires POST method
         headers: {
           "Content-Type": "application/json",
-          // "api-key":"yOTZhMDY3YTM3NTYzMzcQaGVkMDVmNWEzYmmN="
           // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
-          "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="  
+          "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY=" 
         },
       });
 
@@ -505,9 +505,8 @@ const NachComponent = () => {
         Cookie: "ci_session=i05fhbi66vkakirelj02n6dfgt1",
         Token: token,
         "Content-Type": "application/json",
-        // "api-key":"yOTZhMDY3YTM3NTYzMzcQaGVkMDVmNWEzYmmN="
         // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
-        "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="
+        "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY=",
       };
 
       try {
@@ -705,6 +704,8 @@ const NachComponent = () => {
           onSuccess: () => {
             setShowSuccessContent(true);
             setSuccessContent(resp?.data?.url);
+            setVerified(false);
+            setLoanAccountNumber("");
             // setShowValidationContent(true);
             // setValidationContent(
             //   `You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ${loanAccountNumber}. Please click here ${resp?.data?.url} to proceed`
@@ -1392,13 +1393,21 @@ const NachComponent = () => {
       )}
 
       {showValidationContent && (
-        <Modal>
+        <Modal
+          onClose={() => {
+            setShowValidationContent(false);
+          }}
+        >
           <div className="modal-content">{renderModelValidationCondtion()}</div>
         </Modal>
       )}
 
       {showSuccessContent && (
-        <Modal>
+        <Modal
+          onClose={() => {
+            setShowSuccessContent(false);
+          }}
+        >
           <div className="modal-content">{renderSuccessModal()}</div>
         </Modal>
       )}
