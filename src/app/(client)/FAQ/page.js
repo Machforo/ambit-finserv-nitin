@@ -15,8 +15,10 @@ import axios from "axios";
 import { RxCross2 } from "react-icons/rx";
 
 import Modal from "react-modal";
+import { useRouter } from "next/navigation";
 
 export default function FAQ() {
+  const router = useRouter()
   const [isOpenModal, setOpenModal] = useState(false);
   const customStyles = {
     content: {
@@ -230,7 +232,7 @@ export default function FAQ() {
       title:
         "How do I Stop /Cancel the NACH mandate against the loan facility availed with Ambit Finvest Private Limited?",
       description: (
-        <p onClick={() => setOpenModal((prev) => !prev)}>
+        <p onClick={() => router.push("/nach-mandate")}>
           Please{" "}
           <span
             style={{
