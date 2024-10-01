@@ -16,8 +16,10 @@ import apiUrls from "@/src/apis/urls";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import { toast } from "react-toastify";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 
 export default function Footer() {
+  const router = useRouter()
   const [isOpenModal, setOpenModal] = useState(false);
   const customStyles = {
     content: {
@@ -95,7 +97,7 @@ export default function Footer() {
                 <li className=" w-52  ">
                   <div className="w-fit relative cursor-pointer">
                     <div
-                      onClick={() => setOpenModal((prev) => !prev)}
+                      onClick={() => router.push("/nach-mandate")}
                       className="before:absolute before:-bottom-[0px] before:left-0 before:w-[0%] before:h-[2px] before:bg-black before:transition-all before:duration-300 hover:before:w-[100%]"
                     >
                       Nach Mandate
