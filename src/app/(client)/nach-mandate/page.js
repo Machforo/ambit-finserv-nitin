@@ -233,6 +233,7 @@ const NachComponent = () => {
       onFail: (err) => {
         setShowValidationContent(true);
         setValidationContent(err?.data?.message);
+        setVerified(false)
       },
     });
   };
@@ -1338,7 +1339,7 @@ const NachComponent = () => {
               showUserDetails &&
               (nachMandate === "cancel" ||
                 nachMandate === "stop" ||
-                nachMandate === "amend") && (
+                nachMandate === "amend") && verified && (
                 <div>
                   <p>Name : {userDetail?.customer_name}</p>
                   <p>Installment Amount : {userDetail?.installment_amount}</p>
