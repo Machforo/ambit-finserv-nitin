@@ -59,6 +59,8 @@ const NachComponent = () => {
   const [showSuccessContent, setShowSuccessContent] = useState(false);
   const [showUserDetails, setShowUserDetails] = useState(false);
   const [showVideoContent, setShowVideoContent] = useState(false);
+  const [makeProceedEnable,setMakeProceedEnable] = useState(false)
+
 
   const sendMail = async () => {
     const responses = await axios.get(
@@ -229,6 +231,7 @@ const NachComponent = () => {
       onSuccess: (data) => {
         setShowUserDetails(true);
         setUserDetail(data?.data);
+        setMakeProceedEnable(true);
       },
       onFail: (err) => {
         setShowValidationContent(true);
@@ -1349,14 +1352,14 @@ const NachComponent = () => {
               )}
           </div>
           <div className="p-4 mt-4 flex justify-center">
-            <button
-              disabled={!verified}
+      <button
+              disabled={!verified || !makeProceedEnable}
               onClick={otpSent ? submit : verifyAccount}
               className="bg-[#F00402] disabled:cursor-not-allowed disabled:bg-gray-500 text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
             >
               {otpSent ? "Submit" : "Proceed with verification"}
             </button>
-          </div>
+       </div>
           <div className="p-6 bg-white  rounded-lg max-w-md ">
             <p className="text-md font-semibold text-gray-700 mb-4">
               Need Help?
