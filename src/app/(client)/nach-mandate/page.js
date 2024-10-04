@@ -59,41 +59,89 @@ const NachComponent = () => {
   const [showSuccessContent, setShowSuccessContent] = useState(false);
   const [showUserDetails, setShowUserDetails] = useState(false);
   const [showVideoContent, setShowVideoContent] = useState(false);
+  const [makeProceedEnable, setMakeProceedEnable] = useState(false);
 
   const sendMail = async () => {
-    const responses = await axios.get(
-      `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending in ${loanAccountNumber
-        ?.toString()
-        ?.slice(
-          -4
-        )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
-    );
-    // setShowSuccessContent(true);
-    // setSuccessContent(
-    //   `https://uat-customers.emandate.in/enach/7cc980b7d64c5b9dca0f61c14083253f`
-    // );
-    // try {
-    //   function removeHttps(url) {
-    //     // Check if the URL starts with 'https://', and remove it
-    //     if (url.startsWith("https://")) {
-    //       return url.slice(8); // Slice starting from the 8th character
-    //     }
-    //     return url; // If 'https://' is not found, return the original URL
-    //   }
-    //   const value = removeHttps(
-    //     "https://uat-customers.emandate.in/enach/019facb36bb841c2b60ad153e2eae0d8"
-    //   );
-    //   const responses = await axios.get(
-    //     `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=7977318015&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : 9080&dlr-mask=19&password=tion8922&dlr-url=null`
-    //   );
-    //   console.log(responses, "setResponse");
-    // } catch (e) {}
-  };
+    const header = {
+      Authorization:
+        "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
+      "x-client-id": "AmbitFin_infbw19li53wxdn",
+      "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+      "Content-Type": "application/json",
+    };
+    const body = {
+      apiver: "1.0",
+      email: {
+        ver: "1.0",
+        dlr: {
+          url: "",
+        },
+        messages: [
+          {
+            id: "messageId1",
+            addresses: [
+              {
+                subject:
+                  "Request-NACH updation with Ambit Finvest Private Limited",
+                address_seq_id: "addressSeq1",
+                to: [
+                  {
+                    emailid: "harsh.k@webisdom.com",
+                    name: "Harsh",
+                    seq: "optional-seq-id",
+                  },
+                ],
+                personalization_data: {
+                  name: "Sample",
+                },
+              },
+            ],
+            subject:
+              "Request-NACH updation with Ambit Finvest Private Limited",
+            content: [
+              {
+                type: "text/html",
+                value: `Dear Harssh<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>This is in reference to your request dated 04/10/2024 regarding your loan account no. 898767890987.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and will get back to you within 7 working days. We appreciate your patience and support.<br/><br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
+              },
+            ],
+            from: {
+              emailid: "info.retailSME@afplinfo.ambit.co",
+              name: "Ambit Finvest",
+            },
+            reply_to: {
+              emailid: "harsh.k@webisdom.com",
+              name: "Harsh",
+            },
+            category: "Marketing Category",
+          },
+        ],
+      },
+    };
+    try {
+      const response = await fetch("/api/unified/v2/send", {
+        method: "POST",
+        headers: header,
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        throw new Error("Error submitting the form");
+      }
+      const result = await response.json();
+
+      setVerified(false);
+      setLoanAccountNumber("");
+    } catch (error) {}
+};
 
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
     setVerified(false);
     setLoanAccountNumber("");
+    setOtpSent(false);
+    setMobile("")
+    setUserDetail(null);
+    setShowUserDetails(false);
+    setMakeProceedEnable(false)
   };
 
   const handleInputChange = (e) => {
@@ -133,6 +181,25 @@ const NachComponent = () => {
   };
 
   const sendOtp = async () => {
+    if(mobile?.length !== 10){
+      return toast.error("Enter valid mobile number", {
+        position: "top-center",
+        autoClose: 6000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      })
+    }
+    if(userDetail?.registered_mobile !== mobile){
+      setError("Registered mobile number is incorrect");
+      setVerified(false);
+      setMobile("")
+      return
+    }
+
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
     setOtp(generatedOtp);
     let url;
@@ -144,7 +211,7 @@ const NachComponent = () => {
     }
     if (nachMandate === "amend") {
       url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Amend NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    } else {
+    } if(nachMandate === "create") {
       url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
     }
 
@@ -182,22 +249,23 @@ const NachComponent = () => {
           return;
         }
         if (data?.data?.umrn && nachMandate === "create") {
-          setError(
-            "There is an existing NACH active in your Loan account"
-          );
+          setError("There is an existing NACH active in your Loan account");
           return;
         }
 
         setUserDetail(data?.data);
         setVerified(true);
         setError("");
+        if(nachMandate === "create"){
+          setMakeProceedEnable(true)
+        }
         try {
           const response = await fetch("/api/getToken", {
             method: "GET",
             headers: {
               "Content-Type": "application/json",
               // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=",
-              "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY="
+              "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY=",
             },
           });
 
@@ -229,11 +297,13 @@ const NachComponent = () => {
       onSuccess: (data) => {
         setShowUserDetails(true);
         setUserDetail(data?.data);
+        setMakeProceedEnable(true);
       },
       onFail: (err) => {
         setShowValidationContent(true);
         setValidationContent(err?.data?.message);
-        setVerified(false)
+        setVerified(false);
+        setMobile("")
       },
     });
   };
@@ -258,6 +328,14 @@ const NachComponent = () => {
             registered_mobile: mobile,
           },
           onSuccess: async () => {
+
+            setVerified(false);
+            setLoanAccountNumber("");
+            setOtpSent(false);
+            setMobile("")
+            setUserDetail(null);
+            setShowUserDetails(false);
+            setMakeProceedEnable(false)
             toast.success("Requested submitted successfully", {
               position: "top-center",
               autoClose: 6000,
@@ -268,9 +346,31 @@ const NachComponent = () => {
               progress: undefined,
               style: { marginTop: "60px" },
             });
+
+            const responses = await axios.get(
+              `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${
+                userDetail?.registered_mobile
+              }&from=AMBITF&text=Your request for ${
+                nachMandate === "create"
+                  ? "creation"
+                  : nachMandate === "amend"
+                  ? "amendment"
+                  : nachMandate === "cancel"
+                  ? "cancellation"
+                  : nachMandate === "stop"
+                  ? "suspension"
+                  : ""
+              } of mandate with number ${
+                userDetail?.umrn
+              } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
+            );
+
+
+
+
             const header = {
               Authorization:
-                "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTY5NjQyMDQyNSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.jHQwN4ZHaiJfSVmcshlMQXgde_gaQkVJYU80U4GR200",
+                "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
               "x-client-id": "AmbitFin_infbw19li53wxdn",
               "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
               "Content-Type": "application/json",
@@ -408,24 +508,6 @@ const NachComponent = () => {
                 throw new Error("Error submitting the form");
               }
               const result = await response.json();
-              console.log(result);
-              const responses = await axios.get(
-                `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${
-                  userDetail?.registered_mobile
-                }&from=AMBITF&text=Your request for ${
-                  nachMandate === "create"
-                    ? "creation"
-                    : nachMandate === "amend"
-                    ? "amendment"
-                    : nachMandate === "cancel"
-                    ? "cancellation"
-                    : nachMandate === "stop"
-                    ? "suspension"
-                    : ""
-                } of mandate with number ${
-                  userDetail?.umrn
-                } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
-              );
               setVerified(false);
               setLoanAccountNumber("");
               // setTimeout(() => {
@@ -449,7 +531,7 @@ const NachComponent = () => {
         headers: {
           "Content-Type": "application/json",
           // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
-          "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY=" 
+          "api-key": "OTViMGMyMTE3ZGE2MGVhMDM3MDMxMzRmYzIwMjAyMmY=",
         },
       });
 
@@ -534,10 +616,20 @@ const NachComponent = () => {
         }
 
         const newUrl = removeHttps(resp?.data?.url);
+        try {
+          const responses = await axios.get(
+            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending with ${loanAccountNumber
+              ?.toString()
+              ?.slice(
+                -4
+              )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
+          );
+        } catch (error) {}
+
 
         const header = {
           Authorization:
-            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTY5NjQyMDQyNSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.jHQwN4ZHaiJfSVmcshlMQXgde_gaQkVJYU80U4GR200",
+            "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
           "x-client-id": "AmbitFin_infbw19li53wxdn",
           "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
           "Content-Type": "application/json",
@@ -669,7 +761,6 @@ const NachComponent = () => {
           const result = await response.json();
           console.log(result);
         } catch (error) {}
- 
         try {
           const respons = await fetch("/api/unified/v2/send", {
             method: "POST",
@@ -685,15 +776,6 @@ const NachComponent = () => {
           console.log(e);
         }
 
-        try {
-          const responses = await axios.get(
-            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending with ${loanAccountNumber
-              ?.toString()
-              ?.slice(
-                -4
-              )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
-          );
-        } catch (error) {}
 
         postQuery({
           url: apiUrls?.nachMandate.addNachMandate,
@@ -1339,7 +1421,8 @@ const NachComponent = () => {
               showUserDetails &&
               (nachMandate === "cancel" ||
                 nachMandate === "stop" ||
-                nachMandate === "amend") && verified && (
+                nachMandate === "amend") &&
+              verified && (
                 <div>
                   <p>Name : {userDetail?.customer_name}</p>
                   <p>Installment Amount : {userDetail?.installment_amount}</p>
@@ -1350,7 +1433,9 @@ const NachComponent = () => {
           </div>
           <div className="p-4 mt-4 flex justify-center">
             <button
-              disabled={!verified}
+              disabled={
+                !verified || !makeProceedEnable || !mobile?.length === 10
+              }
               onClick={otpSent ? submit : verifyAccount}
               className="bg-[#F00402] disabled:cursor-not-allowed disabled:bg-gray-500 text-white w-[200px] py-2 rounded-md hover:bg-red-700 transition duration-200"
             >
@@ -1388,7 +1473,17 @@ const NachComponent = () => {
       </div>
 
       {showAccountForm && (
-        <Modal onClose={() => setFormType("")}>
+        <Modal
+          onClose={() => {
+            setFormType("");
+            setVerified(false);
+            if(formType === ""){
+              if(window !== undefined){
+                window.location.reload()
+              }
+            }
+          }}
+        >
           <div className="modal-content">{renderFormContent()}</div>
         </Modal>
       )}
@@ -1397,6 +1492,7 @@ const NachComponent = () => {
         <Modal
           onClose={() => {
             setShowValidationContent(false);
+            setVerified(false);
           }}
         >
           <div className="modal-content">{renderModelValidationCondtion()}</div>
@@ -1407,6 +1503,7 @@ const NachComponent = () => {
         <Modal
           onClose={() => {
             setShowSuccessContent(false);
+            setVerified(false);
           }}
         >
           <div className="modal-content">{renderSuccessModal()}</div>
@@ -1414,7 +1511,12 @@ const NachComponent = () => {
       )}
 
       {showVideoContent && (
-        <Modal onClose={() => setShowVideoContent(false)}>
+        <Modal
+          onClose={() => {
+            setShowVideoContent(false);
+            setVerified(false);
+          }}
+        >
           <div className="modal-content">{renderVideoContent()}</div>
         </Modal>
       )}
