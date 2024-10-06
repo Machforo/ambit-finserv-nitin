@@ -96,8 +96,7 @@ const NachComponent = () => {
                 },
               },
             ],
-            subject:
-              "Request-NACH updation with Ambit Finvest Private Limited",
+            subject: "Request-NACH updation with Ambit Finvest Private Limited",
             content: [
               {
                 type: "text/html",
@@ -131,17 +130,18 @@ const NachComponent = () => {
       setVerified(false);
       setLoanAccountNumber("");
     } catch (error) {}
-};
+  };
 
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
     setVerified(false);
     setLoanAccountNumber("");
     setOtpSent(false);
-    setMobile("")
+    setMobile("");
     setUserDetail(null);
     setShowUserDetails(false);
-    setMakeProceedEnable(false)
+    setMakeProceedEnable(false);
+    setOtp("")
   };
 
   const handleInputChange = (e) => {
@@ -181,7 +181,7 @@ const NachComponent = () => {
   };
 
   const sendOtp = async () => {
-    if(mobile?.length !== 10){
+    if (mobile?.length !== 10) {
       return toast.error("Enter valid mobile number", {
         position: "top-center",
         autoClose: 6000,
@@ -191,28 +191,29 @@ const NachComponent = () => {
         draggable: true,
         progress: undefined,
         style: { marginTop: "60px" },
-      })
+      });
     }
-    if(userDetail?.registered_mobile !== mobile){
+    if (userDetail?.registered_mobile !== mobile) {
       setError("Registered mobile number is incorrect");
       setVerified(false);
-      setMobile("")
-      return
+      setMobile("");
+      return;
     }
 
     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
     setOtp(generatedOtp);
     let url;
     if (nachMandate === "cancel") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is :${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
     }
     if (nachMandate === "stop") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Stopping NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Suspending NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
     }
     if (nachMandate === "amend") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Amend NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    } if(nachMandate === "create") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Amend NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+    }
+    if (nachMandate === "create") {
+      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
     }
 
     try {
@@ -256,8 +257,8 @@ const NachComponent = () => {
         setUserDetail(data?.data);
         setVerified(true);
         setError("");
-        if(nachMandate === "create"){
-          setMakeProceedEnable(true)
+        if (nachMandate === "create") {
+          setMakeProceedEnable(true);
         }
         try {
           const response = await fetch("/api/getToken", {
@@ -303,19 +304,140 @@ const NachComponent = () => {
         setShowValidationContent(true);
         setValidationContent(err?.data?.message);
         setVerified(false);
-        setMobile("")
+        setMobile("");
+        setOtp("")
       },
     });
   };
+
+
+  const header = {
+    Authorization:
+      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
+    "x-client-id": "AmbitFin_infbw19li53wxdn",
+    "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+    "Content-Type": "application/json",
+  };
+  const body = {
+    apiver: "1.0",
+    email: {
+      ver: "1.0",
+      dlr: {
+        url: "",
+      },
+      messages: [
+        {
+          id: "messageId1",
+          addresses: [
+            {
+              subject:
+                "Request-NACH updation with Ambit Finvest Private Limited",
+              address_seq_id: "addressSeq1",
+              to: [
+                {
+                  emailid: userDetail?.registered_email,
+                  name: "Harsh",
+                  seq: "optional-seq-id",
+                },
+              ],
+              personalization_data: {
+                name: "Sample",
+              },
+            },
+          ],
+          subject:
+            "Request-NACH updation with Ambit Finvest Private Limited",
+          content: [
+            {
+              type: "text/html",
+              value: `Dear ${
+                userDetail?.customer_name
+              }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>This is in reference to your request dated ${moment(
+                new Date()
+              ).format(
+                "DD/MM/YYYY"
+              )} regarding your loan account no. ${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and will get back to you within 7 working days. We appreciate your patience and support.<br/><br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
+            },
+          ],
+          from: {
+            emailid: "info.retailSME@afplinfo.ambit.co",
+            name: "Ambit Finvest",
+          },
+          reply_to: {
+            emailid: userDetail?.registered_email,
+            name: userDetail?.customer_name,
+          },
+          category: "Marketing Category",
+        },
+      ],
+    },
+  };
+
+  const bodies = {
+    apiver: "1.0",
+    email: {
+      ver: "1.0",
+      dlr: {
+        url: "",
+      },
+      messages: [
+        {
+          id: "messageId1",
+          addresses: [
+            {
+              subject:
+                "Request-NACH updation with Ambit Finvest Private Limited",
+              address_seq_id: "addressSeq1",
+              to: [
+                {
+                  emailid: "info.retail@ambit.co",
+                  name: "AMBIT",
+                  seq: "optional-seq-id",
+                },
+              ],
+              personalization_data: {
+                name: "Sample",
+              },
+            },
+          ],
+          subject:
+            "Request-NACH updation with Ambit Finvest Private Limited",
+          content: [
+            {
+              type: "text/html",
+              value: `Dear ${
+                userDetail?.customer_name
+              }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>We refer to your request dated ${moment(
+                new Date()
+              ).format(
+                "DD/MM/YYYY"
+              )}, regarding your loan account no.${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and shall get back to you within 7 working days. We appreciate your patience/support.<br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team,<br/>Ambit Finvest Private Limited`,
+            },
+          ],
+          from: {
+            emailid: "info.retailSME@afplinfo.ambit.co",
+            name: "Ambit Finvest",
+          },
+          reply_to: {
+            emailid: "info.retail@ambit.co",
+            name: "AMBIT FINVEST",
+          },
+          category: "Marketing Category",
+        },
+      ],
+    },
+  };
+
+
 
   const handleFormOption = (option) => {
     setFormType(option);
   };
 
   const submit = () => {
+
     if (nachMandate === "create") {
       setAccountForm(true);
-
       return;
     }
     if (enteredOtp == otp) {
@@ -328,14 +450,14 @@ const NachComponent = () => {
             registered_mobile: mobile,
           },
           onSuccess: async () => {
-
             setVerified(false);
             setLoanAccountNumber("");
             setOtpSent(false);
-            setMobile("")
+            setMobile("");
+            setOtp("");
             setUserDetail(null);
             setShowUserDetails(false);
-            setMakeProceedEnable(false)
+            setMakeProceedEnable(false);
             toast.success("Requested submitted successfully", {
               position: "top-center",
               autoClose: 6000,
@@ -346,7 +468,33 @@ const NachComponent = () => {
               progress: undefined,
               style: { marginTop: "60px" },
             });
+            try {
+              const response = await fetch("/api/unified/v2/send", {
+                method: "POST",
+                headers: header,
+                body: JSON.stringify(body),
+              });
+              if (!response.ok) {
+                throw new Error("Error submitting the form");
+              }
+              const result = await response.json();
 
+              setVerified(false);
+              setLoanAccountNumber("");
+            } catch (error) {}
+
+            try {
+              const response = await fetch("/api/unified/v2/send", {
+                method: "POST",
+                headers: header,
+                body: JSON.stringify(bodies),
+              });
+              if (!response.ok) {
+                throw new Error("Error submitting the form");
+              }
+              const result = await response.json();
+              console.log(result);
+            } catch (error) {}
             const responses = await axios.get(
               `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${
                 userDetail?.registered_mobile
@@ -365,157 +513,6 @@ const NachComponent = () => {
               } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
             );
 
-
-
-
-            const header = {
-              Authorization:
-                "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
-              "x-client-id": "AmbitFin_infbw19li53wxdn",
-              "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
-              "Content-Type": "application/json",
-            };
-            const body = {
-              apiver: "1.0",
-              email: {
-                ver: "1.0",
-                dlr: {
-                  url: "",
-                },
-                messages: [
-                  {
-                    id: "messageId1",
-                    addresses: [
-                      {
-                        subject:
-                          "Request-NACH updation with Ambit Finvest Private Limited",
-                        address_seq_id: "addressSeq1",
-                        to: [
-                          {
-                            emailid: userDetail?.registered_email,
-                            name: "Harsh",
-                            seq: "optional-seq-id",
-                          },
-                        ],
-                        personalization_data: {
-                          name: "Sample",
-                        },
-                      },
-                    ],
-                    subject:
-                      "Request-NACH updation with Ambit Finvest Private Limited",
-                    content: [
-                      {
-                        type: "text/html",
-                        value: `Dear ${
-                          userDetail?.customer_name
-                        }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>This is in reference to your request dated ${moment(
-                          new Date()
-                        ).format(
-                          "DD/MM/YYYY"
-                        )} regarding your loan account no. ${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and will get back to you within 7 working days. We appreciate your patience and support.<br/><br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
-                      },
-                    ],
-                    from: {
-                      emailid: "info.retailSME@afplinfo.ambit.co",
-                      name: "Ambit Finvest",
-                    },
-                    reply_to: {
-                      emailid: userDetail?.registered_email,
-                      name: userDetail?.customer_name,
-                    },
-                    category: "Marketing Category",
-                  },
-                ],
-              },
-            };
-
-            const bodies = {
-              apiver: "1.0",
-              email: {
-                ver: "1.0",
-                dlr: {
-                  url: "",
-                },
-                messages: [
-                  {
-                    id: "messageId1",
-                    addresses: [
-                      {
-                        subject:
-                          "Request-NACH updation with Ambit Finvest Private Limited",
-                        address_seq_id: "addressSeq1",
-                        to: [
-                          {
-                            emailid: "info.retail@ambit.co",
-                            name: "AMBIT",
-                            seq: "optional-seq-id",
-                          },
-                        ],
-                        personalization_data: {
-                          name: "Sample",
-                        },
-                      },
-                    ],
-                    subject:
-                      "Request-NACH updation with Ambit Finvest Private Limited",
-                    content: [
-                      {
-                        type: "text/html",
-                        value: `Dear ${
-                          userDetail?.customer_name
-                        }<br/><br/>We value your relationship with Ambit Finvest Private Limited.<br/><br/>We refer to your request dated ${moment(
-                          new Date()
-                        ).format(
-                          "DD/MM/YYYY"
-                        )}, regarding your loan account no.${loanAccountNumber}.<br/><br/>We would like to inform you that we have forwarded your request to the department concerned and shall get back to you within 7 working days. We appreciate your patience/support.<br/>For further queries or clarifications, please feel free to call us at +91 9115998000 or write to us at info.retail@ambit.co<br/><br/>Sincerely,<br/>Customer Service Team,<br/>Ambit Finvest Private Limited`,
-                      },
-                    ],
-                    from: {
-                      emailid: "info.retailSME@afplinfo.ambit.co",
-                      name: "Ambit Finvest",
-                    },
-                    reply_to: {
-                      emailid: "info.retail@ambit.co",
-                      name: "AMBIT FINVEST",
-                    },
-                    category: "Marketing Category",
-                  },
-                ],
-              },
-            };
-
-            try {
-              const response = await fetch("/api/unified/v2/send", {
-                method: "POST",
-                headers: header,
-                body: JSON.stringify(bodies),
-              });
-              if (!response.ok) {
-                throw new Error("Error submitting the form");
-              }
-              const result = await response.json();
-              console.log(result);
-            } catch (error) {}
-
-            try {
-              const response = await fetch("/api/unified/v2/send", {
-                method: "POST",
-                headers: header,
-                body: JSON.stringify(body),
-              });
-              if (!response.ok) {
-                throw new Error("Error submitting the form");
-              }
-              const result = await response.json();
-              setVerified(false);
-              setLoanAccountNumber("");
-              // setTimeout(() => {
-              //   if (typeof window !== "undefined") {
-              //     window.location.reload();
-              //   }
-              // }, 3000);
-            } catch (error) {}
           },
         });
       } catch (error) {
@@ -527,7 +524,7 @@ const NachComponent = () => {
   const fetchBankList = async () => {
     try {
       const response = await fetch("/api/getBankList", {
-        method: "GET", // or 'POST' if the endpoint requires POST method
+        method: "GET",
         headers: {
           "Content-Type": "application/json",
           // "api-key": "NjZlYmQ5YjBkYjY0NDdjNGQ1ODE4MjZhOTBmYzJkODM=", // Your API key
@@ -560,9 +557,9 @@ const NachComponent = () => {
         loan_no: loanAccountNumber,
         seq_tp: "RCUR",
         frqcy: "ADHO",
-        frst_colltn_dt: userDetail?.emi_due_date || "2029-10-17",
-        fnl_colltn_dt: "2030-10-20",
-        start_date: "2029-10-19",
+        frst_colltn_dt: "2030-01-22",
+        fnl_colltn_dt: "2040-10-20",
+        start_date: "2050-10-20",
         colltn_until_cncl: false,
         colltn_amt: userDetail?.installment_amount,
         debit_type: false,
@@ -606,27 +603,6 @@ const NachComponent = () => {
           throw new Error("Error submitting the form");
         }
         const resp = await response.json();
-
-        function removeHttps(url) {
-          // Check if the URL starts with 'https://', and remove it
-          if (url.startsWith("https://")) {
-            return url.slice(8); // Slice starting from the 8th character
-          }
-          return url; // If 'https://' is not found, return the original URL
-        }
-
-        const newUrl = removeHttps(resp?.data?.url);
-        try {
-          const responses = await axios.get(
-            `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending with ${loanAccountNumber
-              ?.toString()
-              ?.slice(
-                -4
-              )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
-          );
-        } catch (error) {}
-
-
         const header = {
           Authorization:
             "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
@@ -648,7 +624,7 @@ const NachComponent = () => {
                 addresses: [
                   {
                     subject:
-                      "Request-NACH updation with Ambit Finvest Private Limited",
+                      "Request for NACH Creation/Registration with Ambit Finvest Pvt Ltd",
                     address_seq_id: "addressSeq1",
                     to: [
                       {
@@ -663,7 +639,7 @@ const NachComponent = () => {
                   },
                 ],
                 subject:
-                  "Request-NACH updation with Ambit Finvest Private Limited",
+                  "Request for NACH Creation/Registration with Ambit Finvest Pvt Ltd",
                 content: [
                   {
                     type: "text/html",
@@ -761,21 +737,6 @@ const NachComponent = () => {
           const result = await response.json();
           console.log(result);
         } catch (error) {}
-        try {
-          const respons = await fetch("/api/unified/v2/send", {
-            method: "POST",
-            headers: header,
-            body: JSON.stringify(body),
-          });
-          if (!respons.ok) {
-            throw new Error("Error submitting the form");
-          }
-          const res = await respons.json();
-          console.log(res);
-        } catch (e) {
-          console.log(e);
-        }
-
 
         postQuery({
           url: apiUrls?.nachMandate.addNachMandate,
@@ -784,37 +745,45 @@ const NachComponent = () => {
             loan_account_number: loanAccountNumber,
             registered_mobile: mobile,
           },
-          onSuccess: () => {
+          onSuccess: async () => {
+            try {
+              const respons = await fetch("/api/unified/v2/send", {
+                method: "POST",
+                headers: header,
+                body: JSON.stringify(body),
+              });
+              if (!respons.ok) {
+                throw new Error("Error submitting the form");
+              }
+              const res = await respons.json();
+              console.log(res);
+            } catch (e) {
+              console.log(e);
+            }
+
+
+            function removeHttps(url) {
+              if (url.startsWith("https://")) {
+                return url.slice(8);
+              }
+              return url;
+            }
+
+            const newUrl = removeHttps(resp?.data?.url);
+            try {
+              const responses = await axios.get(
+                `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=You have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. for your account number ending with ${loanAccountNumber
+                  ?.toString()
+                  ?.slice(
+                    -4
+                  )}. Please click here ${newUrl} to proceed.&dlr-mask=19&password=tion8922&dlr-url=null.`
+              );
+            } catch (error) {}
+
             setShowSuccessContent(true);
             setSuccessContent(resp?.data?.url);
             setVerified(false);
             setLoanAccountNumber("");
-            // setShowValidationContent(true);
-            // setValidationContent(
-            //   `You have initiated an E-Mandate registration with Ambit Finvest Pvt Ltd for your account number ${loanAccountNumber}. Please click here ${resp?.data?.url} to proceed`
-            // );
-
-            // toast.success(
-            //   `Your request for ${
-            //     nachMandate === "create"
-            //       ? "creation"
-            //       : nachMandate === "amend"
-            //       ? "amendment"
-            //       : nachMandate === "cancel"
-            //       ? "cancellation"
-            //       : "stop"
-            //   } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.`,
-            //   {
-            //     position: "top-center",
-            //     autoClose: 10000,
-            //     hideProgressBar: false,
-            //     closeOnClick: true,
-            //     pauseOnHover: true,
-            //     draggable: true,
-            //     progress: undefined,
-            //     style: { marginTop: "60px" },
-            //   }
-            // );
           },
         });
       } catch (error) {
@@ -1477,9 +1446,9 @@ const NachComponent = () => {
           onClose={() => {
             setFormType("");
             setVerified(false);
-            if(formType === ""){
-              if(window !== undefined){
-                window.location.reload()
+            if (formType === "") {
+              if (window !== undefined) {
+                window.location.reload();
               }
             }
           }}
