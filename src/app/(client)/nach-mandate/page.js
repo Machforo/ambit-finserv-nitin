@@ -523,7 +523,7 @@ const NachComponent = () => {
 
   const fetchBankList = async () => {
     try {
-      const response = await fetch("/api/getBankList", {
+      const response = await fetch(formType === "E-mandate" ? "/api/getBankList" : "/api/getBankList/Esign", {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -569,8 +569,8 @@ const NachComponent = () => {
         category_id: 7,
         account_holder_name: accountName,
         customer_name: "Harsh",
-        bank_id: selectedBankId,
-        auth_type: formType === "E-mandate" ? "" : "",
+        bank_id:selectedBankId,
+        auth_type: formType === "E-mandate" ? "" : "Esign",
         account_type: accountType,
         ifsc_code: ifscCode,
         bank_account_no: bankAccountNo,
@@ -649,7 +649,7 @@ const NachComponent = () => {
                       new Date()
                     ).format(
                       "DD/MM/YYYY"
-                    )} regarding your loan account no. ${loanAccountNumber}<br/><br/>We would like to inform you that you have initiated an E-Mandate registration with Ambit Finvest Pvt. Ltd. Please click here - ${
+                    )} regarding your loan account no. ${loanAccountNumber}<br/><br/>We would like to inform you that you have initiated an ${formType === "E-mandate" ? "E-Mandate" : "E-Sign"} registration with Ambit Finvest Pvt. Ltd. Please click here - ${
                       resp?.data?.url
                     } to proceed.<br/><br/>For any further queries or clarifications, please feel free to call us at 9115998000 or write to us at info.retail@ambit.co.<br/><br/>Sincerely,<br/>Customer Service Team<br/>Ambit Finvest Private Limited`,
                   },
