@@ -249,10 +249,10 @@ const NachComponent = () => {
           );
           return;
         }
-        // if (data?.data?.umrn && nachMandate === "create") {
-        //   setError("There is an existing NACH active in your Loan account");
-        //   return;
-        // }
+        if (data?.data?.umrn && nachMandate === "create") {
+          setError("There is an existing NACH active in your Loan account");
+          return;
+        }
 
         setUserDetail(data?.data);
         setVerified(true);
