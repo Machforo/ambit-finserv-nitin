@@ -39,7 +39,7 @@ const VyaparLoanComponentCard = () => {
         <p>
           In a loan without collateral, lenders evaluate your business
           financials, credit score, and repayment capacity. Since no assets are
-          pledged, interest rates are usually higher to offset the lender's
+          pledged, interest rates are usually higher to offset the lender&#39;s
           risk.
         </p>
       ),
@@ -73,7 +73,7 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           Many lenders charge a prepayment fee, typically between 2% to 5% of
-          the loan amount that is outstanding. It's best to check with your
+          the loan amount that is outstanding. It&#39;s best to check with your
           lender.
         </p>
       ),
@@ -169,7 +169,7 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           We offer competitive interest rates, it starts from 16% but the exact
-          rates depend on the loan amount, loan tenure, and borrower's profile.
+          rates depend on the loan amount, loan tenure, and borrower&#39;s profile.
         </p>
       ),
     },
