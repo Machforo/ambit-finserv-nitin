@@ -6,7 +6,12 @@ import commaNumber from "comma-number";
 import VyaparEligibility from "./VyaparEligibility";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import { RiArrowDropDownLine } from "react-icons/ri";
-const EligibilityCalculator = ({ selectedItem }) => {
+const EligibilityCalculator = ({
+  selectedItem,
+  eligibilityHeading,
+  description ="Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you’re eligible for, allowing you to plan more effectively and compare loan options with ease.",
+  eligibilitySubHeading
+}) => {
   const [isOpenDropDown, setIsOpenDropDown] = useState(false);
   const [isOpenDropDown2, setIsOpenDropDown2] = useState(false);
   const [value, setValue] = useState(60);
@@ -173,17 +178,16 @@ const EligibilityCalculator = ({ selectedItem }) => {
     <div className=" mt-0 mb-16 mx-auto w-9/12 shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
       <div className=" border-2 border-solid rounded-2xl mt-5 border-slate-200 p-5 ">
         <h2 className=" font-bold text-3xl lg:text-4xl mb-5 text-gray-800">
-          {data.header.title}
+          {/* {data.header.title} */}
+          {eligibilityHeading}
           {/* {console.log(data.header.title)} */}
         </h2>
         <div className="">
           <h3 className="font-medium text-xl lg:text-2xl  mb-4 text-gray-700">
-            Find out how much business loan you can get.
+            {eligibilitySubHeading}
           </h3>
           <p className="mb-8 w-[95%] text-start text-md  lg:text-md text-gray-500">
-            Use the Business Eligibility Calculator to find out your maximum
-            loan amount. Just enter your details, and the calculator will show
-            you your eligible business loan amount.
+            {description}
           </p>
         </div>
         {selectedItem === "Udyam Loan" ? (
