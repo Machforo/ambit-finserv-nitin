@@ -30,8 +30,11 @@ const Loan = () => {
     {
       image: banner,
       alt: "Smiling female small business owner in a shop, representing unsecured business loans in India, business loan without collateral (Udyam Loan) by Ambit Finvest",
-      heading1: "Business Growth Made Easy",
-      heading2: "with Unsecured Loans",
+      heading1: "Business Growth Made Easy with",
+      heading2: "Our Unsecured Business Loan",
+      text1:"Quick",
+      text2:"Affordable",
+      text3:"No Collateral Required"
     },
   ];
 

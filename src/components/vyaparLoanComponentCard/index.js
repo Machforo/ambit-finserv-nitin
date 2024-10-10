@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, {useState } from "react";
 import LoanCalculatorComponent from "../loanCalulatorComponent";
 import Image from "next/image";
 import First from "../../assets/images/loan.png";
@@ -15,15 +15,205 @@ import Property from "@/src/assets/images/propertyyy.png";
 import Icon from "@/src/assets/images/ownership.png";
 import Link from "next/link";
 import LoanSection from "../loanComponentCategory";
+import FAQsComponent from "../FAQ";
 
 const VyaparLoanComponentCard = () => {
   const [selected, setSelected] = useState("Overview");
 
   const bg2 = "/OfferingsBg.jpeg";
 
+  const securedLoanFAQ = [
+    {
+      question: "What is a secured business loan?",
+      answer: (
+        <p>
+          It is a business loan against property, where you pledge an asset as
+          collateral. If you default, the lender can take the collateral to
+          recover the loan.
+        </p>
+      ),
+    },
+    {
+      question: "How does a secured business loan work?",
+      answer: (
+        <p>
+          The borrower gives collateral, such as property or equipment, to
+          secure the loan. Then the lender assesses the value of the collateral
+          and approves the secured loan for business based on this, often
+          offering a lower interest rate due to reduced risk.
+        </p>
+      ),
+    },
+    {
+      question: "Who is eligible for a secured business loan?",
+      answer: (
+        <p>
+          Typically, established businesses with valuable assets to pledge are
+          eligible. Startups may also be eligible if they have assets to offer
+          as collateral.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What types of collateral can be used for a secured business loan?",
+      answer: (
+        <p>
+          Common collateral includes real estate, equipment, inventory,
+          vehicles, and other business assets. In some cases, personal assets,
+          houses, flats, lands, etc. can also be used.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What is the typical interest rate for a secured business loan?",
+      answer: (
+        <p>
+          Interest rates vary based on the lender, collateral, and borrower’s
+          credit score but generally range from 8% to 15% annually in India.
+        </p>
+      ),
+    },
+    {
+      question:
+        "How long does it take to process a secured business loan application?",
+      answer: (
+        <p>
+          The processing time for a secured loan for business usually ranges
+          from a few days to a few weeks, depending on the lender's verification
+          process and the complexity of the collateral evaluation.
+        </p>
+      ),
+    },
+    {
+      question: "Can I prepay my secured business loan?",
+      answer: (
+        <p>
+          Yes, many lenders allow prepayment of secured business loans, but
+          there might be a prepayment penalty depending on the loan terms.
+        </p>
+      ),
+    },
+    {
+      question: "What happens if I default on a secured business loan?",
+      answer: (
+        <p>
+          If you default on the business loan against property, the lender can
+          seize the collateral used to secure the loan, which can include
+          business or personal assets.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What is the interest rate for a secured business loan at Ambit Finvest?",
+      answer: (
+        <p>
+          We offer competitive interest rates, it starts from 12% but specific
+          rates depend on the loan amount, collateral, and borrower's profile.
+        </p>
+      ),
+    },
+    {
+      question: "Can I get a loan equivalent to the value of the collateral?",
+      answer: (
+        <p>
+          Lenders generally do not offer a loan amount equal to 100% of the
+          collateral’s value. Instead, they provide a percentage (Loan-to-Value
+          ratio), usually ranging from 50% to 80%, depending on the property
+          valuation.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Can I also apply for a secured business loan for my startup from Ambit Finvest?",
+      answer: (
+        <p>
+          Yes, Ambit Finvest may offer secured loans to startups if they have
+          valuable collateral to pledge.
+        </p>
+      ),
+    },
+    {
+      question: "What is the application process for a secured business loan?",
+      answer: (
+        <p>
+          The application process generally includes submitting your business
+          details, financial statements, credit score, and details of the
+          collateral. Lenders will also assess the collateral’s value before
+          approving the loan.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What credit score is required to obtain a secured business loan from Ambit Finvest?",
+      answer: (
+        <p>
+          If your credit score is above 675, you can easily apply for a business
+          loan against property with us.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Which is better: a secured business loan or an unsecured loan?",
+      answer: (
+        <p>
+          Secured loans have lower interest rates and higher loan amounts and
+          also require collateral like property or equipment. Business loan
+          against property generally has a longer tenure whereas unsecured loans
+          are easier to get but come with higher interest rates, smaller loan
+          amounts, and shorter loan tenure. The best choice depends on your
+          business needs and asset availability.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Do you have a calculator to help make a decision based on interest rates?",
+      answer: (
+        <p>
+          You can check your loan eligibility using our loan eligibility
+          calculator and estimate your payments with our Business Loan EMI
+          calculator.
+        </p>
+      ),
+    },
+    {
+      question:
+        "How can one apply for a secured business loan online or offline?",
+      answer: (
+        <p>
+          You can apply online by clicking on this link{" "}
+          <a
+            className="text-blue-500"
+            href="https://finvest.ambit.co/apply/secured-business-loan"
+          >
+            https://finvest.ambit.co/apply/secured-business-loan
+          </a>{" "}
+          and filling out the application form. To apply offline, visit the
+          nearest branch or call 9015790157, and our customer support team will
+          promptly get in touch with you.
+        </p>
+      ),
+    },
+  ];
+
   return (
     <>
-      <div className="bg-no-repeat bg-cover ">
+      <div
+        // style={{
+        //   backgroundImage: `url(${images.newBG.src})`,
+        //   backgroundSize: "cover",
+        //   marginTop: "",
+        //   backgroundPosition: "center",
+        //   backgroundRepeat: "no-repeat",
+        // }}
+        className="bg-no-repeat bg-cover "
+      >
         <div
           style={{
             backgroundImage: `url(${bg2})`,
@@ -138,34 +328,61 @@ const VyaparLoanComponentCard = () => {
             // data-aos-duration="700"
             className="w-full md:w-[70%] lg:w-[60%] p-5  py-6 md:py-[50px]  border border-[#F30402] rounded-2xl"
           >
-            <h2 className="uppercase font-bold text-4xl mb-1 text-[#2d292d] text-center">
-              {/* {data?.title} */}Secured Business Loan
+            <h2 className="uppercase font-bold text-3xl mb-1 text-[#2d292d] text-center">
+              SECURED BUSINESS LOAN
             </h2>
             <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
-              (Vyapar Loan)
+              (VYAPAR LOAN)
             </h4>
+            {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
+            Vyapar loans are tailored for businesses, supporting their financial
+            needs. Whether you're a small enterprise or a thriving startup,
+            Vyapar loans offer flexible solutions to boost working capital,
+            purchase inventory, and expand operations. Streamlined application
+            processes and competitive interest rates make Vyapar loans a
+            reliable choice for entrepreneurs seeking financial growth.
+          </p>
+          <br />
+          <p className="text-[#434343] font-semimedium text-xl leading-8">
+            Vyapar loans are tailored for businesses, supporting their financial
+            needs. Whether you're a small enterprise or a thriving startup,
+            Vyapar loans offer flexible solutions to boost working capital
+          </p>
+          <br />
+          <p className="text-[#434343] font-semimedium text-xl leading-8">
+            Streamlined application processes and competitive interest rates
+            make Vyapar loans a reliable choice for entrepreneurs seeking
+            financial growth.
+          </p> */}
             <p className="text-[#434343] text-justify text-xl font-semimedium leading-8">
-              Are you ready to elevate your business? Whether you&#39;re an
-              established enterprise or a thriving startup, we recognize the
-              importance of swift and high-value financial assistance.
-              That&#39;s where Vyapar Loans comes in. Our secured business loans
-              cater to your needs, from inventory purchases to working capital
-              boosts and operational expansions, enabling you to achieve your
-              business goals with ease. With simplified applications and
-              competitive rates, Vyapar Loans is your pathway to accelerated
-              growth and profitability.
+              Are you ready to grow your business? Whether you&#39;re an
+              established enterprise or a thriving startup, we understand the
+              need for quick and substantial financial support. That&#39;s where
+              Vyapar Loans comes in. We offer collateral business loans—Vyapar
+              Loans, the fastest way to help you expand your business. Our
+              secured business loans cover everything from inventory purchases
+              to working capital and operational expansions. With a simple
+              application process and competitive rates, Vyapar Loans provides
+              the secured loans for businesses that can drive your growth and
+              profitability.
             </p>
           </div>
         </div>
         <LoanCalculatorComponent
+          eligibilityHeading={"Secured Business Loan Eligibility Calculator"}
+          eligibilitySubHeading={"Calculate your loan EMI with our business loan EMI calculator"}
           selectedItem={"Vyapar Loan"}
           category={`${
             selected === "Eligibility Calculator" ? "Eligibility" : "EMI"
           }`}
+          innerHeading="Check How Much Secured Business Funding You Can Access."
+          description={"Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you’re eligible for, allowing you to plan more effectively and compare loan options with ease."}
         />
       </div>
 
       <div
+        // data-aos="fade-up"
+        // data-aos-duration="700"
         id="features"
         style={{
           backgroundImage: `url(${bg2})`,
@@ -176,9 +393,8 @@ const VyaparLoanComponentCard = () => {
         className="flex items-center justify-center py-5 text-black"
       >
         <div className="w-full md:w-4/5 lg:w-3/4 xl:w-2/3 2xl:w-1/2 p-3 md:px-6 md:py-2 text-center">
-          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-            <span className="">features & </span>
-            benefits
+          <h2 className="uppercase text-3xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
+            Features & Benefits of Our Secured Business Loan
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-0 place-items-center">
             <div className="flex flex-col items-center  md:border-b md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
@@ -218,7 +434,12 @@ const VyaparLoanComponentCard = () => {
               </p>
             </div>
             <div className="flex flex-col items-center   md:border-r md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
-              <Image width={100} src={Fourth} alt="attractiveImage" />
+              <Image
+                width={100}
+                src={Fourth}
+                alt="Flexible secured commercial loan rates"
+                title="Discover flexible secured commercial loan rates"
+              />
               <p className="text-base font-normal leading-6">
                 Attractive Rate <br /> of Interest
               </p>
@@ -228,8 +449,8 @@ const VyaparLoanComponentCard = () => {
                 width={100}
                 src={Fifth}
                 alt="Minimal documentation for secured business loans"
-                title="Streamlined secured business loan process"
                 style={{ filter: "invert(100%)" }}
+                title="Streamlined secured business loan process"
               />
               <p className="text-base font-normal leading-6">
                 Minimum <br /> Documentation
@@ -239,7 +460,8 @@ const VyaparLoanComponentCard = () => {
               <Image
                 width={100}
                 src={Sixth}
-                alt="QuichImage"
+                alt="Quick processing for secured business loans"
+                title="Fast secured loan processing for businesses"
                 style={{ filter: "invert(100%)" }}
               />
               <p className="text-base font-normal leading-6">
@@ -258,12 +480,11 @@ const VyaparLoanComponentCard = () => {
         className="bg-no-repeat bg-cover"
       >
         <div className="pt-8">
-          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-            <span>EASY ELIGIBILITY CRITERIA & DOCUMENTATION</span>
+          <h2 className="uppercase text-3xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
+            Our Secured Business Loan Eligibility Criteria
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
-            Easy to qualify and minimal paperwork!
-          </p>
+          Get fast approval for our collateral-based business loan with just a few basic requirements.          </p>
           <div className="flex items-center justify-center mb-2 p-6 mt-2">
             <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
               <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
@@ -330,13 +551,11 @@ const VyaparLoanComponentCard = () => {
         </div>
       </div>
 
-      {/* hjggcxvhvhvh hgvhvhggv */}
       <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[400px]">
         <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
           <div className="">
-            <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-black ">
-              <span className="">required </span>
-              documents
+            <h2 className="uppercase text-3xl md:text-4xl font-bold text-center text-black ">
+              Collateral Loan Document Requirements
             </h2>
           </div>
           <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-16 gap-16 lg:gap-8">
@@ -406,7 +625,8 @@ const VyaparLoanComponentCard = () => {
                   width={70}
                   height={70}
                   src={Property.src}
-                  alt="rightIcon"
+                  alt="Secured business loans backed by property"
+                  title="Business loans with property security"
                   // style={{ filter: "invert(100%)" }}
                 />
               </div>
@@ -418,6 +638,11 @@ const VyaparLoanComponentCard = () => {
           <br />
         </div>
       </div>
+
+      <div>
+        <FAQsComponent faqs={securedLoanFAQ} />
+      </div>
+
       <div
         // data-aos="fade-up"
         // data-aos-duration="700"
@@ -428,7 +653,7 @@ const VyaparLoanComponentCard = () => {
       >
         <div className="flex h-full justify-center  gap-3  sm:justify-between items-center ">
           <div>
-            <p className="text-white  text-4xl">Get a </p>
+            <p className="text-white  text-3xl">Get a </p>
             <p className="text-white font-medium text-2xl">
               <span className="font-bold text-3xl capitalize">
                 Secured Business Loan!

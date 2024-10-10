@@ -5,7 +5,6 @@ import ButtonGroup from "../buttonGroup";
 import Button from "../button";
 import { useRouter } from "next/navigation";
 import PieChart from "../pieChart";
-import commaNumber from "comma-number";
 import EligibilityCalculator from "../EligibilityCalculator/EligibilityCalculator";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import useDebounce from "@/src/utils/useDebounce";
@@ -13,6 +12,11 @@ import useDebounce from "@/src/utils/useDebounce";
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
   category = "EMI",
+  businessLoanHeading="Secured Business Loan EMI Calculator",
+  innerHeading="Calculate your loan EMI with our business loan EMI calculator",
+  eligibilityHeading,
+  eligibilitySubHeading,
+  description
 }) => {
   const [loanAmount, setLoanAmount] = useState(100000);
   const [loanDuration, setLoanDuration] = useState(1);
@@ -192,9 +196,10 @@ const LoanCalculatorComponent = ({
       id="emiCalculator"
       className="relative mb-8 mt-4"
     >
-      <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-        <span className="">Loan</span> Calculator
+      <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
+      {businessLoanHeading}
       </h2>
+      <h3 className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">{innerHeading}</h3>
       <div className="flex justify-center gap-x-5 md:gap-x-32 mb-10">
         <Button
           onClick={() => setSelectedCal("EMI")}
@@ -482,7 +487,7 @@ const LoanCalculatorComponent = ({
           </div>
         </div>
       ) : (
-        <EligibilityCalculator selectedItem={selectedItem} />
+        <EligibilityCalculator  eligibilitySubHeading={eligibilitySubHeading} eligibilityHeading={eligibilityHeading} subheading="Find out if you qualify for our collateral free business loan" description={description} heading="Unsecured Business Loan Eligibility Calculator" selectedItem={selectedItem} />
       )}
     </div>
   );

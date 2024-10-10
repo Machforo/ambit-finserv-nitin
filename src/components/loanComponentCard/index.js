@@ -5,7 +5,7 @@ import Icon from "@/src/assets/images/ownership.png";
 import Bank from "@/src/assets/images/statementss.png";
 import Image from "next/image";
 import Link from "next/link";
-import {  useState } from "react";
+import { useState } from "react";
 import First from "../../assets/images/loan.png";
 import Fifth from "../../assets/images/minimum-documnetation.png";
 import Sixth from "../../assets/images/quick-processing-.png";
@@ -14,15 +14,239 @@ import Second from "../../assets/images/tenure.png";
 import Third from "../../assets/images/thirdd.png";
 import LoanCalculatorComponent from "../loanCalulatorComponent";
 import LoanSection from "../loanComponentCategory";
+import FAQsComponent from "../FAQ";
 
 const VyaparLoanComponentCard = () => {
   const [selected, setSelected] = useState("Overview");
 
+
   const bg2 = "/OfferingsBg.jpeg";
+  const penWriting = "/penWriting.webp";
+  const faqData = [
+    {
+      question: "What is an unsecured business loan?",
+      answer: (
+        <p>
+          An unsecured business loan is a loan provided without the need for
+          collateral. It is based primarily on the borrower’s creditworthiness
+          and financial situation.
+        </p>
+      ),
+    },
+    {
+      question: "How does a business loan without collateral work?",
+      answer: (
+        <p>
+          In a loan without collateral, lenders evaluate your business
+          financials, credit score, and repayment capacity. Since no assets are
+          pledged, interest rates are usually higher to offset the lender's
+          risk.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What are the eligibility criteria for an unsecured business loan?",
+      answer: (
+        <p>
+          Eligibility varies by lender, but generally, businesses need a good
+          credit score, stable revenue, and operational history of 1-3 years or
+          more than 3 years. Startups may find it harder to qualify without
+          collateral.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What documents are required to apply for an unsecured business loan?",
+      answer: (
+        <p>
+          Common documents include financial statements, bank account details,
+          income tax returns, business registration proof, and identity/address
+          proof of the owner.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Are there any prepayment charges for unsecured business loans?",
+      answer: (
+        <p>
+          Many lenders charge a prepayment fee, typically between 2% to 5% of
+          the loan amount that is outstanding. It's best to check with your
+          lender.
+        </p>
+      ),
+    },
+    {
+      question: "What are the benefits of taking an unsecured business loan?",
+      answer: (
+        <p>
+          Benefits include no collateral requirement, quicker processing, and
+          flexible use of funds. However, they often come with higher interest
+          rates.
+        </p>
+      ),
+    },
+    {
+      question: "What is the interest rate for an unsecured business loan?",
+      answer: (
+        <p>
+          Interest rates vary from lender to lender, typically ranging from 14%
+          to 24% annually, depending on your credit score and business
+          performance.
+        </p>
+      ),
+    },
+    {
+      question: "How can I calculate my EMI for an unsecured business loan?",
+      answer: (
+        <p>
+          You can calculate your EMI using an EMI calculator available on most
+          lender websites. Input the loan amount, interest rate, and tenure to
+          get an idea of the estimate.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Is the interest rate higher for collateral-free unsecured loans?",
+      answer: (
+        <p>
+          Yes, since there is no collateral to reduce the risk, interest rates
+          for unsecured loans are generally higher compared to secured loans.
+        </p>
+      ),
+    },
+    {
+      question:
+        "How does my CIBIL score affect my eligibility for a collateral-free loan?",
+      answer: (
+        <p>
+          A higher CIBIL score (above 650) increases your chances of approval
+          and helps you secure better interest rates. Lower CIBIL score may
+          result in higher interest rates or rejection of your application.
+        </p>
+      ),
+    },
+    {
+      question:
+        "How quickly can I get an unsecured business loan approved in Ambit Finvest?",
+      answer: (
+        <p>
+          It depends on the completeness of your documents, if everything is
+          okay then you can get the approval within 7 working days.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What is the maximum loan amount I can borrow without collateral from Ambit Finvest?",
+      answer: (
+        <p>
+          The maximum loan amount for our unsecured business loan is ₹50 lakh.
+        </p>
+      ),
+    },
+    {
+      question:
+        "How long is the loan tenure for an unsecured business loan in Ambit Finvest?",
+      answer: <p>Maximum loan tenure is 3 years.</p>,
+    },
+    {
+      question:
+        "What credit score is necessary to obtain an unsecured business loan from Ambit Finvest?",
+      answer: (
+        <p>
+          If your credit score is above 675, you can easily and quickly apply
+          for an unsecured business loan from us.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What is the interest rate for unsecured business loans at Ambit Finvest?",
+      answer: (
+        <p>
+          We offer competitive interest rates, it starts from 16% but the exact
+          rates depend on the loan amount, loan tenure, and borrower's profile.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What documents are required for a collateral-free loan from Ambit Finvest?",
+      answer: (
+        <p>
+          Basic KYC information of applicant and the business entity, proof of
+          ownership of the business, 6-12 months of bank statements, and
+          financial documents.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Is there FI (Field Investigation) in an unsecured collateral-free loan?",
+      answer: (
+        <p>
+          Many lenders conduct a field investigation (FI) to verify business
+          operations and address. This is especially common with unsecured loans
+          to assess business stability.
+        </p>
+      ),
+    },
+    {
+      question:
+        "Do you have a calculator to help make decisions based on interest rates?",
+      answer: (
+        <p>
+          You can check your loan eligibility using our loan eligibility
+          calculator and estimate your payments with our Unsecured Business Loan
+          EMI calculator.
+        </p>
+      ),
+    },
+    {
+      question:
+        "How can I apply for an unsecured business loan online or offline from Ambit Finvest?",
+      answer: (
+        <p>
+          You can apply online by clicking on this link{" "}
+          <a
+            className="text-blue-500"
+            href="https://finvest.ambit.co/apply/unsecured-business-loan"
+          >
+            https://finvest.ambit.co/apply/unsecured-business-loan
+          </a>
+          and filling out the application form. To apply offline, visit the
+          nearest branch or call 9015790157, and our customer support team will
+          contact you promptly.
+        </p>
+      ),
+    },
+    {
+      question:
+        "What is the application process for an unsecured business loan?",
+      answer: (
+        <p>
+          First, you fill out an application form, submit your necessary
+          documents (business and personal), undergo a credit check, and await
+          approval. Some lenders also do a field investigation before disbursal.
+        </p>
+      ),
+    },
+  ];
 
   return (
     <>
       <div
+        // style={{
+        //   backgroundImage: `url(${images.newBG.src})`,
+        //   backgroundSize: "cover",
+        //   marginTop: "",
+        //   backgroundPosition: "center",
+        //   backgroundRepeat: "no-repeat",
+        // }}
         className="bg-no-repeat bg-cover "
       >
         <div
@@ -140,28 +364,53 @@ const VyaparLoanComponentCard = () => {
             className="w-full md:w-[70%] lg:w-[60%] p-5  py-6 md:py-[50px]  border border-[#F30402] rounded-2xl"
           >
             <h2 className="uppercase font-bold text-4xl mb-1 text-[#2d292d] text-center">
-              Unsecured Business Loan
+              UNSECURED BUSINESS LOAN
             </h2>
             <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
               (UDYAM LOAN)
             </h4>
+            {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
+            Vyapar loans are tailored for businesses, supporting their financial
+            needs. Whether you're a small enterprise or a thriving startup,
+            Vyapar loans offer flexible solutions to boost working capital,
+            purchase inventory, and expand operations. Streamlined application
+            processes and competitive interest rates make Vyapar loans a
+            reliable choice for entrepreneurs seeking financial growth.
+          </p>
+          <br />
+          <p className="text-[#434343] font-semimedium text-xl leading-8">
+            Vyapar loans are tailored for businesses, supporting their financial
+            needs. Whether you're a small enterprise or a thriving startup,
+            Vyapar loans offer flexible solutions to boost working capital
+          </p>
+          <br />
+          <p className="text-[#434343] font-semimedium text-xl leading-8">
+            Streamlined application processes and competitive interest rates
+            make Vyapar loans a reliable choice for entrepreneurs seeking
+            financial growth.
+          </p> */}
             <p className="text-[#434343] text-xl text-justify font-semimedium leading-8">
-              We offer unsecured Udyam loans to empower MSMEs aiming to grow big
-              and maximize more profits. Udyam loans provide fast funding for
-              business expansion, technology adoption, and skill development,
-              catering specifically to the needs of micro and small enterprises
-              in India. If you are an aspiring business owner, our unsecured
-              business loans offers minimal documentation, a simplified approval
-              process, and excellent customer service to help your business
-              expand and increase gains significantly. Avail funding without
-              mortgaging your property for sustainable business growth!
+              We offer Udyam Loans—unsecured business loans designed to empower
+              MSMEs that want to grow and increase profits. Udyam Loans provide
+              quick funding without the need for collateral, making them ideal
+              for expanding your business, adopting new technology, or
+              developing skills. Tailored specifically for micro and small
+              enterprises in India, our unsecured business loans feature minimal
+              documentation, a simple approval process, and excellent customer
+              service. Get the funding you need without mortgaging your property
+              and drive sustainable business growth!
             </p>
           </div>
         </div>
         <LoanCalculatorComponent
+          description={"Ambit Finvest offers flexible unsecured business loans. Just enter your details, and our loan calculator will estimate the amount you qualify for, helping you plan and compare business loans without collateral effortlessly."}
+          eligibilityHeading={"Unsecured Business Loan Eligibility Calculator"}
+          eligibilitySubHeading={"Find out if you qualify for our collateral free business loan"}
           category={`${
             selected === "Eligibility Calculator" ? "Eligibility" : "EMI"
           }`}
+          businessLoanHeading="Unsecured Business Loan EMI Calculator"
+          innerHeading="Calculate your EMI for an unsecured business loan and enjoy quick, collateral-free loans for your business."
         />
       </div>
 
@@ -245,9 +494,9 @@ const VyaparLoanComponentCard = () => {
           </div>
         </div> */}
         <div className="w-full md:w-4/5 lg:w-3/4 xl:w-2/3 2xl:w-1/2 p-4 md:p-6 text-center">
-          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-4">
-            <span>features & </span>
-            benefits
+          <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-4">
+            <span>FEATURES & </span>
+            BENEFITS
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-0 place-items-center">
             <div className="flex flex-col items-center md:border-r md:border-b md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
@@ -276,14 +525,24 @@ const VyaparLoanComponentCard = () => {
               </p>
             </div>
             <div className="flex flex-col items-center  md:border-b md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
-              <Image width={80} src={Third} alt="ColabImage" />
+              <Image
+                width={80}
+                src={Third}
+                alt="Unsecured business loans for SMEs in India."
+                title="SME Loans Without Collateral"
+              />
               <p className="text-lg font-normal leading-7">
                 Collateral Free <br />
                 Loan
               </p>
             </div>
             <div className="flex flex-col items-center md:border-r  md:border-black  pr-4 mb-4 z-10 sm:mb-0 w-full  p-5">
-              <Image width={80} src={Fourth} alt="attractiveImage" />
+              <Image
+                width={80}
+                src={Fourth}
+                alt="Competitive interest rates on collateral-free business loans."
+                title="Low-Interest Business Loans"
+              />
               <p className="text-lg font-normal leading-7">
                 Attractive Rate <br />
                 of Interest
@@ -325,12 +584,12 @@ const VyaparLoanComponentCard = () => {
         className="bg-no-repeat bg-cover"
       >
         <div className="pt-8">
-          <h2 className="uppercase text-4xl md:text-5xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-            <span>EASY ELIGIBILITY CRITERIA & DOCUMENTATION</span>
+          <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
+            <span>Our Unsecured Business Loan Eligibility</span>
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
-            Easy to qualify and minimal paperwork!
-          </p>
+          Get fast approval for a collateral-free business loan with minimal paperwork
+                    </p>
           <div className="flex items-center justify-center mb-2 p-6 mt-2">
             <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
               <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
@@ -418,9 +677,8 @@ const VyaparLoanComponentCard = () => {
       <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[400px]">
         <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
           <div className="">
-            <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-black ">
-              <span className="">required </span>
-              documents
+            <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-black ">
+            Collateral Free Loan Document Requirements
             </h2>
           </div>
           <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-16  gap-8">
@@ -449,6 +707,7 @@ const VyaparLoanComponentCard = () => {
                   className="scale-110"
                   alt="No ownership proof required for unsecured business loans."
                   title="No Ownership Proof Needed for Loans"
+                  // style={{ filter: "invert(100%)" }}
                 />
               </div>
               <p className="lg:text-[18px] text-lg w-40 md:w-60 text-center leading-5 mt-3">
@@ -502,6 +761,11 @@ const VyaparLoanComponentCard = () => {
           <br />
         </div>
       </div>
+
+      <div>
+        <FAQsComponent faqs={faqData} />
+      </div>
+
       <div
         // data-aos="fade-up"
         // data-aos-duration="700"

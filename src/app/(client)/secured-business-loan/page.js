@@ -30,9 +30,12 @@ const LoanPage = () => {
     {
       image: banner,
       alt: "Flexible secured commercial loan rates",
-      heading1: "Fuel Your Business",
-      heading2: " Growth with Our Quick Loans",
       title: "Discover flexible secured commercial loan rates",
+      heading1: "Fuel Your Business Growth",
+      heading2: "with Our Secured Business Loan",
+      text1:"Quick",
+      text2:"Affordable",
+      text3:"Collateral-Based Loan"
     },
   ];
 
