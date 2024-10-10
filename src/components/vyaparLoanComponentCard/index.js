@@ -81,7 +81,7 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           The processing time for a secured loan for business usually ranges
-          from a few days to a few weeks, depending on the lender's verification
+          from a few days to a few weeks, depending on the lender&#39;s verification
           process and the complexity of the collateral evaluation.
         </p>
       ),
@@ -111,7 +111,7 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           We offer competitive interest rates, it starts from 12% but specific
-          rates depend on the loan amount, collateral, and borrower's profile.
+          rates depend on the loan amount, collateral, and borrower&#39;s profile.
         </p>
       ),
     },
