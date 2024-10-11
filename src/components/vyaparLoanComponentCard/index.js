@@ -370,12 +370,12 @@ const VyaparLoanComponentCard = () => {
         </div>
         <LoanCalculatorComponent
           eligibilityHeading={"Secured Business Loan Eligibility Calculator"}
-          eligibilitySubHeading={"Calculate your loan EMI with our business loan EMI calculator"}
+          eligibilitySubHeading={"Check How Much Secured Business Funding You Can Access."}
           selectedItem={"Vyapar Loan"}
           category={`${
             selected === "Eligibility Calculator" ? "Eligibility" : "EMI"
           }`}
-          innerHeading="Check How Much Secured Business Funding You Can Access."
+          innerHeading="Calculate your loan EMI with our business loan EMI calculator"
           description={"Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you’re eligible for, allowing you to plan more effectively and compare loan options with ease."}
         />
       </div>
