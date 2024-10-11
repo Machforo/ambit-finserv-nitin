@@ -12,7 +12,7 @@ import useDebounce from "@/src/utils/useDebounce";
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
   category = "EMI",
-  businessLoanHeading="Secured Business Loan EMI Calculator",
+  businessLoanHeading="EMI Calculator",
   innerHeading="Calculate your loan EMI with our business loan EMI calculator",
   eligibilityHeading,
   eligibilitySubHeading,
