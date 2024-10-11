@@ -369,6 +369,7 @@ const VyaparLoanComponentCard = () => {
           </div>
         </div>
         <LoanCalculatorComponent
+          businessLoanHeading="Secured Business Loan EMI Calculator"
           eligibilityHeading={"Secured Business Loan Eligibility Calculator"}
           eligibilitySubHeading={"Check How Much Secured Business Funding You Can Access."}
           selectedItem={"Vyapar Loan"}
