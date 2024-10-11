@@ -32,9 +32,9 @@ const Loan = () => {
       alt: "Smiling female small business owner in a shop, representing unsecured business loans in India, business loan without collateral (Udyam Loan) by Ambit Finvest",
       heading1: "Business Growth Made Easy with",
       heading2: "Our Unsecured Business Loan",
-      text1:"Quick",
-      text2:"Affordable",
-      text3:"No Collateral Required"
+      text1: "Quick",
+      text2: "Affordable",
+      text3: "No Collateral Required",
     },
   ];
 
@@ -93,27 +93,86 @@ const Loan = () => {
       "unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
   };
 
-  const breadcrumbSchema = {
+  const breadcrumbAndFAQSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://finvest.ambit.co/",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://finvest.ambit.co/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Unsecured Business Loan",
+            item: "https://finvest.ambit.co/unsecured-business-loan",
+          },
+        ],
       },
       {
-        "@type": "ListItem",
-        position: 2,
-        name: "Loans",
-        item: "https://finvest.ambit.co/loans",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Unsecured Business Loan",
-        item: "https://finvest.ambit.co/unsecured-business-loan",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What is an unsecured business loan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "An unsecured business loan is a loan provided without the need for collateral. The approval is based on the borrower’s creditworthiness, financial situation, and business performance.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How does a business loan without collateral work?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "In an unsecured loan, the lender evaluates your business's financial health, credit score, and repayment capacity. Without collateral, interest rates are typically higher to compensate for the lender’s risk.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What are the eligibility criteria for an unsecured business loan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Eligibility criteria include a good credit score, stable revenue, and an operational history of 1-3 years. Startups may have difficulty qualifying without collateral, but well-established businesses with a strong credit history usually qualify.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What is the interest rate for an unsecured business loan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Interest rates for unsecured business loans typically range from 14% to 24% annually, depending on factors like the borrower’s credit score and business performance.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What documents are required to apply for an unsecured business loan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Documents required generally include financial statements, income tax returns, bank account details, business registration proof, and identity/address proof of the owner.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How does my CIBIL score affect my eligibility for an unsecured loan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "A higher CIBIL score (above 650) improves your chances of getting approved and securing better interest rates. A lower score may result in higher interest rates or even rejection of your loan application.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How can I apply for an unsecured business loan from Ambit Finvest?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "You can apply online by visiting https://finvest.ambit.co/apply/unsecured-business-loan and submitting the required details. Alternatively, you can apply offline by visiting a branch or contacting customer support at 9015790157.",
+            },
+          },
+        ],
       },
     ],
   };
@@ -145,41 +204,37 @@ const Loan = () => {
       },
       {
         "@type": "Person",
-        name: "Krishna Tailor",
+        name: "Sneha Verma",
       },
     ],
-    reviewBody:
-      "Ambit Finvest's unsecured business loan was perfect for my small business. The application process was smooth, and the interest rates were very competitive. Highly recommended!",
   };
 
   return (
     <>
       <Script
-        id="product-schema-unsecured-business-loan"
+        id="productSchema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
       <Script
-        id="article-schema-unsecured-business-loan"
+        id="articleSchema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
       <Script
-        id="bredcrumb-schema-unsecured-business-loan"
+        id="breadcrumbAndFAQSchema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbAndFAQSchema) }}
       />
       <Script
-        id="review-schema-unsecured-business-loan"
+        id="reviewSchema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
-      <BackToTop />
-      <HeroSection
-        sliderImages={sliderImages}
-        link="/apply/unsecured-business-loan"
-      />
+
+      <HeroSection sliderImages={sliderImages} />
       <LoanCompontCard />
+      <BackToTop />
     </>
   );
 };
