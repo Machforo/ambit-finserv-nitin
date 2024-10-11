@@ -196,10 +196,10 @@ const LoanCalculatorComponent = ({
       id="emiCalculator"
       className="relative mb-8 mt-4"
     >
-      <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
+      <h1 className="uppercase text-4xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
       {businessLoanHeading}
-      </h2>
-      <h3 className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">{innerHeading}</h3>
+      </h1>
+      <h2 className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">{innerHeading}</h2>
       <div className="flex justify-center gap-x-5 md:gap-x-32 mb-10">
         <Button
           onClick={() => setSelectedCal("EMI")}

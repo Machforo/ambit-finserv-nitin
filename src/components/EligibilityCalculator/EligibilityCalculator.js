@@ -177,15 +177,15 @@ const EligibilityCalculator = ({
   return (
     <div className=" mt-0 mb-16 mx-auto w-9/12 shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
       <div className=" border-2 border-solid rounded-2xl mt-5 border-slate-200 p-5 ">
-        <h2 className=" font-bold text-3xl lg:text-4xl mb-5 text-gray-800">
+        <h1 className=" font-bold text-3xl lg:text-4xl mb-5 text-gray-800">
           {/* {data.header.title} */}
           {eligibilityHeading}
           {/* {console.log(data.header.title)} */}
-        </h2>
+        </h1>
         <div className="">
-          <h3 className="font-medium text-xl lg:text-2xl  mb-4 text-gray-700">
+          <h2 className="font-medium text-xl lg:text-2xl  mb-4 text-gray-700">
             {eligibilitySubHeading}
-          </h3>
+          </h2>
           <p className="mb-8 w-[95%] text-start text-md  lg:text-md text-gray-500">
             {description}
           </p>

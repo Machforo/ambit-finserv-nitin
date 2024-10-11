@@ -328,12 +328,12 @@ const VyaparLoanComponentCard = () => {
             // data-aos-duration="700"
             className="w-full md:w-[70%] lg:w-[60%] p-5  py-6 md:py-[50px]  border border-[#F30402] rounded-2xl"
           >
-            <h2 className="uppercase font-bold text-3xl mb-1 text-[#2d292d] text-center">
+            <h1 className="uppercase font-bold text-3xl mb-1 text-[#2d292d] text-center">
               SECURED BUSINESS LOAN
-            </h2>
-            <h4 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
+            </h1>
+            <h2 className="uppercase text-2xl text-[#2d292d] mb-10 text-center">
               (VYAPAR LOAN)
-            </h4>
+            </h2>
             {/* <p className="text-[#434343] text-xl font-semimedium leading-8">
             Vyapar loans are tailored for businesses, supporting their financial
             needs. Whether you're a small enterprise or a thriving startup,
