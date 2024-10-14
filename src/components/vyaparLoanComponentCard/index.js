@@ -641,7 +641,7 @@ const VyaparLoanComponentCard = () => {
       </div>
 
       <div>
-        <FAQsComponent faqs={securedLoanFAQ} />
+        <FAQsComponent faqs={securedLoanFAQ} heading={"Secured Business Loan FAQs"} />
       </div>
 
       <div

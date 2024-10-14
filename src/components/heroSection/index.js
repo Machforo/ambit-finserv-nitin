@@ -119,9 +119,9 @@ function HeroSection({
                       </div>
                     )}
 
-                    <h1 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
+                    <h2 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
                       {item.heading1} <br /> {item.heading2}
-                    </h1>
+                    </h2>
                     {visible && (
                       <div>
                         <div className="hidden md:flex lg:flex-row flex-col lg:items-center gap-4">
