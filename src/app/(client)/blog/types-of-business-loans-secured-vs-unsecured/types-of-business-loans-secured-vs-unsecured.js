@@ -90,9 +90,9 @@ export default function BlogDetailPage() {
                   <li>Startup Loans</li>
                 </ul>
 
-                <h2 className="text-2xl font-semibold mb-3">
+                <h3 className="text-2xl font-semibold mb-3">
                   What is a secured business loan?
-                </h2>
+                </h3>
                 <p className="mb-4">
                   Secured business loans are loans that require collateral, such
                   as real estate, equipment, or other valuable assets. This

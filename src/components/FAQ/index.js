@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { FaMinus, FaPlus } from "react-icons/fa6";
 
-const FAQsComponent = ({ faqs }) => {
+const FAQsComponent = ({ faqs,heading }) => {
   // State to track which question's answer is visible
   const [activeIndex, setActiveIndex] = useState(null);
   
@@ -25,7 +25,7 @@ const FAQsComponent = ({ faqs }) => {
 
   return (
     <div>
-      <div className="text-center text-4xl mt-4 font-bold">FAQs</div>
+      <h2 className="text-center text-4xl mt-4 font-bold">{heading}</h2>
       <div className="max-w-5xl mx-auto my-10 space-y-8">
         {faqs.slice(0, visibleCount).map((faq, index) => (
           <div key={index} className="w-full mx-auto p-4 border rounded-xl shadow-lg bg-gray-50">
@@ -40,7 +40,7 @@ const FAQsComponent = ({ faqs }) => {
                   ) : (
                     <FaPlus fill="#F30402" />
                   )}
-                  {faq.question}
+                 <h3>{faq.question}</h3> 
                 </div>
               </button>
               {activeIndex === index && (
