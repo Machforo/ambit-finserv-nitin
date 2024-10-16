@@ -26,6 +26,8 @@ import twentyTwo from "@/src/assets/images/LeaderShip/Vikram Manwani.jpg";
 import twentyThree from "@/src/assets/images/LeaderShip/VN.png";
 import twentyFour from "@/src/assets/images/LeaderShip/ken.png";
 import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.png";
+import twentySix from "@/src/assets/images/LeaderShip/anil_jaggia.png";
+import twentySeven from "@/src/assets/images/LeaderShip/anil_mehta.png";
 
 export default function LeaderShip() {
   const [selected, setSelected] = useState("board");
@@ -105,6 +107,40 @@ export default function LeaderShip() {
     //     "Mr. K M Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
     //   ],
     // },
+    {
+      name: "ANIL JAGGIA",
+      post: "Independent Director and Chairman of IT Strategy Committee",
+      src: twentySix,
+      description: [
+        "Anil Jaggia has close to four our decades of expertise in Banking and Financial Services covering HDFC Bank, Centurion Bank of Punjab and Citi Bank. A senior banker with an impeccable leadership track record, Anil brings in considerable expertise in Information Technology, Risk Management, Finance, Customer Service, Operations, Financial inclusion, Enterprise Transformation, Quality Improvement, and Administration. He is presently an Advisor and Consultant in Financial Services sector.",
+
+        "Anil is ex-Group Head and ex-Chief Information Officer of HDFC Bank. He is well known in the Banking Industry as a Technology leader who spearheaded HDFC Bank’s IT function at a market leadership position. At HDFC Bank, he also led the various other functions like Legal, Financial Inclusion, Quality and Customer Service . As Chief Operating Officer, he was responsible for IT, Finance, Operations & Legal functions and was part of the core leadership team which helped restructure and recapitalize Centurion Bank of Punjab. He has successfully executed three mergers, while integrating all business processes including IT system in record time. Anil has worked with Citibank in India, Singapore and USA in businesses covering Cash Management, International Trade, Foreign Exchanges & Derivatives, Asset Sale and Commercial Cards and worked across functional areas including Business Management, Product Management, Operations, Sales and Trading. He held the position of Head – Forex & Derivatives as his last assignment with Citi Bank in India.",
+
+        "Currently on the Board of Ctrl S Datacenters Ltd and Epimoney Private Limited, He has been associated with Epimoney Pvt Ltd, a Fintech lending startup, since inception in 2016 and guided the company in a nascent sector through various business cycles and led the Risk Management and IT at the board level. Anil has previously served on the Boards of Yes Bank Ltd as an Independent Director where he headed the IT Strategy Committee and served on various other committees including risk Management. He has also served on the boards of SBI Cards and Payment Services Private Limited and HDB Financial Services Limited. While serving on the Board of HDB Services during its growth phase, Anil played a key role in guiding strategy, IT, Risk Management and Credit.",
+
+        "He has also served on the Global Customer Advisory Board of IBM; and Global Customer Advisory Board of CISCO.",
+
+        "He is a MBA (PGDM) from IIM Ahmedabad and B. Tech. from IIT Kanpur.",
+      ],
+    },
+
+
+    {
+      name: "ANIL MEHTA",
+      post: "Independent Director and Chairman of Risk Management Committee",
+      src: twentySeven,
+      description: [
+        "Anil Mehta is a financial services veteran with over 40 years of experience across diverse businesses. An MBA graduate from SP Jain Institute, Anil has a profound knowledge of the mortgage, banking & insurance sectors. He is recognized for his pivotal role as the co-founder of India Shelter Finance Corporation Ltd. Founded in 2010, India Shelter became a leading housing finance company with a mission to enhance housing access for middle and lower-income segments. His strategy included developing a unique lending model focused on borrowers without regular income or credit history and leveraging technology to streamline operations.",
+
+        "The company successfully raised capital from marquee PE investors followed by a successful IPO in 2023, after which Anil handed over the management to a professional CEO.",
+
+        "His career includes key positions at Max Life Insurance, ANZ Banking Group, Bank of America, and American Express, where he led consumer credit and business functions, fostering innovation and growth.",
+      ],
+    },
+
+
+
+
     {
       name: "SHALINI KAMATH",
       post: "Independent Director and Chairperson of Nomination and Remuneration Committee and Corporate Social Responsibility Committee",

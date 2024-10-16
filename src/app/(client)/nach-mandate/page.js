@@ -482,18 +482,18 @@ const NachComponent = () => {
               setLoanAccountNumber("");
             } catch (error) {}
 
-            // try {
-            //   const response = await fetch("/api/unified/v2/send", {
-            //     method: "POST",
-            //     headers: header,
-            //     body: JSON.stringify(bodies),
-            //   });
-            //   if (!response.ok) {
-            //     throw new Error("Error submitting the form");
-            //   }
-            //   const result = await response.json();
-            //   console.log(result);
-            // } catch (error) {}
+            try {
+              const response = await fetch("/api/unified/v2/send", {
+                method: "POST",
+                headers: header,
+                body: JSON.stringify(bodies),
+              });
+              if (!response.ok) {
+                throw new Error("Error submitting the form");
+              }
+              const result = await response.json();
+              console.log(result);
+            } catch (error) {}
             const responses = await axios.get(
               `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${
                 userDetail?.registered_mobile
@@ -724,18 +724,18 @@ const NachComponent = () => {
           },
         };
 
-        // try {
-        //   const response = await fetch("/api/unified/v2/send", {
-        //     method: "POST",
-        //     headers: header,
-        //     body: JSON.stringify(bodies),
-        //   });
-        //   if (!response.ok) {
-        //     throw new Error("Error submitting the form");
-        //   }
-        //   const result = await response.json();
-        //   console.log(result);
-        // } catch (error) {}
+        try {
+          const response = await fetch("/api/unified/v2/send", {
+            method: "POST",
+            headers: header,
+            body: JSON.stringify(bodies),
+          });
+          if (!response.ok) {
+            throw new Error("Error submitting the form");
+          }
+          const result = await response.json();
+          console.log(result);
+        } catch (error) {}
 
         postQuery({
           url: apiUrls?.nachMandate.addNachMandate,
