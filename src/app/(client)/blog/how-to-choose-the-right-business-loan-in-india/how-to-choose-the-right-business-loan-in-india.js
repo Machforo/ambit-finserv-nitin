@@ -273,9 +273,12 @@ export default function BlogDetailPage() {
                   evaluating your options. Understand different loan types, such
                   as secured and unsecured loans. Check your eligibility,
                   interest rates, repayment terms, and collateral requirements
-                  before opting for secured or unsecured business loans. Compare
-                  loans from different banks to find the best deal. Also, review
-                  the lender&#39;s reputation.
+                  before opting for secured or{" "}
+                  <a href="https://finvest.ambit.co/unsecured-business-loan">
+                    unsecured business loans
+                  </a>
+                  . Compare loans from different banks to find the best deal.
+                  Also, review the lender&#39;s reputation.
                 </p>
 
                 <h2 className="text-2xl font-semibold mb-3">
@@ -414,9 +417,15 @@ export default function BlogDetailPage() {
                       <th className="border border-black p-2 w-[50%]">
                         Initial Interest Rate
                       </th>
-                      <th className="border border-black p-2 w-[50%]">EMI (1st Year)</th>
-                      <th className="border border-black p-2 w-[50%]">EMI (If Rate Increases)</th>
-                      <th className="border border-black p-2 w-[50%]">Flat Rate Calculation</th>
+                      <th className="border border-black p-2 w-[50%]">
+                        EMI (1st Year)
+                      </th>
+                      <th className="border border-black p-2 w-[50%]">
+                        EMI (If Rate Increases)
+                      </th>
+                      <th className="border border-black p-2 w-[50%]">
+                        Flat Rate Calculation
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -433,7 +442,9 @@ export default function BlogDetailPage() {
                       <td className="border border-black p-2">₹5,00,000</td>
                       <td className="border border-black p-2">7% per year</td>
                       <td className="border border-black p-2">₹14,973</td>
-                      <td className="border border-black p-2">₹16,239 (If Rate Increases to 9%)</td>
+                      <td className="border border-black p-2">
+                        ₹16,239 (If Rate Increases to 9%)
+                      </td>
                       <td className="border border-black p-2">-</td>
                     </tr>
                     <tr>
@@ -454,7 +465,9 @@ export default function BlogDetailPage() {
                       <td className="border border-black p-2">8% per year</td>
                       <td className="border border-black p-2">₹18,333</td>
                       <td className="border border-black p-2">₹18,333</td>
-                      <td className="border border-black p-2">Total Interest: ₹2,50,000 for 5 years</td>
+                      <td className="border border-black p-2">
+                        Total Interest: ₹2,50,000 for 5 years
+                      </td>
                     </tr>
                   </tbody>
                 </table>

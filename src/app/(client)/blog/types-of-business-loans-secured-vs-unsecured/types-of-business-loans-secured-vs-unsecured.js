@@ -94,7 +94,7 @@ export default function BlogDetailPage() {
                   What is a secured business loan?
                 </h3>
                 <p className="mb-4">
-                  Secured business loans are loans that require collateral, such
+                  <a href="https://finvest.ambit.co/secured-business-loan">Secured business loans</a> are loans that require collateral, such
                   as real estate, equipment, or other valuable assets. This
                   security allows lenders to offer lower interest rates and
                   favourable terms. Secured business loans are ideal for
@@ -146,7 +146,7 @@ export default function BlogDetailPage() {
                   What is an unsecured business loan?
                 </h2>
                 <p className="mb-4">
-                  Unsecured business loans do not require collateral but are
+                  <a href="https://finvest.ambit.co/unsecured-business-loan">Unsecured business loans</a> do not require collateral but are
                   based on the borrower&#39;s creditworthiness and financial
                   history. They usually have higher interest rates and stricter
                   approval criteria but offer quicker access to funds, making
@@ -201,6 +201,7 @@ export default function BlogDetailPage() {
                       What is the difference between secured and unsecured
                       business loans?
                     </strong>
+                    <br/>
                     Secured loans require collateral and typically offer lower
                     interest rates, while unsecured loans do not require
                     collateral but come with higher interest rates.
@@ -209,17 +210,20 @@ export default function BlogDetailPage() {
                     <strong>
                       What is the most common type of business loan?
                     </strong>
+                    <br/>
                     Term loans are the most common type, providing a lump sum
                     that is repaid over a fixed period with interest.
                   </li>
                   <li>
                     <strong>What are the three main types of loans? </strong>
+                    <br/>
                     The three main types of loans are secured loans, unsecured
                     loans, and government-backed loans, each serving different
                     business needs and risk profiles.
                   </li>
                   <li>
                     <strong>Which type of loan is best for a startup? </strong>
+                    <br/>
                     Startup loans or unsecured business loans are ideal for new
                     businesses due to their flexible terms and minimal
                     collateral requirements.
@@ -227,7 +231,7 @@ export default function BlogDetailPage() {
                   <li>
                     <strong>
                       How can I improve my eligibility for a business loan?
-                    </strong>{" "}
+                    </strong><br/>
                     Maintaining a good credit score, ensuring consistent
                     business performance, and providing detailed financial
                     documentation can improve eligibility.
@@ -235,7 +239,7 @@ export default function BlogDetailPage() {
                   <li>
                     <strong>
                       Are government schemes beneficial for small businesses?
-                    </strong>{" "}
+                    </strong><br/>
                     Yes, government schemes often offer subsidized interest
                     rates, easier eligibility criteria, and additional support,
                     making them beneficial for small businesses.
@@ -244,7 +248,7 @@ export default function BlogDetailPage() {
                     <strong>
                       What is the advantage of using a letter of credit in
                       international trade?
-                    </strong>{" "}
+                    </strong><br/>
                     Letters of credit reduce the risk of non-payment, ensuring
                     that sellers receive payment on time, thus facilitating
                     smoother international transactions.
