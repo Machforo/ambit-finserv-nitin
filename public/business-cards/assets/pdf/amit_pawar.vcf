@@ -1,0 +1,17 @@
+BEGIN:VCARD
+VERSION:3.0
+FN;CHARSET=UTF-8:Amit Pawar
+N;CHARSET=UTF-8:;Amit Pawar;;;
+GENDER:M
+EMAIL;CHARSET=UTF-8;type=WORK,INTERNET:amit.pawar@ambit.co
+TEL;TYPE=WORK,VOICE:+91 91159 98000
+ADR;CHARSET=UTF-8;TYPE=WORK:;;Ambit Finvest Pvt. Ltd. Kanakia Wall Street\, Andheri East\, Mumbai - 400 093;;;;
+ROLE;CHARSET=UTF-8:Senior Health Insurance Policy Agent
+ORG;CHARSET=UTF-8:Ambit Finvest 
+URL;CHARSET=UTF-8:https://instabiz.anurcloud.com/amit_pawar/
+URL;type=WORK;CHARSET=UTF-8:https://finvest.ambit.co/
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/ambitfinvest
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/ambitfinvestofficial/?igshid=MzRlODBiNWFlZA%3D%3D
+REV:2023-12-26T12:24:41.346Z
+END:VCARD

@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+FN;CHARSET=UTF-8:Shiladitya Basu
+N;CHARSET=UTF-8:;Shiladitya Basu;;Mr;
+GENDER:M
+EMAIL;CHARSET=UTF-8;type=WORK,INTERNET:shiladitiya.basu@indiafirstlife.com
+TEL;TYPE=WORK,VOICE:+91 9920231514
+ADR;CHARSET=UTF-8;TYPE=WORK:;;IndiaFirst Life Insurance Company Ltd\, 12th and 13th Floor\, North C Wing\, Tower 4\, Nesco IT Park\, Nesco Center\, Western Express Highway\, Goregaon East\, Mumbai - 400;;;;
+ORG;CHARSET=UTF-8:IndiaFirst
+URL;type=WORK;CHARSET=UTF-8:http://dev.anoorcloud.in/IndiaFirst_dvc/
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/indiafirstlife
+X-SOCIALPROFILE;TYPE=twitter:https://twitter.com/IndiaFirst_Life\
+X-SOCIALPROFILE;TYPE=youtube:https://www.youtube.com/user/IndiaFirst
+REV:2021-11-19T11:32:13.185Z
+END:VCARD

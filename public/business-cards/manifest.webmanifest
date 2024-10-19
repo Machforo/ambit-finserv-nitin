@@ -1,0 +1,15 @@
+{
+  "background_color": "#FE0000",
+  "description": "Amit Pawar",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/assets/images/common/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "name": "Amit Pawar",
+  "short_name": "Amit Pawar",
+  "start_url": "index.html"
+}

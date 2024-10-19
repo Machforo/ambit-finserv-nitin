@@ -1,0 +1,62 @@
+@font-face {
+    font-family: "Uniform Light";
+    src: url("./fonts/uniform/Uniform\ Light.ttf");
+}
+@font-face {
+    font-family: "Uniform";
+    src: url("./fonts/uniform/Uniform.ttf");
+}
+@font-face {
+    font-family: "Uniform Medium";
+    src: url("./fonts/uniform/Uniform\ Medium.ttf");
+}
+@font-face {
+    font-family: "Uniform Black";
+    src: url("./fonts/uniform/Uniform\ Black.ttf");
+}
+@font-face {
+    font-family: "Uniform Bold";
+    src: url("./fonts/uniform/Uniform\ Bold.ttf");
+}
+@font-face {
+    font-family: "Uniform Ultra";
+    src: url("./fonts/uniform/Uniform\ Ultra.ttf");
+}
+@font-face {
+    font-family: "Whitney";
+    src: url("./fonts/Whitney/Whitney-BlackItalic.otf");
+}
+@font-face {
+    font-family: "poppins";
+    src: url("./fonts/poppins/Poppins-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("./fonts/Roboto/Roboto-Medium.ttf");
+}
+@font-face {
+    font-family: "Roboto-Bold";
+    src: url("./fonts/Roboto/Roboto-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Jost-Regular";
+    src: url(".fonts//Jost_font/Jost-Regular.ttf");
+}
+@font-face {
+    font-family: "Jost-Bold";
+    src: url("./fonts/Jost_font/Jost-Bold.ttf");
+}
+
+/* @font-face {
+    font-family: "Jost-Regular";
+    src: url('https://dev.anurcloud.com/public_html/ambit/ui/assets/css/common/fonts/Jost_font/Jost-Regular.ttf');
+}
+
+@font-face {
+    font-family: "Jost-Bold";
+    src: url('https://dev.anurcloud.com/public_html/ambit/ui/assets/css/common/fonts/Jost_font/Jost-Bold.ttf');
+} */
+
+
