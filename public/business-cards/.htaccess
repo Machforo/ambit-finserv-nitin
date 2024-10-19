@@ -1,0 +1,29 @@
+
+Options -MultiViews
+RewriteEngine on
+RewriteBase /ambit/ui/
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ index.php?$1 [L,NC,QSA]
+
+Redirect 303 https://dev.anurcloud.com/ambit/ui  https://dev.anurcloud.com/ambit/ui
+
+FallbackResource /ambit/ui/index.php
+
+<IfModule mod_headers.c>
+    # WEEK
+    <FilesMatch "\.(jpg|jpeg|png|gif|swf|otf)$">
+        Header set Cache-Control "max-age=604800, public"
+    </FilesMatch>
+
+    # WEEK
+    <FilesMatch "\.(js|css|swf)$">
+        Header set Cache-Control "max-age=604800"
+    </FilesMatch>
+
+    <FilesMatch "\.(sw\.js|webmanifest)$">
+        Header set Cache-Control "max-age=604800, public"
+    </FilesMatch>
+    
+</IfModule>

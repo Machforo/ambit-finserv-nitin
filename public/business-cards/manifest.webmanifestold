@@ -1,0 +1,16 @@
+
+{
+  "background_color": "#9e22e2",
+  "description": "D P Singh - Dy.Md & CBO",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "assets/images/common/logo_1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "name": "D P Singh(SBI)",
+  "short_name": "D P Singh",
+  "start_url": "index.html"
+}
