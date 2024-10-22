@@ -1,15 +1,12 @@
 
 Options -MultiViews
 RewriteEngine on
-RewriteBase /ambit/ui/
+RewriteBase /business-cards/
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([^/]+)/?$ index.php?$1 [L,NC,QSA]
-
-Redirect 303 https://dev.anurcloud.com/ambit/ui  https://dev.anurcloud.com/ambit/ui
-
-FallbackResource /ambit/ui/index.php
+RewriteRule ^([^/]+)/?$ index.html?$1 [L,NC,QSA]
+ 
 
 <IfModule mod_headers.c>
     # WEEK
