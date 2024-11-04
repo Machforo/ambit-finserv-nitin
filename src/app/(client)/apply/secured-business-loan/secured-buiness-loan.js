@@ -310,7 +310,7 @@ const Vyapar = () => {
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
 
-              toast.success("Loan Application added successfully");
+              toast.success("Thank you for submitting your details! Our representative will reach out shortly from 1409331009. Kindly save this number to recognize the call.");
               toast.success("Requst submitted successfully!", {
                 position: "top-right",
                 autoClose: 3000,
