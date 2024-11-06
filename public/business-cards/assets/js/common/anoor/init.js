@@ -6,7 +6,7 @@ $(document).ready(function () {
   //console.log(window.location.href.trim());
   var cururlset = window.location.href.trim();
 
-  cururlset = cururlset.split("/");
+  cururlset = cururlset.split("=");
   var finalslug = cururlset[cururlset.length - 1];
 
   window.finalslug = finalslug;
@@ -41,8 +41,7 @@ function api_call(slug) {
         form.append("data", encrypt_data);
 
         var settings = {
-          //url: "https://dev.anurcloud.com/ambit/api/getIdMasterDataById",   //old
-          url: "https://finvestcards.ambit.co/portal/api/getIdMasterDataById",   //new
+          url: "https://finvest.ambit.com/portal/api/getIdMasterDataById",
           method: "POST",
           timeout: 0,
           processData: false,
@@ -70,8 +69,7 @@ function api_call(slug) {
           create_manifest();
           if (
             window.slug == "" ||
-           // cur_url == "https://dev.anurcloud.com/ambit/ui/" 
-           cur_url == "https://finvestcards.ambit.co/business-cards/" 
+            cur_url == "https://finvest.ambit.com/card/" 
           ) {
             window.product = "completed";
             window.product_slug = "completed";
@@ -123,7 +121,7 @@ function create_manifest() {
     background_color: "#FF0000",
     icons: [
       {
-        //src: 'https://dev.anurcloud.com/ambit/ui/assets/images/common/logo1.png',
+        //src: 'https://finvest.ambit.com/card/assets/images/common/logo1.png',
         src: window.image,
         sizes: "512x512",
         type: "image/png",
@@ -144,10 +142,9 @@ function create_manifest() {
 
   const linkElement = document.createElement("link");
   linkElement.rel = "manifest";
-  // console.log('https://dev.anurcloud.com/ambit/ui/assets/scripts/manifest.php?slug='+window.slug+'&name='+window.first_name +" " + window.last_name);
+  // console.log('https://finvest.ambit.com/card/assets/scripts/manifest.php?slug='+window.slug+'&name='+window.first_name +" " + window.last_name);
   linkElement.href =
-   // "https://dev.anurcloud.com/ambit/ui/assets/scripts/manifest.php?slug=" +  //old
-   "https://finvest.ambit.co/business-cards/assets/scripts/manifest.php?slug=" +  //new
+    "https://finvest.ambit.com/card/assets/scripts/manifest.php?slug=" +
     window.slug +
     "&name=" +
     window.first_name +
@@ -164,14 +161,12 @@ function register_service_worker() {
 
   if (
     window.slug ==
-   // "https://dev.anurcloud.com/ambit/ui/prakash_singh_rautela"
-   "https://finvest.ambit.co/business-cards/prakash_singh_rautela"
+    "https://finvest.ambit.com/card/prakash_singh_rautela"
   ) {
     sw = "psr/sw.js";
     reg = "/ambit/ui/psr/";
   } else if (
-    //window.slug == "https://dev.anurcloud.com/ambit/ui/sunil_singh"
-    window.slug == "https://finvest.ambit.co/business-cards/sunil_singh"
+    window.slug == "https://finvest.ambit.com/card/sunil_singh"
   ) {
     sw = "sunil_singh/sw.js";
     reg = "/sunil_singh/";
@@ -263,8 +258,7 @@ function user_analytics(value) {
   //form.append("type",encrypted_data.value);
 
   var settings = {
-    //url: "https://dev.anurcloud.com/ambit/api/user_Analytics",    //old
-    url: "https://finvestcards.ambit.co/portal/api/user_Analytics",  //new
+    url: "https://dev.anurcloud.com/ambit/api/user_Analytics",
 
     method: "POST",
 
