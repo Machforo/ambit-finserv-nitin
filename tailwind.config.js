@@ -26,6 +26,9 @@ module.exports = {
       animation: {
         slideflash: "slideflash 3s ease-in-out infinite",
       },
+      colors: { // Moved the colors definition here
+        darkred: "#f30402",
+      },
     },
   },
   plugins: [],

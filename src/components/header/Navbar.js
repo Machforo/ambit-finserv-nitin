@@ -65,6 +65,8 @@ const Navbar = () => {
     { name: "Career", link: "/career" },
     { name: "Blogs", link: "/blog" },
     { name: "Contact Us", link: "/contact-us" },
+    { name: "Pay EMI", link: "/payment-via-emi" },
+
   ];
   const [selectedOption, setSelectedOption] = useState(null);
 
