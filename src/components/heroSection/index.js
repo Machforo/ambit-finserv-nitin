@@ -31,6 +31,7 @@ function HeroSection({
   logo1,
   logo2,
   logo3,
+  showButtonForEmi = false,
 }) {
   const [call, setCall] = useState(false);
   const [eligibility, setEligibility] = useState(false);
@@ -183,6 +184,13 @@ function HeroSection({
                         )}
                       </div>
                     )}
+                     {showButtonForEmi && (
+                    <Button
+                      title="Pay EMI"
+                      onClick={onClickSubmit}
+                      classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
+                    />
+                  )}
                   </div>
                 )}
               </div>
