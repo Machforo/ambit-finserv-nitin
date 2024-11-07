@@ -592,7 +592,7 @@ const LoanForm = () => {
       </div>
       <div className="lg:w-[70%] xl:w-[60%] md:w-[80%] w-full mx-auto p-6 bg-white">
         <div className="py-5">
-          <div className="flex justify-between bg-gray-100 space-x-4">
+          <div className="flex justify-between bg-gray-100">
             <button
               onClick={() => handleStepClick(1)}
               className={`relative w-full z-10  flex items-center justify-center py-3 lg:px-4 px-4 font-bold rounded-tl-lg ${
@@ -616,7 +616,7 @@ const LoanForm = () => {
               }`}
               disabled={activeStep < 2}
             >
-              <span>Customer Details</span>
+              <span className="ml-4">Customer Details</span>
               {activeStep === 2 && (
                 <div className="absolute top-0 right-[-20px] h-full w-0 lg:border-y-[24px]  sm:border-y-[15px] md:border-y-[19px] border-y-[22px]  border-y-darked border-l-[22px] border-l-darkred"></div>
               )}
@@ -630,7 +630,7 @@ const LoanForm = () => {
               }`}
               disabled={activeStep < 3}
             >
-              <span>Generate QR Code</span>
+              <span className="ml-4">Generate QR Code</span>
             </button>
           </div>
 
