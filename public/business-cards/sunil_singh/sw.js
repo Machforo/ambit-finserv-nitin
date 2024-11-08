@@ -1,4 +1,4 @@
-let cacheName = 'lichfl_sunil';
+let cacheName = 'sunil';
 
 self.addEventListener('install', (e) => {
     console.log('SUNIL Event listener - Install');

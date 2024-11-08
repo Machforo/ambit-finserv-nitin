@@ -41,7 +41,7 @@ function api_call(slug) {
         form.append("data", encrypt_data);
 
         var settings = {
-          url: "https://finvest.ambit.com/portal/api/getIdMasterDataById",
+          url: "https://finvestcards.ambit.co/portal/api/getIdMasterDataById",
           method: "POST",
           timeout: 0,
           processData: false,
@@ -69,7 +69,7 @@ function api_call(slug) {
           create_manifest();
           if (
             window.slug == "" ||
-            cur_url == "https://finvest.ambit.com/card/" 
+            cur_url == "https://finvestcards.ambit.co/portal/card/" 
           ) {
             window.product = "completed";
             window.product_slug = "completed";
@@ -144,7 +144,7 @@ function create_manifest() {
   linkElement.rel = "manifest";
   // console.log('https://finvest.ambit.com/card/assets/scripts/manifest.php?slug='+window.slug+'&name='+window.first_name +" " + window.last_name);
   linkElement.href =
-    "https://finvest.ambit.com/card/assets/scripts/manifest.php?slug=" +
+    "https://finvestcards.ambit.co/portal/card/assets/scripts/manifest.php?slug=" +
     window.slug +
     "&name=" +
     window.first_name +
@@ -161,12 +161,12 @@ function register_service_worker() {
 
   if (
     window.slug ==
-    "https://finvest.ambit.com/card/prakash_singh_rautela"
+    "https://finvestcards.ambit.co/portal/card/prakash_singh_rautela"
   ) {
     sw = "psr/sw.js";
     reg = "/ambit/ui/psr/";
   } else if (
-    window.slug == "https://finvest.ambit.com/card/sunil_singh"
+    window.slug == "https://finvestcards.ambit.co/portal/card/sunil_singh"
   ) {
     sw = "sunil_singh/sw.js";
     reg = "/sunil_singh/";
@@ -258,7 +258,7 @@ function user_analytics(value) {
   //form.append("type",encrypted_data.value);
 
   var settings = {
-    url: "https://dev.anurcloud.com/ambit/api/user_Analytics",
+    url: "https://finvestcards.ambit.co/portal/api/user_Analytics",
 
     method: "POST",
 

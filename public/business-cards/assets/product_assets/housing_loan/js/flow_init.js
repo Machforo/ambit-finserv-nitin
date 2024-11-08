@@ -98,7 +98,7 @@ window.common_screens = [
         "anchor": [0, 0.5],
         "scale": 1,
         "onClickFn": "contactvcf()",
-       // "onClickFn": "download_local_file(\'https://dev.anurcloud.com/ambit/ui/assets/pdf/amit_pawar.vcf\')"
+       // "onClickFn": "download_local_file(\'https://finvest.ambit.com/card/assets/pdf/amit_pawar.vcf\')"
        // "onClickFn": "download_local_file(\'https://dev.anurcloud.com/public_html/ambit/ui/assets/pdf/amit_pawar.vcf\')"
        
     },
