@@ -225,7 +225,7 @@ export default function BlogDetailPage() {
                 <p className="mb-4">
                   However, understanding how unsecured finance works, its types,
                   and how to manage it, is crucial for making informed
-                  decisions. Let's explore unsecured finance in more detail,
+                  decisions. Let&#39;s explore unsecured finance in more detail,
                   focusing on its benefits, how it works, and what businesses
                   need to know before applying.
                 </p>
@@ -342,7 +342,7 @@ export default function BlogDetailPage() {
                   <p>
                     Designed for educational purposes, student loans are
                     unsecured but come with specific repayment terms based on
-                    the borrower's income and ability to pay.
+                    the borrower&#39;s income and ability to pay.
                   </p>
                   <br/>
                   <h3 className="text-lg font-semibold mb-3">Credit Cards</h3>
@@ -387,7 +387,7 @@ export default function BlogDetailPage() {
                     </li>
                     <li>
                       <strong>Creditworthiness Criteria: </strong>
-                      Since there&#39;s no collateral involved, the borrower's
+                      Since there&#39;s no collateral involved, the borrower&#39;s
                       credit score plays a significant role in the loan approval
                       process. A high credit score signals reliability to the
                       lender, boosting approval chances and lowering interest

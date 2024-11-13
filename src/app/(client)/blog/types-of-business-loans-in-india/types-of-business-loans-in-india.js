@@ -236,7 +236,7 @@ export default function BlogDetailPage() {
                   best aligns with your goals. In this blog, we will explore
                   various business loan options offered by financial providers
                   in India to help you make a well-informed decision and drive
-                  your business's growth.
+                  your business&#39;s growth.
                 </p>
 
                 <section
@@ -737,7 +737,7 @@ export default function BlogDetailPage() {
                     drawbacks. By now, you should have a clear sense of which
                     loan types might best suit your business needs. From
                     versatile options like term loans to specialized government
-                    schemes, we've provided a comprehensive overview to help you
+                    schemes, we&#39;ve provided a comprehensive overview to help you
                     make an informed decision and choose the financing that
                     aligns with your growth goals.
                   </p>

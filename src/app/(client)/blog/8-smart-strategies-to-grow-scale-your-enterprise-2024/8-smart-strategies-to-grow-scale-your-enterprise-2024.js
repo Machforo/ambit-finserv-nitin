@@ -84,9 +84,7 @@ export default function BlogDetailPage() {
       title: "Document Required for Secured Business loan",
       link: "/secured-business-loan",
     },
-
   ];
-
 
   const posts3 = [
     {
@@ -112,7 +110,6 @@ export default function BlogDetailPage() {
       title: "Document Required for Unecured Business loan",
       link: "/unsecured-business-loan",
     },
-
   ];
 
   const crumbs = [
@@ -199,7 +196,10 @@ export default function BlogDetailPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  <h1> 8 Smart Strategies to Grow and Scale Your Enterprise in 2024</h1>
+                  <h1>
+                    {" "}
+                    8 Smart Strategies to Grow and Scale Your Enterprise in 2024
+                  </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> 06 September
@@ -211,7 +211,14 @@ export default function BlogDetailPage() {
                 />
                 <SocialMediaIcons />
                 <p className="my-4">
-                Starting and growing an enterprise is no small feat. It requires dedication, strategic planning, and, importantly, capital. While many entrepreneurs may initially rely on personal savings or support from friends and family, these sources of funding are often insufficient for long-term growth and expansion. This is where a business loan can play a pivotal role. Here's how securing a business loan can help you grow your enterprise.
+                  Starting and growing an enterprise is no small feat. It
+                  requires dedication, strategic planning, and, importantly,
+                  capital. While many entrepreneurs may initially rely on
+                  personal savings or support from friends and family, these
+                  sources of funding are often insufficient for long-term growth
+                  and expansion. This is where a business loan can play a
+                  pivotal role. Here&#39;s how securing a business loan can help you
+                  grow your enterprise.
                 </p>
 
                 <section
@@ -229,20 +236,24 @@ export default function BlogDetailPage() {
                     </h2>
                     <ul className={style.listDisc}>
                       <li>
-                      Business loans give you money to help open new stores or buy equipment.
+                        Business loans give you money to help open new stores or
+                        buy equipment.
                       </li>
                       <li>
-                      You can use loan money to improve your advertising and increase sales.
+                        You can use loan money to improve your advertising and
+                        increase sales.
                       </li>
                       <li>
-                      With a business loan, you can buy the latest technology and tools, keeping you ahead of your competitors.
+                        With a business loan, you can buy the latest technology
+                        and tools, keeping you ahead of your competitors.
                       </li>
                       <li>
-                      Having a loan lets you quickly take advantage of new opportunities and improves your business credit score.
-
+                        Having a loan lets you quickly take advantage of new
+                        opportunities and improves your business credit score.
                       </li>
                       <li>
-                      With a well-planned business loan you can increase your credit score.
+                        With a well-planned business loan you can increase your
+                        credit score.
                       </li>
                     </ul>
                   </div>
@@ -328,7 +339,14 @@ export default function BlogDetailPage() {
                     4. Upgrading Technology and Equipment
                   </h2>
                   <p className="mb-4">
-                  In today's fast-moving world, businesses need to use the latest technology and equipment to stay ahead. A business loan can help you buy new machines, upgrade your computers, or get the best software, so your business stays modern and works well. For instance, a small dairy farm in Punjab might use a business loan to invest in modern milking machines and refrigeration systems. This increases production efficiency helping the farm meet growing demand and grow profits.
+                    In today&#39;s fast-moving world, businesses need to use the
+                    latest technology and equipment to stay ahead. A business
+                    loan can help you buy new machines, upgrade your computers,
+                    or get the best software, so your business stays modern and
+                    works well. For instance, a small dairy farm in Punjab might
+                    use a business loan to invest in modern milking machines and
+                    refrigeration systems. This increases production efficiency
+                    helping the farm meet growing demand and grow profits.
                   </p>
                 </section>
                 <br />
@@ -342,7 +360,14 @@ export default function BlogDetailPage() {
                     5. Hiring and Training Employees
                   </h2>
                   <p className="mb-4">
-                  As your business grows, you'll need more skilled employees. A business loan can help you pay good salaries and offer benefits to attract the best workers. For instance, a small IT services company in Hyderabad might use a business loan to hire experienced developers and fund their ongoing training. This helps the company build a strong team that can handle more complex projects and support the business's growth
+                    As your business grows, you&#39;ll need more skilled employees.
+                    A business loan can help you pay good salaries and offer
+                    benefits to attract the best workers. For instance, a small
+                    IT services company in Hyderabad might use a business loan
+                    to hire experienced developers and fund their ongoing
+                    training. This helps the company build a strong team that
+                    can handle more complex projects and support the business&#39;s
+                    growth
                   </p>
                 </section>
                 <br />
@@ -368,7 +393,7 @@ export default function BlogDetailPage() {
                     sales by 30%.
                     <br />
                     <strong>Avoid Missing Out:</strong> Without a loan, you
-                    might miss these chances, which can slow your business's
+                    might miss these chances, which can slow your business&#39;s
                     growth. Research shows that 35% of businesses that missed
                     out reported slower growth.
                   </p>

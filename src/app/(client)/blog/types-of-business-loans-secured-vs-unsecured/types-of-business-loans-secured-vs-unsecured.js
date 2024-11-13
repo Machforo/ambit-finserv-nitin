@@ -234,14 +234,14 @@ export default function BlogDetailPage() {
                       Secured business loans require collateral like property or equipment, offering lower interest rates and longer tenures.
                       </li>
                       <li>
-                      Unsecured business loans don't need collateral but have higher interest rates and strict approval criteria.
+                      Unsecured business loans don&#39;t need collateral but have higher interest rates and strict approval criteria.
                       </li>
                       <li>
                       Types of secured loans include term loans, equipment finance, loans against property, and cash credit, among others.
 
                       </li>
                       <li>
-                      Unsecured loans like working capital loans and startup loans provide quick access to funds but rely on the borrower's credit score and bank statement.
+                      Unsecured loans like working capital loans and startup loans provide quick access to funds but rely on the borrower&#39;s credit score and bank statement.
                       </li>
                     </ul>
                   </div>
