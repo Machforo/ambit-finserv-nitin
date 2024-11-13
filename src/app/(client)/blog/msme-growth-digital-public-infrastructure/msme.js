@@ -227,7 +227,7 @@ export default function BlogDetailPage() {
                   <h2 className="text-2xl font-semibold mb-3">Key Takeaways</h2>
                   <ul className={style.listDisc}>
                     <li>
-                    MSMEs, with over 6.3 crore units, are vital to India's economy, driving employment and exports.
+                    MSMEs, with over 6.3 crore units, are vital to India&#39;s economy, driving employment and exports.
 
                     </li>
                     <li>
