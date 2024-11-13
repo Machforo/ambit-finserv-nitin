@@ -306,11 +306,11 @@ export default function BlogDetailPage() {
                     Examples
                   </h2>
                   <p className="mb-4">
-                    Business loan interest rates might seem confusing, but it's
+                    Business loan interest rates might seem confusing, but it&#39;s
                     important to know how they work to make smart financial
-                    choices. In this blog, we'll explain the key things that
+                    choices. In this blog, we&#39;ll explain the key things that
                     affect these rates, like the state of the economy and your
-                    credit score. Whether you're running a small business or a
+                    credit score. Whether you&#39;re running a small business or a
                     bigger company, understanding how your industry, location,
                     and loan type influence interest rates can help you get a
                     better deal. Keep reading for simple examples and tips that
@@ -443,7 +443,7 @@ export default function BlogDetailPage() {
                   }>
                   <h3 className="text-xl font-semibold mb-3">1. Credit Score</h3>
                   <p className="mb-4">
-                    A business's credit score reflects its creditworthiness and
+                    A business&#39;s credit score reflects its creditworthiness and
                     influences the interest rates offered. A business with a
                     CIBIL score of 800 might secure a loan at 9%, while a
                     business with a score of 650 could face a rate of 12%. For a
