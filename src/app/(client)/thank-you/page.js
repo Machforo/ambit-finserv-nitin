@@ -11,7 +11,7 @@ export default function ThankYou() {
         "Thank you for submitting your details! Our representative will reach out shortly from 1409331009. Kindly save this number to recognize the call."
       );
     } else {
-      setData("Your details have been submitted successfully!");
+      setData("Thank you for submitting your details! Our representative will reach out shortly from 1409331009. Kindly save this number to recognize the call.");
     }
   }, []);
   return (

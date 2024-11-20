@@ -17,8 +17,7 @@ $data = [
     "background_color" => "#FFFFFF",
     "icons" => [
         [
-            //"src" => "https://finvestcards.ambit.co/portal/ui/assets/images/common/logo1.png",
-            "src" => "https://finvest.ambit.co/business-cards/assets/images/common/logo1.png",
+            "src" => "https://finvestcards.ambit.co/portal/card/assets/images/common/logo1.png",
             "sizes" => "512x512",
             "type" => "image/png"
         ]

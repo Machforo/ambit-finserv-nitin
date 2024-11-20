@@ -12,7 +12,7 @@ $result     = $mysqli->query($_getQry);
 $_getRequ   = $result->fetch_object();
 $_ogImage   = '/assets/images/common/logo.png';
  if($_getRequ->image!=''){
-  $_ogImage  = "https://finvestcards.ambit.co/portal/storage/app/public/idcardimage/".$_getRequ->image;
+  $_ogImage  = "https://finvest.ambit.com/portal/storage/app/public/idcardimage/".$_getRequ->image;
  }
 
 ?>
@@ -49,7 +49,7 @@ $_ogImage   = '/assets/images/common/logo.png';
   <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
   <script type="text/javascript" src="assets/js/common/anoor/init.js"></script>
-  <!--<script type="text/javascript" src="https://finvestcards.ambit.co/portal/ui/sw.js"></script> -->
+  <!--<script type="text/javascript" src="https://finvest.ambit.com/card/sw.js"></script> -->
   
   <!-- <script src="https://www.youtube.com/player_api"></script> -->
 </head>

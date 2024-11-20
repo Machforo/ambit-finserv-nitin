@@ -93,7 +93,8 @@ export default function Footer() {
                 <FooterItem title={"Careers"} link="/career" />
                 {/* <FooterItem title={"Awards"} link="/awards" /> */}
                 <FooterItem title={"E-auction"} link="/e-auction" />
-
+                <FooterItem title={"Pay EMI"} link="/payment-via-emi" />
+                
                 <li className=" w-52  ">
                   <div className="w-fit relative cursor-pointer">
                     <div

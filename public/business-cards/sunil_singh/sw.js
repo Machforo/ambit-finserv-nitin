@@ -1,33 +1,54 @@
-let cacheName = 'lichfl_sunil';
+let cacheName = 'ambit';
 
 self.addEventListener('install', (e) => {
-    console.log('SUNIL Event listener - Install');
-    console.log('SUNIL Current cache name:', cacheName);
+    console.log('Event listener - Install');
+    console.log('Current cache name:', cacheName);
 
     e.waitUntil(
         caches.open(cacheName).then((cache) => cache.addAll([
-            '/sunil_singh/',
+            '/portal/card/',
         ]))
     );
 });
 
+
+
 self.addEventListener('fetch', (e) => {
-    console.log('SUNIL Event listener - Fetch');
-    console.log('SUNIL Current cache name:', cacheName);
-    console.log('SUNIL Request URL:', e.request.url);
+  console.log('Event listener - Fetch');
+  console.log('Current cache name:', cacheName);
+  console.log('Request URL:', e.request.url);
 
-    e.respondWith(
-        caches.match(e.request).then((response) => response || fetch(e.request))
-    );
+  e.respondWith(
+      caches.match(e.request).then((response) => response || fetch(e.request))
+  );
 });
 
-self.addEventListener('message', (event) => {
-    const { slug } = event.data;
-    console.log('SUNIL Event listener - Message');
-    console.log('SUNIL Received slug:', slug);
-    console.log('SUNIL Updating cache name...');
-    cacheName = slug;
-    console.log('SUNIL Updated cache name:', cacheName);
+// self.addEventListener('message', (event) => {
+//   const { slug } = event.data;
+//   console.log('Event listener - Message');
+//   console.log('Received slug:', slug);
+//   console.log('Updating cache name...');
+//   cacheName = slug;
+//   console.log('Updated cache name:', cacheName);
 
-    // Rest of your code..
-});
+//   // Rest of your code..
+// });
+
+
+
+// self.addEventListener('install', (e) => {
+
+   
+//   e.waitUntil(
+//     caches.open('Amit Pawar').then((cache) => cache.addAll([
+//       '/amit_pawar/',
+//     ])),
+//   );  
+// });
+
+// self.addEventListener('fetch', (e) => {
+//   console.log(e.request.url);
+//   e.respondWith(
+//     caches.match(e.request).then((response) => response || fetch(e.request)),
+//   );
+// });
