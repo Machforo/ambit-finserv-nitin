@@ -37,6 +37,10 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Collateral-Free Loans in India: How to Apply",
+      link: "/blog/collateral-free-loans-india",
+    },
+    {
       title: "Types Business loan in india",
       link: "/blog/types-of-business-loans-in-india",
     },
@@ -87,6 +91,10 @@ export default function BlogDetailPage() {
   ];
 
   const posts3 = [
+    {
+      title: "Collateral-Free Loans in India",
+      link: "/blog/collateral-free-loans-india",
+    },
     {
       title: "Unsecured Business Loan in India",
       link: "/unsecured-business-loan",

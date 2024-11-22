@@ -247,25 +247,30 @@ export default function BlogDetailPage() {
                     </h2>
                     <ul className={style.listDisc}>
                       <li>
-                        Loan Types: Commercial loans are for big investments;
+                        <strong>Loan Types:{" "}</strong>
+                         Commercial loans are for big investments;
                         business loans cover smaller needs like daily operations
                         and cash flow.
                       </li>
                       <li>
-                        Collateral & Process: Commercial loans need collateral
+                        <strong>Collateral & Process:{" "}</strong>
+                         Commercial loans need collateral
                         and take longer; business loans are faster with less
                         collateral.
                       </li>
                       <li>
-                        Government Schemes: MSMEs and women entrepreneurs have
+                        <strong>Government Schemes:{" "}</strong>
+                         MSMEs and women entrepreneurs have
                         special loan schemes offering flexibility.
                       </li>
                       <li>
-                        Approval Factors: Improve your credit score, keep clear
+                        <strong>Approval Factors:{" "}</strong>
+                         Improve your credit score, keep clear
                         financial records, and have a strong business plan.
                       </li>
                       <li>
-                        Compare Wisely: Check interest rates, repayment terms,
+                        <strong>Compare Wisely:{" "}</strong>
+                         Check interest rates, repayment terms,
                         and hidden fees to pick the best loan for your needs.
                       </li>
                     </ul>
@@ -279,7 +284,7 @@ export default function BlogDetailPage() {
                   }
                   className="z-10"
                 >
-                  <div className="relative w-full p-4 pb-2  ">
+                  <div className="relative w-full mt-2 pb-2">
                     <h2 className="text-2xl font-semibold mb-3">
                       What are commercial loans?
                     </h2>
@@ -348,12 +353,12 @@ export default function BlogDetailPage() {
                       seize in case of a default.
                     </li>
                     <li>
-                      <strong>Commercial Real Estate/Vehicle Loans:</strong>
+                      <strong>Commercial Real Estate/Vehicle Loans:{" "}</strong>
                       For buying or renovating commercial property or purchasing
                       a business vehicle, which itself serves as collateral.
                     </li>
                     <li>
-                      <strong>Bank Overdraft Facility:</strong>
+                      <strong>Bank Overdraft Facility:{" "}</strong>
                       Ability to withdraw funds more than what is available in
                       the company&#39;s current account.
                     </li>
@@ -542,43 +547,41 @@ export default function BlogDetailPage() {
                       Prepare financial statements, business plans, tax returns,
                       and any other required documents.
                     </li>
-                    <br />
+                    
                     <li>
                       <strong>Understand Factors Affecting Approval: </strong>
                       Creditworthiness, collateral, and business viability are
                       crucial.
                     </li>
-                    <br />
+                    
                     <li>
                       <strong>Submit Application: </strong>
                       Complete the loan application form with accurate details
                       and submit it along with the required documentation.
                     </li>
-                    <br />
-                    <li>
-                      <strong>
-                        How do you ensure increasing your chances of approval?
-                      </strong>
-                    </li>
-                    <br />
-                    <li>
+                  </ul>
+                  <h3 className="text-lg font-semibold mb-3">
+                  How do you ensure increasing your chances of approval?
+                  </h3>
+                  <ul className={style.listDisc}>
+                  <li>
                       <strong>Improve Credit Score: </strong>
                       Ensure your credit score is in good standing
                     </li>
-                    <br />
+                    
                     <li>
                       <strong>Prepare a Solid Business Plan: </strong>A detailed
                       and convincing business plan can significantly enhance
                       your chances of approval.
                     </li>
-                    <br />
+                   
                     <li>
                       <strong>Maintain Clear Financial Records: </strong>
                       Transparent and organized financial records reflect
                       reliability and preparedness.
                     </li>
-                  </ul>
 
+                    </ul>
                 </section>
 
                 <br />
@@ -598,13 +601,13 @@ export default function BlogDetailPage() {
                       <strong>Interest Rates: </strong>Compare rates from
                       different lenders to find the most competitive option.
                     </li>
-                    <br />
+                    
                     <li>
                       <strong>Repayment Terms: </strong>
                       Look for terms that suit your financial situation and cash
                       flow.
                     </li>
-                    <br />
+                    
                     <li>
                       <strong>Hidden Fees: </strong>
                       Be aware of any additional charges that may not be

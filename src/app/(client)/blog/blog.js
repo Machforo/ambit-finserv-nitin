@@ -47,7 +47,13 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "business-loan-interest-rates-factors";
+            let route = "collateral-free-loans-india";
+            if (
+              item?.title ===
+              "Collateral-Free Loans in India: How to Apply and Grow Your Business"
+            ) {
+              route = "collateral-free-loans-india";
+            }
 
             if (
               item?.title ===
