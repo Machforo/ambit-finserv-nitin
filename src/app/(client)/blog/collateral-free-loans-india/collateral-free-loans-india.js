@@ -13,7 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
-import image from "../../../../assets/images/new-int.jpeg";
+import image from "../../../../assets/images/collat.jpg";
 
 export default function BlogDetailPage() {
   const router = useRouter();

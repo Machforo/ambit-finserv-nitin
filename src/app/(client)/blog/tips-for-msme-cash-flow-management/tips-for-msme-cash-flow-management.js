@@ -38,6 +38,10 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Collateral-Free Loans in India: How to Apply",
+      link: "/blog/collateral-free-loans-india",
+    },
+    {
       title: "Types Business loan in india",
       link: "/blog/types-of-business-loans-in-india",
     },
@@ -68,7 +72,7 @@ export default function BlogDetailPage() {
     },
 
     {
-      title: "Types of Secured Business Loan                                         .",
+      title: "Types of Secured Business Loan",
       link: "/blog/types-of-business-loans-secured-vs-unsecured",
     },
 
@@ -85,11 +89,13 @@ export default function BlogDetailPage() {
       title: "Document Required for Secured Business loan",
       link: "/secured-business-loan",
     },
-
   ];
 
-
   const posts3 = [
+    {
+      title: "Collateral-Free Loans in India",
+      link: "/blog/collateral-free-loans-india",
+    },
     {
       title: "Unsecured Business Loan in India",
       link: "/unsecured-business-loan",
@@ -113,7 +119,6 @@ export default function BlogDetailPage() {
       title: "Document Required for Unecured Business loan",
       link: "/unsecured-business-loan",
     },
-
   ];
 
 

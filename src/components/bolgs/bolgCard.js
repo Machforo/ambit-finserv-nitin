@@ -7,7 +7,12 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
 
-  let route = "business-loan-interest-rates-factors";
+  let route = "collateral-free-loans-india";
+
+
+  if(title === "Collateral-Free Loans in India: How to Apply and Grow Your Business"){
+    route = "collateral-free-loans-india"
+  }
 
 
   if(title === "Key Elements Influencing Business Loan Interest Rates in 2024"){
