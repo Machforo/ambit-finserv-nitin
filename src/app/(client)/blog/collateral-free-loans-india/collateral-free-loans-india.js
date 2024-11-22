@@ -410,7 +410,7 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     India offers a variety of collateral-free loan options
                     designed to meet the diverse needs of entrepreneurs,
-                    startups, and MSMEs. Here's a breakdown of the most popular
+                    startups, and MSMEs. Here&#39;s a breakdown of the most popular
                     options:
                     <br />A retail store in a large urban market may receive an
                     interest rate of 10%, while a niche business in a smaller
@@ -483,7 +483,7 @@ export default function BlogDetailPage() {
                     </li>
                     <li>
                       <strong>Annual Turnover: </strong>
-                      Lenders often look at the business's financial
+                      Lenders often look at the business&#39;s financial
                       performance, including revenue and profits.
                     </li>
                   </ul>
