@@ -783,7 +783,7 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     Find out which option suits your needs best in our
                     comprehensive guide on{" "}
-                    <a className="text-[#853047] underline font-bold">
+                    <a href="https://finvest.ambit.co/blog/types-of-business-loans-in-india" className="text-[#853047] underline font-bold">
                       Types of Business Loans in India.
                     </a>
                   </p>
