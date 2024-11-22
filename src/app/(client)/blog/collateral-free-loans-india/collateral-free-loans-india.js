@@ -224,8 +224,7 @@ export default function BlogDetailPage() {
                   className="text-3xl font-bold mb-4"
                 >
                   <h1>
-                    Collateral-Free Loans in India: How to Apply and Grow Your
-                    Business
+                    Collateral-Free Loans in India: How to Apply and Grow Your Business
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
@@ -318,7 +317,7 @@ export default function BlogDetailPage() {
                     valuable assets in case of repayment issues. This makes them
                     a popular choice for MSMEs and startups lacking substantial
                     resources but possessing high growth potential. For
-                    instance, <a>unsecured business</a> loan are tailored to
+                    instance, <a className="text-[#853047] underline font-bold">unsecured business</a> loan are tailored to
                     meet the unique needs of MSMEs and small businesses without
                     collateral requirements.
                   </p>
@@ -340,7 +339,7 @@ export default function BlogDetailPage() {
                     <br />
                     If you&#39;re exploring which loan type is best for your
                     needs, check out our detailed guide on{" "}
-                    <a>Secured and Unsecured Business Loans</a>. It provides a
+                    <a className="text-[#853047] underline font-bold">Secured and Unsecured Business Loans</a>. It provides a
                     comprehensive comparison of the advantages, risks, and ideal
                     use cases for both options.
                   </p>
@@ -430,7 +429,7 @@ export default function BlogDetailPage() {
                   </h3>
                   <p className="mb-4">
                     Several government initiatives provide{" "}
-                    <a>collateral-free loans </a>
+                    <a className="text-[#853047] underline font-bold">collateral-free loans </a>
                     to boost entrepreneurship:
                   </p>
                   <ul className={style.listDisc}>
@@ -452,7 +451,7 @@ export default function BlogDetailPage() {
                   </ul>
                   <p className="mb-4">
                     Looking for a reliable option?{" "}
-                    <a>Apply now for a Collateral-Free Loan</a> to unlock growth
+                    <a className="text-[#853047] underline font-bold">Apply now for a Collateral-Free Loan</a> to unlock growth
                     opportunities for your business.
                   </p>
                 </section>
@@ -523,7 +522,7 @@ export default function BlogDetailPage() {
                     </li>
                   </ul>
                   <p className="mb-4">
-                    Looking to grow your MSME? <a>Apply for unsecured loans</a>{" "}
+                    Looking to grow your MSME? <a className="text-[#853047] underline font-bold">Apply for unsecured loans</a>{" "}
                     with minimal documentation and a simplified process,
                     designed to help businesses scale effectively.
                   </p>
@@ -573,7 +572,7 @@ export default function BlogDetailPage() {
                     What is the Application Process for Collateral-Free Loans?
                   </h2>
                   <p className="mb-4">
-                    <a>Applying for a collateral-free loan</a> is a
+                    <a className="text-[#853047] underline font-bold">Applying for a collateral-free loan</a> is a
                     straightforward process. Follow these steps to secure
                     funding quickly:
                   </p>
@@ -664,7 +663,7 @@ export default function BlogDetailPage() {
                     access to essential capital.
                   </p>
                   <p>
-                    <a>Apply Now for a Hassle-Free Unsecured Loan</a>
+                    <a className="text-[#853047] underline font-bold">Apply Now for a Hassle-Free Unsecured Loan </a>
                     and take the next step toward growing your business.
                   </p>
                 </section>
@@ -751,7 +750,7 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     Find out which option suits your needs best in our
                     comprehensive guide on{" "}
-                    <a>Types of Business Loans in India.</a>
+                    <a className="text-[#853047] underline font-bold">Types of Business Loans in India.</a>
                   </p>
                 </section>
                 <br />
