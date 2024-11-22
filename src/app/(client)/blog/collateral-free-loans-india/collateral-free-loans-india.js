@@ -224,7 +224,8 @@ export default function BlogDetailPage() {
                   className="text-3xl font-bold mb-4"
                 >
                   <h1>
-                    Collateral-Free Loans in India: How to Apply and Grow Your Business
+                    Collateral-Free Loans in India: How to Apply and Grow Your
+                    Business
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
@@ -242,12 +243,13 @@ export default function BlogDetailPage() {
                   Small, and Medium Enterprises). These loans enable businesses
                   to access capital without the burden of pledging assets as
                   collateral, fostering growth, innovation, and economic
-                  inclusion. In this guide, we explore everything you need to
-                  know about collateral-free loans, including their benefits,
-                  eligibility criteria, application process, and government
-                  schemes.
+                  inclusion.
                 </p>
-
+                <p className="my-4">
+                  In this guide, we explore everything you need to know about
+                  collateral-free loans, including their benefits, eligibility
+                  criteria, application process, and government schemes.
+                </p>
                 <section
                   id="1"
                   ref={(el) =>
@@ -312,14 +314,26 @@ export default function BlogDetailPage() {
                     where borrowers are not required to pledge any personal or
                     business assets. These loans are primarily granted based on
                     the borrower&#39;s creditworthiness, revenue potential, and
-                    financial health. Unlike secured loans, collateral-free
-                    loans eliminate the risk of losing property or other
-                    valuable assets in case of repayment issues. This makes them
-                    a popular choice for MSMEs and startups lacking substantial
-                    resources but possessing high growth potential. For
-                    instance, <a className="text-[#853047] underline font-bold">unsecured business</a> loan are tailored to
-                    meet the unique needs of MSMEs and small businesses without
-                    collateral requirements.
+                    financial health.
+                  </p>
+                  <p className="mb-4">
+                    Unlike secured loans, collateral-free loans eliminate the
+                    risk of losing property or other valuable assets in case of
+                    repayment issues. This makes them a popular choice for MSMEs
+                    and startups lacking substantial resources but possessing
+                    high growth potential.
+                  </p>
+
+                  <p className="mb-4">
+                    For instance,{" "}
+                    <a
+                      href="https://finvest.ambit.co/unsecured-business-loan"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      unsecured business
+                    </a>{" "}
+                    loan are tailored to meet the unique needs of MSMEs and
+                    small businesses without collateral requirements.
                   </p>
                 </section>
                 <br />
@@ -339,9 +353,14 @@ export default function BlogDetailPage() {
                     <br />
                     If you&#39;re exploring which loan type is best for your
                     needs, check out our detailed guide on{" "}
-                    <a className="text-[#853047] underline font-bold">Secured and Unsecured Business Loans</a>. It provides a
-                    comprehensive comparison of the advantages, risks, and ideal
-                    use cases for both options.
+                    <a
+                      href="https://finvest.ambit.co/blog/types-of-business-loans-secured-vs-unsecured"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      Secured and Unsecured Business Loans
+                    </a>
+                    . It provides a comprehensive comparison of the advantages,
+                    risks, and ideal use cases for both options.
                   </p>
                 </section>
                 <br />
@@ -362,12 +381,12 @@ export default function BlogDetailPage() {
                     face barriers in accessing capital due to the lack of
                     tangible assets for securing loans. This is where
                     collateral-free loans play a pivotal role.
-                    <br />
+                    {/* <br />
                     For Example, a business in Mumbai might secure a loan at
                     9.5% due to better financial infrastructure, whereas a
                     similar business in a rural area might get a loan at 11%.
                     For a ₹30 lakh loan, the annual interest difference would be
-                    ₹45,000.
+                    ₹45,000. */}
                   </p>
                   <ul className={style.listDecimal}>
                     <li>
@@ -409,8 +428,8 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     India offers a variety of collateral-free loan options
                     designed to meet the diverse needs of entrepreneurs,
-                    startups, and MSMEs. Here&#39;s a breakdown of the most popular
-                    options:
+                    startups, and MSMEs. Here&#39;s a breakdown of the most
+                    popular options:
                     <br />A retail store in a large urban market may receive an
                     interest rate of 10%, while a niche business in a smaller
                     town might get a rate of 12%. On a ₹20 lakh loan, the
@@ -429,7 +448,12 @@ export default function BlogDetailPage() {
                   </h3>
                   <p className="mb-4">
                     Several government initiatives provide{" "}
-                    <a className="text-[#853047] underline font-bold">collateral-free loans </a>
+                    <a
+                      href="https://www.psbloansin59minutes.com/collateral-free-loan-under-cgtmse-scheme"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      collateral-free loans{" "}
+                    </a>
                     to boost entrepreneurship:
                   </p>
                   <ul className={style.listDisc}>
@@ -449,11 +473,13 @@ export default function BlogDetailPage() {
                       establish greenfield enterprises.
                     </li>
                   </ul>
-                  <p className="mb-4">
+                  {/* <p className="mb-4">
                     Looking for a reliable option?{" "}
-                    <a className="text-[#853047] underline font-bold">Apply now for a Collateral-Free Loan</a> to unlock growth
-                    opportunities for your business.
-                  </p>
+                    <a className="text-[#853047] underline font-bold">
+                      Apply now for a Collateral-Free Loan
+                    </a>{" "}
+                    to unlock growth opportunities for your business.
+                  </p> */}
                 </section>
                 <br />
                 <section
@@ -522,7 +548,13 @@ export default function BlogDetailPage() {
                     </li>
                   </ul>
                   <p className="mb-4">
-                    Looking to grow your MSME? <a className="text-[#853047] underline font-bold">Apply for unsecured loans</a>{" "}
+                    Looking to grow your MSME?{" "}
+                    <a
+                      href="https://finvest.ambit.co/apply/unsecured-business-loan"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      Apply for unsecured loans
+                    </a>{" "}
                     with minimal documentation and a simplified process,
                     designed to help businesses scale effectively.
                   </p>
@@ -572,9 +604,8 @@ export default function BlogDetailPage() {
                     What is the Application Process for Collateral-Free Loans?
                   </h2>
                   <p className="mb-4">
-                    <a className="text-[#853047] underline font-bold">Applying for a collateral-free loan</a> is a
-                    straightforward process. Follow these steps to secure
-                    funding quickly:
+                    Applying for a collateral-free loan is a straightforward
+                    process. Follow these steps to secure funding quickly:
                   </p>
                   <ul className={style.listDecimal}>
                     <li>
@@ -620,7 +651,13 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     To apply, you typically need to provide the following
                     documents. You can also check your unsecured business loan
-                    eligibility easily with our Eligibility Calculator.
+                    eligibility easily with our{" "}
+                    <a
+                      className="text-[#853047] underline font-bold"
+                      href="https://finvest.ambit.co/unsecured-business-loan"
+                    >
+                      Eligibility Calculator.
+                    </a>
                   </p>
                   <ul className={style.listDisc}>
                     <li>
@@ -661,10 +698,6 @@ export default function BlogDetailPage() {
                     compared to secured loans. With digital applications, funds
                     can be disbursed within a few days, giving businesses timely
                     access to essential capital.
-                  </p>
-                  <p>
-                    <a className="text-[#853047] underline font-bold">Apply Now for a Hassle-Free Unsecured Loan </a>
-                    and take the next step toward growing your business.
                   </p>
                 </section>
                 <br />
@@ -750,7 +783,9 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     Find out which option suits your needs best in our
                     comprehensive guide on{" "}
-                    <a className="text-[#853047] underline font-bold">Types of Business Loans in India.</a>
+                    <a className="text-[#853047] underline font-bold">
+                      Types of Business Loans in India.
+                    </a>
                   </p>
                 </section>
                 <br />
@@ -764,7 +799,7 @@ export default function BlogDetailPage() {
                   <h2 className="text-2xl font-semibold mb-3">
                     Frequently Asked Questions (FAQs)
                   </h2>
-                  <br/>
+                  <br />
                   <h3>
                     <strong>
                       What are the interest rates for collateral-free loans?
@@ -788,8 +823,22 @@ export default function BlogDetailPage() {
                       How does the government support collateral-free loans?
                     </strong>
                   </h3>
-                  Government schemes like PMMY and CGTMSE offer guarantees on
-                  loans for MSMEs, reducing risk for lenders.
+                  Government schemes like{" "}
+                  <a
+                    className="text-[#853047] underline font-bold"
+                    href="https://www.mudra.org.in/"
+                  >
+                    PMMY
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    className="text-[#853047] underline font-bold"
+                    href="https://www.cgtmse.in/"
+                  >
+                    CGTMSE
+                  </a>{" "}
+                  offer guarantees on loans for MSMEs, reducing risk for
+                  lenders.
                   <br />
                   <br />
                   <h3>
