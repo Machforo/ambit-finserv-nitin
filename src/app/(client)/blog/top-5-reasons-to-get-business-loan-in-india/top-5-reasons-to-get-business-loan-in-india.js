@@ -638,7 +638,7 @@ export default function BlogDetailPage() {
                     </a>
                     backed by assets such as property, equipment, or inventory,
                     are ideal for long-term investments. Since these loans
-                    reduce the lender's risk, they come with lower interest
+                    reduce the lender&#39;s risk, they come with lower interest
                     rates and higher borrowing limits. They are perfect for
                     purposes like:{" "}
                   </p>
@@ -648,7 +648,7 @@ export default function BlogDetailPage() {
                   </ul>
                   <p className="mb-4">
                     Deciding between secured and unsecured loans depends on your
-                    business's financial situation and objectives. Unsecured
+                    business&#39;s financial situation and objectives. Unsecured
                     loans are ideal for immediate, short-term needs, while
                     secured loans provide better terms for long-term
                     investments, such as expanding operations or acquiring
