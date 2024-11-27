@@ -7,7 +7,14 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
 
-  let route = "collateral-free-loans-india";
+  let route = "top-5-reasons-to-get-business-loan-in-india";
+
+  if (
+    title ===
+    "Business Loans in India: Why Businesses Need Them and How to Apply"
+  ) {
+    route = "top-5-reasons-to-get-business-loan-in-india";
+  }
 
 
   if(title === "Collateral-Free Loans in India: How to Apply and Grow Your Business"){

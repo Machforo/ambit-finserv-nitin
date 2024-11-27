@@ -37,6 +37,11 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Top 5 Reasons to Get a Business Loan in India",
+      link: "/blog/top-5-reasons-to-get-business-loan-in-india",
+    },
+
+    {
       title: "Collateral-Free Loans in India: How to Apply",
       link: "/blog/collateral-free-loans-india",
     },
@@ -783,7 +788,7 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     Find out which option suits your needs best in our
                     comprehensive guide on{" "}
-                    <a className="text-[#853047] underline font-bold">
+                    <a href="https://finvest.ambit.co/blog/types-of-business-loans-in-india" className="text-[#853047] underline font-bold">
                       Types of Business Loans in India.
                     </a>
                   </p>
