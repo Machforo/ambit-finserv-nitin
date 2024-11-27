@@ -38,6 +38,11 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Top 5 Reasons to Get a Business Loan in India",
+      link: "/blog/top-5-reasons-to-get-business-loan-in-india",
+    },
+
+    {
       title: "Collateral-Free Loans in India: How to Apply",
       link: "/blog/collateral-free-loans-india",
     },

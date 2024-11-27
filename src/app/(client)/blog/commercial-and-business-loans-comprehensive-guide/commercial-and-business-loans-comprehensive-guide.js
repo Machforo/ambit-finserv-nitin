@@ -37,6 +37,15 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Top 5 Reasons to Get a Business Loan in India",
+      link: "/blog/top-5-reasons-to-get-business-loan-in-india",
+    },
+
+    {
+      title: "Collateral-Free Loans in India: How to Apply",
+      link: "/blog/collateral-free-loans-india",
+    },
+    {
       title: "Types Business loan in india",
       link: "/blog/types-of-business-loans-in-india",
     },
@@ -84,11 +93,13 @@ export default function BlogDetailPage() {
       title: "Document Required for Secured Business loan",
       link: "/secured-business-loan",
     },
-
   ];
 
-
   const posts3 = [
+    {
+      title: "Collateral-Free Loans in India",
+      link: "/blog/collateral-free-loans-india",
+    },
     {
       title: "Unsecured Business Loan in India",
       link: "/unsecured-business-loan",
@@ -112,7 +123,6 @@ export default function BlogDetailPage() {
       title: "Document Required for Unecured Business loan",
       link: "/unsecured-business-loan",
     },
-
   ];
   // const image =
   //   "https://ambittestbucket.s3.eu-north-1.amazonaws.com/images/1722533372560.jpeg";
