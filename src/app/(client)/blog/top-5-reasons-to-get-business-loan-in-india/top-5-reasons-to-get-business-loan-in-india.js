@@ -611,7 +611,7 @@ export default function BlogDetailPage() {
                   </h2>
                   <p className="mb-4">
                     <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/unsecured-business-loan">
-                      Unsecured business loans
+                      Unsecured business loans{" "}
                     </a>
                     are an excellent choice for businesses needing quick access
                     to funds without the need to pledge assets as collateral.
