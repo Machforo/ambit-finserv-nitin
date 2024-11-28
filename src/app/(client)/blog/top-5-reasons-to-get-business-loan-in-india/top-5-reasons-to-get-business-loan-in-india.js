@@ -574,7 +574,7 @@ export default function BlogDetailPage() {
                     </li>
                   </ul>
                   <p className="mb-4">
-                    <a href="https://finvest.ambit.co/apply">
+                    <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/apply">
                       Getting a business loan
                     </a>{" "}
                     can provide the financial support needed to address these
@@ -610,7 +610,7 @@ export default function BlogDetailPage() {
                     Unsecured Business Loans
                   </h2>
                   <p className="mb-4">
-                    <a className="https://finvest.ambit.co/unsecured-business-loan">
+                    <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/unsecured-business-loan">
                       Unsecured business loans
                     </a>
                     are an excellent choice for businesses needing quick access
@@ -633,7 +633,7 @@ export default function BlogDetailPage() {
                     Secured Business Loans
                   </h2>
                   <p className="mb-4">
-                    <a className="https://finvest.ambit.co/unsecured-business-loan">
+                    <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/unsecured-business-loan">
                       Secured business loans,{" "}
                     </a>
                     backed by assets such as property, equipment, or inventory,
@@ -656,7 +656,7 @@ export default function BlogDetailPage() {
                   </p>
                   <p>
                     To better understand{" "}
-                    <a target="https://finvest.ambit.co/blog/how-to-choose-the-right-business-loan-in-india">
+                    <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/blog/how-to-choose-the-right-business-loan-in-india">
                       how to choose the right business loan in India,
                     </a>{" "}
                     explore practical steps that can help align your decision
@@ -680,11 +680,11 @@ export default function BlogDetailPage() {
                   <ul className={style.listDisc}>
                     <li>
                       Decide whether you need a{" "}
-                      <a href="https://finvest.ambit.co/apply/secured-business-loan">
+                      <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/apply/secured-business-loan">
                         secured business loan
                       </a>{" "}
                       for long-term investments or an{" "}
-                      <a href="https://finvest.ambit.co/apply/unsecured-business-loan">
+                      <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/apply/unsecured-business-loan">
                         unsecured business loan
                       </a>{" "}
                       for short-term financial needs.
@@ -696,7 +696,7 @@ export default function BlogDetailPage() {
                     </li>
                     <li>
                       Compare lenders to find the best{" "}
-                      <a href="https://finvest.ambit.co/blog/business-loan-interest-rates-factors">
+                      <a  className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/blog/business-loan-interest-rates-factors">
                         business loan interest rates,
                       </a>{" "}
                       repayment terms, and loan amounts that match your
@@ -704,7 +704,7 @@ export default function BlogDetailPage() {
                     </li>
                     <li>
                       Accurately fill out the{" "}
-                      <a href="https://finvest.ambit.co/apply">
+                      <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/apply">
                         business loan application
                       </a>{" "}
                       and attach all necessary documents before submitting it
@@ -717,7 +717,7 @@ export default function BlogDetailPage() {
                   </ul>
                   <p>
                     For expert assistance and a hassle-free experience,{" "}
-                    <a href="tel:+919115998000">give us a missed call,</a> and
+                    <a className="text-[#853047] underline font-bold" href="tel:+919115998000">give us a missed call,</a> and
                     our team will guide you through the process.
                   </p>
                 </section>
