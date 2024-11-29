@@ -220,8 +220,7 @@ export default function BlogDetailPage() {
                   className="text-3xl font-bold mb-4"
                 >
                   <h1>
-                    Business Loans in India: Types, Eligibility, & Required
-                    Documents
+                    Business Loans in India: Types, Eligibility, & Required Documents
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
@@ -900,7 +899,7 @@ export default function BlogDetailPage() {
                       CIBIL score requirement?
                     </strong>
                   </h3>
-                  If your CIBIL score is below the lender's minimum, consider
+                  If your CIBIL score is below the lender&#39;s minimum, consider
                   secured loans where collateral reduces risk or work on
                   improving your credit score by managing existing debts before
                   reapplying. <br />
