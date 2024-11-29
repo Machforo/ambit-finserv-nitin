@@ -546,7 +546,7 @@ export default function BlogDetailPage() {
 
                 </section>
                 <br/>
-                <br />
+                
                 <section
                   id="6"
                   ref={(el) =>
