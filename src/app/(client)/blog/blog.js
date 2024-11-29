@@ -47,7 +47,14 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "top-5-reasons-to-get-business-loan-in-india";
+            let route = "business-loans-types-eligibility-documents";
+            if (
+              item?.title ===
+              "Business Loans in India: Types, Eligibility, & Required Documents"
+            ) {
+              route = "business-loans-types-eligibility-documents";
+            }
+
             if (
               item?.title ===
               "Business Loans in India: Why Businesses Need Them and How to Apply"

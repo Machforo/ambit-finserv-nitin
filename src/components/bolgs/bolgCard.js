@@ -7,7 +7,13 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
 
-  let route = "top-5-reasons-to-get-business-loan-in-india";
+  let route = "business-loans-types-eligibility-documents";
+  if (
+    title ===
+    "Business Loans in India: Types, Eligibility, & Required Documents"
+  ) {
+    route = "business-loans-types-eligibility-documents";
+  }
 
   if (
     title ===
