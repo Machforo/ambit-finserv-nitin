@@ -45,13 +45,13 @@ const AwardCard = ({
       className="overflow-hidden h-[450px] md:h-auto pt-10   px-8 lg:px-0"
     >
       <div
-        className={`group relative h-[250px] md:h-[420px] overflow-hidden  backdrop-blur-3xl  bg-gradient-to-t to-[#ffcc34] from-[#722e3e] flex items-center flex-col p-4 rounded-xl hover:rounded-xl transition-all duration-400 `}
+        className={`group relative h-[300px] md:h-[420px] overflow-hidden  backdrop-blur-3xl  bg-gradient-to-t to-[#ffcc34] from-[#722e3e] flex items-center flex-col p-4 rounded-xl hover:rounded-xl transition-all duration-400 `}
       >
         <p className=" font-semibold group-hover:text-[#722e3e] text-center   text-gray-800 ">
           {description}
         </p>
         <p className="text-sm text-center font-medium">{descriptions}</p>
-        <div className="relative flex items-center justify-center  w-[300px] md:h-[400px] h-[200px] md:overflow-hidden rounded-lg shadow-lg  ">
+        <div className="relative flex items-center justify-center  w-[300px] md:h-[400px] h-[260px] md:overflow-hidden rounded-lg shadow-lg  ">
           <Image
             src={image}
             layout="fill"

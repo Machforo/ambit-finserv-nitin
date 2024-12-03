@@ -89,7 +89,8 @@ const AwardsCarousel = () => {
         <Swiper
           effect={effect}
           grabCursor={true}
-          autoplay={{ delay: 1500 }}
+          autoplay={false}
+          // autoplay={{ delay: 1500 }}
           centeredSlides={true}
           slidesPerView={"auto"}
           spaceBetween={200}
@@ -102,7 +103,7 @@ const AwardsCarousel = () => {
           }}
           pagination={{ clickable: true }}
           modules={[EffectCoverflow, Pagination, Autoplay]}
-          className="swiper-container h-[320px] md:h-[520px]"
+          className="swiper-container h-[360px] md:h-[520px]"
           loop={true}
           loopAdditionalSlides={1}
           initialSlide={0}
