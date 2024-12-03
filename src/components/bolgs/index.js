@@ -54,11 +54,12 @@ const BlogSection = () => {
 
       <div className="max-w-6xl mx-auto">
         <Swiper
+          
           slidesPerView={1}
           autoplay={{ delay: 1500, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           modules={[Autoplay, Pagination]}
-          className="h-[360px] md:h-[470px]"
+          className="h-[500px] md:h-[520px]"
           breakpoints={{
             1024: {
               slidesPerView: 3,
