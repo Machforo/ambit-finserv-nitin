@@ -37,6 +37,16 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Used Car Loans: Meaning, Eligibility Criteria",
+      link: "/blog/used-car-loans-meaning-eligibility-benefits",
+    },
+
+    {
+      title: "Unsecured Business Loan - All You Need To Know",
+      link: "/blog/unsecured-business-loan-everything-you-need-to-know",
+    },
+
+    {
       title: "Business Loan Eligibility and Required Documents",
       link: "/blog/business-loans-types-eligibility-documents",
     },
@@ -101,6 +111,11 @@ export default function BlogDetailPage() {
   ];
 
   const posts3 = [
+    {
+      title: "Unsecured Business Loan - All You Need To Know",
+      link: "/blog/unsecured-business-loan-everything-you-need-to-know",
+    },
+
     {
       title: "Collateral-Free Loans in India",
       link: "/blog/collateral-free-loans-india",
