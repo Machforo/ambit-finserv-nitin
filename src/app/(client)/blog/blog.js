@@ -47,7 +47,25 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "business-loans-types-eligibility-documents";
+            let route = "used-car-loans-meaning-eligibility-benefits";
+
+            if (
+              item?.title ===
+              "Used Car Loans: Meaning, Eligibility Criteria, and Benefits"
+            ) {
+              route = "used-car-loans-meaning-eligibility-benefits";
+            }
+
+            if (
+              item?.title ===
+              "Unsecured Business Loans in India - A Complete Guide MSMEs"
+            ) {
+              route = "unsecured-business-loan-everything-you-need-to-know";
+            }
+
+
+
+
             if (
               item?.title ===
               "Business Loans in India: Types, Eligibility, & Required Documents"

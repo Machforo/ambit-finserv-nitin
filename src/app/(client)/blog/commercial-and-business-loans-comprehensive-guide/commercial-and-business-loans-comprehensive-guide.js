@@ -37,6 +37,16 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Used Car Loans: Meaning, Eligibility Criteria",
+      link: "/blog/used-car-loans-meaning-eligibility-benefits",
+    },
+
+    {
+      title: "Unsecured Business Loan - All You Need To Know",
+      link: "/blog/unsecured-business-loan-everything-you-need-to-know",
+    },
+
+    {
       title: "Business Loan Eligibility and Required Documents",
       link: "/blog/business-loans-types-eligibility-documents",
     },
@@ -101,6 +111,11 @@ export default function BlogDetailPage() {
   ];
 
   const posts3 = [
+    {
+      title: "Unsecured Business Loan - All You Need To Know",
+      link: "/blog/unsecured-business-loan-everything-you-need-to-know",
+    },
+
     {
       title: "Collateral-Free Loans in India",
       link: "/blog/collateral-free-loans-india",
@@ -252,7 +267,6 @@ export default function BlogDetailPage() {
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
                   id="1"
-                 
                 >
                   <div className="relative w-full p-4 pb-2  ">
                     <div className="absolute bottom-0 right-0 w-1/3 h-14 border-r-2 border-b-2 border-r-[#F30402] border-b-[#F30402]"></div>
@@ -262,31 +276,29 @@ export default function BlogDetailPage() {
                     </h2>
                     <ul className={style.listDisc}>
                       <li>
-                        <strong>Loan Types:{" "}</strong>
-                         Commercial loans are for big investments;
-                        business loans cover smaller needs like daily operations
-                        and cash flow.
+                        <strong>Loan Types: </strong>
+                        Commercial loans are for big investments; business loans
+                        cover smaller needs like daily operations and cash flow.
                       </li>
                       <li>
-                        <strong>Collateral & Process:{" "}</strong>
-                         Commercial loans need collateral
-                        and take longer; business loans are faster with less
-                        collateral.
+                        <strong>Collateral & Process: </strong>
+                        Commercial loans need collateral and take longer;
+                        business loans are faster with less collateral.
                       </li>
                       <li>
-                        <strong>Government Schemes:{" "}</strong>
-                         MSMEs and women entrepreneurs have
-                        special loan schemes offering flexibility.
+                        <strong>Government Schemes: </strong>
+                        MSMEs and women entrepreneurs have special loan schemes
+                        offering flexibility.
                       </li>
                       <li>
-                        <strong>Approval Factors:{" "}</strong>
-                         Improve your credit score, keep clear
-                        financial records, and have a strong business plan.
+                        <strong>Approval Factors: </strong>
+                        Improve your credit score, keep clear financial records,
+                        and have a strong business plan.
                       </li>
                       <li>
-                        <strong>Compare Wisely:{" "}</strong>
-                         Check interest rates, repayment terms,
-                        and hidden fees to pick the best loan for your needs.
+                        <strong>Compare Wisely: </strong>
+                        Check interest rates, repayment terms, and hidden fees
+                        to pick the best loan for your needs.
                       </li>
                     </ul>
                   </div>
@@ -368,12 +380,12 @@ export default function BlogDetailPage() {
                       seize in case of a default.
                     </li>
                     <li>
-                      <strong>Commercial Real Estate/Vehicle Loans:{" "}</strong>
+                      <strong>Commercial Real Estate/Vehicle Loans: </strong>
                       For buying or renovating commercial property or purchasing
                       a business vehicle, which itself serves as collateral.
                     </li>
                     <li>
-                      <strong>Bank Overdraft Facility:{" "}</strong>
+                      <strong>Bank Overdraft Facility: </strong>
                       Ability to withdraw funds more than what is available in
                       the company&#39;s current account.
                     </li>
@@ -562,13 +574,13 @@ export default function BlogDetailPage() {
                       Prepare financial statements, business plans, tax returns,
                       and any other required documents.
                     </li>
-                    
+
                     <li>
                       <strong>Understand Factors Affecting Approval: </strong>
                       Creditworthiness, collateral, and business viability are
                       crucial.
                     </li>
-                    
+
                     <li>
                       <strong>Submit Application: </strong>
                       Complete the loan application form with accurate details
@@ -576,35 +588,36 @@ export default function BlogDetailPage() {
                     </li>
                   </ul>
                   <h3 className="text-lg font-semibold mb-3">
-                  How do you ensure increasing your chances of approval?
+                    How do you ensure increasing your chances of approval?
                   </h3>
                   <ul className={style.listDisc}>
-                  <li>
+                    <li>
                       <strong>Improve Credit Score: </strong>
                       Ensure your credit score is in good standing
                     </li>
-                    
+
                     <li>
                       <strong>Prepare a Solid Business Plan: </strong>A detailed
                       and convincing business plan can significantly enhance
                       your chances of approval.
                     </li>
-                   
+
                     <li>
                       <strong>Maintain Clear Financial Records: </strong>
                       Transparent and organized financial records reflect
                       reliability and preparedness.
                     </li>
-
-                    </ul>
+                  </ul>
                 </section>
 
                 <br />
-                <section  id="9"
+                <section
+                  id="9"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
-                  }>
-                <p className="mb-4">
+                  }
+                >
+                  <p className="mb-4">
                     There are certain factors that you should consider before
                     opting for a particular loan which align with your business
                     requirements to avoid overborrowing and you should be able
@@ -616,22 +629,21 @@ export default function BlogDetailPage() {
                       <strong>Interest Rates: </strong>Compare rates from
                       different lenders to find the most competitive option.
                     </li>
-                    
+
                     <li>
                       <strong>Repayment Terms: </strong>
                       Look for terms that suit your financial situation and cash
                       flow.
                     </li>
-                    
+
                     <li>
                       <strong>Hidden Fees: </strong>
                       Be aware of any additional charges that may not be
                       immediately apparent.
                     </li>
                   </ul>
-
                 </section>
-                <br/>
+                <br />
                 <section
                   id="10"
                   ref={(el) =>

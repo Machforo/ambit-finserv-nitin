@@ -7,7 +7,22 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
 
-  let route = "business-loans-types-eligibility-documents";
+  let route = "used-car-loans-meaning-eligibility-benefits";
+
+  if (
+    title ===
+    "Used Car Loans: Meaning, Eligibility Criteria, and Benefits"
+  ) {
+    route = "used-car-loans-meaning-eligibility-benefits";
+  }
+
+  if (
+    title ===
+    "Unsecured Business Loans in India - A Complete Guide MSMEs"
+  ) {
+    route = "unsecured-business-loan-everything-you-need-to-know";
+  }
+
   if (
     title ===
     "Business Loans in India: Types, Eligibility, & Required Documents"
