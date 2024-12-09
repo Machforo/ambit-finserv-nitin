@@ -32,18 +32,18 @@ import twentySeven from "@/src/assets/images/LeaderShip/anil_mehta.png";
 export default function LeaderShip() {
   const [selected, setSelected] = useState("board");
   const director = [
-    {
-      name: "SANJAY SAKHUJA",
-      post: "Non-Executive Chairman",
-      src: fifteen,
-      description: [
-        "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
+    // {
+    //   name: "SANJAY SAKHUJA",
+    //   post: "Non-Executive Chairman",
+    //   src: fifteen,
+    //   description: [
+    //     "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
 
-        "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
+    //     "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
 
-        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
-      ],
-    },
+    //     "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+    //   ],
+    // },
 
     {
       name: "SANJAY AGARWAL",
@@ -109,7 +109,7 @@ export default function LeaderShip() {
     // },
     {
       name: "ANIL JAGGIA",
-      post: "Independent Director and Chairman of IT Strategy Committee",
+      post: "Independent Director and Non-Executive Chairman and Chairman of IT Strategy Committee",
       src: twentySix,
       description: [
         "Anil Jaggia has close to four decades of expertise in Banking and Financial Services covering HDFC Bank, Centurion Bank of Punjab and Citi Bank. A senior banker with an impeccable leadership track record, Anil brings in considerable expertise in Information Technology, Risk Management, Finance, Customer Service, Operations, Financial inclusion, Enterprise Transformation, Quality Improvement, and Administration. He is presently an Advisor and Consultant in Financial Services sector.",
@@ -219,18 +219,18 @@ export default function LeaderShip() {
   const KeyManagement = [
     //old
 
-    {
-      name: "SANJAY SAKHUJA",
-      post: "Non-Executive Chairman",
-      src: fifteen,
-      description: [
-        "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
+    // {
+    //   name: "SANJAY SAKHUJA",
+    //   post: "Non-Executive Chairman",
+    //   src: fifteen,
+    //   description: [
+    //     "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
 
-        "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
+    //     "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
 
-        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
-      ],
-    },
+    //     "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+    //   ],
+    // },
     {
       name: "SANJAY AGARWAL",
       post: "CEO and Whole Time Director",
