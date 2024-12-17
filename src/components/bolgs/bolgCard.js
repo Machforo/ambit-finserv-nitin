@@ -6,19 +6,14 @@ import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-
   let route = "used-car-loans-meaning-eligibility-benefits";
 
-  if (
-    title ===
-    "Used Car Loans: Meaning, Eligibility Criteria, and Benefits"
-  ) {
+  if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
     route = "used-car-loans-meaning-eligibility-benefits";
   }
 
   if (
-    title ===
-    "Unsecured Business Loans in India - A Complete Guide for MSMEs"
+    title === "Unsecured Business Loans in India - A Complete Guide for MSMEs"
   ) {
     route = "unsecured-business-loan-everything-you-need-to-know";
   }
@@ -37,31 +32,36 @@ const BlogCard = ({ image, title, desc, date, id }) => {
     route = "top-5-reasons-to-get-business-loan-in-india";
   }
 
-
-  if(title === "Collateral-Free Loans in India: How to Apply and Grow Your Business"){
-    route = "collateral-free-loans-india"
+  if (
+    title ===
+    "Collateral-Free Loans in India: How to Apply and Grow Your Business"
+  ) {
+    route = "collateral-free-loans-india";
   }
 
-
-  if(title === "Key Elements Influencing Business Loan Interest Rates in 2024"){
-    route = "business-loan-interest-rates-factors"
+  if (
+    title === "Key Elements Influencing Business Loan Interest Rates in 2024"
+  ) {
+    route = "business-loan-interest-rates-factors";
   }
 
-
-  if(title === "Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely"){
-    route = "business-loan-interest-rates-flat-vs-reducing-how-to-choose"
+  if (
+    title ===
+    "Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely"
+  ) {
+    route = "business-loan-interest-rates-flat-vs-reducing-how-to-choose";
   }
 
-
-  if(title === "How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs"){
-    route = "commercial-and-business-loans-comprehensive-guide"
+  if (
+    title ===
+    "How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs"
+  ) {
+    route = "commercial-and-business-loans-comprehensive-guide";
   }
 
-
-  if(title === "How to Choose the Right Business Loan for Your Business"){
-    route = "how-to-choose-the-right-business-loan-in-india"
+  if (title === "How to Choose the Right Business Loan for Your Business") {
+    route = "how-to-choose-the-right-business-loan-in-india";
   }
-
 
   if (title === "7 Proven Strategies for Effective MSME Cash Flow Management") {
     route = "tips-for-msme-cash-flow-management";

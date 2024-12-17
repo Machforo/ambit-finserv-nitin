@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { images } from "@/src/assets/images";
 import { LoginContext } from "@/src/app/admin/layout";
@@ -41,7 +41,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [AboutOpen, setAboutOpen] = useState(false);
   const [AddressOpen, setAddressOpen] = useState(false);
   const [users, setUsers] = useState({});
-
+  const router = useRouter()
   let { setLoginState } = useContext(LoginContext);
   const pathname = usePathname();
 
@@ -511,6 +511,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     isLogin: false,
                     token: "",
                   });
+                  router.push("/admin")
                 }}
                 className="flex items-center gap-3.5 py-4 ml-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
@@ -567,6 +568,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     isLogin: false,
                     token: "",
                   });
+                  router.push("/admin")
                 }}
                 className="flex items-center gap-3.5 py-4 ml-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
@@ -634,6 +636,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     isLogin: false,
                     token: "",
                   });
+                  router.push("/admin")
                 }}
                 className="flex items-center gap-3.5 py-4 ml-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
@@ -747,7 +750,9 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     isLogin: false,
                     token: "",
                   });
+                  router.push("/admin")
                 }}
+
                 className="flex items-center gap-3.5 py-4 ml-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
                 <svg
@@ -805,6 +810,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     isLogin: false,
                     token: "",
                   });
+                  router.push("/admin")
                 }}
                 className="flex items-center gap-3.5 py-4 ml-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
@@ -866,6 +872,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     isLogin: false,
                     token: "",
                   });
+                  router.push("/admin")
                 }}
                 className="flex items-center gap-3.5 py-4 ml-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base"
               >
