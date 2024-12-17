@@ -13,7 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
-import image from "../../../../assets/images/unsec.svg";
+import image from "../../../../assets/images/unsec.jpg";
 
 export default function BlogDetailPage() {
   const router = useRouter();
@@ -152,7 +152,7 @@ export default function BlogDetailPage() {
     { label: "Home", path: "/" },
     { label: "Blog", path: "/blog" },
     {
-      label: "Used Car Loans",
+      label: "Unsecured Business Loan India",
       path: "",
     },
   ];
@@ -244,7 +244,7 @@ export default function BlogDetailPage() {
                   className="text-3xl font-bold mb-4"
                 >
                   <h1>
-                    Unsecured Business Loans in India - A Complete Guide MSMEs
+                  Unsecured Business Loans in India - A Complete Guide for MSMEs
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
