@@ -166,7 +166,7 @@ export default function BlogDetailPage() {
   const headings = [
     {
       id: "0",
-      title: "Unsecured Business Loans in India - A Complete Guide MSMEs",
+      title: "Unsecured Business Loans in India - A Complete Guide for MSMEs",
     },
     { id: "1", title: "What Are Unsecured Business Loans?" },
     { id: "3", title: "Key Features of Unsecured Business Loans" },

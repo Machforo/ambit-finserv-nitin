@@ -58,7 +58,7 @@ export default function BlogPage() {
 
             if (
               item?.title ===
-              "Unsecured Business Loans in India - A Complete Guide MSMEs"
+              "Unsecured Business Loans in India - A Complete Guide for MSMEs"
             ) {
               route = "unsecured-business-loan-everything-you-need-to-know";
             }
