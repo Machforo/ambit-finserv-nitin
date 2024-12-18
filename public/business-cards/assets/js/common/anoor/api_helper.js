@@ -1,6 +1,7 @@
 //const BASE_PATH_DATA='https://dev1.anurcloud.com/ambit/portal/api/';
-const BASE_PATH_DATA='https://finvestcards.ambit.co/portal/api/';
-
+//const BASE_PATH_DATA='https://dev.anurcloud.com/ambit/api/';   //old
+const BASE_PATH_DATA='https://finvestcards.ambit.co/portal/api/';     //new
+  
 //API PATH ASSIGN AND DEFINE
 const UPDATE_LEAD_COUNT = BASE_PATH_DATA +'lead_count';
 const FETCH_LEAD_DETAILS = BASE_PATH_DATA+'getleadlist';

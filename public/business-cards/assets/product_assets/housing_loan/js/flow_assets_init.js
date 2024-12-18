@@ -31,98 +31,98 @@ function customAssets() {
 }
 
 function load_assets_init_images() {
-    game.load.image("bg_ambit", IMG_COM_PATH + "bg_ambit.jpg");
-   // game.load.image('bg_photo', IMG_COM_PATH+'bg_photo.png');
-
-    game.load.image("bg_photo", window.params.image);
-    game.load.image("qr_image", window.params.qrcode);
-
-
-      game.load.image('contact_icon', IMG_COM_PATH+'contact_icon.png');
-      game.load.image('mail_icon', IMG_COM_PATH+'mail_icon.png'); 
-      game.load.image('adres_icon', IMG_COM_PATH+'adres_icon.png');
-      game.load.image('add_home_screen', IMG_COM_PATH+'add_home_screen.png');
-      game.load.image('our_product', IMG_COM_PATH+'our_product.png');
-      game.load.image('save_contact', IMG_COM_PATH+'save_contact.png');
-      // game.load.image('qr', IMG_COM_PATH+'qr.png'); 
-      game.load.image('whatsapp_chat', IMG_COM_PATH+'whatsapp_chat.png');
-      game.load.image('facebook', IMG_COM_PATH+'facebook.png');
-      game.load.image('instagram', IMG_COM_PATH+'instagram.png');
-      //game.load.image('twitter', IMG_COM_PATH+'twitter.png');
-      game.load.image('linkedin', IMG_COM_PATH+'linkedin.png');
-      game.load.image('call', IMG_COM_PATH+'call.png');
-      game.load.image('share_contact', IMG_COM_PATH+'share_contact.png');
-      game.load.image('website', IMG_COM_PATH+'website.png');
-      game.load.image('home_icn', IMG_COM_PATH+'home_icn.png');
-      game.load.image('home_icn_', IMG_COM_PATH+'home_icn_.png');
-      game.load.image('ios_pwa', IMG_COM_PATH+'ios_pwa.png');
-      game.load.image('upload_btn', IMG_COM_PATH+'upload_btn.png');
-      game.load.image('bg_frame', IMG_COM_PATH+'bg_frame.png');
-      game.load.image('bg_framebox', IMG_COM_PATH+'bg_framebox.png');
-
-
-
-
-      //Our Product
-      game.load.image('photo_bg', IMG_COM_PATH+'photo_bg.png');
-      game.load.image('bg_product', IMG_COM_PATH+'bg_product.jpg');
-      game.load.image('apply_now_btn', IMG_COM_PATH+'apply_now_btn.png');
-      game.load.image('pari_apply_now_btn', IMG_COM_PATH+'pari_apply_now_btn.png');
-      game.load.image('vyapar_apply_now_btn', IMG_COM_PATH+'vyapar_apply_now_btn.png');
-      game.load.image('parivahan', IMG_COM_PATH+'parivahan.png');
-      game.load.image('udyam', IMG_COM_PATH+'udyam.png');
-      game.load.image('vyapar', IMG_COM_PATH+'vyapar.png');
-      game.load.image('check', IMG_COM_PATH+'check.png');
-      game.load.image('uncheck', IMG_COM_PATH+'uncheck.png');
-      game.load.image('photo_bg_one', IMG_COM_PATH+'photo_bg_one.png');
-      game.load.image('bg_frame_one', IMG_COM_PATH+'bg_frame_one.png');
-      game.load.image('bg_framebox_one', IMG_COM_PATH+'bg_framebox_one.png');
-
-
-
-      //Udyam Description
-
-      game.load.image('bg_udyam', IMG_COM_PATH+'bg_udyam.jpg');
-      game.load.image('apply_now_btn_', IMG_COM_PATH+'apply_now_btn_.png');
-      game.load.image('more_info_btn', IMG_COM_PATH+'more_info_btn.png');
-      game.load.image('video_btn', IMG_COM_PATH+'video_btn.png'); 
-
-//Parivahan Description
-
-      game.load.image('bg_Parivahan', IMG_COM_PATH+'bg_Parivahan.jpg');
-      game.load.image('pari_apply_now_btn_', IMG_COM_PATH+'pari_apply_now_btn_.png'); 
-      game.load.image('more_info_btn', IMG_COM_PATH+'more_info_btn.png');
-      game.load.image('video_btn', IMG_COM_PATH+'video_btn.png'); 
-
-//Vyapar Description
-
-      game.load.image('bg_Vyapar', IMG_COM_PATH+'bg_Vyapar.jpg');
-      game.load.image('vyapar_apply_now_btn_', IMG_COM_PATH+'vyapar_apply_now_btn_.png');
-      game.load.image('more_info_btn', IMG_COM_PATH+'more_info_btn.png');
-      game.load.image('video_btn', IMG_COM_PATH+'video_btn.png'); 
-
-//Udyam Form
-
-      game.load.image('udyam_form', IMG_COM_PATH+'udyam_form.jpg');
-      game.load.image('save_continue', IMG_COM_PATH+'save_continue.png');
-      game.load.image('udyam_home_icn', IMG_COM_PATH+'udyam_home_icn.png');
-
-//Parivahan Form
-
-      game.load.image('parivahan_form', IMG_COM_PATH+'parivahan_form.jpg');
-      game.load.image('save_continue', IMG_COM_PATH+'save_continue.png');
-      game.load.image('pari_home_icn', IMG_COM_PATH+'pari_home_icn.png');
-
-//Vyapar Form     
-
-      game.load.image('vyapar_form', IMG_COM_PATH+'vyapar_form.jpg');
-      game.load.image('save_continue', IMG_COM_PATH+'save_continue.png');
-      game.load.image('vyapar_home_icn', IMG_COM_PATH+'vyapar_home_icn.png');
-
-//otp screen
-      game.load.image('bg_otp', IMG_COM_PATH+'bg_otp.jpg');
-      game.load.image('reset_btn', IMG_COM_PATH+'reset_btn.png');
-      game.load.image('submit_btn', IMG_COM_PATH+'submit_btn.png');
+      game.load.image("bg_ambit", IMG_COM_PATH + "bg_ambit.jpg");
+      // game.load.image('bg_photo', IMG_COM_PATH+'bg_photo.png');
+   
+       game.load.image("bg_photo", window.params.image);
+       game.load.image("qr_image", window.params.qrcode);
+   
+   
+         game.load.image('contact_icon', IMG_COM_PATH+'contact_icon.png');
+         game.load.image('mail_icon', IMG_COM_PATH+'mail_icon.png'); 
+         game.load.image('adres_icon', IMG_COM_PATH+'adres_icon.png');
+         game.load.image('add_home_screen', IMG_COM_PATH+'add_home_screen.png');
+         game.load.image('our_product', IMG_COM_PATH+'our_product.png');
+         game.load.image('save_contact', IMG_COM_PATH+'save_contact.png');
+         // game.load.image('qr', IMG_COM_PATH+'qr.png'); 
+         game.load.image('whatsapp_chat', IMG_COM_PATH+'whatsapp_chat.png');
+         game.load.image('facebook', IMG_COM_PATH+'facebook.png');
+         game.load.image('instagram', IMG_COM_PATH+'instagram.png');
+         //game.load.image('twitter', IMG_COM_PATH+'twitter.png');
+         game.load.image('linkedin', IMG_COM_PATH+'linkedin.png');
+         game.load.image('call', IMG_COM_PATH+'call.png');
+         game.load.image('share_contact', IMG_COM_PATH+'share_contact.png');
+         game.load.image('website', IMG_COM_PATH+'website.png');
+         game.load.image('home_icn', IMG_COM_PATH+'home_icn.png');
+         game.load.image('home_icn_', IMG_COM_PATH+'home_icn_.png');
+         game.load.image('ios_pwa', IMG_COM_PATH+'ios_pwa.png');
+         game.load.image('upload_btn', IMG_COM_PATH+'upload_btn.png');
+         game.load.image('bg_frame', IMG_COM_PATH+'bg_frame.png');
+         game.load.image('bg_framebox', IMG_COM_PATH+'bg_framebox.png');
+   
+   
+   
+   
+         //Our Product
+         game.load.image('photo_bg', IMG_COM_PATH+'photo_bg.png');
+         game.load.image('bg_product', IMG_COM_PATH+'bg_product.jpg');
+         game.load.image('apply_now_btn', IMG_COM_PATH+'apply_now_btn.png');
+         game.load.image('pari_apply_now_btn', IMG_COM_PATH+'pari_apply_now_btn.png');
+         game.load.image('vyapar_apply_now_btn', IMG_COM_PATH+'vyapar_apply_now_btn.png');
+         game.load.image('parivahan', IMG_COM_PATH+'parivahan.png');
+         game.load.image('udyam', IMG_COM_PATH+'udyam.png');
+         game.load.image('vyapar', IMG_COM_PATH+'vyapar.png');
+         game.load.image('check', IMG_COM_PATH+'check.png');
+         game.load.image('uncheck', IMG_COM_PATH+'uncheck.png');
+         game.load.image('photo_bg_one', IMG_COM_PATH+'photo_bg_one.png');
+         game.load.image('bg_frame_one', IMG_COM_PATH+'bg_frame_one.png');
+         game.load.image('bg_framebox_one', IMG_COM_PATH+'bg_framebox_one.png');
+   
+   
+   
+         //Udyam Description
+   
+         game.load.image('bg_udyam', IMG_COM_PATH+'bg_udyam.jpg');
+         game.load.image('apply_now_btn_', IMG_COM_PATH+'apply_now_btn_.png');
+         game.load.image('more_info_btn', IMG_COM_PATH+'more_info_btn.png');
+         game.load.image('video_btn', IMG_COM_PATH+'video_btn.png'); 
+   
+   //Parivahan Description
+   
+         game.load.image('bg_Parivahan', IMG_COM_PATH+'bg_Parivahan.jpg');
+         game.load.image('pari_apply_now_btn_', IMG_COM_PATH+'pari_apply_now_btn_.png'); 
+         game.load.image('more_info_btn', IMG_COM_PATH+'more_info_btn.png');
+         game.load.image('video_btn', IMG_COM_PATH+'video_btn.png'); 
+   
+   //Vyapar Description
+   
+         game.load.image('bg_Vyapar', IMG_COM_PATH+'bg_Vyapar.jpg');
+         game.load.image('vyapar_apply_now_btn_', IMG_COM_PATH+'vyapar_apply_now_btn_.png');
+         game.load.image('more_info_btn', IMG_COM_PATH+'more_info_btn.png');
+         game.load.image('video_btn', IMG_COM_PATH+'video_btn.png'); 
+   
+   //Udyam Form
+   
+         game.load.image('udyam_form', IMG_COM_PATH+'udyam_form.jpg');
+         game.load.image('save_continue', IMG_COM_PATH+'save_continue.png');
+         game.load.image('udyam_home_icn', IMG_COM_PATH+'udyam_home_icn.png');
+   
+   //Parivahan Form
+   
+         game.load.image('parivahan_form', IMG_COM_PATH+'parivahan_form.jpg');
+         game.load.image('save_continue', IMG_COM_PATH+'save_continue.png');
+         game.load.image('pari_home_icn', IMG_COM_PATH+'pari_home_icn.png');
+   
+   //Vyapar Form     
+   
+         game.load.image('vyapar_form', IMG_COM_PATH+'vyapar_form.jpg');
+         game.load.image('save_continue', IMG_COM_PATH+'save_continue.png');
+         game.load.image('vyapar_home_icn', IMG_COM_PATH+'vyapar_home_icn.png');
+   
+   //otp screen
+         game.load.image('bg_otp', IMG_COM_PATH+'bg_otp.jpg');
+         game.load.image('reset_btn', IMG_COM_PATH+'reset_btn.png');
+         game.load.image('submit_btn', IMG_COM_PATH+'submit_btn.png');
       //game.load.image('otp_box', IMG_COM_PATH+'otp_box.png');
 
   // game.load.image("frame", IMG_COM_PATH + "frame.png");

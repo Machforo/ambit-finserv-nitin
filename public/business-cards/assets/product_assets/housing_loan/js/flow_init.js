@@ -98,7 +98,7 @@ window.common_screens = [
         "anchor": [0, 0.5],
         "scale": 1,
         "onClickFn": "contactvcf()",
-       // "onClickFn": "download_local_file(\'https://finvest.ambit.com/card/assets/pdf/amit_pawar.vcf\')"
+       // "onClickFn": "download_local_file(\'https://dev.anurcloud.com/ambit/ui/assets/pdf/amit_pawar.vcf\')"
        // "onClickFn": "download_local_file(\'https://dev.anurcloud.com/public_html/ambit/ui/assets/pdf/amit_pawar.vcf\')"
        
     },
@@ -559,9 +559,22 @@ window.common_screens = [
         },
 
         {
+          "sprite": "vyapar_apply_now_btn",
+          "x": 580,
+          "y": 850,//1650,
+          "loop": false,
+          "timing": 0,
+          "delay": 0,
+          "toTopObj": 2,
+          "anchor": [0, 0],
+          "scale": 1,
+          "onClickFn": "vyapar()"
+      },
+
+        {
           "sprite": "apply_now_btn",   //udhay_form
           "x": 580,
-          "y": 850,
+          "y": 1250,//850,
           "loop": false,
           "timing": 0,
           "delay": 0,
@@ -575,7 +588,7 @@ window.common_screens = [
         {
             "sprite": "pari_apply_now_btn",
             "x": 580,
-            "y": 1250,
+            "y": 1650,//1250,
             "loop": false,
             "timing": 0,
             "delay": 0,
@@ -585,23 +598,26 @@ window.common_screens = [
             "onClickFn": "parivahan()"
         },
 
+      
+
+
         {
-            "sprite": "vyapar_apply_now_btn",
-            "x": 580,
-            "y": 1650,
-            "loop": false,
-            "timing": 0,
-            "delay": 0,
-            "toTopObj": 2,
-            "anchor": [0, 0],
-            "scale": 1,
-            "onClickFn": "vyapar()"
-        },
+          "sprite": "vyapar",
+          "x": 80,
+          "y": 530,//1330,
+          "loop": false,
+          "timing": 0,
+          "delay": 0,
+          "toTopObj": 2,
+          "anchor": [0, 0],
+          "scale": 1,
+          "onClickFn": "goToPage(5)"
+      },
 
         {
             "sprite": "udyam",
             "x": 80,
-            "y": 530,
+            "y": 930, //530,
             "loop": false,
             "timing": 0,
             "delay": 0,
@@ -614,7 +630,7 @@ window.common_screens = [
         {
           "sprite": "parivahan",
           "x": 80,
-          "y": 930,
+          "y": 1330,//930,
           "loop": false,
           "timing": 0,
           "delay": 0,
@@ -624,18 +640,7 @@ window.common_screens = [
           "onClickFn": "goToPage(4)"
       },
 
-        {
-            "sprite": "vyapar",
-            "x": 80,
-            "y": 1330,
-            "loop": false,
-            "timing": 0,
-            "delay": 0,
-            "toTopObj": 2,
-            "anchor": [0, 0],
-            "scale": 1,
-            "onClickFn": "goToPage(5)"
-        },
+     
 
         {
             "sprite": "home_icn_",

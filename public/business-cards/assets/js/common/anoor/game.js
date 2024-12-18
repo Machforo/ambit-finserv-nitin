@@ -3853,26 +3853,48 @@ function share() {
   window.open_url("localhost/pnb_dvc/");
 }
 
-function facebook_callback() {
+// function facebook_callback() {
 
-  window.open_url("https://www.facebook.com/ambitfinvest");
-}
+//   window.open_url("https://www.facebook.com/ambitfinvest");
+// }
+
+// function insta_callback() {
+
+//   window.open_url("https://www.instagram.com/ambitfinvestofficial/?igshid=MzRlODBiNWFlZA%3D%3D");
+// }
+
+// function twitter_callback() {
+
+//   window.open_url("https://twitter.com/iciciprulife");
+// }
+
+// function linkedin_callback() {
+
+//   window.open_url("https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in");
+// }
+
+
+
+
+//social media starts
 
 function insta_callback() {
-
-  window.open_url("https://www.instagram.com/ambitfinvestofficial/?igshid=MzRlODBiNWFlZA%3D%3D");
+        
+  window.location.href = 'https://www.instagram.com/ambitfinvestofficial/?igshid=MzRlODBiNWFlZA'
+   
 }
 
-function twitter_callback() {
+function facebook_callback() {
 
-  window.open_url("https://twitter.com/iciciprulife");
+  window.location.href = 'https://www.facebook.com/ambitfinvest/'
+  
 }
 
 function linkedin_callback() {
 
-  window.open_url("https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in");
+  window.location.href = 'https://www.linkedin.com/company/ambit-private-limited/'
+  
 }
-
 
 
 
@@ -4353,7 +4375,7 @@ async function submit() {
 
 
   if(udhayam_loan == true){
-    result_api = await call_ADD_CREATE_LOAN_ACT(firstName,lastName,city,mobileNumber,pincode,state,dobPicker,mailId,'Udhayam Loan',flow_slug);
+    result_api = await call_ADD_CREATE_LOAN_ACT(firstName,lastName,city,mobileNumber,pincode,state,dobPicker,mailId,'Udayam Loan',flow_slug);
     udhayam_loan = false;
   }
 
