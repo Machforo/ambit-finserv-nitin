@@ -6,7 +6,7 @@ $(document).ready(function () {
   //console.log(window.location.href.trim());
   var cururlset = window.location.href.trim();
 
-  cururlset = cururlset.split("/");
+  cururlset = cururlset.split("=");
   var finalslug = cururlset[cururlset.length - 1];
 
   window.finalslug = finalslug;
