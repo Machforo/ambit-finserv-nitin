@@ -34,13 +34,11 @@ const LoginPage = () => {
         },
         onSuccess: (result) => {
           if (result.success) {
-            // Update login state
             setLoginState({
               isLogin: true,
               token: result.token,
             });
 
-            // Save user and token in local storage
             dispatch({ type: SET_USER_DETAILS, payload: result?.user });
             localStorage.setItem(ACCESS_TOKEN, JSON.stringify(result.token));
             localStorage.setItem('user', JSON.stringify(result?.user));
