@@ -232,7 +232,7 @@ const Loan = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
 
-      <HeroSection sliderImages={sliderImages} />
+      <HeroSection sliderImages={sliderImages} link="/apply/unsecured-business-loan"/>
       <LoanCompontCard />
       <BackToTop />
     </>
