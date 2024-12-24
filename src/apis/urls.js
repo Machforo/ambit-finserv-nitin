@@ -1,6 +1,5 @@
 export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
 
-// export const apiBaseUrl = "http://localhost:8000"
 
 const apiUrls = {
   auth: {
