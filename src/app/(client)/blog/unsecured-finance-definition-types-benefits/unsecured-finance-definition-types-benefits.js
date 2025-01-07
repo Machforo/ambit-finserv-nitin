@@ -230,8 +230,7 @@ export default function BlogDetailPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  Unsecured Finance: Definition, Types, and How It Works for
-                  Businesses
+                  Unsecured Finance: Definition, Types, and How It Works for Businesses
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> 22 September
