@@ -84,9 +84,9 @@ const Modal = ({ onClose, onAgree, children }) => {
             </li>
             <br />
             <li>
-              &#39;Payment Service Provider&#39; (PSP) or &#39;PSP App&#39; The entities
-              which are allowed to issue virtual addresses to the Users and
-              provide payment (credit / debit) services to individuals or
+              &#39;Payment Service Provider&#39; (PSP) or &#39;PSP App&#39; The
+              entities which are allowed to issue virtual addresses to the Users
+              and provide payment (credit / debit) services to individuals or
               entities and are regulated by the Reserve Bank of India, in
               accordance with the Payments and Settlement Systems Act, 2007.
             </li>
@@ -186,9 +186,7 @@ const Modal = ({ onClose, onAgree, children }) => {
             telephonic / technical support or version updates on their handheld
             devices/desktops from NPCI/AFPL. User Obligations
           </p>
-          <h3 className="text-xl font-medium pb-3 mt-10">
-          User Obligations: 
-          </h3>
+          <h3 className="text-xl font-medium pb-3 mt-10">User Obligations:</h3>
           <ul>
             <li>
               The User is aware of the loan details being held with AFPL and
@@ -722,6 +720,16 @@ const LoanForm = () => {
               >
                 Download your QR
               </a>
+              <div>
+                <p className="text-gray-600 mt-4">
+                  Disclaimer: Please note that the QR code provided is intended
+                  solely for the EMI payments and charges. It should not be used
+                  for part pre-payments or foreclosure payments.If any part
+                  pre-payment or foreclosure payment received through QR, the
+                  same would be accounted as EMI only and account will not be
+                  foreclosed and part pre-payment will not be adjusted
+                </p>
+              </div>
             </div>
           )}
         </div>
