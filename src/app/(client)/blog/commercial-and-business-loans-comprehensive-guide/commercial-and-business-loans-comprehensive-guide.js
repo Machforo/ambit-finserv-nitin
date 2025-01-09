@@ -237,8 +237,7 @@ export default function BlogDetailPage() {
                 >
                   <h1>
                     {" "}
-                    How Commercial Loans Differ from Business Loans: A Detailed
-                    Guide for Entrepreneurs
+                    How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">

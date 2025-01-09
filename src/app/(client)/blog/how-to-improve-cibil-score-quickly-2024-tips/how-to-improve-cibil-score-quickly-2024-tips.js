@@ -230,8 +230,7 @@ export default function BlogDetailPage() {
                   className="text-3xl font-bold mb-4"
                 >
                   <h1>
-                    CIBIL Score: Importance, Ranges, and 5 Essential Tips to
-                    Boost Your Credit
+                    CIBIL Score: Importance, Ranges, and 5 Essential Tips to Boost Your Credit
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">

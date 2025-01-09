@@ -234,8 +234,7 @@ export default function BlogDetailPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  <h1>Business Loan Interest Rates: Flat vs. Reducing and How to
-                  Choose Wisely</h1>
+                  <h1>Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely</h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> 11 September
