@@ -130,13 +130,13 @@ export default function ConnectorAgreement() {
               CONNECTOR for the purposes of this CA with prior written approval
               of the AFPL. However, the CONNECTOR shall not use the logo or any
               trade name or trademark/copyright of the AFPL in any other form
-              without AFPL's prior written consent.
+              without AFPL&#39;s prior written consent.
             </li>
 
             <li>
               All information obtained by the CONNECTOR during the course of
               performance of its duties under this CA, whether expressly
-              furnished to it by the AFPL or otherwise, relating to the AFPL's
+              furnished to it by the AFPL or otherwise, relating to the AFPL&#39;s
               customers or regarding its business, shall be treated as strictly
               confidential. The CONNECTOR shall be bound by the provisions of
               this clause during the duration of this CA and even after its
@@ -162,7 +162,7 @@ export default function ConnectorAgreement() {
               terminate this CA without assigning any reason for the termination
               but after giving to the CONNECTOR a notice in writing of at least
               7 (seven) days. The CONNECTOR must disburse minimum one (01) case
-              in six (06) months, failing that it will be AFPL's discretion to
+              in six (06) months, failing that it will be AFPL&#39;s discretion to
               terminate the empanelment without giving any notice.
             </li>
 
@@ -212,7 +212,7 @@ export default function ConnectorAgreement() {
             </li>
 
             <li>
-              CONNECTOR'S relationship with AFPL will be that of an independent
+              CONNECTOR&#39;S relationship with AFPL will be that of an independent
               contractor sharing a principal to principal relation with each
               other and nothing in this CA should be construed to create or
               imply a partnership, agency, joint venture or employer-employee
@@ -233,10 +233,10 @@ export default function ConnectorAgreement() {
               oneself on the Mobile App and shall, for completing the said
               registration process: (a) correctly fill/enter all the information
               in the requisite fields/columns provided on the registration page
-              of the Mobile App ("Registration Page") or similar page; and (b)
+              of the Mobile App (&#39;Registration Page&#39;) or similar page; and (b)
               upload a photo of all the necessary documents as mentioned in the
               Registration Page or similar page as per the instructions provided
-              therein (collectively, "Registration Process"). In the event,
+              therein (collectively, &#39;Registration Process&#39;). In the event,
               there is any change/modification/correction in the information
               uploaded on the Registration Page, the CONNECTOR shall, hereby
               undertake to update the information on the Mobile App or to the

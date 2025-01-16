@@ -15,6 +15,9 @@ const LoanApplications = () => {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [loanType, setLoanType] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [pageSize] = useState(10); // Number of items per page
   const { getQuery } = useGetQuery();
 
   const fetchedLoanApplications = async () => {
@@ -24,6 +27,8 @@ const LoanApplications = () => {
     if (fromDate) queryParams.append("fromDate", fromDate);
     if (toDate) queryParams.append("toDate", toDate);
     if (loanType) queryParams.append("loan_type", loanType);
+    queryParams.append("page", currentPage); // Add current page to query
+    queryParams.append("limit", pageSize); // Add page size to query
 
     const url = `${
       apiUrls?.loanApplications?.getLoanApplications
@@ -33,6 +38,7 @@ const LoanApplications = () => {
       url: url,
       onSuccess: (result) => {
         setData(result?.data);
+        setTotalPages(result?.pagination?.totalPages || 1); // Update total pages
         setLoading(false);
       },
       onFail: (err) => {
@@ -44,8 +50,9 @@ const LoanApplications = () => {
 
   useEffect(() => {
     fetchedLoanApplications();
-  }, []);
+  }, [currentPage]); // Refetch data when currentPage changes
 
+  
   const columns = [
     {
       Header: "Loan Type",
@@ -245,12 +252,18 @@ const LoanApplications = () => {
     xlsx(sheetData, settings);
   };
 
+  const handlePageChange = (newPage) => {
+    if (newPage > 0 && newPage <= totalPages) {
+      setCurrentPage(newPage); // Update current page
+    }
+  };
+
   if (loading) {
     return <Loading />;
   }
 
   return (
-    <Box background="white" p="4">
+<Box background="white" p="4">
       <Flex mb="4" alignItems="center">
         <label>From Date </label>
         <Input
@@ -289,7 +302,10 @@ const LoanApplications = () => {
         <Button
           title="Apply Filters"
           classNames="!bg-[#2c3e50]"
-          onClick={fetchedLoanApplications}
+          onClick={() => {
+            setCurrentPage(1); // Reset to first page when filters change
+            fetchedLoanApplications();
+          }}
         />
         <Button
           title="Download Excel"
@@ -303,7 +319,24 @@ const LoanApplications = () => {
         data={data}
         columns={columns}
       />
+      {/* Pagination Controls */}
+      <Flex justifyContent="center" mt="4">
+        <Button
+          title="Previous"
+          classNames="!bg-[#2c3e50]"
+          disabled={currentPage === 1}
+          onClick={() => handlePageChange(currentPage - 1)}
+        />
+        <Box mx="4">Page {currentPage} of {totalPages}</Box>
+        <Button
+          title="Next"
+          classNames="!bg-[#2c3e50]"
+          disabled={currentPage === totalPages}
+          onClick={() => handlePageChange(currentPage + 1)}
+        />
+      </Flex>
     </Box>
+    
   );
 };
 
