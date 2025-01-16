@@ -406,7 +406,7 @@ export default function ConnectorAgreement() {
                 CONNECTOR is liable to pay to AFPL under this CA or on any other
                 account what so ever. The CONNECTOR shall immediately reimburse
                 any amount, which has been accidentally paid to the CONNECTOR.
-                RE's decision with regard to payments shall be final & binding
+                RE&#39;s decision with regard to payments shall be final & binding
                 on the CONNECTOR.
               </li>
 
@@ -423,7 +423,7 @@ export default function ConnectorAgreement() {
                 CONNECTOR will not be paid any Referral fee in respect of that
                 disbursement(s). If Referral fee has already been paid to the
                 CONNECTOR for such disbursement(s), that payment will be
-                reversed, and the amount will be deducted from the CONNECTOR's
+                reversed, and the amount will be deducted from the CONNECTOR&#39;s
                 subsequent payout/s.
               </li>
             </ul>
