@@ -47,7 +47,11 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "used-car-loans-meaning-eligibility-benefits";
+            let route = "union-budget-2025-msme-updates-reforms-benefits";
+
+            if (item?.title === "Union Budget 2025-26: MSMEs Set to Soar") {
+              route = "union-budget-2025-msme-updates-reforms-benefits";
+            }
 
             if (
               item?.title ===
@@ -62,9 +66,6 @@ export default function BlogPage() {
             ) {
               route = "unsecured-business-loan-everything-you-need-to-know";
             }
-
-
-
 
             if (
               item?.title ===
