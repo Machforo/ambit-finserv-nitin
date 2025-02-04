@@ -11,12 +11,31 @@ export const metadata = {
     canonical:
       "https://finvest.ambit.co/blog/budget-2025-msme-reforms-benefits",
   },
-//   openGraph: {
-//     title: "How a Business Loan Can Transform Your Business in 2024",
-//     description:
-//       "Explore how a business loan can improve cash flow, enable expansion, and hire top talent to grow your enterprise in 2024",
-//   },
+  openGraph: {
+    title: "Union Budget 2025-26: Empowering Indian MSMEs for Greater Growth",
+    description:
+      "Explore the transformative changes for MSMEs in the Union Budget 2025-26. Learn about new classifications, enhanced credit access, and tax reforms aimed at boosting India's small businesses.",
+    url: "https://finvest.ambit.co/blog/budget-2025-msme-reforms-benefits",
+    siteName: "Ambit Finvest",
+    images: [
+      {
+        url: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/images/1738668863638.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Union Budget 2025 MSME Reforms",
+      },
+    ],
+  },
+  twitter: {
+    card: "Union Budget 2025-26: Empowering Indian MSMEs for Greater Growth",
+    title: "Union Budget 2025-26: Empowering Indian MSMEs for Greater Growth",
+    description:
+      "Explore the transformative changes for MSMEs in the Union Budget 2025-26. Learn about new classifications, enhanced credit access, and tax reforms aimed at boosting India's small businesses.",
+    images: ["https://ambittestbuckets.s3.ap-south-1.amazonaws.com/images/1738668863638.jpeg"],
+  },
 };
+
+
 
 const page = () => {
   return <Budget />;
