@@ -6,7 +6,11 @@ import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
-  let route = "used-car-loans-meaning-eligibility-benefits";
+  let route = "union-budget-2025-msme-updates-reforms-benefits";
+
+  if (title === "Union Budget 2025-26: MSMEs Set to Soar") {
+    route = "union-budget-2025-msme-updates-reforms-benefits";
+  }
 
   if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
     route = "used-car-loans-meaning-eligibility-benefits";

@@ -37,6 +37,11 @@ export default function BlogDetailPage() {
 
   const posts = [
     {
+      title: "Union Budget 2025: Key Reforms and Opportunities for MSMEs",
+      link: "/blog/union-budget-2025-msme-updates-reforms-benefits",
+    },
+
+    {
       title: "Used Car Loans: Meaning, Eligibility Criteria",
       link: "/blog/used-car-loans-meaning-eligibility-benefits",
     },
