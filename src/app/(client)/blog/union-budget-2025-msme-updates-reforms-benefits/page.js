@@ -9,13 +9,13 @@ export const metadata = {
     "Budget 2025, MSME in India, New MSME classification, Credit for MSMEs, Union Budget 2025-26",
   alternates: {
     canonical:
-      "https://finvest.ambit.co/blog/budget-2025-msme-reforms-benefits",
+      "https://finvest.ambit.co/blog/union-budget-2025-msme-updates-reforms-benefits",
   },
   openGraph: {
     title: "Union Budget 2025-26: Empowering Indian MSMEs for Greater Growth",
     description:
       "Explore the transformative changes for MSMEs in the Union Budget 2025-26. Learn about new classifications, enhanced credit access, and tax reforms aimed at boosting India's small businesses.",
-    url: "https://finvest.ambit.co/blog/budget-2025-msme-reforms-benefits",
+    url: "https://finvest.ambit.co/blog/union-budget-2025-msme-updates-reforms-benefits",
     siteName: "Ambit Finvest",
     images: [
       {
