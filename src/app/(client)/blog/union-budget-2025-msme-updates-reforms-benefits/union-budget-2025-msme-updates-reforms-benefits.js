@@ -242,7 +242,7 @@ export default function BlogDetailPage() {
                 />
                 <SocialMediaIcons />
                 <p className="my-4">
-                  We have all been aware that MSMEs are the backbone of India's
+                  We have all been aware that MSMEs are the backbone of India&#39;s
                   economy, contributing nearly 30% to the GDP and employing over
                   11 Crore people.
                   <br />
@@ -559,7 +559,7 @@ export default function BlogDetailPage() {
                       <strong>Boosting MSME Exports: </strong>A new term loan
                       scheme has been announced for offering up to ₹20 crore to
                       MSME exporters. This will strengthen their global
-                      competitiveness and expand India's footprint in
+                      competitiveness and expand India&#39;s footprint in
                       international trade.
                     </li>
                   </ul>
@@ -799,7 +799,7 @@ export default function BlogDetailPage() {
                       <br/>
                       A new term loan scheme has been announced for offering up
                       to ₹20 crore to MSME exporters. This will strengthen their
-                      global competitiveness and expand India's footprint in
+                      global competitiveness and expand India&#39;s footprint in
                       international trade.
                     </li>
                   </ol>
