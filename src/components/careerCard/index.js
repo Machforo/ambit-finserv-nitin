@@ -45,7 +45,7 @@ export default function CareerCard({ data }) {
                 overflow: "hidden",
               }}
             >
-              {data?.location}
+              {data?.location} | {data?.state}
             </span>
             {isOverflowing && !isExpanded && (
               <button
