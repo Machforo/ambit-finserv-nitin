@@ -47,7 +47,46 @@ export default function BlogPage() {
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
         {blogs.length > 0 ? (
           blogs.map((item, index) => {
-            let route = "business-loan-interest-rates-factors";
+            let route = "union-budget-2025-msme-updates-reforms-benefits";
+
+            if (item?.title === "Union Budget 2025-26: MSMEs Set to Soar") {
+              route = "union-budget-2025-msme-updates-reforms-benefits";
+            }
+
+            if (
+              item?.title ===
+              "Used Car Loans: Meaning, Eligibility Criteria, and Benefits"
+            ) {
+              route = "used-car-loans-meaning-eligibility-benefits";
+            }
+
+            if (
+              item?.title ===
+              "Unsecured Business Loans in India - A Complete Guide for MSMEs"
+            ) {
+              route = "unsecured-business-loan-everything-you-need-to-know";
+            }
+
+            if (
+              item?.title ===
+              "Business Loans in India: Types, Eligibility, & Required Documents"
+            ) {
+              route = "business-loans-types-eligibility-documents";
+            }
+
+            if (
+              item?.title ===
+              "Business Loans in India: Why Businesses Need Them and How to Apply"
+            ) {
+              route = "top-5-reasons-to-get-business-loan-in-india";
+            }
+
+            if (
+              item?.title ===
+              "Collateral-Free Loans in India: How to Apply and Grow Your Business"
+            ) {
+              route = "collateral-free-loans-india";
+            }
 
             if (
               item?.title ===
@@ -161,7 +200,7 @@ export default function BlogPage() {
                       <div className="text-sm">{item.date}</div>
                     </div>
                     <h2
-                      className={`text-[#3d3d3d] font-medium text-3xl md:text-xl ${
+                      className={`text-[#3d3d3d] font-medium text-[1.2rem] md:text-xl ${
                         index === 1 ? "md:mr-12 mr-8" : ""
                       }`}
                     >
@@ -183,12 +222,12 @@ export default function BlogPage() {
           <button
             disabled
             type="button"
-            class="py-2.5 px-5 me-2 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 inline-flex items-center"
+            className="py-2.5 px-5 me-2 text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 inline-flex items-center"
           >
             <svg
               aria-hidden="true"
               role="status"
-              class="inline w-4 h-4 me-3 text-gray-200 animate-spin dark:text-gray-600"
+              className="inline w-4 h-4 me-3 text-gray-200 animate-spin dark:text-gray-600"
               viewBox="0 0 100 101"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"

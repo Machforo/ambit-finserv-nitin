@@ -552,7 +552,7 @@ const VyaparLoanComponentCard = () => {
         </div>
       </div>
 
-      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[400px]">
+      <div className="px-0 relative bg-[#f68c28] overflow-hidden justify-center items-center  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[530px]">
         <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
           <div className="">
             <h2 className="uppercase text-3xl md:text-4xl font-bold text-center text-black ">

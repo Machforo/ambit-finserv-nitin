@@ -1,6 +1,5 @@
-export const apiBaseUrl = "https://3.7.244.206.nip.io";
+export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
 
-// export const apiBaseUrl = "http://localhost:8000"
 
 const apiUrls = {
   auth: {
@@ -183,6 +182,10 @@ const apiUrls = {
   },
   email:{
     send:"/api/v1/email/send"
+  },
+  qrCodes:{
+    getQrCodes:"/api/v1/qrCodes/qrcodes",
+    uploadQrCodes:"/api/v1/qrCodes/upload"
   }
 };
 

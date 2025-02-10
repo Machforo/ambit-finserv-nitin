@@ -32,16 +32,32 @@ import twentySeven from "@/src/assets/images/LeaderShip/anil_mehta.png";
 export default function LeaderShip() {
   const [selected, setSelected] = useState("board");
   const director = [
+    // {
+    //   name: "SANJAY SAKHUJA",
+    //   post: "Non-Executive Chairman",
+    //   src: fifteen,
+    //   description: [
+    //     "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
+
+    //     "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
+
+    //     "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+    //   ],
+    // },
     {
-      name: "SANJAY SAKHUJA",
-      post: "Non-Executive Chairman",
-      src: fifteen,
+      name: "ANIL JAGGIA",
+      post: "Independent Director and Non-Executive Chairman and Chairman of IT Strategy Committee",
+      src: twentySix,
       description: [
-        "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
+        "Anil Jaggia has close to four decades of expertise in Banking and Financial Services covering HDFC Bank, Centurion Bank of Punjab and Citi Bank. A senior banker with an impeccable leadership track record, Anil brings in considerable expertise in Information Technology, Risk Management, Finance, Customer Service, Operations, Financial inclusion, Enterprise Transformation, Quality Improvement, and Administration. He is presently an Advisor and Consultant in Financial Services sector.",
 
-        "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
+        "Anil is ex-Group Head and ex-Chief Information Officer of HDFC Bank. He is well known in the Banking Industry as a Technology leader who spearheaded HDFC Bank’s IT function at a market leadership position. At HDFC Bank, he also led the various other functions like Legal, Financial Inclusion, Quality and Customer Service . As Chief Operating Officer, he was responsible for IT, Finance, Operations & Legal functions and was part of the core leadership team which helped restructure and recapitalize Centurion Bank of Punjab. He has successfully executed three mergers, while integrating all business processes including IT system in record time. Anil has worked with Citibank in India, Singapore and USA in businesses covering Cash Management, International Trade, Foreign Exchanges & Derivatives, Asset Sale and Commercial Cards and worked across functional areas including Business Management, Product Management, Operations, Sales and Trading. He held the position of Head – Forex & Derivatives as his last assignment with Citi Bank in India.",
 
-        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+        "Currently on the Board of Ctrl S Datacenters Ltd and Epimoney Private Limited, He has been associated with Epimoney Pvt Ltd, a Fintech lending startup, since inception in 2016 and guided the company in a nascent sector through various business cycles and led the Risk Management and IT at the board level. Anil has previously served on the Boards of Yes Bank Ltd as an Independent Director where he headed the IT Strategy Committee and served on various other committees including risk Management. He has also served on the boards of SBI Cards and Payment Services Private Limited and HDB Financial Services Limited. While serving on the Board of HDB Services during its growth phase, Anil played a key role in guiding strategy, IT, Risk Management and Credit.",
+
+        "He has also served on the Global Customer Advisory Board of IBM; and Global Customer Advisory Board of CISCO.",
+
+        "He is a MBA (PGDM) from IIM Ahmedabad and B. Tech. from IIT Kanpur.",
       ],
     },
 
@@ -107,22 +123,6 @@ export default function LeaderShip() {
     //     "Mr. K M Jayarao has a bachelor's degree in Mechanical Engineering and attended management programs conducted by the University of Michigan School of Executive Education Centre and JP Morgan.",
     //   ],
     // },
-    {
-      name: "ANIL JAGGIA",
-      post: "Independent Director and Chairman of IT Strategy Committee",
-      src: twentySix,
-      description: [
-        "Anil Jaggia has close to four decades of expertise in Banking and Financial Services covering HDFC Bank, Centurion Bank of Punjab and Citi Bank. A senior banker with an impeccable leadership track record, Anil brings in considerable expertise in Information Technology, Risk Management, Finance, Customer Service, Operations, Financial inclusion, Enterprise Transformation, Quality Improvement, and Administration. He is presently an Advisor and Consultant in Financial Services sector.",
-
-        "Anil is ex-Group Head and ex-Chief Information Officer of HDFC Bank. He is well known in the Banking Industry as a Technology leader who spearheaded HDFC Bank’s IT function at a market leadership position. At HDFC Bank, he also led the various other functions like Legal, Financial Inclusion, Quality and Customer Service . As Chief Operating Officer, he was responsible for IT, Finance, Operations & Legal functions and was part of the core leadership team which helped restructure and recapitalize Centurion Bank of Punjab. He has successfully executed three mergers, while integrating all business processes including IT system in record time. Anil has worked with Citibank in India, Singapore and USA in businesses covering Cash Management, International Trade, Foreign Exchanges & Derivatives, Asset Sale and Commercial Cards and worked across functional areas including Business Management, Product Management, Operations, Sales and Trading. He held the position of Head – Forex & Derivatives as his last assignment with Citi Bank in India.",
-
-        "Currently on the Board of Ctrl S Datacenters Ltd and Epimoney Private Limited, He has been associated with Epimoney Pvt Ltd, a Fintech lending startup, since inception in 2016 and guided the company in a nascent sector through various business cycles and led the Risk Management and IT at the board level. Anil has previously served on the Boards of Yes Bank Ltd as an Independent Director where he headed the IT Strategy Committee and served on various other committees including risk Management. He has also served on the boards of SBI Cards and Payment Services Private Limited and HDB Financial Services Limited. While serving on the Board of HDB Services during its growth phase, Anil played a key role in guiding strategy, IT, Risk Management and Credit.",
-
-        "He has also served on the Global Customer Advisory Board of IBM; and Global Customer Advisory Board of CISCO.",
-
-        "He is a MBA (PGDM) from IIM Ahmedabad and B. Tech. from IIT Kanpur.",
-      ],
-    },
 
 
     {
@@ -219,18 +219,18 @@ export default function LeaderShip() {
   const KeyManagement = [
     //old
 
-    {
-      name: "SANJAY SAKHUJA",
-      post: "Non-Executive Chairman",
-      src: fifteen,
-      description: [
-        "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
+    // {
+    //   name: "SANJAY SAKHUJA",
+    //   post: "Non-Executive Chairman",
+    //   src: fifteen,
+    //   description: [
+    //     "Mr. Sanjay Sakhuja oversees the Balance Sheet business of Ambit. He has been with Ambit Group for over 20 years. He led the Investment Banking Business as its first Non-Promoter CEO from 2009 to 2013. He started Ambit’s Principal Investment Business in 2013 and led it till 2017. Since 2018, he has been overseeing the Lending Business as Executive Chairman of Ambit Finvest. He continues to be an Executive Director at Ambit Private Limited, the holding Company.",
 
-        "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
+    //     "Prior to joining Ambit, Mr. Sakhuja worked with Lazard, Arthur Andersen, Indal, and Citibank. At Ambit, he has worked across verticals, including Banking, Financial Services, Insurance, Auto, FMCG, and Industrials, and has advised numerous local and global clients on Mergers and Acquisitions, Divestitures, and Fund-raising transactions.",
 
-        "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
-      ],
-    },
+    //     "Mr. Sakhuja is a qualified Chartered Accountant and has also completed an Advanced Management Program from the Wharton Business School. He holds a B.A. (Hons) in Economics from St. Stephens College, Delhi.",
+    //   ],
+    // },
     {
       name: "SANJAY AGARWAL",
       post: "CEO and Whole Time Director",

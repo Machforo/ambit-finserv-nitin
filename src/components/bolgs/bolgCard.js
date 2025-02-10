@@ -6,29 +6,66 @@ import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
+  let route = "union-budget-2025-msme-updates-reforms-benefits";
 
-  let route = "business-loan-interest-rates-factors";
-
-
-  if(title === "Key Elements Influencing Business Loan Interest Rates in 2024"){
-    route = "business-loan-interest-rates-factors"
+  if (title === "Union Budget 2025-26: MSMEs Set to Soar") {
+    route = "union-budget-2025-msme-updates-reforms-benefits";
   }
 
-
-  if(title === "Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely"){
-    route = "business-loan-interest-rates-flat-vs-reducing-how-to-choose"
+  if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
+    route = "used-car-loans-meaning-eligibility-benefits";
   }
 
-
-  if(title === "How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs"){
-    route = "commercial-and-business-loans-comprehensive-guide"
+  if (
+    title === "Unsecured Business Loans in India - A Complete Guide for MSMEs"
+  ) {
+    route = "unsecured-business-loan-everything-you-need-to-know";
   }
 
-
-  if(title === "How to Choose the Right Business Loan for Your Business"){
-    route = "how-to-choose-the-right-business-loan-in-india"
+  if (
+    title ===
+    "Business Loans in India: Types, Eligibility, & Required Documents"
+  ) {
+    route = "business-loans-types-eligibility-documents";
   }
 
+  if (
+    title ===
+    "Business Loans in India: Why Businesses Need Them and How to Apply"
+  ) {
+    route = "top-5-reasons-to-get-business-loan-in-india";
+  }
+
+  if (
+    title ===
+    "Collateral-Free Loans in India: How to Apply and Grow Your Business"
+  ) {
+    route = "collateral-free-loans-india";
+  }
+
+  if (
+    title === "Key Elements Influencing Business Loan Interest Rates in 2024"
+  ) {
+    route = "business-loan-interest-rates-factors";
+  }
+
+  if (
+    title ===
+    "Business Loan Interest Rates: Flat vs. Reducing and How to Choose Wisely"
+  ) {
+    route = "business-loan-interest-rates-flat-vs-reducing-how-to-choose";
+  }
+
+  if (
+    title ===
+    "How Commercial Loans Differ from Business Loans: A Detailed Guide for Entrepreneurs"
+  ) {
+    route = "commercial-and-business-loans-comprehensive-guide";
+  }
+
+  if (title === "How to Choose the Right Business Loan for Your Business") {
+    route = "how-to-choose-the-right-business-loan-in-india";
+  }
 
   if (title === "7 Proven Strategies for Effective MSME Cash Flow Management") {
     route = "tips-for-msme-cash-flow-management";

@@ -4,6 +4,7 @@ import BackToTop from "@/src/components/BackToTop";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import HeroSection from "@/src/components/heroSection";
 import banner from "@/src/assets/images/news11.png";
+import NewsBanner2 from "@/public/banners/news2.png"
 import LoanSection from "@/src/components/loanComponentCategory";
 import NewsLetter from "@/src/components/newsLetter";
 import useGetQuery from "@/src/hooks/getQuery.hook";
@@ -42,7 +43,7 @@ const News = () => {
     });
   }, []);
   // console.log(newsData);
-
+  
   const sliderImages = [
     {
       image: banner,
@@ -50,6 +51,12 @@ const News = () => {
       heading1: "In the Headlines: Follow",
       heading2: "Latest Updates",
     },
+    {
+      image:NewsBanner2,
+      alt: "A person holding tab reading News artical. Symbolic to reading Ambit Finvest news mentions.",
+     
+    },
+
   ];
 
   return (
@@ -73,12 +80,6 @@ const News = () => {
             },
             classes: "!text-base",
           },
-          // {
-          //   title: "Media Contact",
-          //   onClick: () => {
-          //     setSelected("Media Contact");
-          //   },
-          // },
         ]}
       />
       <div className="sm:my-10 mb-10 mt-0 mx-6">
