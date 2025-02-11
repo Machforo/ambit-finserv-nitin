@@ -186,7 +186,12 @@ const apiUrls = {
   qrCodes:{
     getQrCodes:"/api/v1/qrCodes/qrcodes",
     uploadQrCodes:"/api/v1/qrCodes/upload"
+  },
+  agreement:{
+    addAgreement: "/api/v1/agreement/add",
+    getAgreement: "/api/v1/agreement/get",
   }
+
 };
 
 export default apiUrls;
