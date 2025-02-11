@@ -87,6 +87,8 @@ const LoanApplications = () => {
       Location: item.location,
       State: item.state,
       Pincode: item.pincode,
+      Date: moment(item.updatedAt).format("DD MMM YYYY"),
+      Time: moment(item.updatedAt).format("h:mm A"),
     }));
 
     const settings = {
@@ -105,6 +107,8 @@ const LoanApplications = () => {
           { label: "Location", value: "Location" },
           { label: "State", value: "State" },
           { label: "Pincode", value: "Pincode" },
+          { label: "Date", value: "Date" },
+          { label: "Time", value: "Time" },
         ],
         content: dataForExcel,
       },
