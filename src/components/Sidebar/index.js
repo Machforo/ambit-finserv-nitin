@@ -32,6 +32,7 @@ import { GiPiggyBank } from "react-icons/gi";
 import { MdSubscriptions } from "react-icons/md";
 import { CiBoxList } from "react-icons/ci";
 import { GiLaurelsTrophy } from "react-icons/gi";
+import { IoDocumentText } from "react-icons/io5";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
@@ -422,6 +423,16 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                   >
                     <GiPiggyBank size={16} />
                     E-Cards
+                  </Link>
+                  <Link
+                    href="/admin/connectorAgreement"
+                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                      pathname.includes("calendar") &&
+                      "bg-graydark dark:bg-meta-4"
+                    }`}
+                  >
+                    <IoDocumentText size={16} />
+                   Connector Agreement
                   </Link>
                   <Link
                     href="/admin/qrCodes"
