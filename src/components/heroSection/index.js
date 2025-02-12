@@ -20,7 +20,6 @@ import second from "../../assets/images/heroIcons/minimum.png";
 import First from "../../assets/images/heroIcons/quickk.png";
 import Button from "../button";
 import Link from "next/link";
-
 function HeroSection({
   sliderImages = [],
   visible = true,
@@ -75,7 +74,7 @@ function HeroSection({
         }}
         modules={[Pagination, Autoplay]}
         slidesPerView={1}
-        className=""
+       className="w-screen overflow-hidden"
       >
         {sliderImages.map((item, index) => {
           return (
@@ -235,220 +234,6 @@ function HeroSection({
             </Link>
           </div>
         </Modal>
-        {/* <SwiperSlide>
-          <div
-            // style={{
-            //   backgroundImage: `url(${item.src})`,
-            //   objectFit: 'contain',
-            // }}
-            className={`h-[35rem] md:h-[32rem]  lg:h-[40rem] xl:h-[45rem] w-full bg-no-repeat bg-cover lg:bg-cover md:px-[20px] pl-10 flex items-center after:bg-black after:absolute after:top-0 after:left-0 after:w-full after:h-full after:opacity-30 relative`}
-          >
-            <div className="absolute top-0 left-0 w-full h-[32rem] md:h-[45rem]  lg:h-[40rem] xl:h-[50rem] md:-mt-[4rem]">
-              <Image
-                className="w-full h-full object-cover"
-                src={sliderImages[0].src}
-                alt=""
-              />
-            </div>
-            <div className="z-[1] lg:mt-4 text-white">
-              <p className=" font-medium text-lg sm:text-xl">
-                Ambit Finvest is an RBI registered NBFC
-              </p>
-              <h1 className="sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl mt-4 sm:mt-4 mb-4 sm:mb-8">
-                Achieve Your Milestones <br /> with Our Business Loans
-              </h1>
-              <div className="flex lg:flex-row flex-col lg:items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={First}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className=" font-medium text-md">
-                    Quick
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={second}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className=" font-medium text-md">
-                    Minimal Paperwork
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={third}
-                      height={28}
-                      width={28}
-                      className="object-cover  "
-                     
-                    />
-                  </div>
-                  <span className=" font-medium text-md">
-                    Affordable Interest Rate
-                  </span>
-                </div>
-              </div>
-              <Button
-                containerStyle={{ marginTop: "1.5rem" }}
-                onClick={onClickSubmit}
-                classNames="hover:scale-105 "
-              />
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div
-            // style={{
-            //   backgroundImage: `url(${item.src})`,
-            //   objectFit: 'contain',
-            // }}
-            className={`h-[35rem] md:h-[32rem]  lg:h-[40rem] xl:h-[45rem] w-full bg-no-repeat bg-cover lg:bg-cover md:px-[20px] pl-10 flex items-center after:bg-black after:absolute after:top-0 after:left-0 after:w-full after:h-full after:opacity-30 relative`}
-          >
-            <div className="absolute top-0 left-0 w-full h-[32rem] md:h-[45rem]  lg:h-[40rem] xl:h-[50rem] md:-mt-[4rem]">
-              <Image
-                className="w-full h-full object-cover"
-                src={sliderImages[1].src}
-                alt=""
-              />
-            </div>
-            <div className="z-[1] lg:mt-4">
-              <p className="text-white font-medium text-lg sm:text-xl">
-                Ambit Finvest is an RBI registered NBFC
-              </p>
-              <h1 className="sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl text-[#FFFFFF] mt-4 sm:mt-4 mb-4 sm:mb-8">
-                Achieve Your Milestones <br /> with Our Business Loans
-              </h1>
-              <div className="flex lg:flex-row flex-col lg:items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={First}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className="text-[#FFFFFF] font-medium text-md">
-                    Quick
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={second}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className="text-[#FFFFFF] font-medium text-md">
-                    Minimal Paperwork
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={third}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className="text-[#FFFFFF] font-medium text-md">
-                    Affordable Interest Rate
-                  </span>
-                </div>
-              </div>
-              <Button
-                containerStyle={{ marginTop: "1.5rem" }}
-                onClick={onClickSubmit}
-                classNames="hover:scale-105 "
-              />
-            </div>
-          </div>
-        </SwiperSlide>
-        <SwiperSlide>
-          <div
-            // style={{
-            //   backgroundImage: `url(${item.src})`,
-            //   objectFit: 'contain',
-            // }}
-            className={`h-[35rem] md:h-[32rem]  lg:h-[40rem] xl:h-[45rem] w-full bg-no-repeat bg-cover lg:bg-cover md:px-[20px] pl-10 flex items-center after:bg-black after:absolute after:top-0 after:left-0 after:w-full after:h-full after:opacity-30 relative`}
-          >
-            <div className="absolute top-0 left-0 w-full h-[32rem] md:h-[45rem]  lg:h-[40rem] xl:h-[50rem] md:-mt-[4rem]">
-              <Image
-                className="w-full h-full object-cover"
-                src={sliderImages[2].src}
-                alt=""
-              />
-            </div>
-            <div className="z-[1] lg:mt-4">
-              <p className="text-white font-medium text-lg sm:text-xl">
-                Ambit Finvest is an RBI registered NBFC
-              </p>
-              <h1 className="sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl text-[#FFFFFF] mt-4 sm:mt-4 mb-4 sm:mb-8">
-                Achieve Your Milestones <br /> with Our Business Loans
-              </h1>
-              <div className="flex lg:flex-row flex-col lg:items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={First}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className="text-[#FFFFFF] font-medium text-md">
-                    Quick
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={second}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className="text-[#FFFFFF] font-medium text-md">
-                    Minimal Paperwork
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-black hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-                    <Image alt="Logo" 
-                      src={third}
-                      height={28}
-                      width={28}
-                      className="object-cover "
-                    />
-                  </div>
-                  <span className="text-[#FFFFFF] font-medium text-md">
-                    Affordable Interest Rate
-                  </span>
-                </div>
-              </div>
-              <Button
-                containerStyle={{ marginTop: "1.5rem" }}
-                onClick={onClickSubmit}
-                classNames="hover:scale-105 "
-              />
-            </div>
-          </div>
-        </SwiperSlide> */}
       </Swiper>
 
       <div className="hidden fixed top-[50%] -translate-y-[30%] right-1 z-[2] lg:flex lg:flex-col items-end gap-y-3 text-black">
@@ -534,7 +319,6 @@ function HeroSection({
                 : ""
             }`}
           >
-            {/* info.retail@ambit.co */}
             <div className={`${!contact && "hidden"} flex flex-col  `}>
               <div className="flex items-center text-sm ">Customer Service</div>
               <div className="h-[1px] bg-black w-40"></div>
@@ -559,9 +343,6 @@ function HeroSection({
           <div className="border-[1px] border-red-500 bg-white rounded-xl  px-2 py-2 ">
             <IoCallOutline color="red" size={20} />
           </div>
-          {/* <div className="hidden group-hover:block font-semibold">
-            +919115998000
-          </div> */}
         </div>
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between">
           <div className="hidden group-hover:inline text-md font-bold  pl-1">
@@ -570,9 +351,6 @@ function HeroSection({
           <div className="border-[1px] border-red-500 bg-white rounded-xl px-2 py-2 ">
             <BsCalculatorFill color="red" size={20} />
           </div>
-          {/* <div className="hidden group-hover:block font-semibold ">
-            +919115998000
-          </div> */}
         </div>
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
@@ -581,17 +359,7 @@ function HeroSection({
           <div className="border-[1px] border-red-500 bg-white rounded-xl px-2 py-2 ">
             <LiaUserCheckSolid color="red" size={20} />
           </div>
-          {/* <div className="hidden group-hover:block font-semibold ">
-            info.retail@ambit.co
-          </div> */}
         </div>
-
-        {/* <div className="border-[1px] border-red-500 bg-white rounded-2xl px-2 py-2 mt-1 cursor-pointer">
-          <BsCalculatorFill color="red" size={20} />
-        </div>
-        <div className="border-[1px] border-red-500 bg-white rounded-2xl px-2 py-2 mt-1 cursor-pointer">
-          <LiaUserCheckSolid color="red" size={20} />
-        </div> */}
       </div>
     </div>
   );
