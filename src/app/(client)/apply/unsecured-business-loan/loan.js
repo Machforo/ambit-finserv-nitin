@@ -354,10 +354,10 @@ const Udyam = () => {
         value: "Sales And Income Tax Returns",
         label: "Sales And Income Tax Returns",
       },
-      { value: "Vat/Gst Certificate", label: "Vat/Gst Certificate" },
+      { value: "VAT/GST Certificate", label: "VAT/GST Certificate" },
     ],
     trust: [
-      { value: "Vat/Gst Certificate", label: "Vat/Gst Certificate" },
+      { value: "VAT/GST Certificate", label: "VAT/GST Certificate" },
       { value: "Trust Deed", label: "Trust Deed" },
       {
         value: "License Issued By The Govt. Authorities",
@@ -374,7 +374,7 @@ const Udyam = () => {
         value: "Sales And Income Tax Returns",
         label: "Sales And Income Tax Returns",
       },
-      { value: "Vat/Gst Certificate", label: "Vat/Gst Certificate" },
+      { value: "VAT/GST Certificate", label: "VAT/GST Certificate" },
     ],
     company: [
       {
