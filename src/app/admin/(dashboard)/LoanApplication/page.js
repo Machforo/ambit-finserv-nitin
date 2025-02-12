@@ -135,6 +135,14 @@ const LoanApplications = () => {
       Header: "Number of Years in Business",
       accessor: "number_of_years_in_business",
     },
+    {
+      Header: "Ownership Proof",
+      accessor: "ownership_proof",
+    },
+    {
+      Header: "Is business gst registered",
+      accessor: "is_gst_registered",
+    },
 
     {
       Header: "Date",
@@ -188,6 +196,8 @@ const LoanApplications = () => {
       "Last Twelve Month Sales": item.last_twelve_month_sales,
       Constitution: item.constitution,
       "Number of Years in Business": item.number_of_years_in_business,
+      "Ownership Proof": item.ownership_proof,
+      "Is business gst registered": item.is_gst_registered,
       Date: moment(item.updatedAt).format("DD MMM YYYY"),
       Time: moment(item.updatedAt).format("h:mm A"),
       "UTM Campaign": item.utm_campaign,
@@ -231,6 +241,11 @@ const LoanApplications = () => {
           {
             label: "Number of Years in Business",
             value: "Number of Years in Business",
+          },
+          { label: "Ownership Proof", value: "Ownership Proof" },
+          {
+            label: "Is business gst registered",
+            value: "Is business gst registered",
           },
           { label: "Date", value: "Date" },
           { label: "Time", value: "Time" },

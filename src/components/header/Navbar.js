@@ -80,6 +80,7 @@ const Navbar = () => {
   };
   const MoreOptions = [
     { name: "Partnerships", link: "/partnership" },
+    { name: "Connector Onboarding", link: "/connector_onboarding" },
     { name: "Awards", link: "/awards" },
 
     { name: "FAQs", link: "/FAQ" },
