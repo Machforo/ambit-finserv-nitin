@@ -6,7 +6,7 @@ import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/VyaparLoanApply.png";
+import VyaparLoanApply from "@/src/assets/images/udyamLoanApply.jpg";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
