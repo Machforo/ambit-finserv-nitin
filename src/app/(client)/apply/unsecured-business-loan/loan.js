@@ -274,7 +274,7 @@ const Udyam = () => {
   };
 
   const entityOptions = [
-    { value: "Proprietorship Firm", label: "Proprietorship Firm" },
+    { value: "proprietorship_firm", label: "Proprietorship Firm" },
     {
       value: "partnership_firm_llp",
       label: "Partnership Firm/Limited Liability Partnership Firm",
@@ -346,7 +346,7 @@ const Udyam = () => {
     { value: "15", label: "15" },
   ];
   const optionsMap = {
-    proprietary: [
+    proprietorship_firm: [
       {
         value: "License Issued By The Govt. Authorities",
         label: "License Issued By The Govt. Authorities",
