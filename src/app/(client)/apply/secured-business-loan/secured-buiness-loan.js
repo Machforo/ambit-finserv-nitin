@@ -274,12 +274,12 @@ const Vyapar = () => {
   };
 
   const entityOptions = [
-    { value: "proprietary", label: "Proprietary" },
-    { value: "trust", label: "Trust" },
+    { value: "Proprietorship Firm", label: "Proprietorship Firm" },
     {
       value: "partnership_firm_llp",
-      label: "Partnership Firm/Limited Liability Partner",
+      label: "Partnership Firm/Limited Liability Partnership Firm",
     },
+    { value: "trust", label: "Trust" },
     {
       value: "company",
       label: "Company",
