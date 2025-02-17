@@ -2,7 +2,6 @@
 import { useState } from "react";
 import banner1 from "../../../assets/images/connector.JPG";
 import bannerMobile from "../../../assets/images/connector-mobile.JPG";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -12,6 +11,7 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import NewsLetter from "@/src/components/newsLetter";
 import { toast } from "react-toastify";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const schema = yup.object().shape({
   fullName: yup.string().required("Full Name is required"),
@@ -34,6 +34,10 @@ const schema = yup.object().shape({
 
 export default function ConnectorProgram() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const source = searchParams.get("utm_source");
+  const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign");
   const [otpSent, setOtpSent] = useState(false);
   const [generatedOtp, setGeneratedOtp] = useState("");
 
@@ -89,6 +93,9 @@ export default function ConnectorProgram() {
           location: data.location,
           state: data.state,
           pincode: data.pincode,
+          utm_source: source ? source : " ",
+          utm_medium: medium ? medium : " ",
+          utm_campaign: campaign ? campaign : " ",
         },
         onSuccess: () => {
           toast.success("Your Details are submitted");
