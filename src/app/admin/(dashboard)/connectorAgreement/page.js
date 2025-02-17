@@ -77,6 +77,18 @@ const LoanApplications = () => {
         );
       },
     },
+    {
+      Header: "UTM Source",
+      accessor: "utm_source",
+    },
+    {
+      Header: "UTM Medium",
+      accessor: "utm_medium",
+    },
+    {
+      Header: "UTM Campaign",
+      accessor: "utm_campaign",
+    },
   ];
 
   const handleDownloadExcel = () => {
