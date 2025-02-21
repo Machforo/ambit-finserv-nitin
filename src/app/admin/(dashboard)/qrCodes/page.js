@@ -126,8 +126,8 @@ const QrCodes = () => {
   const getModalContentForMassUpload = () => {
     const downloadExcelTemplate = () => {
       const downloadLink = document.createElement("a");
-      downloadLink.href = "/loandetails.xlsx";
-      downloadLink.download = "loandetails.xlsx";
+      downloadLink.href = "/sample-for-qrcode.xlsx";
+      downloadLink.download = "sample-for-qrcode.xlsx";
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
