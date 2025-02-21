@@ -82,7 +82,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   }
 
   if (
-    title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024"
+    title === "CIBIL Score: Importance, Ranges, and 5 Essential Tips to Boost Your Credit"
   ) {
     route = "how-to-improve-cibil-score-quickly-2024-tips";
   }
