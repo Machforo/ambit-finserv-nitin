@@ -34,8 +34,8 @@ function load_assets_init_images() {
       game.load.image("bg_ambit", IMG_COM_PATH + "bg_ambit.jpg");
       // game.load.image('bg_photo', IMG_COM_PATH+'bg_photo.png');
    
-       game.load.image("bg_photo", window.params.image);
-       game.load.image("qr_image", window.params.qrcode);
+      //  game.load.image("bg_photo", window.params.image);
+      //  game.load.image("qr_image", window.params.qrcode);
    
    
          game.load.image('contact_icon', IMG_COM_PATH+'contact_icon.png');
