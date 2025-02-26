@@ -141,7 +141,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
       </div>
       {users?.role === "admin" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-          <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
+          <nav className="mt-32 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
               {/* <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
@@ -553,7 +553,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
 
       {users?.role === "eauction_user" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-          <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
+          <nav className="mt-32 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
               <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
@@ -610,7 +610,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
 
       {users?.role === "mandate_user" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-          <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
+          <nav className="mt-32 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
               <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
@@ -678,7 +678,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
 
       {users?.role === "career_user" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-          <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
+          <nav className="mt-32 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
               <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
@@ -794,7 +794,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
 
 {users?.role === "qr_code_access" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-          <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
+          <nav className="mt-32 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
               <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
@@ -856,7 +856,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
 
 {users?.role === "loan_application_access" && (
         <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
-          <nav className="mt-8 py-4 px-4 lg:mt-9 lg:px-6">
+          <nav className="mt-32 py-4 px-4 lg:mt-9 lg:px-6">
             <div>
               <h3 className="mb-4 ml-4 text-sm font-semibold text-bodydark2">
                 MENU
