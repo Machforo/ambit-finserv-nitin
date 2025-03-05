@@ -493,9 +493,9 @@ const Udyam = () => {
                   <div className="relative">
                     <SimpleInput
                       label=""
-                      type="date"
+                      type="text"
                       name="dob"
-                      placeholder="Date of Birth"
+                      placeholder="DD/MM/YYYY"
                       value={selectedDate}
                       onChange={handleDateChange}
                       placeholderStyle="text-gray-500"
