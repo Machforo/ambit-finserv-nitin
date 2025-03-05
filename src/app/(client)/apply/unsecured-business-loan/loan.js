@@ -518,6 +518,9 @@ const Udyam = () => {
                     <p className="error absolute text-[10px]">
                       {inputError.mobile_number}
                     </p>
+                    <p className="absolute text-[10px]">
+                     (OTP for verification will be sent to this mobile number)
+                    </p>
                   </div>
                   <div className="">
                     <SimpleInput
