@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import banner1 from "../../../assets/images/topup.png";
-import bannerMobile from "../../../assets/images/topup-mobile.png";
+import bannerMobile from "../../../assets/images/topup-mobile.jpg";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
@@ -220,16 +220,18 @@ export default function TopupLoan() {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "",
-      heading2: "",
+      heading1: "TOP UP LOANS - GET MORE",
+      heading2: "FUNDS FOR YOUR BUSINESS",
+      heading3:" NEEDS"
     },
   ];
 
   const sliderImagesForMobile = [
     {
       image: bannerMobile,
-      heading1: "",
-      heading2: "",
+      heading1: "TOP UP LOANS - GET MORE",
+      heading2: "FUNDS FOR YOUR BUSINESS NEEDS",
+      className:"mt-[220px]",
       showKeys: true,
           },
   ];
@@ -253,7 +255,7 @@ export default function TopupLoan() {
         </div>
         <div className="show-mobile-only">
           <HeroSectionMobile
-           
+            nbfc={false}
             sliderImages={sliderImagesForMobile}
             buttonVisible={false}
             ShowApplyNow={true}
