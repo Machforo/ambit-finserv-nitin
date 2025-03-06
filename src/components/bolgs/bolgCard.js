@@ -17,6 +17,9 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   if (title === "Unsecured Finance: Types, Definition, and How It Works") {
     route = "unsecured-finance-definition-types-benefits";
   }
+  if (title === "Top 10 Proven Tax-Saving Strategies Every Entrepreneur Should Use to Cut Costs") {
+    route = "top-10-tax-saving-tips-for-entrepreneurs";
+  }
 
   if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
     route = "used-car-loans-meaning-eligibility-benefits";
