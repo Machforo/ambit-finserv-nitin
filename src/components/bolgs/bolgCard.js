@@ -11,6 +11,12 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   if (title === "Union Budget 2025-26: MSMEs Set to Soar") {
     route = "union-budget-2025-msme-updates-reforms-benefits";
   }
+  if (title === "8 Essential Types of Business Loans in India") {
+    route = "types-of-business-loans-in-india";
+  }
+  if (title === "Unsecured Finance: Types, Definition, and How It Works") {
+    route = "unsecured-finance-definition-types-benefits";
+  }
 
   if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
     route = "used-car-loans-meaning-eligibility-benefits";
