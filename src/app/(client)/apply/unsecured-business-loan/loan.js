@@ -475,7 +475,7 @@ const Udyam = () => {
                     Loan Application Form <br />
                   </span>
                 </h2>
-                <form className="grid sm:grid-cols-2 grid-cols-1 gap-4">
+                <form className="grid sm:grid-cols-2 grid-cols-1 gap-8">
                   <div>
                     <SimpleInput
                       label="Name"
