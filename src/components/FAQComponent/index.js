@@ -7,7 +7,7 @@ export default function FAQComponent({ question, answer, idx }) {
   return (
     <div className="space-y-2">
       <div className="flex items-start space-x-4 max-w-6xl">
-        <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 flex justify-center items-center">
+        <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-100 flex justify-center items-center">
           {idx + 1}
         </div>
         <div className="space-y-2 w-full">
