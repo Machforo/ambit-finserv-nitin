@@ -12,6 +12,8 @@ const ADD_LEAD_NOTES = BASE_PATH_DATA+'addlead_notes';
 
 const ADD_CREATE_LOAN_ACT = BASE_PATH_DATA+'create_loan_act'
 
+//06-03-3025
+const ADD_IMAGE = BASE_PATH_DATA+'addImage'
 
 
 //for encrypted api
@@ -233,7 +235,7 @@ async function call_question_api_new(policy_holder_id, question1, question2, que
 }
 
 
-async function call_ADD_CREATE_LOAN_ACT(firstname,lastname,city,mobile,pincode,state,dob,email,loan_name,flow_slug) {
+async function call_ADD_CREATE_LOAN_ACT(firstname,lastname,city,mobile,pincode,state,dob,email,loan_name,folder) {
     
   var form = new FormData();
   form.append('firstname', firstname);
@@ -245,11 +247,25 @@ async function call_ADD_CREATE_LOAN_ACT(firstname,lastname,city,mobile,pincode,s
   form.append('dob', dob);
   form.append('email', email);
   form.append('loan_name', loan_name);
-  form.append('flow_slug', flow_slug);
+  form.append('flow_slug', folder);
 
 
   
   var result = await callAPI_without_encrypt(ADD_CREATE_LOAN_ACT, form);
+  console.log("Update Result:", result);
+  return result;
+}
+
+async function call_ADD_IMAGE(){
+  var form = new FormData();
+
+  //reg_img
+  //image_type
+  form.append('reg_img', window.uploadimage1); //window.uploadimage1
+ // form.append('image_type', content-type);  //content-type
+  form.append('slug', folder);
+
+  var result = await callAPI_without_encrypt(ADD_IMAGE, form);
   console.log("Update Result:", result);
   return result;
 }
