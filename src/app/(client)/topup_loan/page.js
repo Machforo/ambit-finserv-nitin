@@ -415,7 +415,7 @@ export default function TopupLoan() {
               type="submit"
               className="mt-8 bg-[#f30402] mx-auto text-white px-16 py-4 rounded  d-flex justify-center items-center self-center"
             >
-              Submit
+              Apply Now
             </button>
             
           </form>
