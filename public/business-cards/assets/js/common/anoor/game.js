@@ -3902,7 +3902,8 @@ function linkedin_callback() {
 
 function imageShow(x, y, width, height) {
 
-  addImageToSummary(image_url, x, y, width, height);
+  // addImageToSummary(image_url, x, y, width, height);
+  addImageToSummary(window.params.image, x, y, width, height);
 }
 
 var img_canvas;
@@ -4007,13 +4008,17 @@ function addFileUploadPlugin(sprite_id, x_pos, y_pos, w, h, type) {
               }
               image_url = URL.createObjectURL(files[0]);
               canvas.loadFromURLPromise(image_url)
-                  .then(function() {
+                  .then(async function() {
                       console.log('Image loaded successfully');
                       // URL.revokeObjectURL(image_url);
                       canvas.fitTo(button);
 
                       window.uploadimage1 = canvas.getDataURL('image/jpeg');
 
+                      var result = await call_ADD_IMAGE();
+                      if (result.status) {
+                        window.params.image = result.image;
+                      }
                       goToPage(0);
 
                   });

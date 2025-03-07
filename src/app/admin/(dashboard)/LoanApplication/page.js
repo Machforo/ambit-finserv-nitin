@@ -21,7 +21,7 @@ const LoanApplications = () => {
   const [pageLimit, setPageLimit] = useState(50);
 
   const [totalPages, setTotalPages] = useState(0);
-  
+  const [totalEntries, setTotalEntries]  = useState(0)
   
 
   
@@ -50,6 +50,7 @@ const LoanApplications = () => {
         setData(result?.data);
         setTotalPages(result?.pagination.totalPages);
         setLoading(false);
+        setTotalEntries(result?.pagination?.totalEntries)
       },
       onFail: (err) => {
         console.log(err);
@@ -357,6 +358,7 @@ const LoanApplications = () => {
           onClick={handleDownloadExcel}
         />
       </Flex>
+      <p>Total No. of entries : {totalEntries}</p>
       <MyTable
         filterColumns={["loan_type", "city_name", "state_name"]}
         showDate={false}
