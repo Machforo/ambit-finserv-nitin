@@ -22,6 +22,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/connector_onboarding",
+        destination: "/connector-onboarding",
+        permanent: true,
+      },
+      {
         source: "/loans/udyam-loan/overview",
         destination: "/unsecured-business-loan",
         permanent: true,
