@@ -44,22 +44,6 @@ const Udyam = () => {
       zIndex: 50,
     },
   };
-  const getFormattedDate = (date) => {
-    const year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    // Add leading zero if month or day is less than 10
-    if (month < 10) {
-      month = "0" + month;
-    }
-    if (day < 10) {
-      day = "0" + day;
-    }
-
-    return `${year}-${month}-${day}`;
-  };
-  const [page, setPage] = useState(1);
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
   const [formData, setFormData] = useState({
@@ -97,6 +81,7 @@ const Udyam = () => {
     ownership_proof: "",
     is_gst_registered: "",
   });
+  const [isSubmitClicked, setIsSubmitClicked] = useState(false);
 
   const InputValue = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -121,61 +106,69 @@ const Udyam = () => {
   const validate = () => {
     const errors = {};
 
-    const dob = new Date(formData.dob);
-    const today = new Date();
-    let age = today.getFullYear() - dob.getFullYear();
-    const monthDiff = today.getMonth() - dob.getMonth();
-    const dayDiff = today.getDate() - dob.getDate();
-
-    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-      age--;
+    if (!formData.first_name.trim()) {
+      errors.first_name = "Name is required";
     }
 
-    if (age < 21 || age > 60) {
-      errors.dob = "Age should be between 21 and 60";
-    }
+    if (!formData.dob.trim()) {
+      errors.dob = "Date of Birth is required";
+    } else {
+      const dob = new Date(formData.dob);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      const dayDiff = today.getDate() - dob.getDate();
 
-    // if (!formData.first_name.trim()) {
-    //   errors.firstName = "First Name is required";
-    // }
-    if (formData.city_name.trim().length < 2) {
-      errors.city = "Complete City Name is required";
-    }
-    // if (!validatePanCard(formData.pan_number)) {
-    //   errors.pan = "Enter valid pan number";
-    // }
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
 
-    // if (!formData.last_name.trim()) {
-    //   errors.lastName = "Last Name is required";
-    // }
-
-    if (!formData.email.trim()) {
-      errors.Email = "Email is required";
-    } else if (!isValidEmail(formData.email)) {
-      errors.Email = "Invalid Email";
+      if (age < 21 || age > 60) {
+        errors.dob = "Age should be between 21 and 60";
+      }
     }
 
     if (!formData.mobile_number.trim()) {
-      errors.Mobile = "Mobile Number is required";
+      errors.mobile_number = "Mobile Number is required";
     } else if (!isValidMobile(formData.mobile_number)) {
-      errors.Mobile = "Invalid Mobile Number";
+      errors.mobile_number = "Invalid Mobile Number";
     }
 
-    if (!formData.city_name.trim()) {
-      errors.city = "City is required";
+    if (!formData.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!isValidEmail(formData.email)) {
+      errors.email = "Invalid Email";
     }
-
-    if (!formData.state_name.trim()) {
-      errors.state = "State is required";
-    }
-    // if (!formData.ownership_proof.trim()) {
-    //   errors.ownership_proof = "Ownership Proof is required";
-    // }
 
     if (!formData.pin_code.trim()) {
       errors.pin_code = "Pin-Code is required";
     } else if (!isValidPin(formData.pin_code)) {
       errors.pin_code = "Invalid pin code";
+    }
+
+    if (!formData.city_name.trim()) {
+      errors.city_name = "City is required";
+    } else if (formData.city_name.trim().length < 2) {
+      errors.city_name = "Complete City Name is required";
+    }
+
+    if (!formData.state_name.trim()) {
+      errors.state_name = "State is required";
+    }
+    if (!formData.loan_amount.trim()) {
+      errors.loan_amount = "Loan Amount is required";
+    }
+    if (!formData.constitution.trim()) {
+      errors.constitution = "Constitution is required";
+    }
+    if (!formData.ownership_proof.trim()) {
+      errors.ownership_proof = "Ownership Proof is required";
+    }
+    if (!formData.number_of_years_in_business.trim()) {
+      errors.number_of_years_in_business = "Years in Business is required";
+    }
+    if (!formData.is_gst_registered) {
+      errors.is_gst_registered = "GST Registration is required";
     }
 
     setInputError(errors);
@@ -184,15 +177,11 @@ const Udyam = () => {
   };
   const verify = () => {
     const errors = {};
-
-    // if (Number(formData.last_twelve_month_sales) < 100000) {
-    //   errors.sales = "Last twelve month sales should be greater than 100000";
-    // }
     if (
       Number(formData.number_of_years_in_business) > 20 ||
       Number(formData.number_of_years_in_business) < 1
     ) {
-      errors.YearsInBusiness =
+      errors.number_of_years_in_business =
         "Number of years in business should be between 1 to 20";
     }
 
@@ -219,32 +208,18 @@ const Udyam = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (otpVerification) {
-      if (verify()) {
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
-          onSuccess: () => {
-            localStorage.setItem("thankyou", "form");
+    setIsSubmitClicked(true);
+    if (validate()) {
+      if (otpVerification) {
+        if (verify()) {
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+            postData: formData,
+            onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
 
-            toast.success("Loan Application added successfully");
-            toast.success("Requst submitted successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-            router.push("/thank-you");
-          },
-          onFail: (error) => {
-            console.log(error, "seterrorlog");
-            toast.error(
-              "A loan application with this mobile number already exists",
-              {
+              toast.success("Loan Application added successfully");
+              toast.success("Requst submitted successfully!", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -253,10 +228,27 @@ const Udyam = () => {
                 draggable: true,
                 progress: undefined,
                 style: { marginTop: "60px" },
-              }
-            );
-          },
-        });
+              });
+              router.push("/thank-you");
+            },
+            onFail: (error) => {
+              console.log(error, "seterrorlog");
+              toast.error(
+                "A loan application with this mobile number already exists",
+                {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+                }
+              );
+            },
+          });
+        }
       }
     }
     if (!otpVerification) {
@@ -431,8 +423,9 @@ const Udyam = () => {
       }
     };
 
-    sendOtp();
-  }, [formData.mobile_number]);
+      sendOtp();
+  }, [formData.mobile_number]); // Added isSubmitClicked to dependency array
+
   useEffect(() => {
     if (enteredOtp == otp) {
       setOtpVerification(true);
@@ -470,13 +463,11 @@ const Udyam = () => {
                 </h1>
                 <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                   <span className="text-[#000] font-normal">
-                    {/* Loan Application Form Personal <br />
-                      Information (1/2) */}
                     Loan Application Form <br />
                   </span>
                 </h2>
                 <form className="grid sm:grid-cols-2 grid-cols-1 gap-8">
-                  <div>
+                  <div className="relative">
                     <SimpleInput
                       label="Name"
                       type="text"
@@ -486,9 +477,11 @@ const Udyam = () => {
                       onChange={InputValue}
                       onInput={preventInput}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.first_name}
-                    </p>
+                    {isSubmitClicked && inputError.first_name && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.first_name}
+                      </p>
+                    )}
                   </div>
                   <div className="relative">
                     <SimpleInput
@@ -500,13 +493,13 @@ const Udyam = () => {
                       onChange={handleDateChange}
                       placeholderStyle="text-gray-500"
                     />
-                    {inputError.dob && (
-                      <p className="error absolute text-[10px] text-red-500 mt-1">
+                    {isSubmitClicked && inputError.dob && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
                         {inputError.dob}
                       </p>
                     )}
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SimpleInput
                       label="Mobile"
                       type="number"
@@ -515,14 +508,16 @@ const Udyam = () => {
                       value={formData.mobile_number}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.mobile_number}
-                    </p>
-                    <p className="absolute text-[10px]">
-                     (OTP for verification will be sent to this mobile number)
+                    {isSubmitClicked && inputError.mobile_number && (
+                      <p className="error absolute text-[9px] text-red-500 mt-4">
+                        {inputError.mobile_number}
+                      </p>
+                    )}
+                    <p className="absolute text-[9px]">
+                      (OTP for verification will be sent to this mobile number)
                     </p>
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SimpleInput
                       label="One Time Password"
                       type="number"
@@ -533,7 +528,7 @@ const Udyam = () => {
                     />
                     <p className="error absolute text-[10px]"></p>
                   </div>
-                  <div>
+                  <div className="relative">
                     <SimpleInput
                       label="Email"
                       type="email"
@@ -542,9 +537,11 @@ const Udyam = () => {
                       value={formData.email}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.email}
-                    </p>
+                    {isSubmitClicked && inputError.email && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.email}
+                      </p>
+                    )}
                   </div>
                   <div className="relative ">
                     <SimpleInput
@@ -556,11 +553,13 @@ const Udyam = () => {
                       onChange={InputValue}
                       onInput={preventInput}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.pin_code}
-                    </p>
+                    {isSubmitClicked && inputError.pin_code && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.pin_code}
+                      </p>
+                    )}
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SimpleInput
                       label="City"
                       type="text"
@@ -569,11 +568,13 @@ const Udyam = () => {
                       value={formData.city_name}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.city_name}
-                    </p>
+                    {isSubmitClicked && inputError.city_name && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.city_name}
+                      </p>
+                    )}
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SelectionInput
                       label="State"
                       type="text"
@@ -583,11 +584,13 @@ const Udyam = () => {
                       value={formData.state_name}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.state_name}
-                    </p>
+                    {isSubmitClicked && inputError.state_name && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.state_name}
+                      </p>
+                    )}
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SimpleInput
                       label="Loan Amount"
                       type="text"
@@ -596,11 +599,13 @@ const Udyam = () => {
                       value={formData.loan_amount}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.loan_amount}
-                    </p>
+                    {isSubmitClicked && inputError.loan_amount && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.loan_amount}
+                      </p>
+                    )}
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SelectionInput
                       label="Select Constitution"
                       type="select"
@@ -610,11 +615,13 @@ const Udyam = () => {
                       value={formData.constitution}
                       onChange={handleConstitutionChange}
                     />
-                    <p className="error text-[10px]">
-                      {inputError.constitution}
-                    </p>
+                    {isSubmitClicked && inputError.constitution && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.constitution}
+                      </p>
+                    )}
                   </div>
-                  <div>
+                  <div className="relative">
                     <SelectionInput
                       label="Proof Of Business Ownership Proof"
                       type="select"
@@ -624,11 +631,13 @@ const Udyam = () => {
                       value={formData.ownership_proof}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.ownership_proof}
-                    </p>
+                    {isSubmitClicked && inputError.ownership_proof && (
+                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                        {inputError.ownership_proof}
+                      </p>
+                    )}
                   </div>
-                  <div className="">
+                  <div className="relative">
                     <SelectionInput
                       label="No of Years in Yours Business"
                       type="number"
@@ -638,51 +647,16 @@ const Udyam = () => {
                       value={formData.number_of_years_in_business}
                       onChange={InputValue}
                     />
-                    <p className="error text-[10px]">
-                      {inputError.number_of_years_in_business}
-                    </p>
+                    {isSubmitClicked &&
+                      inputError.number_of_years_in_business && (
+                        <p className="error absolute text-[9px] text-red-500 mt-1">
+                          {inputError.number_of_years_in_business}
+                        </p>
+                      )}
                   </div>
-                  {/* <div className="">
-                    <SelectionInput
-                      label="Is Your Business Registered On the GST Portal?"
-                      type="text"
-                      name="gst_portal"
-                      options={gstPortal}
-                      placeholder="Is Your Business Registered On the GST Portal?*"
-                      value={formData.gst_portal}
-                      onChange={InputValue}
-                    />
-                    <p className="error text-[10px]">{inputError.gstPortal}</p>
-                  </div> */}
-                  {/* <div className="">
-                    <label className="block font-medium text-sm md:mb-2 mb-3 ">
-                      Is Your Business Registered On the GST Portal?
-                    </label>
-                    <div className="flex items-center gap-x-3 border-b-2 pb-2 border-gray-300">
-                      {gstPortal.map((option) => (
-                        <label
-                          key={option.value}
-                          className="flex items-center space-x-2"
-                        >
-                          <input
-                            type="radio"
-                            name="gst_portal"
-                            value={option.value}
-                            checked={formData.gst_portal === option.value}
-                            onChange={(e) => InputValue(e)}
-                            className="form-radio text-[#2c3e50]"
-                          />
-                          <span>{option.label}</span>
-                        </label>
-                      ))}
-                    </div>
-                    <p className="error text-[10px] mt-1 text-red-500">
-                      {inputError.gstPortal}
-                    </p>
-                  </div> */}
                 </form>
                 <>
-                  <div className=" pt-4">
+                  <div className=" pt-4 relative">
                     <label className="block font-medium text-sm md:mb-2 mb-3 ">
                       Is Your Business Registered On the GST Portal?
                     </label>
@@ -705,10 +679,12 @@ const Udyam = () => {
                           <span>{option.label}</span>
                         </label>
                       ))}
+                      {isSubmitClicked && inputError.is_gst_registered && (
+                        <p className="error text-[9px] text-red-500 mt-1">
+                          {inputError.is_gst_registered}
+                        </p>
+                      )}
                     </div>
-                    <p className="error text-[10px] mt-1 text-red-500">
-                      {inputError.is_gst_registered}
-                    </p>
                   </div>
                   <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
                     <input type="checkbox" required />
@@ -734,120 +710,12 @@ const Udyam = () => {
                   </div>
                 </>
               </>
-              {/* )} */}
-              {/* {page === 2 && (
-                <>
-                  <h1 className="uppercase text-2xl font-bold text-center my-4">
-                    Secured Business Loan (Udyam Loan)
-                  </h1>
-                  <h2 className="uppercase text-xl font-normal text-[#000] mb-5 whitespace-nowrap text-center my-2">
-                    <span className="text-[#000] font-normal">
-                      Loan Application Form - Personal Information (2/2)
-                    </span>
-                  </h2>
-
-                  <form className="flex-container">
-                    <div className="flex-item">
-                      <SimpleInput
-                        label="Business Name"
-                        type="text"
-                        name="business_name"
-                        placeholder="Business Name*"
-                        value={formData.business_name}
-                        onChange={InputValue}
-                      />
-                      <p className="error text-[10px]">{inputError.businessName}</p>
-
-                      <SimpleInput
-                        label="Last 12 months sales"
-                        type="number"
-                        name="last_twelve_month_sales"
-                        placeholder="Enter Last 12 months sales*"
-                        value={formData.last_twelve_month_sales}
-                        onChange={InputValue}
-                      />
-                      <p className="error text-[10px]">{inputError.sales}</p>
-                    </div>
-
-                    <div className="flex-item">
-                      <SimpleInput
-                        label="Business Pincode"
-                        type="number"
-                        name="business_pincode"
-                        placeholder="Business Pincode*"
-                        value={formData.business_pincode}
-                        onChange={InputValue}
-                      />
-                      <p className="error text-[10px]">{inputError.businessPincode}</p>
-
-                      <SelectionInput
-                        label="Select constitution"
-                        type="select"
-                        name="constitution"
-                        options={entityOptions}
-                        placeholder="Select constitution*"
-                        value={formData.constitution}
-                        onChange={InputValue}
-                      />
-                      <p className="error text-[10px]">{inputError.constitution}</p>
-                    </div>
-                    <div className="flex-item">
-                      <SelectionInput
-                        label="Number of Years in Business"
-                        type="number"
-                        name="number_of_years_in_business"
-                        options={numbers}
-                        placeholder="Number of Years in Business*"
-                        value={formData.number_of_years_in_business}
-                        onChange={InputValue}
-                      />
-                      <p className="error text-[10px]">{inputError.YearsInBusiness}</p>
-                    </div>
-                  </form>
-                </>
-              )} */}
-              {/* {page === 2 && (
-                 <>
-                  <div className="flex mb-2">
-                    <input type="checkbox" required />
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to{" "}
-                      <span
-                        onClick={() => setOpenModal(true)}
-                        className="text-red-500 cursor-pointer"
-                      >
-                        Terms and Conditions
-                      </span>{" "}
-                      and authorize Ambit Finvest to contact me.
-                    </h1>
-                  </div>
-
-                  <div className="flex">
-                    <input type="checkbox" required />
-
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to receive communications and authorize Ambit
-                      Finvest to contact me through SMS, Mail and Whatsapp.
-                    </h1>
-                  </div>
-                </> 
-              )} */}
               <div className="flex justify-center pt-1">
-                {/* {page === 2 && (
-                  <button
-                    type="button"
-                    onClick={() => setPage(1)}
-                    className="bg-gray-500 text-white font-bold py-2 px-4 rounded mr-2"
-                  >
-                    Back
-                  </button>
-                )} */}
                 <button
                   type="submit"
                   onClick={handleSubmit}
                   className="bg-[#f30402] mt-4 md:mt-0 text-white font-bold py-2 px-4 rounded"
                 >
-                  {/* {page === 1 ? "Save & Continue" : "Submit"} */}
                   Submit
                 </button>
               </div>
