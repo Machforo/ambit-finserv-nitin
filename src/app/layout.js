@@ -8,8 +8,27 @@ const jost = Jost({
 });
 
 export const metadata = {
-  title: "Apply for Business Loans in India | Ambit Finvest",
-  description: "Fast business loans in India with competitive rates and quick approval. Apply online for business loans up to ₹3 crores with Ambit Finvest.",
+  title: "Business Loans for MSMEs in India | Ambit Finvest",
+  description:
+    "Get fast business loans up to ₹3 Cr for your MSME in India. Ambit Finvest offers quick approvals, flexible terms, and dedicated support. Apply today",
+  keywords:
+    "fast business loans, ambit finvest business loan, ambit finvest, business loan for msme",
+  alternates: {
+    canonical: "https://finvest.ambit.co/",
+  },
+  openGraph: {
+    title: "Business Loans for MSMEs in India | Ambit Finvest",
+    description:
+      "Explore the transformative changes for MSMEs in the Union Budget 2025-26. Learn about new classifications, enhanced credit access, and tax reforms aimed at boosting India's small businesses.",
+    url: "https://finvest.ambit.co/blog/union-budget-2025-msme-updates-reforms-benefits",
+    siteName: "Ambit Finvest",
+  },
+  twitter: {
+    card: "Business Loans for MSMEs in India | Ambit Finvest",
+    title: "Business Loans for MSMEs in India | Ambit Finvest",
+    description:
+      "Get fast business loans up to ₹3 Cr for your MSME in India. Ambit Finvest offers quick approvals, flexible terms, and dedicated support. Apply today",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -21,6 +40,8 @@ export default function RootLayout({ children }) {
       </Head>
       <body className={jost.className}>
         {children}
+
+        {/* Google Analytics */}
         <Script
           id="googleTags"
           async
@@ -49,6 +70,8 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+
+        {/* Microsoft Clarity */}
         <Script
           id="clarity-script"
           strategy="afterInteractive"
@@ -62,6 +85,8 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+
+        {/* Google Tag Manager */}
         <Script
           id="googleTagManager"
           strategy="afterInteractive"
@@ -77,6 +102,7 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
@@ -85,6 +111,8 @@ export default function RootLayout({ children }) {
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
         </noscript>
+
+        {/* Facebook Pixel */}
         <Script
           id="facebook-pixel"
           dangerouslySetInnerHTML={{
@@ -100,6 +128,67 @@ export default function RootLayout({ children }) {
               fbq('init', '500942765698315');
               fbq('track', 'PageView');
             `,
+          }}
+        />
+
+        {/* JSON-LD Schema */}
+        <Script
+          id="schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Ambit Finvest",
+              "legalName": "Ambit Finvest Private Limited",
+              "url": "https://finvest.ambit.co/",
+              "logo":
+                "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
+              "description":
+                "Ambit Finvest Private Limited is a leading NBFC in India, dedicated to empowering MSMEs with innovative, tailored financial solutions. Offering secured and unsecured business loans, used vehicle loans, and advanced credit assessment, we provide fast, hassle-free funding with exceptional customer support, driving business growth since 2006.",
+              "foundingDate": "2006-07-24",
+              "industry": "Non-Banking Financial Company (NBFC)",
+              "parentOrganization": {
+                "@type": "Organization",
+                "name": "Ambit Group",
+                "url": "https://www.ambit.co/",
+              },
+              "contactPoint": [
+                {
+                  "@type": "ContactPoint",
+                  "telephone": "+91-9115998000",
+                  "contactType": "Customer Service",
+                  "email": "info.retail@ambit.co",
+                  "areaServed": "IN",
+                  "availableLanguage": ["en"],
+                },
+              ],
+              "address": [
+                {
+                  "@type": "PostalAddress",
+                  "name": "Registered Office",
+                  "streetAddress": "Ambit House, 449, Senapati Bapat Marg, Lower Parel",
+                  "addressLocality": "Mumbai",
+                  "addressRegion": "Maharashtra",
+                  "postalCode": "400013",
+                  "addressCountry": "IN",
+                },
+                {
+                  "@type": "PostalAddress",
+                  "name": "Corporate Office",
+                  "streetAddress": "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East",
+                  "addressLocality": "Mumbai",
+                  "addressRegion": "Maharashtra",
+                  "postalCode": "400093",
+                  "addressCountry": "IN",
+                },
+              ],
+              "sameAs": [
+                "https://www.facebook.com/ambitfinvest",
+                "https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA==",
+                "https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in",
+              ],
+            }),
           }}
         />
       </body>
