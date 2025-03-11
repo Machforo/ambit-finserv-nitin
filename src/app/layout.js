@@ -19,8 +19,8 @@ export const metadata = {
   openGraph: {
     title: "Business Loans for MSMEs in India | Ambit Finvest",
     description:
-      "Explore the transformative changes for MSMEs in the Union Budget 2025-26. Learn about new classifications, enhanced credit access, and tax reforms aimed at boosting India's small businesses.",
-    url: "https://finvest.ambit.co/blog/union-budget-2025-msme-updates-reforms-benefits",
+      "Get fast business loans up to ₹3 Cr for your MSME in India. Ambit Finvest offers quick approvals, flexible terms, and dedicated support. Apply today",
+    url: "https://finvest.ambit.co",
     siteName: "Ambit Finvest",
   },
   twitter: {
