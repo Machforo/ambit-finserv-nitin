@@ -84,8 +84,8 @@ export default function BlogDetailPage() {
       link: "/blog/how-to-improve-cibil-score-quickly-2024-tips",
     },
     {
-      title: "Business loan interest rates flat vs reducing ",
-      link: "/blog/how-to-improve-cibil-score-quickly-2024-tips",
+      title: "Business loan interest rates flat vs reducing",
+      link: "/blog/business-loan-interest-rates-flat-vs-reducing-how-to-choose",
     },
   ];
 
@@ -235,7 +235,8 @@ export default function BlogDetailPage() {
                   className="text-3xl font-bold mb-4"
                 >
                   <h1>
-                    CIBIL Score: Importance, Ranges, and 5 Essential Tips to Boost Your Credit
+                    CIBIL Score: Importance, Ranges, and 5 Essential Tips to
+                    Boost Your Credit
                   </h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
@@ -319,6 +320,18 @@ export default function BlogDetailPage() {
                     financial report card: the higher your score, the better
                     your chances of getting loans or credit with favourable
                     terms
+                  </p>
+                  <p className="mb-4">
+                    Use our{" "}
+                    <a
+                      className="text-[#853047] underline font-bold"
+                      href="https://finvest.ambit.co/unsecured-business-loan"
+                    >
+                      Loan Eligibility Calculator
+                    </a>{" "}
+                    now to check how much you can borrow based on your CIBIL
+                    score and unlock fast, hassle-free loan options tailored for
+                    you!
                   </p>
                 </section>
                 <br />
@@ -418,7 +431,7 @@ export default function BlogDetailPage() {
                     750 or above is ideal for getting loans easily and at lower
                     interest rates.
                   </p>
-                  <p>
+                  <p className="mb-4">
                     <strong>Additional Note:</strong> The CIBIL score is just
                     one type of credit score in India. Other credit bureaus like
                     <strong>Experian</strong>, <strong>Equifax</strong>, and{" "}
@@ -428,6 +441,17 @@ export default function BlogDetailPage() {
                     factors remain the same like your payment history, length of
                     credit history, credit utilisation, and types of credit
                     used.
+                  </p>
+                  <p className="mb-4">
+                    Want to see where you stand? Check your{" "}
+                    <a
+                      href="https://finvest.ambit.co/unsecured-business-loan"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      unsecured business loan eligibility
+                    </a>{" "}
+                    now with our easy-to-use calculator and take a step toward
+                    improving your financial future!
                   </p>
                 </section>
                 <br />
