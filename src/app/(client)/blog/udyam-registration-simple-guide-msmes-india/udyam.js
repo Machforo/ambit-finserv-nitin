@@ -85,7 +85,7 @@ export default function BlogDetailPage() {
     },
     {
       title: "Business loan interest rates flat vs reducing ",
-      link: "/blog/how-to-improve-cibil-score-quickly-2024-tips",
+      link: "/blog/business-loan-interest-rates-flat-vs-reducing-how-to-choose",
     },
   ];
 
@@ -265,19 +265,25 @@ export default function BlogDetailPage() {
                   <h2 className="text-2xl font-semibold mb-3">Key Takeaways</h2>
                   <ul className={style.listDisc}>
                     <li>
-                    UDYAM registration provides a 12-digit unique ID for MSMEs, replacing Udyog Aadhar.
+                      UDYAM registration provides a 12-digit unique ID for
+                      MSMEs, replacing Udyog Aadhar.
                     </li>
                     <li>
-                    MSMEs in trading, manufacturing, or services, including sole proprietors, partnership firms, HUFs, or companies, can apply.
+                      MSMEs in trading, manufacturing, or services, including
+                      sole proprietors, partnership firms, HUFs, or companies,
+                      can apply.
                     </li>
                     <li>
-                    The process is online, paperless, and requires only Aadhar details.
+                      The process is online, paperless, and requires only Aadhar
+                      details.
                     </li>
                     <li>
-                    Benefits include collateral-free loans, lower interest rates, tenders, and tax benefits.
+                      Benefits include collateral-free loans, lower interest
+                      rates, tenders, and tax benefits.
                     </li>
                     <li>
-                    UDYAM registration is free, with no renewal required, but updates are needed for business changes.
+                      UDYAM registration is free, with no renewal required, but
+                      updates are needed for business changes.
                     </li>
                   </ul>
                 </div>
@@ -290,13 +296,34 @@ export default function BlogDetailPage() {
                   className="z-10"
                 >
                   <div className="relative w-full p-4 pb-2  ">
-                    <h2 className="text-2xl font-semibold mb-3">What is UDYAM Registration?</h2>
+                    <h2 className="text-2xl font-semibold mb-3">
+                      What is UDYAM Registration?
+                    </h2>
                     <p className="mb-4">
                       Launched in July 2020, UDYAM registration is a
                       government-issued certificate provided to MSMEs. It is a
                       12-digit unique identification number that helps in
                       recognizing your business as an MSME. It has replaced the
                       earlier Udyog Aadhar Memorandum Scheme.
+                    </p>
+                    <p className="mb-4">
+                      With UDYAM registration, you&#39;re eligible for an Udyam
+                      Loan—a simple way to{" "}
+                      <a
+                        className="text-[#853047] underline font-bold"
+                        href="https://finvest.ambit.co/unsecured-business-loan"
+                      >
+                        access unsecured business loans
+                      </a>{" "}
+                      with minimal paperwork and quick approval. Whether
+                      you&#39;re expanding, upgrading, or managing cash flow,{" "}
+                      <a
+                        className="text-[#853047] underline font-bold"
+                        href="https://finvest.ambit.co/apply/unsecured-business-loan"
+                      >
+                        apply today
+                      </a>
+                      to fuel your business growth!
                     </p>
                   </div>
                 </section>
@@ -308,7 +335,9 @@ export default function BlogDetailPage() {
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
                 >
-                  <h2 className="text-xl font-semibold mb-3">Who can apply for UDYAM Registration?</h2>
+                  <h2 className="text-xl font-semibold mb-3">
+                    Who can apply for UDYAM Registration?
+                  </h2>
                   <p className="mb-4">
                     Whether you are a sole proprietor, a partnership firm, a
                     Hindu Undivided Family (HUF), or a company, this
@@ -357,7 +386,7 @@ export default function BlogDetailPage() {
                   }
                 >
                   <h2 className="text-xl font-semibold mb-3">
-                  How to apply for UDYAM Registration?
+                    How to apply for UDYAM Registration?
                   </h2>
                   <p className="mb-4">
                     This online, paperless, hassle-free registration process
@@ -399,7 +428,7 @@ export default function BlogDetailPage() {
                   }
                 >
                   <h2 className="text-xl font-semibold mb-3">
-                  What are the benefits of Udyam Registration? 
+                    What are the benefits of Udyam Registration?
                   </h2>
                   <ul className={style.listDecimal}>
                     <li>Credit at lower interest rates</li>
@@ -439,13 +468,14 @@ export default function BlogDetailPage() {
                       audit by the government.
                     </li>
                   </ol>
-
                 </section>
-                <section  id="6"
+                <section
+                  id="6"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
-                  }>
-                <p className="mb-4">
+                  }
+                >
+                  <p className="mb-4">
                     <strong>Our Take:</strong> This straightforward process can
                     significantly enhance business growth and opportunities.
                     Remember, UDYAM registration is not just a certificate; it
@@ -457,7 +487,6 @@ export default function BlogDetailPage() {
                     registration? If not, do it right now and start enjoying its
                     benefits.
                   </p>
-
                 </section>
                 <br />
               </div>
