@@ -475,10 +475,10 @@ export default function BlogDetailPage() {
                     lower than unsecured loans due to the reduced risk for the
                     lender.
                   </p>
-                  <h2 className="text-lg font-semibold mb-3">
+                  {/* <h2 className="text-lg font-semibold mb-3">
                     Eligibility Criteria & Documents Required for Secured
                     Business Loans
-                  </h2>
+                  </h2> */}
                   <h3 className="text-md font-semibold mb-3">
                     Eligibility Criteria & Documents Required for Secured
                     Business Loans
