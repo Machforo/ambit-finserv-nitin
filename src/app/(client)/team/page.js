@@ -2,12 +2,18 @@
 import Teams from './team';
 
 export const metadata = {
-  title: "Management Team & Leadership | Ambit Finvest",
-  description: "Meet Ambit Finvest's leadership team. Our Board of Directors and key management ensure success and innovation in financial services.",
+  title: "Ambit Finvest Management Team | Leadership & Board of Directors",
+  description:
+    "Get to know Ambit Finvest’s leadership, with our Board of Directors and key management steering innovation and achievement in financial services.",
+  keywords:
+    "Ambit Finvest leadership, board directors Ambit, key management, financial advisors, Sanjay Agarwal CEO, Anil Mehta, Shalini Kamath, Ashok Wadhwa, NBFC management",
   alternates: {
     canonical: "https://finvest.ambit.co/team",
   },
-
+  robots: {
+    index: false,
+    follow: true,
+  }
 };
 
 export default function Team() {

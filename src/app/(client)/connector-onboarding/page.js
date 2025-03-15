@@ -11,6 +11,10 @@ export const metadata = {
   alternates: {
     canonical: "https://finvest.ambit.co/connector_onboarding",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title:
       "Connector Onboarding: Earn by Referring Business Loans | Ambit Finvest",
