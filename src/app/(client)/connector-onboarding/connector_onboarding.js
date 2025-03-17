@@ -256,7 +256,7 @@ export default function ConnectorProgram() {
               <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                 I agree to{" "}
                 <span
-                  onClick={() => setOpenModal(true)}
+                  onClick={() => router.push("/connector_agreement")}
                   className="text-red-500 cursor-pointer"
                 >
                   Terms and Conditions
