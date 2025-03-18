@@ -220,9 +220,9 @@ export default function TopupLoan() {
   const sliderImages = [
     {
       image: banner1,
-      heading1: "TOP UP LOANS - GET MORE",
-      heading2: "FUNDS FOR YOUR BUSINESS",
-      heading3:" NEEDS"
+      heading1: "TOP UP LOANS - GET",
+      heading2: "MORE FUNDS FOR YOUR",
+      heading3:"BUSINESS NEEDS"
     },
   ];
 
