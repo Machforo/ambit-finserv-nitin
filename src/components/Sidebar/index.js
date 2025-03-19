@@ -441,7 +441,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     }`}
                   >
                     <IoDocumentText size={16} />
-                  Topup Loan 
+                    Top-Up Loan 
                   </Link>
 
                   <Link
