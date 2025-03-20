@@ -18,9 +18,11 @@ import HeroSectionMobile from "@/src/components/heroSectionMobile";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 
-
 const schema = yup.object().shape({
-  fullName: yup.string().required("Full Name is required"),
+  fullName: yup
+    .string()
+    .matches(/^[A-Za-z\s]+$/, "Full Name must contain only alphabets")
+    .required("Full Name is required"),
   mobile: yup
     .string()
     .matches(/^\d{10}$/, "Mobile Number must be 10 digits")
@@ -36,6 +38,13 @@ const schema = yup.object().shape({
     .string()
     .matches(/^\d{6}$/, "OTP must be 6 digits")
     .required("OTP is required"),
+  loan_account_number: yup
+    .string()
+    .matches(
+      /^[A-Za-z0-9\s]+$/,
+      "Loan account number must contain only alphabets and numbers"
+    )
+    .required("Loan account number is required"),
 });
 
 export default function TopupLoan() {
@@ -114,50 +123,56 @@ export default function TopupLoan() {
             location: data?.location,
             state: data?.state,
             pincode: data?.pincode,
+            loan_account_number: data.loan_account_number,
           },
           onSuccess: () => {
             toast.success("Your Details are submitted");
             reset();
             setOtpSent(false);
+            router.push("/thank-you");
           },
           onFail: (error) => {
             console.error("Submission failed:", error);
+            toast.error(error.data.message);
+          },
+        });
+      } else {
+        await postQuery({
+          url: apiUrls?.upload?.uploadDocument,
+          postData: {
+            base64String: uploadedDocument,
+          },
+          onSuccess: async (result) => {
+            await postQuery({
+              url: apiUrls?.topupLoan?.addTopupLoan,
+              postData: {
+                full_name: data.fullName,
+                mobile: data.mobile,
+                email: data.email,
+                location: data.location,
+                state: data.state,
+                pincode: data.pincode,
+                twelve_month_bank_statement: result?.data,
+                loan_account_number: data.loan_account_number,
+              },
+              onSuccess: () => {
+                toast.success("Your Details are submitted");
+                reset();
+                setOtpSent(false);
+                router.push("/thank-you");
+              },
+              onFail: (error) => {
+                console.error("Submission failed:", error);
+                // alert("Failed to submit!");
+                toast.error(error.data.message);
+              },
+            });
+          },
+          onFail: (error) => {
+            console.error("Error uploading document:", error);
           },
         });
       }
-
-      await postQuery({
-        url: apiUrls?.upload?.uploadDocument,
-        postData: {
-          base64String: uploadedDocument,
-        },
-        onSuccess: async (result) => {
-          await postQuery({
-            url: apiUrls?.topupLoan?.addTopupLoan,
-            postData: {
-              full_name: data.fullName,
-              mobile: data.mobile,
-              email: data.email,
-              location: data.location,
-              state: data.state,
-              pincode: data.pincode,
-              twelve_month_bank_statement: result?.data,
-            },
-            onSuccess: () => {
-              toast.success("Your Details are submitted");
-              reset();
-              setOtpSent(false);
-            },
-            onFail: (error) => {
-              console.error("Submission failed:", error);
-              alert("Failed to submit!");
-            },
-          });
-        },
-        onFail: (error) => {
-          console.error("Error uploading document:", error);
-        },
-      });
     } catch (error) {
       console.error("Error in postQuery:", error);
     }
@@ -222,7 +237,7 @@ export default function TopupLoan() {
       image: banner1,
       heading1: "TOP UP LOANS - GET",
       heading2: "MORE FUNDS FOR YOUR",
-      heading3:"BUSINESS NEEDS"
+      heading3: "BUSINESS NEEDS",
     },
   ];
 
@@ -231,9 +246,9 @@ export default function TopupLoan() {
       image: bannerMobile,
       heading1: "TOP UP LOANS - GET MORE",
       heading2: "FUNDS FOR YOUR BUSINESS NEEDS",
-      className:"mt-[220px]",
+      className: "mt-[220px]",
       showKeys: true,
-          },
+    },
   ];
 
   return (
@@ -276,6 +291,22 @@ export default function TopupLoan() {
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
+                <label className="block text-sm font-medium">
+                  Loan Account Number
+                </label>
+                <input
+                  {...register("loan_account_number")}
+                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                />
+                {errors.mobile && (
+                  <p className="text-red-500 text-sm">
+                    {errors.loan_account_number
+                      ? errors.loan_account_number.message
+                      : ""}
+                  </p>
+                )}
+              </div>
+              <div>
                 <label className="block text-sm font-medium">Full Name</label>
                 <input
                   {...register("fullName")}
@@ -287,6 +318,7 @@ export default function TopupLoan() {
                   </p>
                 )}
               </div>
+
               <div>
                 <label className="block text-sm font-medium">
                   Mobile Number
@@ -294,6 +326,10 @@ export default function TopupLoan() {
                 <input
                   {...register("mobile")}
                   className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                  type="number"
+                  onWheel={(e) => {
+                    e.target.blur();
+                  }}
                 />
                 {errors.mobile && (
                   <p className="text-red-500 text-sm">
@@ -306,6 +342,10 @@ export default function TopupLoan() {
                 <input
                   {...register("otp")}
                   className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                  type="number"
+                  onWheel={(e) => {
+                    e.target.blur();
+                  }}
                 />
                 {errors.otp && (
                   <p className="text-red-500 text-sm">{errors.otp.message}</p>
@@ -339,9 +379,7 @@ export default function TopupLoan() {
                   className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
                   {...register("state")}
                 >
-                  <option value="" disabled>
-                    Select State
-                  </option>
+                  <option value="">Select State</option>
                   {indianStates?.map((option, index) => (
                     <option
                       key={index}
@@ -389,27 +427,27 @@ export default function TopupLoan() {
               </div>
             </div>
             <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
-                    <input type="checkbox" required />
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to{" "}
-                      <span
-                        onClick={() => setOpenModal(true)}
-                        className="text-red-500 cursor-pointer"
-                      >
-                        Terms and Conditions
-                      </span>{" "}
-                      and authorize Ambit Finvest to contact me.
-                    </h1>
-                  </div>
+              <input type="checkbox" required />
+              <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                I agree to{" "}
+                <span
+                  onClick={() => setOpenModal(true)}
+                  className="text-red-500 cursor-pointer"
+                >
+                  Terms and Conditions
+                </span>{" "}
+                and authorize Ambit Finvest to contact me.
+              </h1>
+            </div>
 
-                  <div className="flex items-start md:items-center">
-                    <input type="checkbox" required />
+            <div className="flex items-start md:items-center">
+              <input type="checkbox" required />
 
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to receive communications and authorize Ambit
-                      Finvest to contact me through SMS, Mail and Whatsapp.
-                    </h1>
-                  </div>
+              <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                I agree to receive communications and authorize Ambit Finvest to
+                contact me through SMS, Mail and Whatsapp.
+              </h1>
+            </div>
 
             <button
               type="submit"
@@ -417,7 +455,6 @@ export default function TopupLoan() {
             >
               Apply Now
             </button>
-            
           </form>
         </div>
 
@@ -459,7 +496,6 @@ export default function TopupLoan() {
             </li>
             <li>Apply for Your Top-Up Loan Today!</li>
           </ul>
-
         </div>
       </div>
       <NewsLetter />
@@ -575,7 +611,6 @@ export default function TopupLoan() {
           </p>
         </div>
       </Modal>
-
     </div>
   );
 }

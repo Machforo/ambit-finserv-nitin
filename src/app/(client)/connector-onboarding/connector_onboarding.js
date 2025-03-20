@@ -121,10 +121,11 @@ export default function ConnectorProgram() {
           toast.success("Your Details are submitted");
           reset();
           setOtpSent(false);
+          router.push("/thank-you");
         },
         onFail: (error) => {
           console.error("Submission failed:", error);
-          alert("Failed to submit!");
+          toast.error(error.data.message);
         },
       });
     } catch (error) {
@@ -189,6 +190,10 @@ export default function ConnectorProgram() {
                 <input
                   {...register("mobile")}
                   className="w-full border border-[#00000080] p-3 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                  type="number"
+                  onWheel={(e) => {
+                    e.target.blur();
+                  }}
                 />
                 {errors.mobile && (
                   <p className="text-red-500 text-sm">
@@ -201,6 +206,10 @@ export default function ConnectorProgram() {
                 <input
                   {...register("otp")}
                   className="w-full border border-[#00000080] p-3 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                  type="number"
+                  onWheel={(e) => {
+                    e.target.blur();
+                  }}
                 />
                 {errors.otp && (
                   <p className="text-red-500 text-sm">{errors.otp.message}</p>
