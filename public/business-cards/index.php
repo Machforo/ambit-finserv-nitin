@@ -25,6 +25,7 @@ $_ogImage   = '/assets/images/common/logo.png';
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+  <script src="https://af661eb2-pm-assets-cdn.s3.amazonaws.com/resource736948.7786346602.js"></script>
   <meta charset="UTF-8" />
   <title><?=$_getRequ->fname.' '.$_getRequ->lname;?></title>
   <meta name="description" content="AMBIT">
