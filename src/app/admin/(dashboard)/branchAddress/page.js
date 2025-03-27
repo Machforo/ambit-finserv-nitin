@@ -13,7 +13,6 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import { Loading } from "@/src/components/shared/Loading";
 import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-
 import MyTable from "@/src/components/table";
 import { Box, Flex, IconButton, useDisclosure } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
@@ -364,7 +363,9 @@ const handleDeleteAll = () => {
         <Button
           title="Add Branch Address"
           classNames="!bg-[#2c3e50]"
-          onClick={() => setOpenModal(true)}
+          onClick={() => {
+            router.push("branchAddress/add")
+          }}
         />
         <Button
           title="Export to Excel"
