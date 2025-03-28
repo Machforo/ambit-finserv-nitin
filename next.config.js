@@ -41,6 +41,11 @@ const nextConfig = {
         destination: "/used-commercial-vehicle-loan",
         permanent: true,
       },
+      {
+        source: "/topup_loan",
+        destination: "/topup-loan",
+        permanent: true,
+      },
     ];
   },
 
