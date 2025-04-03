@@ -5,7 +5,7 @@ import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react"; // Import useRef
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -40,6 +40,8 @@ const Add = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const id = searchParams.get("id");
+
+  const yearInputRef = useRef(null); // Create a ref for the year input
 
   useEffect(() => {
     const getSingleDetails = async () => {
@@ -170,6 +172,13 @@ const Add = () => {
     }
   };
 
+  const handleWheel = (event) => {
+    if (yearInputRef.current) {
+      yearInputRef.current.blur(); // Blur the input on wheel
+    }
+    event.preventDefault(); // Still prevent default just in case, though blurring should be enough
+  };
+
   return (
     <Box
       maxW="2xl"
@@ -216,6 +225,8 @@ const Add = () => {
               placeholder="Enter year"
               type="number"
               {...register("year")}
+              onWheel={handleWheel} // Added onWheel event handler here
+              ref={yearInputRef} // Attach the ref to the input
             />
             <FormErrorMessage>{errors?.year?.message}</FormErrorMessage>
           </FormControl>

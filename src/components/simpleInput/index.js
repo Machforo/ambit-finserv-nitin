@@ -64,7 +64,7 @@ const SimpleInput = ({
             onChange={handleDateChange}
             placeholderText="Date of Birth"
             className="w-[29rem] text-[#000] border border-gray-300 pt-[12px] pb-[12px] focus:border-[#2c3e50] rounded mt-1 text-base cursor-pointer leading-[20px] px-8 box-border"
-            dateFormat="yyyy/MM/dd"
+            dateFormat="dd/MM/yyyy"
             autoComplete="off"
             required={required}
           />
@@ -81,7 +81,7 @@ const SimpleInput = ({
               onChange={handleDateChange}
               placeholderText="Date of Birth"
               className=" datepicker border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black xl:w-[16.2rem]"
-              dateFormat="yyyy/MM/dd"
+              dateFormat="dd/MM/yyyy"
               autoComplete="off"
               required={required}
               placeholderStyle="text-black"

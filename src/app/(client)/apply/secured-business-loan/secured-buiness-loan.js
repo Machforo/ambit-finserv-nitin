@@ -483,7 +483,7 @@ const Vyapar = () => {
                   <div className="relative">
                     <SimpleInput
                       label=""
-                      type="text"
+                      type="date"
                       name="dob"
                       placeholder="DD/MM/YYYY"
                       value={selectedDate}
