@@ -33,6 +33,11 @@ import { MdSubscriptions } from "react-icons/md";
 import { CiBoxList } from "react-icons/ci";
 import { GiLaurelsTrophy } from "react-icons/gi";
 import { IoDocumentText } from "react-icons/io5";
+import { MdOutlineDocumentScanner } from "react-icons/md";
+import { FaMoneyCheck } from "react-icons/fa6";
+import { FaClosedCaptioning } from "react-icons/fa";
+
+
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
@@ -420,7 +425,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <GiPiggyBank size={16} />
+                    
+                    <MdOutlineDocumentScanner size={16} />
                     E-Cards
                   </Link>
                   <Link
@@ -440,7 +446,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <IoDocumentText size={16} />
+                    <FaMoneyCheck size={16} />
+
                     Top-Up Loan 
                   </Link>
 
@@ -481,7 +488,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <RiAuctionFill size={16} />
+                    <FaClosedCaptioning size={16} />
+
                     Nach Mandate
                   </Link>
                   <Link
