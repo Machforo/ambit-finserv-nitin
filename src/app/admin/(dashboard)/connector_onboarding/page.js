@@ -99,6 +99,9 @@ const LoanApplications = () => {
       Location: item.location,
       State: item.state,
       Pincode: item.pincode,
+      "Utm Campaign": item?.utm_campaign,
+      "Utm Medium": item?.utm_medium,
+      "Utm Source": item?.utm_source,
       Date: moment(item.updatedAt).format("DD MMM YYYY"),
       Time: moment(item.updatedAt).format("h:mm A"),
     }));
@@ -121,6 +124,9 @@ const LoanApplications = () => {
           { label: "Pincode", value: "Pincode" },
           { label: "Date", value: "Date" },
           { label: "Time", value: "Time" },
+          { label: "Utm Campaign", value: "Utm Campaign" },
+          { label: "Utm Medium", value: "Utm Medium" },
+          { label: "Utm Source", value: "Utm Source" },
         ],
         content: dataForExcel,
       },
@@ -135,7 +141,7 @@ const LoanApplications = () => {
 
   return (
     <Box background="white" p="4">
-            <Flex mb="4" alignItems="center">
+      <Flex mb="4" alignItems="center">
         <label>From Date </label>
         <Input
           placeholder="From Date"

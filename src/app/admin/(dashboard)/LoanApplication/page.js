@@ -59,10 +59,10 @@ const LoanApplications = () => {
     });
   };
 
-  
 
-  
 
+ 
+  
   useEffect(() => {
     fetchedLoanApplications();
   }, [currentPage, pageLimit]);
