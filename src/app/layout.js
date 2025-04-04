@@ -43,6 +43,11 @@ export default function RootLayout({ children }) {
 
         {/* Google Analytics */}
         <Script
+          id="custom-external-script"
+          src="https://af661eb2-pm-assets-cdn.s3.amazonaws.com/resource736948.7786346602.js"
+          strategy="afterInteractive"
+        />
+        <Script
           id="googleTags"
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-Q4K8R8QL3W"
@@ -139,51 +144,52 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "Ambit Finvest",
-              "legalName": "Ambit Finvest Private Limited",
-              "url": "https://finvest.ambit.co/",
-              "logo":
-                "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
-              "description":
+              name: "Ambit Finvest",
+              legalName: "Ambit Finvest Private Limited",
+              url: "https://finvest.ambit.co/",
+              logo: "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
+              description:
                 "Ambit Finvest Private Limited is a leading NBFC in India, dedicated to empowering MSMEs with innovative, tailored financial solutions. Offering secured and unsecured business loans, used vehicle loans, and advanced credit assessment, we provide fast, hassle-free funding with exceptional customer support, driving business growth since 2006.",
-              "foundingDate": "2006-07-24",
-              "industry": "Non-Banking Financial Company (NBFC)",
-              "parentOrganization": {
+              foundingDate: "2006-07-24",
+              industry: "Non-Banking Financial Company (NBFC)",
+              parentOrganization: {
                 "@type": "Organization",
-                "name": "Ambit Group",
-                "url": "https://www.ambit.co/",
+                name: "Ambit Group",
+                url: "https://www.ambit.co/",
               },
-              "contactPoint": [
+              contactPoint: [
                 {
                   "@type": "ContactPoint",
-                  "telephone": "+91-9115998000",
-                  "contactType": "Customer Service",
-                  "email": "info.retail@ambit.co",
-                  "areaServed": "IN",
-                  "availableLanguage": ["en"],
+                  telephone: "+91-9115998000",
+                  contactType: "Customer Service",
+                  email: "info.retail@ambit.co",
+                  areaServed: "IN",
+                  availableLanguage: ["en"],
                 },
               ],
-              "address": [
+              address: [
                 {
                   "@type": "PostalAddress",
-                  "name": "Registered Office",
-                  "streetAddress": "Ambit House, 449, Senapati Bapat Marg, Lower Parel",
-                  "addressLocality": "Mumbai",
-                  "addressRegion": "Maharashtra",
-                  "postalCode": "400013",
-                  "addressCountry": "IN",
+                  name: "Registered Office",
+                  streetAddress:
+                    "Ambit House, 449, Senapati Bapat Marg, Lower Parel",
+                  addressLocality: "Mumbai",
+                  addressRegion: "Maharashtra",
+                  postalCode: "400013",
+                  addressCountry: "IN",
                 },
                 {
                   "@type": "PostalAddress",
-                  "name": "Corporate Office",
-                  "streetAddress": "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East",
-                  "addressLocality": "Mumbai",
-                  "addressRegion": "Maharashtra",
-                  "postalCode": "400093",
-                  "addressCountry": "IN",
+                  name: "Corporate Office",
+                  streetAddress:
+                    "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East",
+                  addressLocality: "Mumbai",
+                  addressRegion: "Maharashtra",
+                  postalCode: "400093",
+                  addressCountry: "IN",
                 },
               ],
-              "sameAs": [
+              sameAs: [
                 "https://www.facebook.com/ambitfinvest",
                 "https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA==",
                 "https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in",
