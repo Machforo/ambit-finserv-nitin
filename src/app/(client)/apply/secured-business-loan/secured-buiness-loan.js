@@ -106,7 +106,7 @@ const Vyapar = () => {
       errors.first_name = "Name is required";
     }
 
-    if (!formData.dob.trim()) {
+    if (!formData?.dob) {
       errors.dob = "Date of Birth is required";
     } else {
       const dob = new Date(formData.dob);
