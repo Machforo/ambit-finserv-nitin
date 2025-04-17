@@ -21,6 +21,23 @@ const DashboardLayout = ({ children }) => {
     }
   }, []);
 
+  useEffect(() => {
+      const handleWheel = (e) => {
+        if (
+          document.activeElement.type === 'number' &&
+          document.activeElement === e.target
+        ) {
+          e.preventDefault();
+        }
+      };
+  
+      window.addEventListener('wheel', handleWheel, { passive: false });
+  
+      return () => {
+        window.removeEventListener('wheel', handleWheel);
+      };
+    }, []);
+
   return (
     <ChakraProvider theme={theme}>
       <Provider store={store}>
