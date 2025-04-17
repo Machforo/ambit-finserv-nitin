@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -8,6 +8,23 @@ import AdminHeader from '@/src/components/adminHeader';
 
 export default function AdminLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+      const handleWheel = (e) => {
+        if (
+          document.activeElement.type === 'number' &&
+          document.activeElement === e.target
+        ) {
+          e.preventDefault();
+        }
+      };
+  
+      window.addEventListener('wheel', handleWheel, { passive: false });
+  
+      return () => {
+        window.removeEventListener('wheel', handleWheel);
+      };
+    }, []);
 
   return (
     <>
