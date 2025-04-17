@@ -195,8 +195,11 @@ export default function ConnectorProgram() {
                     e.target.blur();
                   }}
                 />
+                 <p className="absolute text-[8px]">
+                      (OTP for verification will be sent to this mobile number)
+                    </p>
                 {errors.mobile && (
-                  <p className="text-red-500 text-sm">
+                  <p className="text-red-500 text-sm mt-4">
                     {errors.mobile.message}
                   </p>
                 )}
