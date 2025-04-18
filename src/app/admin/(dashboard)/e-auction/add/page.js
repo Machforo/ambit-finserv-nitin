@@ -3,12 +3,11 @@ import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
 import CommonModal from "@/src/components/commonModal";
 import CommonTable from "@/src/components/commonTable";
-import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import React, { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form"; // Import Controller
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
@@ -22,6 +21,7 @@ import { Box, Flex, IconButton } from "@chakra-ui/react";
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
 import { useRouter, useSearchParams } from "next/navigation";
 import usePatchQuery from "@/src/hooks/patchQuery.hook";
+import { Input } from "antd"; // Import Ant Design Input
 
 const Add = () => {
   const [isOpenModal, setOpenModal] = useState(false);
@@ -72,27 +72,29 @@ const Add = () => {
   }, [id]);
 
   const {
-    register,
+    control, // Use control instead of register
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
     defaultValues: {
-      city: editComplience?.city,
-      name_of_customer: editComplience?.name_of_customer,
-      property_owner: editComplience?.property_owner,
-      property_address: editComplience?.property_address,
-      reserved_price: editComplience?.reserved_price,
-      emd_amount: editComplience?.emd_amount,
-      last_date_of_emd: editComplience?.last_date_of_emd,
-      date_of_eauction: editComplience?.date_of_eauction,
+      city: formData?.city,
+      name_of_customer: formData?.name_of_customer,
+      property_owner: formData?.property_owner,
+      property_address: formData?.property_address,
+      reserved_price: formData?.reserved_price,
+      emd_amount: formData?.emd_amount,
+      last_date_of_emd: formData?.last_date_of_emd,
+      date_of_eauction: formData?.date_of_eauction,
+      date_of_inspection: formData?.date_of_inspection,
     },
   });
+
   useEffect(() => {
-    if (editComplience) {
-      reset(editComplience);
+    if (id && formData) {
+      reset(formData);
     }
-  }, [editComplience, reset]);
+  }, [formData, reset, id]);
 
   const fetchedCompliences = async () => {
     setLoading(true);
@@ -115,6 +117,7 @@ const Add = () => {
   }, [toggle]);
 
   const onSubmit = async (values) => {
+   
     if (!uploadDocument1 || !uploadDocument2 || !uploadDocument3) {
       toast.error("Please add all three PDFs");
       return;
@@ -143,7 +146,15 @@ const Add = () => {
       await postQuery({
         url: apiUrls?.eAuction?.postAuction,
         postData: {
-          ...values,
+          city: values?.city,
+          name_of_customer: values?.name_of_customer,
+          property_owner: values?.property_owner,
+          property_address: values?.property_address,
+          reserved_price: values?.reserved_price,
+          emd_amount: values?.emd_amount,
+          last_date_of_emd: values?.last_date_of_emd,
+          date_of_eauction: values?.date_of_eauction,
+          date_of_inspection: values?.date_of_inspection,
           publication_paper_one: document1.data,
           publication_paper_two: document2.data,
           publication_paper_three: document3.data,
@@ -260,137 +271,215 @@ const Add = () => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
+    <div className="w-full max-w-4xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
       <h2 className="text-2xl font-semibold text-center mb-5">Add E-Auction</h2>
       <form
         onSubmit={handleSubmit(id ? onUpdate : onSubmit)}
         className="grid grid-cols-2 gap-4"
       >
         <div>
-          <SimpleInput
-            inputProps={register("city")}
-            value={formData?.city}
-            onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-            name="city"
-            label="City:"
-            errors={errors?.city?.message}
-          />
-          <SimpleInput
-            inputProps={register("name_of_customer")}
-            value={formData?.name_of_customer}
-            onChange={(e) =>
-              setFormData({ ...formData, name_of_customer: e.target.value })
-            }
-            name="name_of_customer"
-            label="Name of Customer:"
-            errors={errors?.name_of_customer?.message}
-          />
-          <SimpleInput
-            inputProps={register("property_owner")}
-            value={formData?.property_owner}
-            onChange={(e) =>
-              setFormData({ ...formData, property_owner: e.target.value })
-            }
-            name="property_owner"
-            label="Property Owner:"
-            errors={errors?.property_owner?.message}
-          />
-          <SimpleInput
-            inputProps={register("property_address")}
-            value={formData?.property_address}
-            onChange={(e) =>
-              setFormData({ ...formData, property_address: e.target.value })
-            }
-            name="property_address"
-            label="Property Address:"
-            errors={errors?.property_address?.message}
-          />
-          <SimpleInput
-            inputProps={register("reserved_price")}
-            value={formData?.reserved_price}
-            onChange={(e) =>
-              setFormData({ ...formData, reserved_price: e.target.value })
-            }
-            name="reserved_price"
-            label="Reserved Price:"
-            errors={errors?.reserved_price?.message}
-          />
-          <SimpleInput
-            inputProps={register("emd_amount")}
-            value={formData?.emd_amount}
-            onChange={(e) =>
-              setFormData({ ...formData, emd_amount: e.target.value })
-            }
-            name="emd_amount"
-            label="EMD Amount:"
-            errors={errors?.emd_amount?.message}
-          />
+          <div className="mb-4">
+            <label htmlFor="city">City:</label>
+            <Controller
+              name="city"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Enter City"
+                  id="city"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.city?.message && (
+              <p className="text-red-500">{errors?.city?.message}</p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="name_of_customer">Name of Customer:</label>
+            <Controller
+              name="name_of_customer"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Enter Customer Name"
+                  id="name_of_customer"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.name_of_customer?.message && (
+              <p className="text-red-500">
+                {errors?.name_of_customer?.message}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="property_owner">Property Owner:</label>
+            <Controller
+              name="property_owner"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Enter Property Owner Name"
+                  id="property_owner"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.property_owner?.message && (
+              <p className="text-red-500">{errors?.property_owner?.message}</p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="property_address">Property Address:</label>
+            <Controller
+              name="property_address"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Enter Property Address"
+                  id="property_address"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.property_address?.message && (
+              <p className="text-red-500">
+                {errors?.property_address?.message}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="reserved_price">Reserved Price:</label>
+            <Controller
+              name="reserved_price"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Enter Reserved Price"
+                  id="reserved_price"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.reserved_price?.message && (
+              <p className="text-red-500">{errors?.reserved_price?.message}</p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="emd_amount">EMD Amount:</label>
+            <Controller
+              name="emd_amount"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Enter EMD Amount"
+                  id="emd_amount"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.emd_amount?.message && (
+              <p className="text-red-500">{errors?.emd_amount?.message}</p>
+            )}
+          </div>
         </div>
         <div>
-          <SimpleInput
-            inputProps={register("last_date_of_emd")}
-            value={formData?.last_date_of_emd}
-            onChange={(e) =>
-              setFormData({ ...formData, last_date_of_emd: e.target.value })
-            }
-            name="last_date_of_emd"
-            label="Last Date of EMD:"
-            errors={errors?.last_date_of_emd?.message}
-          />
-          <SimpleInput
-            inputProps={register("date_of_inspection")}
-            value={formData?.date_of_inspection}
-            onChange={(e) =>
-              setFormData({ ...formData, date_of_inspection: e.target.value })
-            }
-            name="date_of_inspection"
-            label="Date of Inspection:"
-            errors={errors?.date_of_inspection?.message}
-          />
-          <SimpleInput
-            inputProps={register("date_of_eauction")}
-            value={formData?.date_of_eauction}
-            onChange={(e) =>
-              setFormData({ ...formData, date_of_eauction: e.target.value })
-            }
-            name="date_of_eauction"
-            label="Date of E-Auction:"
-            errors={errors?.date_of_eauction?.message}
-          />
+          <div className="mb-4">
+            <label htmlFor="last_date_of_emd">Last Date of EMD:</label>
+            <Controller
+              name="last_date_of_emd"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Last date of emd"
+                  type="date"
+                  id="last_date_of_emd"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.last_date_of_emd?.message && (
+              <p className="text-red-500">
+                {errors?.last_date_of_emd?.message}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="date_of_inspection">Date of Inspection:</label>
+            <Controller
+              name="date_of_inspection"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Date of inspection"
+                  type="date"
+                  id="date_of_inspection"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.date_of_inspection?.message && (
+              <p className="text-red-500">
+                {errors?.date_of_inspection?.message}
+              </p>
+            )}
+          </div>
+          <div className="mb-4">
+            <label htmlFor="date_of_eauction">Date of E-Auction:</label>
+            <Controller
+              name="date_of_eauction"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  placeholder="Date of eauction"
+                  type="date"
+                  id="date_of_eauction"
+                  {...field} // Spread field props onto Input
+                />
+              )}
+            />
+            {errors?.date_of_eauction?.message && (
+              <p className="text-red-500">
+                {errors?.date_of_eauction?.message}
+              </p>
+            )}
+          </div>
+          <p className="text-sm text-gray-500 mt-2">Publication Paper One:</p>
           <PDFPicker
             id={"publication_paper_one"}
             containerStyle={{
               height: "140px",
               width: "100%",
               margin: "0 auto",
-              marginTop: "20px",
+              marginTop: "2px",
             }}
             defaultPDF={formData?.publication_paper_one}
-            // defaultImage={formData?.publication_paper_one}
             onSelect={(file) => handleUploadDocument1(file)}
           />
+          <p className="text-sm text-gray-500 mt-2">Publication Paper Two:</p>
           <PDFPicker
             id={"publication_paper_two"}
             containerStyle={{
               height: "140px",
               width: "100%",
               margin: "0 auto",
-              marginTop: "20px",
+              marginTop: "2px",
             }}
             defaultPDF={formData?.publication_paper_two}
-            // defaultImage={formData?.publication_paper_two}
             onSelect={(file) => handleUploadDocument2(file)}
           />
+          <p className="text-sm text-gray-500 mt-2">Publication Paper Three:</p>
           <PDFPicker
             id={"publication_paper_three"}
             containerStyle={{
               height: "140px",
               width: "100%",
               margin: "0 auto",
-              marginTop: "20px",
+              marginTop: "2px",
             }}
             defaultPDF={formData?.publication_paper_three}
-            // defaultImage={formData?.publication_paper_three}
             onSelect={(file) => handleUploadDocument3(file)}
           />
           <div className="flex justify-center mt-5">

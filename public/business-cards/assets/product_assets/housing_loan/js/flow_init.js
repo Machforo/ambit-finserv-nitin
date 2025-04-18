@@ -180,18 +180,18 @@ window.common_screens = [
          "onClickFn": "goToPage(9)"
     },
 
-    {
-        "sprite": "photo_bg",
-        "x": 542, //550
-        "y": 318, //1440
-        "loop": false,
-        "timing": 0,
-        "delay": 0,
-        "toTopObj": 7, //5,
-        "anchor": [0.5, 0.5],
-        "scale": 1.1,
-        //  "onClickFn": "goToPage(11)"
-    },
+    // {
+    //     "sprite": "photo_bg",
+    //     "x": 542, //550
+    //     "y": 318, //1440
+    //     "loop": false,
+    //     "timing": 0,
+    //     "delay": 0,
+    //     "toTopObj": 7, //5,
+    //     "anchor": [0.5, 0.5],
+    //     "scale": 1.1,
+    //     //  "onClickFn": "goToPage(11)"
+    // },
 
 
     {
@@ -207,7 +207,18 @@ window.common_screens = [
         "alpha": 1,
         // "onClickFn": "goToPage(2)"
     },
-
+    // {
+    //   "sprite": "profile_photo",
+    //   "x": 540, //550
+    //   "y": 330, //1440
+    //   "loop": false,
+    //   "timing": 0,
+    //   "delay": 0,
+    //   "toTopObj": 7,
+    //   "anchor": [0.5, 0.5],
+    //   "scale": 0.8,
+    //   //"onClickFn": "open_share()",
+    // },
     {
         "sprite": "bg_framebox",
         "x": 318,
@@ -215,7 +226,7 @@ window.common_screens = [
         "loop": false,
         "timing": 0,
         "delay": 0,
-        "toTopObj": 5, //10,
+        "toTopObj": 7, //10,
         "anchor": [0, 0],
         "scale": 1,
         "alpha": 1, 
@@ -438,18 +449,18 @@ window.common_screens = [
       //   scale: 1.0,
       //   //"onClickFn": "open_share()",
       // },
-      {
-        "sprite": "photo_bg",
-        "x": 542, //550
-        "y": 314, //1440
-        "loop": false,
-        "timing": 0,
-        "delay": 0,
-        "toTopObj": 7, //5,
-        "anchor": [0.5, 0.5],
-        "scale": 1.1,
-        //  "onClickFn": "goToPage(11)"
-    },
+    //   {
+    //     "sprite": "photo_bg",
+    //     "x": 542, //550
+    //     "y": 314, //1440
+    //     "loop": false,
+    //     "timing": 0,
+    //     "delay": 0,
+    //     "toTopObj": 7, //5,
+    //     "anchor": [0.5, 0.5],
+    //     "scale": 1.1,
+    //     //  "onClickFn": "goToPage(11)"
+    // },
 
       {
         "sprite": "bg_frame",
@@ -464,6 +475,18 @@ window.common_screens = [
         "alpha": 1,
         // "onClickFn": "goToPage(2)"
     },
+    {
+      "sprite": "profile_photo",
+      "x": 540, //550
+      "y": 330, //1440
+      "loop": false,
+      "timing": 0,
+      "delay": 0,
+      "toTopObj": 7,
+      "anchor": [0.5, 0.5],
+      "scale": 0.8,
+      //"onClickFn": "open_share()",
+    },
 
     {
         "sprite": "bg_framebox",
@@ -472,7 +495,7 @@ window.common_screens = [
         "loop": false,
         "timing": 0,
         "delay": 0,
-        "toTopObj": 5, //10,
+        "toTopObj": 7, //10,
         "anchor": [0, 0],
         "scale": 1,
         "alpha": 1, 
@@ -517,32 +540,44 @@ window.common_screens = [
   {
     "sprite_animations": [
 
-        {
-          "sprite": "photo_bg_one",
-          "x": 525, //550
-          "y": 240, //1440
-          "loop": false,
-          "timing": 0,
-          "delay": 0,
-          "toTopObj": 7, //5,
-          "anchor": [0.5, 0.5],
-          "scale": 1.1,
-          //  "onClickFn": "goToPage(11)"
-      },
+      //   {
+      //     "sprite": "photo_bg_one",
+      //     "x": 525, //550
+      //     "y": 240, //1440
+      //     "loop": false,
+      //     "timing": 0,
+      //     "delay": 0,
+      //     "toTopObj": 7, //5,
+      //     "anchor": [0.5, 0.5],
+      //     "scale": 1.1,
+      //     //  "onClickFn": "goToPage(11)"
+      // },
+      // {
+      //   "sprite": "profile_photo",
+      //   "x": 520, //550
+      //   "y": 240, //1440
+      //   "loop": false,
+      //   "timing": 0,
+      //   "delay": 0,
+      //   "toTopObj": 7,
+      //   "anchor": [0.5, 0.5],
+      //   "scale": 0.5,
+      //   //"onClickFn": "open_share()",
+      // },
 
-        {
-            "sprite": "bg_frame_one",
-            "x": 410,
-            "y": 126,
-            "loop": false,
-            "timing": 0,
-            "delay": 0,
-            "toTopObj": 2,
-            "anchor": [0, 0],
-            "scale": 1,
-            "alpha": 1,
-            // "onClickFn": "goToPage(2)"
-        },
+      //   {
+      //       "sprite": "bg_frame_one",
+      //       "x": 410,
+      //       "y": 126,
+      //       "loop": false,
+      //       "timing": 0,
+      //       "delay": 0,
+      //       "toTopObj": 2,
+      //       "anchor": [0, 0],
+      //       "scale": 1,
+      //       "alpha": 1,
+      //       // "onClickFn": "goToPage(2)"
+      //   },
 
         {
             "sprite": "bg_framebox_one",
@@ -551,7 +586,7 @@ window.common_screens = [
             "loop": false,
             "timing": 0,
             "delay": 0,
-            "toTopObj": 5, //10,
+            "toTopObj": 8, //10,
             "anchor": [0, 0],
             "scale": 1,
             "alpha": 1, 
@@ -730,32 +765,44 @@ window.common_screens = [
           "onClickFn": "udhayam()"//"goToPage(6)"
       },
 
-      {
-        "sprite": "photo_bg_one",
-        "x": 525, //550
-        "y": 240, //1440
-        "loop": false,
-        "timing": 0,
-        "delay": 0,
-        "toTopObj": 7, //5,
-        "anchor": [0.5, 0.5],
-        "scale": 1.1,
-        //  "onClickFn": "goToPage(11)"
-    },
+    //   {
+    //     "sprite": "photo_bg_one",
+    //     "x": 525, //550
+    //     "y": 240, //1440
+    //     "loop": false,
+    //     "timing": 0,
+    //     "delay": 0,
+    //     "toTopObj": 7, //5,
+    //     "anchor": [0.5, 0.5],
+    //     "scale": 1.1,
+    //     //  "onClickFn": "goToPage(11)"
+    // },
+    // {
+    //   "sprite": "profile_photo",
+    //   "x": 520, //550
+    //   "y": 240, //1440
+    //   "loop": false,
+    //   "timing": 0,
+    //   "delay": 0,
+    //   "toTopObj": 7,
+    //   "anchor": [0.5, 0.5],
+    //   "scale": 0.5,
+    //   //"onClickFn": "open_share()",
+    // },
 
-      {
-          "sprite": "bg_frame_one",
-          "x": 410,
-          "y": 126,
-          "loop": false,
-          "timing": 0,
-          "delay": 0,
-          "toTopObj": 2,
-          "anchor": [0, 0],
-          "scale": 1,
-          "alpha": 1,
-          // "onClickFn": "goToPage(2)"
-      },
+    //   {
+    //       "sprite": "bg_frame_one",
+    //       "x": 410,
+    //       "y": 126,
+    //       "loop": false,
+    //       "timing": 0,
+    //       "delay": 0,
+    //       "toTopObj": 2,
+    //       "anchor": [0, 0],
+    //       "scale": 1,
+    //       "alpha": 1,
+    //       // "onClickFn": "goToPage(2)"
+    //   },
 
       {
           "sprite": "bg_framebox_one",
@@ -764,7 +811,7 @@ window.common_screens = [
           "loop": false,
           "timing": 0,
           "delay": 0,
-          "toTopObj": 5, //10,
+          "toTopObj": 8, //10,
           "anchor": [0, 0],
           "scale": 1,
           "alpha": 1, 
@@ -863,33 +910,44 @@ window.common_screens = [
           "onClickFn": "parivahan()"
       },
 
-      {
-        "sprite": "photo_bg_one",
-        "x": 525, //550
-        "y": 240, //1440
-        "loop": false,
-        "timing": 0,
-        "delay": 0,
-        "toTopObj": 7, //5,
-        "anchor": [0.5, 0.5],
-        "scale": 1.1,
-        //  "onClickFn": "goToPage(11)"
-    },
+    //   {
+    //     "sprite": "photo_bg_one",
+    //     "x": 525, //550
+    //     "y": 240, //1440
+    //     "loop": false,
+    //     "timing": 0,
+    //     "delay": 0,
+    //     "toTopObj": 7, //5,
+    //     "anchor": [0.5, 0.5],
+    //     "scale": 1.1,
+    //     //  "onClickFn": "goToPage(11)"
+    // },
 
-      {
-          "sprite": "bg_frame_one",
-          "x": 410,
-          "y": 126,
-          "loop": false,
-          "timing": 0,
-          "delay": 0,
-          "toTopObj": 2,
-          "anchor": [0, 0],
-          "scale": 1,
-          "alpha": 1,
-          // "onClickFn": "goToPage(2)"
-      },
-
+      // {
+      //     "sprite": "bg_frame_one",
+      //     "x": 410,
+      //     "y": 126,
+      //     "loop": false,
+      //     "timing": 0,
+      //     "delay": 0,
+      //     "toTopObj": 2,
+      //     "anchor": [0, 0],
+      //     "scale": 1,
+      //     "alpha": 1,
+      //     // "onClickFn": "goToPage(2)"
+      // },
+      // {
+      //   "sprite": "profile_photo",
+      //   "x": 520, //550
+      //   "y": 240, //1440
+      //   "loop": false,
+      //   "timing": 0,
+      //   "delay": 0,
+      //   "toTopObj": 7,
+      //   "anchor": [0.5, 0.5],
+      //   "scale": 0.5,
+      //   //"onClickFn": "open_share()",
+      // },
       {
           "sprite": "bg_framebox_one",
           "x": 354,//398
@@ -897,7 +955,7 @@ window.common_screens = [
           "loop": false,
           "timing": 0,
           "delay": 0,
-          "toTopObj": 5, //10,
+          "toTopObj": 8, //10,
           "anchor": [0, 0],
           "scale": 1,
           "alpha": 1, 
@@ -992,32 +1050,44 @@ window.common_screens = [
           "onClickFn": "vyapar()"
       },
 
-      {
-        "sprite": "photo_bg_one",
-        "x": 525, //550
-        "y": 240, //1440
-        "loop": false,
-        "timing": 0,
-        "delay": 0,
-        "toTopObj": 7, //5,
-        "anchor": [0.5, 0.5],
-        "scale": 1.1,
-        //  "onClickFn": "goToPage(11)"
-    },
+    //   {
+    //     "sprite": "photo_bg_one",
+    //     "x": 525, //550
+    //     "y": 240, //1440
+    //     "loop": false,
+    //     "timing": 0,
+    //     "delay": 0,
+    //     "toTopObj": 7, //5,
+    //     "anchor": [0.5, 0.5],
+    //     "scale": 1.1,
+    //     //  "onClickFn": "goToPage(11)"
+    // },
+    // {
+    //   "sprite": "profile_photo",
+    //   "x": 520, //550
+    //   "y": 240, //1440
+    //   "loop": false,
+    //   "timing": 0,
+    //   "delay": 0,
+    //   "toTopObj": 7,
+    //   "anchor": [0.5, 0.5],
+    //   "scale": 0.5,
+    //   //"onClickFn": "open_share()",
+    // },
 
-      {
-          "sprite": "bg_frame_one",
-          "x": 410,
-          "y": 126,
-          "loop": false,
-          "timing": 0,
-          "delay": 0,
-          "toTopObj": 2,
-          "anchor": [0, 0],
-          "scale": 1,
-          "alpha": 1,
-          // "onClickFn": "goToPage(2)"
-      },
+    //   {
+    //       "sprite": "bg_frame_one",
+    //       "x": 410,
+    //       "y": 126,
+    //       "loop": false,
+    //       "timing": 0,
+    //       "delay": 0,
+    //       "toTopObj": 2,
+    //       "anchor": [0, 0],
+    //       "scale": 1,
+    //       "alpha": 1,
+    //       // "onClickFn": "goToPage(2)"
+    //   },
 
       {
           "sprite": "bg_framebox_one",
@@ -1026,7 +1096,7 @@ window.common_screens = [
           "loop": false,
           "timing": 0,
           "delay": 0,
-          "toTopObj": 5, //10,
+          "toTopObj": 8, //10,
           "anchor": [0, 0],
           "scale": 1,
           "alpha": 1, 
@@ -1127,32 +1197,44 @@ window.common_screens = [
   "onClickFn": "goToPage(3)" 
 },
 
-{
-  "sprite": "photo_bg_one",
-  "x": 525, //550
-  "y": 240, //1440
-  "loop": false,
-  "timing": 0,
-  "delay": 0,
-  "toTopObj": 7, //5,
-  "anchor": [0.5, 0.5],
-  "scale": 1.1,
-  //  "onClickFn": "goToPage(11)"
-},
+// {
+//   "sprite": "photo_bg_one",
+//   "x": 525, //550
+//   "y": 240, //1440
+//   "loop": false,
+//   "timing": 0,
+//   "delay": 0,
+//   "toTopObj": 7, //5,
+//   "anchor": [0.5, 0.5],
+//   "scale": 1.1,
+//   //  "onClickFn": "goToPage(11)"
+// },
 
-{
-    "sprite": "bg_frame_one",
-    "x": 410,
-    "y": 126,
-    "loop": false,
-    "timing": 0,
-    "delay": 0,
-    "toTopObj": 2,
-    "anchor": [0, 0],
-    "scale": 1,
-    "alpha": 1,
-    // "onClickFn": "goToPage(2)"
-},
+// {
+//   "sprite": "profile_photo",
+//   "x": 520, //550
+//   "y": 240, //1440
+//   "loop": false,
+//   "timing": 0,
+//   "delay": 0,
+//   "toTopObj": 7,
+//   "anchor": [0.5, 0.5],
+//   "scale": 0.5,
+//   //"onClickFn": "open_share()",
+// },
+// {
+//     "sprite": "bg_frame_one",
+//     "x": 410,
+//     "y": 126,
+//     "loop": false,
+//     "timing": 0,
+//     "delay": 0,
+//     "toTopObj": 2,
+//     "anchor": [0, 0],
+//     "scale": 1,
+//     "alpha": 1,
+//     // "onClickFn": "goToPage(2)"
+// },
 
 {
     "sprite": "bg_framebox_one",
@@ -1161,7 +1243,7 @@ window.common_screens = [
     "loop": false,
     "timing": 0,
     "delay": 0,
-    "toTopObj": 5, //10,
+    "toTopObj": 8, //10,
     "anchor": [0, 0],
     "scale": 1,
     "alpha": 1, 
@@ -1543,32 +1625,44 @@ window.common_screens = [
 "onClickFn": "goToPage(4)" 
 },
 
-{
-  "sprite": "photo_bg_one",
-  "x": 525, //550
-  "y": 240, //1440
-  "loop": false,
-  "timing": 0,
-  "delay": 0,
-  "toTopObj": 7, //5,
-  "anchor": [0.5, 0.5],
-  "scale": 1.1,
-  //  "onClickFn": "goToPage(11)"
-},
+// {
+//   "sprite": "photo_bg_one",
+//   "x": 525, //550
+//   "y": 240, //1440
+//   "loop": false,
+//   "timing": 0,
+//   "delay": 0,
+//   "toTopObj": 7, //5,
+//   "anchor": [0.5, 0.5],
+//   "scale": 1.1,
+//   //  "onClickFn": "goToPage(11)"
+// },
+// {
+//   "sprite": "profile_photo",
+//   "x": 520, //550
+//   "y": 240, //1440
+//   "loop": false,
+//   "timing": 0,
+//   "delay": 0,
+//   "toTopObj": 7,
+//   "anchor": [0.5, 0.5],
+//   "scale": 0.5,
+//   //"onClickFn": "open_share()",
+// },
 
-{
-    "sprite": "bg_frame_one",
-    "x": 410,
-    "y": 126,
-    "loop": false,
-    "timing": 0,
-    "delay": 0,
-    "toTopObj": 2,
-    "anchor": [0, 0],
-    "scale": 1,
-    "alpha": 1,
-    // "onClickFn": "goToPage(2)"
-},
+// {
+//     "sprite": "bg_frame_one",
+//     "x": 410,
+//     "y": 126,
+//     "loop": false,
+//     "timing": 0,
+//     "delay": 0,
+//     "toTopObj": 2,
+//     "anchor": [0, 0],
+//     "scale": 1,
+//     "alpha": 1,
+//     // "onClickFn": "goToPage(2)"
+// },
 
 {
     "sprite": "bg_framebox_one",
@@ -1577,7 +1671,7 @@ window.common_screens = [
     "loop": false,
     "timing": 0,
     "delay": 0,
-    "toTopObj": 5, //10,
+    "toTopObj": 8, //10,
     "anchor": [0, 0],
     "scale": 1,
     "alpha": 1, 
@@ -1958,33 +2052,45 @@ window.common_screens = [
 "onClickFn": "goToPage(5)" 
 },
 
-{
-  "sprite": "photo_bg_one",
-  "x": 525, //550
-  "y": 240, //1440
-  "loop": false,
-  "timing": 0,
-  "delay": 0,
-  "toTopObj": 7, //5,
-  "anchor": [0.5, 0.5],
-  "scale": 1.1,
-  //  "onClickFn": "goToPage(11)"
-},
+// {
+//   "sprite": "photo_bg_one",
+//   "x": 525, //550
+//   "y": 240, //1440
+//   "loop": false,
+//   "timing": 0,
+//   "delay": 0,
+//   "toTopObj": 7, //5,
+//   "anchor": [0.5, 0.5],
+//   "scale": 1.1,
+//   //  "onClickFn": "goToPage(11)"
+// },
 
-{
-    "sprite": "bg_frame_one",
-    "x": 410,
-    "y": 126,
-    "loop": false,
-    "timing": 0,
-    "delay": 0,
-    "toTopObj": 2,
-    "anchor": [0, 0],
-    "scale": 1,
-    "alpha": 1,
-    // "onClickFn": "goToPage(2)"
-},
+// {
+//     "sprite": "bg_frame_one",
+//     "x": 410,
+//     "y": 126,
+//     "loop": false,
+//     "timing": 0,
+//     "delay": 0,
+//     "toTopObj": 2,
+//     "anchor": [0, 0],
+//     "scale": 1,
+//     "alpha": 1,
+//     // "onClickFn": "goToPage(2)"
+// },
 
+// {
+//   "sprite": "profile_photo",
+//   "x": 520, //550
+//   "y": 240, //1440
+//   "loop": false,
+//   "timing": 0,
+//   "delay": 0,
+//   "toTopObj": 7,
+//   "anchor": [0.5, 0.5],
+//   "scale": 0.5,
+//   //"onClickFn": "open_share()",
+// },
 {
     "sprite": "bg_framebox_one",
     "x": 354,//398
@@ -1992,7 +2098,7 @@ window.common_screens = [
     "loop": false,
     "timing": 0,
     "delay": 0,
-    "toTopObj": 5, //10,
+    "toTopObj": 8, //10,
     "anchor": [0, 0],
     "scale": 1,
     "alpha": 1, 

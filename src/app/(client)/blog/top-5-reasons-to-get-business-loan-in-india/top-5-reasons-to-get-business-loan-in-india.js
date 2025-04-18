@@ -85,7 +85,7 @@ export default function BlogDetailPage() {
     },
     {
       title: "Business loan interest rates flat vs reducing ",
-      link: "/blog/how-to-improve-cibil-score-quickly-2024-tips",
+      link: "/blog/business-loan-interest-rates-flat-vs-reducing-how-to-choose",
     },
   ];
 
@@ -254,7 +254,7 @@ export default function BlogDetailPage() {
                   well-established company, comes with its share of financial
                   hurdles. From managing daily operations to tackling unexpected
                   expenses, financial stability is essential to thrive in
-                  todayt&#39;s competitive market. Thatt&#39;s where business
+                  today&#39;s competitive market. That&#39;s where business
                   loans can be a game-changer.
                 </p>
                 <p className="mb-4">

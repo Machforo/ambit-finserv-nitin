@@ -24,16 +24,16 @@ const SelectionInput = ({
   };
 
   return (
-    <div className="w-full mb-2 mt-4">
-      {label && (
+    <div className="w-full ">
+      {/* {label && (
         <label className="text-[12px] font-normal">
           {label} {required && <span style={{ color: "red" }}>*</span>}
         </label>
-      )}
+      )} */}
       <select
         name={name}
         value={inputValue}
-        className="w-full border border-gray-300 shadow-md px-5 py-1 outline-none focus:border-[#2c3e50] rounded mt-1"
+        className="w-full h-[50px] bg-white border border-gray-300  px-6 md:py-1 py-[6px] text-xl md:text-base outline-none focus:border-[#2c3e50] rounded mt-1 "
         {...inputProps}
         onChange={handleChange}
         placeholder={placeholder}
@@ -44,7 +44,7 @@ const SelectionInput = ({
           {placeholder}
         </option>
         {options.map((option, index) => (
-          <option key={index} value={option.value}>
+          <option key={index} value={option.value} className="bg-white">
             {option.label}
           </option>
         ))}

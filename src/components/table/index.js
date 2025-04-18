@@ -20,7 +20,15 @@ import {
   Search2Icon,
 } from "@chakra-ui/icons";
 
-const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'Total no. of entries : ' }) => {
+const MyTable = ({
+  columns,
+  data,
+  filterColumns,
+  showDate = true,
+  entryText = "Total no. of entries : ",
+  showPagination = true,
+  showEntryText = true
+}) => {
   const textColor = useColorModeValue("secondaryGray.900", "white");
 
   const [currentPage, setCurrentPage] = useState(0);
@@ -34,7 +42,8 @@ const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'T
     setCurrentPage((prevPage) => Math.min(prevPage + 1, totalPages - 1));
   };
 
-  const prevPage = () => setCurrentPage((prevPage) => Math.max(prevPage - 1, 0));
+  const prevPage = () =>
+    setCurrentPage((prevPage) => Math.max(prevPage - 1, 0));
 
   const handleFilterChange = useCallback((column, event) => {
     const { value } = event.target;
@@ -80,26 +89,34 @@ const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'T
       });
   }, [data, searchQuery, filterValues, fromDate, toDate]);
 
-  const getDistinctValues = (accessor) =>
-    [...new Set(data.map((row) => row[accessor]))];
+  const getDistinctValues = (accessor) => [
+    ...new Set(data.map((row) => row[accessor])),
+  ];
 
   const shouldHaveSelectFilter = (column) =>
     filterColumns &&
     filterColumns.includes(column.accessor) &&
     getDistinctValues(column.accessor).length >= 2;
 
-  const handlePageLimitChange = useCallback((event) => {
-    const newPageLimit = parseInt(event.target.value);
-    setPageLimit(newPageLimit);
-    setCurrentPage((prevPage) => Math.min(prevPage, Math.ceil(filteredData.length / newPageLimit) - 1));
-  }, [filteredData.length]);
+  const handlePageLimitChange = useCallback(
+    (event) => {
+      const newPageLimit = parseInt(event.target.value);
+      setPageLimit(newPageLimit);
+      setCurrentPage((prevPage) =>
+        Math.min(prevPage, Math.ceil(filteredData.length / newPageLimit) - 1)
+      );
+    },
+    [filteredData.length]
+  );
 
   const totalPages = Math.ceil(filteredData.length / pageLimit);
 
   return (
     <Box>
-      <Text className="ml-4">{entryText} {filteredData.length}</Text>
-      <Flex justify="flex-end" align="center" mb="1rem">
+{showEntryText &&      <Text className="ml-4">
+        {entryText} {filteredData.length}
+      </Text>
+}      <Flex justify="flex-end" align="center" mb="1rem">
         <Input
           placeholder="Search..."
           value={searchQuery}
@@ -124,50 +141,52 @@ const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'T
         <Flex position="absolute" right="16" color="gray.400">
           <Search2Icon />
         </Flex>
-        {showDate && <div>
-          <Input
-            type="date"
-            placeholder="From Date"
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-            w={{ base: "90%", md: "200px" }}
-            mr="1rem"
-            bg="white"
-            border="1px solid"
-            borderColor="gray.200"
-            borderRadius="md"
-            px="3"
-            py="2"
-            aria-label="From Date input"
-            _focus={{
-              outline: "none",
-              borderColor: "blue.300",
-              boxShadow: "outline",
-            }}
-            _hover={{ borderColor: "gray.300" }}
-          />
-          <Input
-            type="date"
-            placeholder="To Date"
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-            w={{ base: "90%", md: "200px" }}
-            mr="1rem"
-            bg="white"
-            border="1px solid"
-            borderColor="gray.200"
-            borderRadius="md"
-            px="3"
-            py="2"
-            aria-label="To Date input"
-            _focus={{
-              outline: "none",
-              borderColor: "blue.300",
-              boxShadow: "outline",
-            }}
-            _hover={{ borderColor: "gray.300" }}
-          />
-        </div>}
+        {showDate && (
+          <div>
+            <Input
+              type="date"
+              placeholder="From Date"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              w={{ base: "90%", md: "200px" }}
+              mr="1rem"
+              bg="white"
+              border="1px solid"
+              borderColor="gray.200"
+              borderRadius="md"
+              px="3"
+              py="2"
+              aria-label="From Date input"
+              _focus={{
+                outline: "none",
+                borderColor: "blue.300",
+                boxShadow: "outline",
+              }}
+              _hover={{ borderColor: "gray.300" }}
+            />
+            <Input
+              type="date"
+              placeholder="To Date"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              w={{ base: "90%", md: "200px" }}
+              mr="1rem"
+              bg="white"
+              border="1px solid"
+              borderColor="gray.200"
+              borderRadius="md"
+              px="3"
+              py="2"
+              aria-label="To Date input"
+              _focus={{
+                outline: "none",
+                borderColor: "blue.300",
+                boxShadow: "outline",
+              }}
+              _hover={{ borderColor: "gray.300" }}
+            />
+          </div>
+        )}
       </Flex>
       <Box overflowX="auto">
         <Table
@@ -223,13 +242,27 @@ const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'T
             {filteredData
               .slice(currentPage * pageLimit, (currentPage + 1) * pageLimit)
               .map((row, rowIndex) => (
-                <Tr key={rowIndex} style={{ borderBottom: "1px solid #a0aec0", fontSize: 13 }}>
+                <Tr
+                  key={rowIndex}
+                  style={{ borderBottom: "1px solid #a0aec0", fontSize: 13 }}
+                >
                   {columns.map((column, columnIndex) => (
-                    <Td key={columnIndex} style={{ borderBottom: "1px solid #a0aec0", fontSize: 13 }} maxW="100px">
+                    <Td
+                      key={columnIndex}
+                      style={{
+                        borderBottom: "1px solid #a0aec0",
+                        fontSize: 13,
+                      }}
+                      maxW="100px"
+                    >
                       {column.render ? (
                         column.render(row)
                       ) : (
-                        <Text color={"#000000"} fontSize={"13px"} fontWeight="500">
+                        <Text
+                          color={"#000000"}
+                          fontSize={"13px"}
+                          fontWeight="500"
+                        >
                           {row[column.accessor]}
                         </Text>
                       )}
@@ -241,41 +274,43 @@ const MyTable = ({ columns, data, filterColumns, showDate = true, entryText = 'T
         </Table>
       </Box>
 
-      <Flex justify="flex-end" align="center">
-        <Flex>
-          <IconButton
-            icon={<ChevronLeftIcon />}
-            onClick={prevPage}
-            disabled={currentPage === 0}
-            variant="outline"
-            colorScheme="blue"
-            aria-label="Previous page"
-          />
-          <Text ml="3" mr="3" mt="1.5">
-            {currentPage + 1} of {totalPages}
-          </Text>
-          <IconButton
-            icon={<ChevronRightIcon />}
-            onClick={nextPage}
-            disabled={currentPage + 1 >= totalPages}
-            variant="outline"
-            colorScheme="blue"
-            aria-label="Next page"
-          />
-          <Select
-            value={pageLimit}
-            onChange={handlePageLimitChange}
-            w="80px"
-            ml="1.5rem"
-            mr="1rem"
-            aria-label="Rows per page"
-          >
-            <option value={50}>50</option>
-            <option value={100}>100</option>
-            <option value={500}>500</option>
-          </Select>
+      {showPagination && (
+        <Flex justify="flex-end" align="center">
+          <Flex>
+            <IconButton
+              icon={<ChevronLeftIcon />}
+              onClick={prevPage}
+              disabled={currentPage === 0}
+              variant="outline"
+              colorScheme="blue"
+              aria-label="Previous page"
+            />
+            <Text ml="3" mr="3" mt="1.5">
+              {currentPage + 1} of {totalPages}
+            </Text>
+            <IconButton
+              icon={<ChevronRightIcon />}
+              onClick={nextPage}
+              disabled={currentPage + 1 >= totalPages}
+              variant="outline"
+              colorScheme="blue"
+              aria-label="Next page"
+            />
+            <Select
+              value={pageLimit}
+              onChange={handlePageLimitChange}
+              w="80px"
+              ml="1.5rem"
+              mr="1rem"
+              aria-label="Rows per page"
+            >
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+              <option value={500}>500</option>
+            </Select>
+          </Flex>
         </Flex>
-      </Flex>
+      )}
     </Box>
   );
 };

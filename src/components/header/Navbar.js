@@ -13,6 +13,7 @@ import Logo from "../../assets/images/logoHF.png";
 import Logo2 from "../../assets/images/main-ambit.png";
 import Button from "../button";
 import "./Navbar.css";
+import { IoCallOutline } from "react-icons/io5";
 
 const Navbar = () => {
   const [isMenuOpen, setMenuOpen] = useState(false);
@@ -80,6 +81,8 @@ const Navbar = () => {
   };
   const MoreOptions = [
     { name: "Partnerships", link: "/partnership" },
+    { name: "Connector Onboarding", link: "/connector-onboarding" },
+    { name: "Top-Up Loan", link: "/topup-loan" },
     { name: "Awards", link: "/awards" },
 
     { name: "FAQs", link: "/FAQ" },
@@ -93,7 +96,6 @@ const Navbar = () => {
         <div className="flex items-center justify-between pt-2 pl-2  bg-white ">
           {/* Logo 2 for desktop only */}
           <a
-            aria-label="logo"
             href={"/"}
             style={{ height: "", width: "" }}
             className=" cursor-pointer  "
@@ -106,14 +108,19 @@ const Navbar = () => {
             />
           </a>
 
-          {/* Menu icon for mobile */}
-          <div
-            onClick={() => setOpen(!open)}
-            className="block md:hidden w-7 h-7 mr-4"
-          >
-            {open ? <XMarkIcon /> : <Bars3BottomRightIcon />}
-          </div>
+          <div className="flex mr-2">
+            <div className="border-[1px] md:hidden  border-red-500 bg-white rounded-xl z-10  px-2 py-2 ">
+             <a href="tel:+919015790157"> <IoCallOutline color="red" size={15} /></a>
+            </div>
 
+            {/* Menu icon for mobile */}
+            <div
+              onClick={() => setOpen(!open)}
+              className="block md:hidden w-7 h-7 mr-4 ml-4"
+            >
+              {open ? <XMarkIcon /> : <Bars3BottomRightIcon />}
+            </div>
+          </div>
           {/* Link items for both desktop and mobile */}
           <ul
             style={{ marginLeft: "auto" }}
@@ -158,7 +165,7 @@ const Navbar = () => {
                 />
               </div>
               {showDropdown && (
-                <ul className="absolute w-96 z-10 md:w-44 mt-1 left-0 top-full bg-white border border-gray-300 py-2 px-4 rounded-md shadow-lg">
+                <ul className="absolute z-10 md:w-[180px] mt-1 left-0 top-full bg-white border border-gray-300 py-2 px-2 rounded-md shadow-lg">
                   {MoreOptions.map((option) => (
                     <li
                       key={option.name}
@@ -175,7 +182,7 @@ const Navbar = () => {
             </li>
           </ul>
           {/* Logo 1 for both desktop and mobile */}
-          <Link aria-label="ambit-logo"
+          <Link
             href="https://www.ambit.co."
             className="cursor-pointer hidden  md:block mr-8 ml-8"
           >
@@ -195,9 +202,7 @@ const Navbar = () => {
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
           <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
-              <Link href="/secured-business-loan">
-                Secured Business Loan
-              </Link>
+              <Link href="/secured-business-loan">Secured Business Loan</Link>
             </div>
             <div className="sm:mr-2  md:mb-0 hover:scale-110 ">
               <Link href="/unsecured-business-loan">
@@ -218,7 +223,6 @@ const Navbar = () => {
           className="flex items-center text-sm md:text-lg space-x-2 md:space-x-4 md:text-center md:ml-2"
         >
           <a
-            aria-label="facebook"
             className="hidden md:inline-flex"
             target="_blank"
             href="https://www.facebook.com/ambitfinvest"
@@ -232,8 +236,7 @@ const Navbar = () => {
               <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
             </svg>
           </a>
-          <a 
-            aria-label="instagram"
+          <a
             className="hidden md:inline-flex"
             target="_blank"
             href="https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA%3D%3D"
@@ -249,7 +252,6 @@ const Navbar = () => {
           </a>
 
           <a
-            aria-label="linkedin"
             className="hidden md:inline-flex"
             target="_blank"
             href="https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in"
@@ -263,6 +265,12 @@ const Navbar = () => {
               <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401m-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4" />
             </svg>
           </a>
+          {/* <Button
+            onClick={onClickSubmitEMI}
+            classNames="px-2 mt-0.5 text-sm hover:scale-110"
+            title="Pay EMI"
+          /> */}
+
           <Button
             onClick={onClickSubmit}
             classNames="px-2 mt-0.5 text-sm hover:scale-110"
@@ -289,10 +297,10 @@ const Navbar = () => {
             href="/parivahan-loan/used-commercial-vehicle"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <Image
-              src={udayam}
+            <img
+              src={udayam.src}
               style={{ filter: "invert(100%)" }}
-              className="h-16 w-16"
+              className="h-16 w-16 "
             />
             <div className="text-center">Used Commercial Vehicle Loan</div>
           </Link>
@@ -301,8 +309,8 @@ const Navbar = () => {
             href="/parivahan-loan/used-car-loan"
             className="h-36 w-40 hover:scale-110 duration-300 hover:rounded-none cursor-pointer flex flex-col justify-center items-center bg-gradient-to-r to-[#f68c28] from-[#722e3e] !text-white rounded-md"
           >
-            <Image
-              src={parivahan}
+            <img
+              src={parivahan.src}
               style={{ filter: "invert(100%)" }}
               className="h-16 w-16 "
             />

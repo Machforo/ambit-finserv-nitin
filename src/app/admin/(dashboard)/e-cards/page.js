@@ -31,7 +31,7 @@ const ECards = () => {
   const fetchedECards = async () => {
     setLoading(true);
     await getQuery({
-      url: `https://3.7.244.206.nip.io/api/v1/e-cards/get`,
+      url: `https://dev.3.108.103.172.nip.io/api/v1/e-cards/get`,
       onSuccess: (result) => {
         setData(result?.data);
         console.log(result?.data, "e-cards");

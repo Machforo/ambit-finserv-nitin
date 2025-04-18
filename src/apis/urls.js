@@ -1,5 +1,7 @@
+// export const apiBaseUrl = "https://ambit-finserv-backend.vercel.app";
+// export const apiBaseUrl = "https://3.7.244.206.nip.io";
+// export const apiBaseUrl = "http://localhost:8000";
 export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
-
 
 const apiUrls = {
   auth: {
@@ -132,7 +134,6 @@ const apiUrls = {
     deleteSingleImage: "/api/v1/funAtWork/deleteImage",
     getSingleFunAtWork: "/api/v1/funAtWork/getSingle",
     addSingleImage: "/api/v1/funAtWork/add",
-    updateV2: "/api/v1/funAtWork/update/v2"
   },
   perks: {
     addPerks: "/api/v1/perks/add",
@@ -145,8 +146,7 @@ const apiUrls = {
     getBranchAddress: "/api/v1/branchAddress/get",
     updateBranchAddress: "/api/v1/branchAddress/update",
     deleteBranchAddress: "/api/v1/branchAddress/delete",
-    uploadBranchAddress :"/api/v1/branchAddress/upload",
-    deleteMultiBranchAddress: "/api/v1/branchAddress/multidelete"
+    uploadBranchAddress: "/api/v1/branchAddress/upload",
   },
   dashboard: {
     addDashboardAmmenities: "/api/v1/dashboard-ammenities/add",
@@ -180,13 +180,18 @@ const apiUrls = {
     updateNachMandate: "/api/v1/nachMandate/update",
     deleteNachMandate: "/api/v1/nachMandate/delete",
   },
-  email:{
-    send:"/api/v1/email/send"
+  qrCodes: {
+    getQrCodes: "/api/v1/qrCodes/qrcodes",
+    uploadQrCodes: "/api/v1/qrCodes/upload",
   },
-  qrCodes:{
-    getQrCodes:"/api/v1/qrCodes/qrcodes",
-    uploadQrCodes:"/api/v1/qrCodes/upload"
-  }
+  agreement: {
+    addAgreement: "/api/v1/agreement/add",
+    getAgreement: "/api/v1/agreement/get",
+  },
+  topupLoan: {
+    addTopupLoan: "/api/v1/topupLoan/add",
+    getTopupLoan: "/api/v1/topupLoan/get",
+  },
 };
 
 export default apiUrls;

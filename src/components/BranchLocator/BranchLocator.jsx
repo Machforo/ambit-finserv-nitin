@@ -204,7 +204,7 @@ const BranchLocator = ({ branchAddress }) => {
                         aria-orientation="vertical"
                         aria-labelledby={`options-menu-${state}`}
                       >
-                        <div className="py-1" role="none">
+                        <div className="py-1 h-60 overflow-y-auto" role="none">
                           {branchAddress
                             .filter((item) => item.state === state)
                             .map((location, cityIndex) =>
@@ -235,7 +235,7 @@ const BranchLocator = ({ branchAddress }) => {
                                 </p>
                               )
                             )}
-                        </div>
+                        </div>{" "}
                       </div>
                     )}
                   </div>
@@ -255,7 +255,8 @@ const BranchLocator = ({ branchAddress }) => {
                 <p class="text-sm md:text-lg font-medium mt-1">{Address}</p>
                 {Address && (
                   <button type="button" className=" mt-4">
-                    <a aria-label="address"
+                    <a
+                      aria-label="address"
                       href={`https://www.google.com/maps/place/?q=Ambit Finvest Pvt. Ltd. ${Address}`}
                       target="blank"
                       className="flex justify-center items-center text-[#f30402] text-sm md:text-xl"

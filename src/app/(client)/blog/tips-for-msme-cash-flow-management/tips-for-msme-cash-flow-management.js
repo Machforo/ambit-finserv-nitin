@@ -85,8 +85,8 @@ export default function BlogDetailPage() {
       link: "/blog/how-to-improve-cibil-score-quickly-2024-tips",
     },
     {
-      title: "Business loan interest rates flat vs reducing ",
-      link: "/blog/how-to-improve-cibil-score-quickly-2024-tips",
+      title: "Business loan interest rates flat vs reducing",
+      link: "/blog/business-loan-interest-rates-flat-vs-reducing-how-to-choose",
     },
   ];
 

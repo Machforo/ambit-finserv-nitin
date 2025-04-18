@@ -22,6 +22,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/connector_onboarding",
+        destination: "/connector-onboarding",
+        permanent: true,
+      },
+      {
         source: "/loans/udyam-loan/overview",
         destination: "/unsecured-business-loan",
         permanent: true,
@@ -34,6 +39,11 @@ const nextConfig = {
       {
         source: "/loans/parivahan-loan/overview",
         destination: "/used-commercial-vehicle-loan",
+        permanent: true,
+      },
+      {
+        source: "/topup_loan",
+        destination: "/topup-loan",
         permanent: true,
       },
     ];

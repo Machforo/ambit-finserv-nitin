@@ -12,11 +12,11 @@ import useDebounce from "@/src/utils/useDebounce";
 const LoanCalculatorComponent = ({
   selectedItem = "Udyam Loan",
   category = "EMI",
-  businessLoanHeading="EMI Calculator",
-  innerHeading="Calculate your loan EMI with our business loan EMI calculator",
+  businessLoanHeading = "EMI Calculator",
+  innerHeading = "Calculate your loan EMI with our business loan EMI calculator",
   eligibilityHeading,
   eligibilitySubHeading,
-  description
+  description,
 }) => {
   const [loanAmount, setLoanAmount] = useState(100000);
   const [loanDuration, setLoanDuration] = useState(1);
@@ -34,20 +34,37 @@ const LoanCalculatorComponent = ({
   });
   const loanAmountDebounce = useDebounce(loanAmount, 500);
   useEffect(() => {
-    if (loanAmountDebounce < minLoanAmount) {
-      setLoanAmount(minLoanAmount);
+    if (loanAmountDebounce < minLoanAmount && loanAmountDebounce !== 0) {
+      setError((prev) => ({
+        ...prev,
+        loanAmount: `Loan Amount must be between ${numberToIndianFormat(
+          minLoanAmount
+        )} and ${numberToIndianFormat(maxLoanAmount)} `,
+      }));
+    } else if (loanAmountDebounce >= minLoanAmount) {
+      setError((prev) => ({ ...prev, loanAmount: "" }));
     }
   }, [loanAmountDebounce]);
   const loanDurationDebounce = useDebounce(loanDuration, 500);
   useEffect(() => {
-    if (loanDurationDebounce <= 0) {
-      setLoanDuration(1);
+    if (loanDurationDebounce <= 0 && loanDurationDebounce !== 0) {
+      setError((prev) => ({
+        ...prev,
+        loanDuration: `Loan Tenure must be between ${minLoanTenure} and ${maxLoanTenure} `,
+      }));
+    } else if (loanDurationDebounce > 0) {
+      setError((prev) => ({ ...prev, loanDuration: "" }));
     }
   }, [loanDurationDebounce]);
   const interestRateDebounce = useDebounce(interestRate, 500);
   useEffect(() => {
-    if (interestRateDebounce < minLoanRate) {
-      setInterestRate(minLoanRate);
+    if (interestRateDebounce < minLoanRate && interestRateDebounce !== 0) {
+      setError((prev) => ({
+        ...prev,
+        interestRate: `Interest Rate must be between ${minLoanRate} and ${maxLoanRate}`,
+      }));
+    } else if (interestRateDebounce >= minLoanRate) {
+      setError((prev) => ({ ...prev, interestRate: "" }));
     }
   }, [interestRateDebounce]);
   const changeError = (name) => {
@@ -112,9 +129,6 @@ const LoanCalculatorComponent = ({
       : selectedItem === "Udyam Loan"
       ? 35
       : 19;
-  // setLoanAmount(minLoanAmount);
-  // setInterestRate(minLoanRate);
-  // setLoanDuration(minLoanTenure);
 
   const router = useRouter();
 
@@ -127,13 +141,17 @@ const LoanCalculatorComponent = ({
       isNaN(amount) ||
       isNaN(duration) ||
       isNaN(rate) ||
-      amount <= 0 ||
-      duration <= 0 ||
-      rate <= 0
+      amount < minLoanAmount ||
+      amount > maxLoanAmount ||
+      duration < minLoanTenure ||
+      (active === "year" && duration > maxLoanTenure) ||
+      (active === "month" && duration > maxMonLoanTenure) ||
+      rate < minLoanRate ||
+      rate > maxLoanRate
     ) {
-      alert(
-        "Please enter valid values for Loan Amount, Loan Duration, and Interest Rate."
-      );
+      setMonthlyEmi(0);
+      setInterestAmount(0);
+      setPayableAmount(0);
       return;
     }
 
@@ -157,28 +175,10 @@ const LoanCalculatorComponent = ({
   };
   useEffect(() => {
     calculate();
-  }, [loanAmount, loanDuration, interestRate]);
+  }, [loanAmount, loanDuration, interestRate, active]);
 
   const onClickSubmit = () => {
     router.push("/apply");
-  };
-
-  const handleChange = (e) => {
-    const value = parseFloat(e.target.value);
-    if (!isNaN(value)) {
-      setInterestRate(value);
-    }
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(triggerChange, 500); // Adjust delay as needed (e.g., 500ms)
-  };
-
-  const triggerChange = () => {
-    if (interestRate < minLoanRate) {
-      setInterestRate(minLoanRate);
-    } else if (interestRate > maxLoanRate) {
-      setInterestRate(maxLoanRate);
-    }
-    // You can perform any other actions here triggered by blur
   };
 
   const triangleStyle = {
@@ -190,16 +190,13 @@ const LoanCalculatorComponent = ({
   };
 
   return (
-    <div
-      // data-aos="fade-up"
-      // data-aos-duration="700"
-      id="emiCalculator"
-      className="relative mb-8 mt-4"
-    >
+    <div id="emiCalculator" className="relative mb-8 mt-4">
       <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-[rgb(0,0,0)] mb-2">
-      {businessLoanHeading}
+        {businessLoanHeading}
       </h2>
-      <h3 className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">{innerHeading}</h3>
+      <h3 className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
+        {innerHeading}
+      </h3>
       <div className="flex justify-center gap-x-5 md:gap-x-32 mb-10">
         <Button
           onClick={() => setSelectedCal("EMI")}
@@ -230,31 +227,45 @@ const LoanCalculatorComponent = ({
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
-                  value={numberToIndianFormat(loanAmount)}
+                  value={
+                    loanAmount === 0 ? "" : numberToIndianFormat(loanAmount)
+                  }
+                  placeholder="Enter Amount"
                   onChange={(e) => {
-                    const value = Number(e.target.value.replace(/,/g, ""));
-                    if (!isNaN(value)) {
-                      if (value <= maxLoanAmount) {
+                    let value = e.target.value.replace(/,/g, "");
+                    if (value === "") {
+                      setLoanAmount(0);
+                      setError((prev) => ({
+                        ...prev,
+                        loanAmount: "Loan Amount is required",
+                      }));
+                      return;
+                    }
+                    const numValue = Number(value);
+                    if (!isNaN(numValue)) {
+                      setLoanAmount(numValue);
+                      if (
+                        numValue >= minLoanAmount &&
+                        numValue <= maxLoanAmount
+                      ) {
                         setError((prev) => ({ ...prev, loanAmount: "" }));
-                        setLoanAmount(value);
-                      } else if (value > maxLoanAmount) {
+                      } else if (numValue < minLoanAmount) {
                         setError((prev) => ({
                           ...prev,
-                          loanAmount: `LoanAmount must be between ${numberToIndianFormat(
+                          loanAmount: `Loan Amount must be between ${numberToIndianFormat(
                             minLoanAmount
                           )} and ${numberToIndianFormat(maxLoanAmount)} `,
                         }));
-                        setLoanAmount(maxLoanAmount);
+                      } else if (numValue > maxLoanAmount) {
+                        setError((prev) => ({
+                          ...prev,
+                          loanAmount: `Loan Amount must be between ${numberToIndianFormat(
+                            minLoanAmount
+                          )} and ${numberToIndianFormat(maxLoanAmount)} `,
+                        }));
                       }
                     }
                   }}
-                  // onBlur={() => {
-                  //   if (loanAmount < minLoanAmount) {
-                  //     setLoanAmount(minLoanAmount);
-                  //   } else if (loanAmount > maxLoanAmount) {
-                  //     setLoanAmount(maxLoanAmount);
-                  //   }
-                  // }}
                   min={minLoanAmount}
                   max={maxLoanAmount}
                 />
@@ -281,67 +292,102 @@ const LoanCalculatorComponent = ({
                 </p>
                 {active === "year" && (
                   <input
-                    className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                    className="w-[120px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
                     value={loanDuration === 0 ? "" : loanDuration}
+                    placeholder="Enter Tenure"
                     onChange={(e) => {
-                      const value = Number(e.target.value.replace(/,/g, ""));
-                      if (!isNaN(value)) {
-                        if (value <= maxLoanTenure) {
-                          setError((prev) => ({ ...prev, loanDuration: "" }));
-                          setLoanDuration(value);
-                        } else if (value > maxLoanTenure) {
-                          setError((prev) => ({
-                            ...prev,
-                            loanDuration: `LoanDuration must be between 0 and ${maxLoanTenure} `,
-                          }));
-                          setLoanDuration(maxLoanTenure);
+                      const value = e.target.value.replace(/,/g, "");
+                      if (value === "") {
+                        setLoanDuration(0);
+                        setError((prev) => ({
+                          ...prev,
+                          loanDuration: "Loan Tenure is required",
+                        }));
+                        return;
+                      }
+                      const numValue = Number(value);
+                      if (!isNaN(numValue)) {
+                        setLoanDuration(numValue);
+                        if (active === "year") {
+                          if (
+                            numValue >= minLoanTenure &&
+                            numValue <= maxLoanTenure
+                          ) {
+                            setError((prev) => ({ ...prev, loanDuration: "" }));
+                          } else if (numValue < minLoanTenure) {
+                            setError((prev) => ({
+                              ...prev,
+                              loanDuration: `Loan Tenure must be between ${minLoanTenure} and ${maxLoanTenure} `,
+                            }));
+                          } else if (numValue > maxLoanTenure) {
+                            setError((prev) => ({
+                              ...prev,
+                              loanDuration: `Loan Tenure must be between ${minLoanTenure} and ${maxLoanTenure} `,
+                            }));
+                          }
+                        } else if (active === "month") {
+                          if (
+                            numValue >= minMonLoanTenure &&
+                            numValue <= maxMonLoanTenure
+                          ) {
+                            setError((prev) => ({ ...prev, loanDuration: "" }));
+                          } else if (numValue < minMonLoanTenure) {
+                            setError((prev) => ({
+                              ...prev,
+                              loanDuration: `Loan Tenure must be between ${minMonLoanTenure} and ${maxMonLoanTenure} `,
+                            }));
+                          } else if (numValue > maxMonLoanTenure) {
+                            setError((prev) => ({
+                              ...prev,
+                              loanDuration: `Loan Tenure must be between ${minMonLoanTenure} and ${maxMonLoanTenure} `,
+                            }));
+                          }
                         }
                       }
                     }}
-                    // onBlur={() => {
-                    //   if (loanDuration === 0) {
-                    //     setLoanDuration(""); // Handle clearing here
-                    //   } else if (loanDuration < minLoanTenure) {
-                    //     setLoanDuration(minLoanTenure);
-                    //   } else if (loanDuration > maxLoanTenure) {
-                    //     setLoanDuration(maxLoanTenure);
-                    //   }
-                    // }}
                     type="number"
-                    min={0}
-                    max={maxLoanTenure}
+                    min={active === "year" ? minLoanTenure : minMonLoanTenure}
+                    max={active === "year" ? maxLoanTenure : maxMonLoanTenure}
                   />
                 )}
                 {active === "month" && (
                   <input
                     className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
                     value={loanDuration === 0 ? "" : loanDuration}
+                    placeholder="Enter Tenure"
                     onChange={(e) => {
-                      const value = Number(e.target.value.replace(/,/g, ""));
-                      if (!isNaN(value)) {
-                        if (value <= maxMonLoanTenure) {
+                      const value = e.target.value.replace(/,/g, "");
+                      if (value === "") {
+                        setLoanDuration(0);
+                        setError((prev) => ({
+                          ...prev,
+                          loanDuration: "Loan Tenure is required",
+                        }));
+                        return;
+                      }
+                      const numValue = Number(value);
+                      if (!isNaN(numValue)) {
+                        setLoanDuration(numValue);
+                        if (
+                          numValue >= minMonLoanTenure &&
+                          numValue <= maxMonLoanTenure
+                        ) {
                           setError((prev) => ({ ...prev, loanDuration: "" }));
-                          setLoanDuration(value);
-                        } else if (value > maxMonLoanTenure) {
+                        } else if (numValue < minMonLoanTenure) {
                           setError((prev) => ({
                             ...prev,
-                            loanDuration: `LoanDuration must be between 0 and ${maxMonLoanTenure} `,
+                            loanDuration: `Loan Tenure must be between ${minMonLoanTenure} and ${maxMonLoanTenure} `,
                           }));
-                          setLoanDuration(maxMonLoanTenure);
+                        } else if (numValue > maxMonLoanTenure) {
+                          setError((prev) => ({
+                            ...prev,
+                            loanDuration: `Loan Tenure must be between ${minMonLoanTenure} and ${maxMonLoanTenure} `,
+                          }));
                         }
                       }
                     }}
-                    // onBlur={() => {
-                    //   if (loanDuration === 0) {
-                    //     setLoanDuration(""); // Handle clearing here
-                    //   } else if (loanDuration < minMonLoanTenure) {
-                    //     setLoanDuration(minMonLoanTenure);
-                    //   } else if (loanDuration > maxMonLoanTenure) {
-                    //     setLoanDuration(maxMonLoanTenure);
-                    //   }
-                    // }}
                     type="number"
-                    min={0}
+                    min={minMonLoanTenure}
                     max={maxMonLoanTenure}
                   />
                 )}
@@ -383,35 +429,35 @@ const LoanCalculatorComponent = ({
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
                   value={interestRate === 0 ? "" : interestRate}
+                  placeholder="Enter Rate"
                   onChange={(e) => {
                     let value = e.target.value.replace(/,/g, "");
-                    if (value.includes(".")) {
-                      const [integerPart, decimalPart] = value.split(".");
-                      if (decimalPart.length > 1) {
-                        value = `${integerPart}.${decimalPart.slice(0, 1)}`;
-                      }
+                    if (value === "") {
+                      setInterestRate(0);
+                      setError((prev) => ({
+                        ...prev,
+                        interestRate: "Interest Rate is required",
+                      }));
+                      return;
                     }
-                    value = parseFloat(value);
-                    if (!isNaN(value)) {
-                      if (value <= maxLoanRate) {
+                    let numValue = parseFloat(value);
+                    if (!isNaN(numValue)) {
+                      setInterestRate(numValue);
+                      if (numValue >= minLoanRate && numValue <= maxLoanRate) {
                         setError((prev) => ({ ...prev, interestRate: "" }));
-                        setInterestRate(value);
-                      } else if (value > maxLoanRate) {
+                      } else if (numValue < minLoanRate) {
                         setError((prev) => ({
                           ...prev,
-                          interestRate: `LoanDuration must be between ${minLoanRate} and ${maxLoanRate}`,
+                          interestRate: `Interest Rate must be between ${minLoanRate} and ${maxLoanRate}`,
                         }));
-                        setInterestRate(maxLoanRate);
+                      } else if (numValue > maxLoanRate) {
+                        setError((prev) => ({
+                          ...prev,
+                          interestRate: `Interest Rate must be between ${minLoanRate} and ${maxLoanRate}`,
+                        }));
                       }
                     }
                   }}
-                  // onBlur={() => {
-                  //   if (interestRate === "" || interestRate < minLoanRate) {
-                  //     setInterestRate(minLoanRate);
-                  //   } else if (interestRate > maxLoanRate) {
-                  //     setInterestRate(maxLoanRate);
-                  //   }
-                  // }}
                   min={minLoanRate}
                   max={maxLoanRate}
                   step={0.1}
@@ -433,11 +479,6 @@ const LoanCalculatorComponent = ({
                 maxTitle={`${maxLoanRate}% p.a.`}
               />
             </div>
-            {/* <Button
-              classNames="!mx-auto mb-2"
-              title="Calculate"
-              onClick={calculate}
-            ></Button> */}
           </div>
           <div className="w-full   md:w-[50%] flex flex-col space-y-1 pb-2 md:pb-0 items-center  ">
             <div className="bg-[#e8eced] w-[250px] py-3 rounded-2xl mt-3  flex justify-center items-center flex-col">
@@ -446,16 +487,6 @@ const LoanCalculatorComponent = ({
                 ₹{numberToIndianFormat(monthlyEmi)}*
               </p>
             </div>
-            {/* <div className="h-[180px] w-[180px]  rounded-full my-10 flex justify-center items-center overflow-hidden ">
-            <div className="h-[150px] w-[150px] bg-[#2d292d] rounded-full relative -rotate-[30deg]">
-              <div className="absolute top-1/2 -translate-y-1/2 left-1/2 border-t-[33px] border-t-transparent border-b-[33px] border-b-transparent border-r-[90px]">
-                <div
-                  style={triangleStyle}
-                  className="absolute top-1/2 -translate-y-1/2 left-[55%]"
-                ></div>
-              </div>
-            </div>
-          </div> */}
             <div className=" hidden md:inline-flex  ">
               <PieChart interest={interestAmount} payable={payableAmount} />
             </div>
@@ -487,7 +518,14 @@ const LoanCalculatorComponent = ({
           </div>
         </div>
       ) : (
-        <EligibilityCalculator  eligibilitySubHeading={eligibilitySubHeading} eligibilityHeading={eligibilityHeading} subheading="Find out if you qualify for our collateral free business loan" description={description} heading="Unsecured Business Loan Eligibility Calculator" selectedItem={selectedItem} />
+        <EligibilityCalculator
+          eligibilitySubHeading={eligibilitySubHeading}
+          eligibilityHeading={eligibilityHeading}
+          subheading="Find out if you qualify for our collateral free business loan"
+          description={description}
+          heading="Unsecured Business Loan Eligibility Calculator"
+          selectedItem={selectedItem}
+        />
       )}
     </div>
   );

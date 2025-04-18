@@ -1,223 +1,155 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import Button from "@/src/components/button";
-import CommonModal from "@/src/components/commonModal";
-import SimpleInput from "@/src/components/simpleInput";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import usePostQuery from "@/src/hooks/postQuery.hook";
+import usePutQuery from "@/src/hooks/putQuery.hook";
 import React, { useEffect, useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import SimpleSelect from "@/src/components/selectInput";
+import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "react-toastify";
-import { Loading } from "@/src/components/shared/Loading";
-import usePatchQuery from "@/src/hooks/patchQuery.hook";
-import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
-
-import MyTable from "@/src/components/table";
-import { Box, Flex, IconButton } from "@chakra-ui/react";
-import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
+import {
+  Box,
+  Flex,
+  Heading,
+  FormControl,
+  FormLabel,
+  Input,
+  FormErrorMessage,
+  VStack,
+} from "@chakra-ui/react";
 
 const schema = yup.object({
-  address: yup.string().required("address is required"),
-  mobile: yup.string().required("mobile is required"),
-  email: yup.string().required("email is required"),
-  subAddress: yup.string().required("sub address is required"),
+  title: yup.string().required("Title is required"),
+  description: yup.string().required("Description is required"),
+  year: yup.number().required("Year is required"),
+  dashboard_description: yup.string().required("Dashboard description is required"),
+  customers: yup.number().required("Customers count is required"),
+  states: yup.number().required("States count is required"),
+  branches: yup.number().required("Branches count is required"),
+  employees: yup.number().required("Employees count is required"),
 });
 
 const Add = () => {
-  const [isOpenModal, setOpenModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [editDashboard, setEditDashboard] = useState({});
-  const [data, setData] = useState([]);
+  const [editCompliance, setEditCompliance] = useState({});
   const { getQuery } = useGetQuery();
-  const { postQuery, loading: addFormLoading } = usePostQuery();
-  const { patchQuery, loading: upDateLoading } = usePatchQuery();
-  const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
-  const [toggle, setToggle] = useState(false);
-  const router = useRouter();
+  const { putQuery } = usePutQuery();
   const searchParams = useSearchParams();
+  const router = useRouter();
   const id = searchParams.get("id");
-  console.log(id, "id");
+
+  useEffect(() => {
+    const getSingleDetails = async () => {
+      if (id) {
+        try {
+          const result = await getQuery({
+            url: `${apiUrls?.dashboard?.getDashboardAmmenities}`,
+          });
+          const singleData = result?.data.find((d) => d._id === id);
+          setEditCompliance(singleData);
+        } catch (error) {
+          console.error("Error fetching disclosure details:", error);
+        }
+      }
+    };
+    getSingleDetails();
+  }, [id]);
 
   const {
     register,
-    control,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
-    resolver: yupResolver(schema),
+    // resolver: yupResolver(schema),
     defaultValues: {
-      address: editDashboard?.address,
-      subAddress: editDashboard?.subAddress,
-      mobile: editDashboard?.mobile,
-      email: editDashboard?.email,
+      dashboard_description: editCompliance?.dashboard_description,
+      customers: editCompliance?.statistics?.[0]?.count,
+      states: editCompliance?.statistics?.[1]?.count,
+      branches: editCompliance?.statistics?.[2]?.count,
+      employees: editCompliance?.statistics?.[3]?.count,
     },
   });
+
   useEffect(() => {
-    if (editDashboard) {
-      reset(editDashboard);
+    reset({
+      dashboard_description: editCompliance?.dashboard_description || "",
+      customers: editCompliance?.statistics?.[0]?.count || "",
+      states: editCompliance?.statistics?.[1]?.count || "",
+      branches: editCompliance?.statistics?.[2]?.count || "",
+      employees: editCompliance?.statistics?.[3]?.count || "",
+    });
+  }, [editCompliance, reset]);
+
+  const onUpdate = async (values) => {
+    let updatedData = {
+      _id: editCompliance?._id,
+      dashboard_description: values.dashboard_description,
+      statistics: [
+        { title: "CUSTOMERS", count: values.customers },
+        { title: "STATES", count: values.states },
+        { title: "BRANCHES", count: values.branches },
+        { title: "EMPLOYEES", count: values.employees },
+      ],
+    };
+
+    try {
+      await putQuery({
+        url: apiUrls?.dashboard?.updateDashboardAmmenities,
+        putData: updatedData,
+      });
+      toast.success("Policy updated successfully.");
+      router.back();
+    } catch (error) {
+      console.error("Error updating disclosure:", error);
+      toast.error("Failed to update disclosure.");
     }
-  }, [editDashboard, reset]);
-
-  const fetchDashboard = async () => {
-    setLoading(true);
-    await getQuery({
-      url: apiUrls?.dashboard?.getDashboardAmmenities,
-      onSuccess: (result) => {
-        console.log(result?.data, "setLogsss");
-        setData(result?.data);
-        setEditDashboard(result?.data.filter((i) => i._id === id));
-        setLoading(false);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
-  };
-
-  useEffect(() => {
-    fetchDashboard();
-  }, []);
-  useEffect(() => {
-    console.log(editDashboard, "details");
-  }, [editDashboard]);
-
-  const onSubmit = (values) => {
-    postQuery({
-      url: apiUrls?.dashboard?.addDashboardAmmenities,
-      postData: { ...values },
-      onSuccess: () => {
-        setToggle(!toggle);
-        setOpenModal(false);
-        reset();
-        toast.success("Dashboard added successfully");
-      },
-    });
-  };
-
-  const onClickDelete = (id) => {
-    deleteQuery({
-      url: apiUrls?.dashboard.deleteDashboardAmmenities(id),
-      onSuccess: () => {
-        setToggle(!toggle);
-        toast.success("Dashboard deleted successfully");
-      },
-    });
-  };
-
-  const onUpdate = (values) => {
-    patchQuery({
-      url: apiUrls?.dashboard?.updateDashboardAmmenities(editDashboard?._id),
-      patchData: {
-        address: values?.address,
-        subAddress: values?.subAddress,
-        mobile: values?.mobile,
-        email: values?.email,
-      },
-      onSuccess: () => {
-        toast.success("Dashboard update successful");
-        setToggle(!toggle);
-        setOpenModal(false);
-        reset();
-      },
-    });
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto mt-10 p-5 border rounded-lg shadow-lg bg-white">
-      <h2 className="text-2xl font-semibold text-center mb-5">
-        Add Dashboard Ameneties
-      </h2>
-      <form
-        onSubmit={handleSubmit(editDashboard?._id ? onUpdate : onSubmit)}
-        className="grid grid-cols-1 md:grid-cols-2 gap-4"
-      >
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editDashboard?.StatisticsTitle}
-            inputProps={register("Statistics Title")}
-            name="Statistics Title"
-            label="Statistics Title :"
-            errors={errors?.StatisticsTitle?.message}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editDashboard?.StatisticsCount}
-            inputProps={register("Statistics Count")}
-            name="Statistics Count"
-            type="number"
-            label="Statistics Count :"
-            errors={errors?.StatisticsCount?.message}
-          />
-        </div>
-        <div className="md:col-span-2">
-          <Controller
-            name="Loans Type"
-            control={control}
-            render={({ field: { onChange, value } }) => (
-              <SimpleSelect
-                label="Loan Type"
-                value={editDashboard?.[0]?.loans?.[0]?.type || value}
-                options={[
-                  { value: "Udyam Loan", label: "Udyam Loan" },
-                  { value: "Vyapar Loan", label: "Vyapar Loan" },
-                  { value: "Parivahan Loan", label: "Parivahan Loan" },
-                ]}
-                onChange={(e) => onChange(e.target.value)}
-                placeholder="Select Loan Type"
-                required={true}
-                name="type"
-              />
-            )}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editDashboard?.[0]?.loans?.[0]?.title || ""}
-            inputProps={register("Loan title")}
-            name="Loan title"
-            label="Loan title :"
-            errors={errors?.LoanTitle?.message}
-          />
-        </div>
-        <div className="md:col-span-1">
-          <SimpleInput
-            value={editDashboard?.[0]?.loans?.[0]?.icon || ""}
-            inputProps={register("Loan image")}
-            name="Loan image"
-            label="Loan image :"
-            errors={errors?.LoanImage?.message}
-          />
-        </div>
-        <div className="md:col-span-2">
-          <SimpleInput
-            value={editDashboard?.[0]?.loans?.[0]?.loan_description || ""}
-            inputProps={register("Loan description")}
-            name="Loan description"
-            label="Loan description :"
-            errors={errors?.LoanDescription?.message}
-          />
-        </div>
-        <div className="md:col-span-2">
-          <SimpleInput
-            value={editDashboard?.[0]?.dashboard_description || ""}
-            inputProps={register("Description")}
-            name="Description"
-            label="Description :"
-            errors={errors?.Description?.message}
-          />
-        </div>
-        <div className="md:col-span-2 flex justify-end mt-5">
-          <Button classNames="!bg-[#2c3e50]" title="Submit" type="submit" />
-        </div>
+    <Box maxW="2xl" mx="auto" mt="10" p="5" borderWidth="1px" rounded="lg" shadow="lg" bg="white">
+      <Heading as="h2" size="xl" textAlign="center" mb="5">
+        {editCompliance?._id ? "Update Dashboard" : "Add Policies"}
+      </Heading>
+      <Button title="Back" classNames="!bg-[#2c3e50] mb-5" onClick={() => router.back()} />
+      <form onSubmit={handleSubmit(onUpdate)}>
+        <VStack spacing="4">
+          <FormControl isInvalid={errors?.dashboard_description}>
+            <FormLabel>Dashboard Description</FormLabel>
+            <Input placeholder="Enter description" {...register("dashboard_description")} />
+            <FormErrorMessage>{errors?.dashboard_description?.message}</FormErrorMessage>
+          </FormControl>
+
+          <FormControl isInvalid={errors?.customers}>
+            <FormLabel>Customers</FormLabel>
+            <Input type="number" placeholder="Enter customers count" {...register("customers")} />
+            <FormErrorMessage>{errors?.customers?.message}</FormErrorMessage>
+          </FormControl>
+
+          <FormControl isInvalid={errors?.states}>
+            <FormLabel>States</FormLabel>
+            <Input type="number" placeholder="Enter states count" {...register("states")} />
+            <FormErrorMessage>{errors?.states?.message}</FormErrorMessage>
+          </FormControl>
+
+          <FormControl isInvalid={errors?.branches}>
+            <FormLabel>Branches</FormLabel>
+            <Input type="number" placeholder="Enter branches count" {...register("branches")} />
+            <FormErrorMessage>{errors?.branches?.message}</FormErrorMessage>
+          </FormControl>
+
+          <FormControl isInvalid={errors?.employees}>
+            <FormLabel>Employees</FormLabel>
+            <Input type="number" placeholder="Enter employees count" {...register("employees")} />
+            <FormErrorMessage>{errors?.employees?.message}</FormErrorMessage>
+          </FormControl>
+
+          <Button type="submit" classNames="!bg-[#28a745]">Submit</Button>
+        </VStack>
       </form>
-    </div>
+    </Box>
   );
 };
 

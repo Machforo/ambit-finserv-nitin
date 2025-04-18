@@ -1,13 +1,14 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
-import { Box, Input, Flex, Select } from "@chakra-ui/react";
+import { Box, Input, Flex, Select, IconButton, Text } from "@chakra-ui/react";
 import xlsx from "json-as-xlsx";
 import moment from "moment";
 import Button from "@/src/components/button";
+import { ChevronLeftIcon, ChevronRightIcon } from "@chakra-ui/icons";
 
 const LoanApplications = () => {
   const [loading, setLoading] = useState(false);
@@ -16,24 +17,40 @@ const LoanApplications = () => {
   const [toDate, setToDate] = useState("");
   const [loanType, setLoanType] = useState("");
   const { getQuery } = useGetQuery();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageLimit, setPageLimit] = useState(50);
+
+  const [totalPages, setTotalPages] = useState(0);
+  const [totalEntries, setTotalEntries]  = useState(0)
+  
+
+  
+
+
 
   const fetchedLoanApplications = async () => {
     setLoading(true);
     const queryParams = new URLSearchParams();
+    queryParams.delete("page")
+    queryParams.delete("limit")
 
     if (fromDate) queryParams.append("fromDate", fromDate);
     if (toDate) queryParams.append("toDate", toDate);
     if (loanType) queryParams.append("loan_type", loanType);
 
-    const url = `${
+    let url = `${
       apiUrls?.loanApplications?.getLoanApplications
     }?${queryParams.toString()}`;
+    if(pageLimit) url += `&limit=${pageLimit}`;
+    if(currentPage) url += `&page=${currentPage}`;
 
     await getQuery({
       url: url,
       onSuccess: (result) => {
         setData(result?.data);
+        setTotalPages(result?.pagination.totalPages);
         setLoading(false);
+        setTotalEntries(result?.pagination?.totalEntries)
       },
       onFail: (err) => {
         console.log(err);
@@ -42,9 +59,13 @@ const LoanApplications = () => {
     });
   };
 
+
+
+ 
+  
   useEffect(() => {
     fetchedLoanApplications();
-  }, []);
+  }, [currentPage, pageLimit]);
 
   const columns = [
     {
@@ -70,6 +91,9 @@ const LoanApplications = () => {
     {
       Header: "Date of Birth",
       accessor: "dob",
+      render: (value) => {
+        return <p>{moment(value?.dob).format("DD MMM YYYY")}</p>;
+      },
     },
     {
       Header: "Mobile Number",
@@ -135,6 +159,14 @@ const LoanApplications = () => {
       Header: "Number of Years in Business",
       accessor: "number_of_years_in_business",
     },
+    {
+      Header: "Ownership Proof",
+      accessor: "ownership_proof",
+    },
+    {
+      Header: "Is business gst registered",
+      accessor: "is_gst_registered",
+    },
 
     {
       Header: "Date",
@@ -166,83 +198,112 @@ const LoanApplications = () => {
   ];
 
   const handleDownloadExcel = () => {
-    const dataForExcel = data.map((item) => ({
-      "Loan Type": item.loan_type,
-      "First Name": item.first_name,
-      "Last Name": item.last_name,
-      Email: item.email,
-      "Date of Birth": item.dob,
-      "Mobile Number": item.mobile_number,
-      "PAN Number": item.pan_number,
-      "Aadhar Number": item.aadhar_number,
-      "DL Number": item.dl_number,
-      "Pin Code": item.pin_code,
-      "City Name": item.city_name,
-      "State Name": item.state_name,
-      "Loan Amount": item.loan_amount,
-      "Loan Duration": item.loan_duration,
-      "Resident Ownership": item.resident_ownership,
-      "Customer Profile": item.customer_profile,
-      "Business Name": item.business_name,
-      "Business Pin Code": item.business_pincode,
-      "Last Twelve Month Sales": item.last_twelve_month_sales,
-      Constitution: item.constitution,
-      "Number of Years in Business": item.number_of_years_in_business,
-      Date: moment(item.updatedAt).format("DD MMM YYYY"),
-      Time: moment(item.updatedAt).format("h:mm A"),
-      "UTM Campaign": item.utm_campaign,
-      "UTM Source": item.utm_source,
-      "UTM Medium": item.utm_medium,
-    }));
+    const queryParams = new URLSearchParams();
+    queryParams.delete("page")
+    queryParams.delete("limit")
 
-    const settings = {
-      fileName: "LoanApplications",
-      extraLength: 3,
-      writeOptions: {},
-    };
+    if (fromDate) queryParams.append("fromDate", fromDate);
+    if (toDate) queryParams.append("toDate", toDate);
+    if (loanType) queryParams.append("loan_type", loanType);
 
-    const sheetData = [
-      {
-        sheet: "LoanApplications",
-        columns: [
-          { label: "Loan Type", value: "Loan Type" },
-          { label: "First Name", value: "First Name" },
-          { label: "Last Name", value: "Last Name" },
-          { label: "Email", value: "Email" },
-          { label: "Date of Birth", value: "Date of Birth" },
-          { label: "Mobile Number", value: "Mobile Number" },
-          { label: "PAN Number", value: "PAN Number" },
-          { label: "Aadhar Number", value: "Aadhar Number" },
-          { label: "DL Number", value: "DL Number" },
-          { label: "Pin Code", value: "Pin Code" },
-          { label: "City Name", value: "City Name" },
-          { label: "State Name", value: "State Name" },
-          { label: "Loan Amount", value: "Loan Amount" },
-          { label: "Loan Duration", value: "Loan Duration" },
-          { label: "Resident Ownership", value: "Resident Ownership" },
-          { label: "Customer Profile", value: "Customer Profile" },
-          { label: "Business Name", value: "Business Name" },
-          { label: "Business Pin Code", value: "Business Pin Code" },
+    let url = `${
+      apiUrls?.loanApplications?.getLoanApplications
+    }?${queryParams.toString()}&excel=true`;
+
+     getQuery({
+      url: url,
+      onSuccess: (result) => {
+        const dataForExcel = result.data.map((item) => ({
+          "Loan Type": item.loan_type,
+          "First Name": item.first_name,
+          "Last Name": item.last_name,
+          Email: item.email,
+          "Date of Birth": item.dob,
+          "Mobile Number": item.mobile_number,
+          "PAN Number": item.pan_number,
+          "Aadhar Number": item.aadhar_number,
+          "DL Number": item.dl_number,
+          "Pin Code": item.pin_code,
+          "City Name": item.city_name,
+          "State Name": item.state_name,
+          "Loan Amount": item.loan_amount,
+          "Loan Duration": item.loan_duration,
+          "Resident Ownership": item.resident_ownership,
+          "Customer Profile": item.customer_profile,
+          "Business Name": item.business_name,
+          "Business Pin Code": item.business_pincode,
+          "Last Twelve Month Sales": item.last_twelve_month_sales,
+          Constitution: item.constitution,
+          "Number of Years in Business": item.number_of_years_in_business,
+          "Ownership Proof": item.ownership_proof,
+          "Is business gst registered": item.is_gst_registered,
+          Date: moment(item.updatedAt).format("DD MMM YYYY"),
+          Time: moment(item.updatedAt).format("h:mm A"),
+          "UTM Campaign": item.utm_campaign,
+          "UTM Source": item.utm_source,
+          "UTM Medium": item.utm_medium,
+        }));
+    
+        const settings = {
+          fileName: "LoanApplications",
+          extraLength: 3,
+          writeOptions: {},
+        };
+    
+        const sheetData = [
           {
-            label: "Last Twelve Month Sales",
-            value: "Last Twelve Month Sales",
+            sheet: "LoanApplications",
+            columns: [
+              { label: "Loan Type", value: "Loan Type" },
+              { label: "First Name", value: "First Name" },
+              { label: "Last Name", value: "Last Name" },
+              { label: "Email", value: "Email" },
+              { label: "Date of Birth", value: "Date of Birth" },
+              { label: "Mobile Number", value: "Mobile Number" },
+              { label: "PAN Number", value: "PAN Number" },
+              { label: "Aadhar Number", value: "Aadhar Number" },
+              { label: "DL Number", value: "DL Number" },
+              { label: "Pin Code", value: "Pin Code" },
+              { label: "City Name", value: "City Name" },
+              { label: "State Name", value: "State Name" },
+              { label: "Loan Amount", value: "Loan Amount" },
+              { label: "Loan Duration", value: "Loan Duration" },
+              { label: "Resident Ownership", value: "Resident Ownership" },
+              { label: "Customer Profile", value: "Customer Profile" },
+              { label: "Business Name", value: "Business Name" },
+              { label: "Business Pin Code", value: "Business Pin Code" },
+              {
+                label: "Last Twelve Month Sales",
+                value: "Last Twelve Month Sales",
+              },
+              { label: "Constitution", value: "Constitution" },
+              {
+                label: "Number of Years in Business",
+                value: "Number of Years in Business",
+              },
+              { label: "Ownership Proof", value: "Ownership Proof" },
+              {
+                label: "Is business gst registered",
+                value: "Is business gst registered",
+              },
+              { label: "Date", value: "Date" },
+              { label: "Time", value: "Time" },
+              { label: "UTM Campaign", value: "UTM Campaign" },
+              { label: "UTM Source", value: "UTM Source" },
+              { label: "UTM Medium", value: "UTM Medium" },
+            ],
+            content: dataForExcel,
           },
-          { label: "Constitution", value: "Constitution" },
-          {
-            label: "Number of Years in Business",
-            value: "Number of Years in Business",
-          },
-          { label: "Date", value: "Date" },
-          { label: "Time", value: "Time" },
-          { label: "UTM Campaign", value: "UTM Campaign" },
-          { label: "UTM Source", value: "UTM Source" },
-          { label: "UTM Medium", value: "UTM Medium" },
-        ],
-        content: dataForExcel,
+        ];
+    
+        xlsx(sheetData, settings);
       },
-    ];
-
-    xlsx(sheetData, settings);
+      onFail: (err) => {
+        console.log(err);
+        setLoading(false);
+      },
+    });
+   
   };
 
   if (loading) {
@@ -297,12 +358,58 @@ const LoanApplications = () => {
           onClick={handleDownloadExcel}
         />
       </Flex>
+      <p>Total No. of entries : {totalEntries}</p>
       <MyTable
         filterColumns={["loan_type", "city_name", "state_name"]}
         showDate={false}
         data={data}
         columns={columns}
+        showPagination={false}
+        showEntryText={false} 
       />
+      <Flex justify="flex-end" align="center">
+        <Flex>
+          <IconButton
+            icon={<ChevronLeftIcon />}
+            onClick={()=>{
+              setCurrentPage(currentPage - 1);
+            }}
+            disabled={currentPage === 1}
+            variant="outline"
+            colorScheme="blue"
+            aria-label="Previous page"
+          />
+          <Text ml="3" mr="3" mt="1.5">
+            {currentPage} of {totalPages}
+          </Text>
+          <IconButton
+            icon={<ChevronRightIcon />}
+            onClick={()=>{
+              setCurrentPage(currentPage + 1);
+            }}
+            disabled={currentPage >= totalPages}
+            variant="outline"
+            colorScheme="blue"
+            aria-label="Next page"
+          />
+          <Select
+            value={pageLimit}
+            onChange={(e)=>{
+              // console.log(e.target.value,"asjbdhjahskdsalkjdlksj")
+              setPageLimit(e.target.value);
+              setCurrentPage(1);
+            }}
+            w="80px"
+            ml="1.5rem"
+            mr="1rem"
+            aria-label="Rows per page"
+          >
+            <option value={50}>50</option>
+            <option value={100}>100</option>
+            <option value={500}>500</option>
+          </Select>
+        </Flex>
+      </Flex>
     </Box>
   );
 };

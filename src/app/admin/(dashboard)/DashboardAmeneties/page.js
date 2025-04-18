@@ -179,16 +179,20 @@ const DashboardAmeneties = () => {
             icon={<EditIcon />}
             colorScheme="blue"
             aria-label="Edit"
+            // onClick={() => {
+            //   setEditDashboard(row);
+            //   reset({
+            //     dashboard_description: row.dashboard_description,
+            //     customers_count: row.statistics[0]?.count,
+            //     states_count: row.statistics[1]?.count,
+            //     branches_count: row.statistics[2]?.count,
+            //     employees_count: row.statistics[3]?.count,
+            //   });
+            //   setOpenModal(true);
+            // }}
             onClick={() => {
-              setEditDashboard(row);
-              reset({
-                dashboard_description: row.dashboard_description,
-                customers_count: row.statistics[0]?.count,
-                states_count: row.statistics[1]?.count,
-                branches_count: row.statistics[2]?.count,
-                employees_count: row.statistics[3]?.count,
-              });
-              setOpenModal(true);
+              router.push(`DashboardAmeneties/add?id=${row._id}`);
+              
             }}
             mr="2"
           />

@@ -11,6 +11,15 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   if (title === "Union Budget 2025-26: MSMEs Set to Soar") {
     route = "union-budget-2025-msme-updates-reforms-benefits";
   }
+  if (title === "8 Essential Types of Business Loans in India") {
+    route = "types-of-business-loans-in-india";
+  }
+  if (title === "Unsecured Finance: Types, Definition, and How It Works") {
+    route = "unsecured-finance-definition-types-benefits";
+  }
+  if (title === "Top 10 Proven Tax-Saving Strategies Every Entrepreneur Should Use to Cut Costs") {
+    route = "top-10-tax-saving-tips-for-entrepreneurs";
+  }
 
   if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
     route = "used-car-loans-meaning-eligibility-benefits";
@@ -82,7 +91,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   }
 
   if (
-    title === "How to Quickly Improve Your CIBIL Score: 5 Smart Tips for 2024"
+    title === "CIBIL Score: Importance, Ranges, and 5 Essential Tips to Boost Your Credit"
   ) {
     route = "how-to-improve-cibil-score-quickly-2024-tips";
   }

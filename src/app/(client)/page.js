@@ -30,13 +30,31 @@ export default function Home() {
   useEffect(() => {
     console.log(data?.[0]?.statistics, "dshboard");
   }, [data]);
+
+    useEffect(() => {
+        const handleWheel = (e) => {
+          if (
+            document.activeElement.type === 'number' &&
+            document.activeElement === e.target
+          ) {
+            e.preventDefault();
+          }
+        };
+    
+        window.addEventListener('wheel', handleWheel, { passive: false });
+    
+        return () => {
+          window.removeEventListener('wheel', handleWheel);
+        };
+      }, []);
+  
   const sliderImages = [
-    {
-      image: bannerAdvisory,
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-    },
+    // {
+    //   image: bannerAdvisory,
+    //   heading1: "",
+    //   heading2: "",
+    //   showKeys: false,
+    // },
     {
       image: banner1,
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
@@ -58,12 +76,12 @@ export default function Home() {
   ];
 
   const sliderImagesForMobile = [
-    {
-      image: bannerAdvisoryMobile,
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-    },
+    // {
+    //   image: bannerAdvisoryMobile,
+    //   heading1: "",
+    //   heading2: "",
+    //   showKeys: false,
+    // },
     {
       image: bannerForMobile1,
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",

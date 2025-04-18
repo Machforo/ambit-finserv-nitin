@@ -330,7 +330,7 @@ const UsedCarLoan = () => {
       value: "partnership_firm_llp",
       label: "Partnership Firm/Limited Liability Partner",
     },
-    { value: "proprietary", label: "Proprietary" },
+    { value: "Proprietorship Firm", label: "Proprietorship Firm" },
     { value: "trust", label: "Trust" },
   ];
   const incomeOptions = [

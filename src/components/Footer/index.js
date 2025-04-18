@@ -80,79 +80,110 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="flex space-x-10 sm:space-x-0">
-          <div className="space-y-2 md:px-4 text-center md:text-left">
-            <div className="text-2xl text-left">Quick Links</div>
-            <div>
-              <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
-                <FooterItem title={"About Us"} link="/about-us" />
-                <FooterItem title={"Investors"} link="/regulatory-information" />
-                <FooterItem title={"Leadership Team"} link="/team" />
-                <FooterItem title={"News"} link="/news" />
-                <FooterItem title={"Blogs"} link="/blog" />
-                <FooterItem title={"Careers"} link="/career" />
-                {/* <FooterItem title={"Awards"} link="/awards" /> */}
-                <FooterItem title={"E-auction"} link="/e-auction" />
-                <FooterItem title={"Pay EMI"} link="/payment-via-emi" />
-                
-                <li className=" w-52  ">
-                  <div className="w-fit relative cursor-pointer">
-                    <div
-                      onClick={() => router.push("/nach-mandate")}
-                      className="before:absolute before:-bottom-[0px] before:left-0 before:w-[0%] before:h-[2px] before:bg-black before:transition-all before:duration-300 hover:before:w-[100%]"
-                    >
-                      Nach Mandate
+        <div className="flex flex-col md:flex-row">
+          <div className="flex space-x-10 sm:space-x-0">
+            <div className="space-y-2 md:px-4 text-center md:text-left">
+              <div className="text-2xl text-left">Quick Links</div>
+              <div>
+                <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
+                  <FooterItem title={"About Us"} link="/about-us" />
+                  <FooterItem title={"Investors"} link="/regulatory-information" />
+                  <FooterItem title={"Leadership Team"} link="/team" />
+                  <FooterItem title={"News"} link="/news" />
+                  <FooterItem title={"Blogs"} link="/blog" />
+                  <FooterItem title={"Careers"} link="/career" />
+                  {/* <FooterItem title={"Awards"} link="/awards" /> */}
+                  <FooterItem title={"E-auction"} link="/e-auction" />
+                  <FooterItem title={"Pay EMI"} link="/payment-via-emi" />
+                  
+                  <li className=" w-52  ">
+                    <div className="w-fit relative cursor-pointer">
+                      <div
+                        onClick={() => router.push("/nach-mandate")}
+                        className="before:absolute before:-bottom-[0px] before:left-0 before:w-[0%] before:h-[2px] before:bg-black before:transition-all before:duration-300 hover:before:w-[100%]"
+                      >
+                        Nach Mandate
+                      </div>
                     </div>
-                  </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="flex flex-col">
+              <div className="space-y-2 md:px-4 text-center md:text-left">
+                <div className="text-2xl text-left">Our Products</div>
+                <div>
+                  <ul className="text-md space-y-2 md:list-disc">
+                    <FooterItem
+                      title={"Secured Business Loan"}
+                      link="/secured-business-loan"
+                    />
+                    <FooterItem
+                      title={"Unsecured Business Loan"}
+                      link="/unsecured-business-loan"
+                    />
+                    <FooterItem
+                      title={"Used Vehicle Loan"}
+                      link="/used-commercial-vehicle-loan"
+                    />
+                  </ul>
+                </div>
+              </div>
+              <div className="block md:hidden space-y-2 md:px-4 text-center md:text-left mt-10">
+                <div className="text-2xl text-left">Contact Us</div>
+                <div className="">
+                  <ul className="space-y-2 text-md">
+                    <li className="flex items-center space-x-2">
+                      <FaPhone fill="black" />
+                      <span className="hover:text-[#F30402] duration-600">
+                        +91 9115998000
+                      </span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <CiMail fill="black" />
+                      <span className="hover:text-[#F30402] duration-600">
+                        info.retail@ambit.co
+                      </span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <IoLocationOutline fill="black" />
+                      <span className="hover:text-[#F30402] text-left duration-600">
+                        Kanakia Wall Street - 5th floor, A <br />
+                        506-510, Andheri-Kurla Road, Andheri <br />
+                        East, Mumbai-400093
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="hidden md:block space-y-2 md:px-4 text-center md:text-left">
+            <div className="text-2xl text-left">Contact Us</div>
+            <div className="">
+              <ul className="space-y-2 text-md">
+                <li className="flex items-center space-x-2">
+                  <FaPhone fill="black" />
+                  <span className="hover:text-[#F30402] duration-600">
+                    +91 9115998000
+                  </span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <CiMail fill="black" />
+                  <span className="hover:text-[#F30402] duration-600">
+                    info.retail@ambit.co
+                  </span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <IoLocationOutline fill="black" />
+                  <span className="hover:text-[#F30402] text-left duration-600">
+                    Kanakia Wall Street - 5th floor, A <br />
+                    506-510, Andheri-Kurla Road, Andheri <br />
+                    East, Mumbai-400093
+                  </span>
                 </li>
               </ul>
             </div>
-          </div>
-          <div className="space-y-2 md:px-4 text-center md:text-left">
-            <div className="text-2xl text-left">Our Products</div>
-            <div>
-              <ul className="text-md space-y-2 md:list-disc">
-                <FooterItem
-                  title={"Secured Business Loan"}
-                  link="/secured-business-loan"
-                />
-                <FooterItem
-                  title={"Unsecured Business Loan"}
-                  link="/unsecured-business-loan"
-                />
-                <FooterItem
-                  title={"Used Vehicle Loan"}
-                  link="/used-commercial-vehicle-loan"
-                />
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="space-y-2 md:px-4 pb-12 md:pb-0 text-center md:text-left">
-          <div className="text-2xl text-left">Contact Us</div>
-          <div className="">
-            <ul className="space-y-2 text-md">
-              <li className="flex items-center space-x-2">
-                <FaPhone fill="black" />
-                <span className="hover:text-[#F30402] duration-600">
-                  +91 9115998000
-                </span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <CiMail fill="black" />
-                <span className="hover:text-[#F30402] duration-600">
-                  info.retail@ambit.co
-                </span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <IoLocationOutline fill="black" />
-                <span className="hover:text-[#F30402] text-left duration-600">
-                  Kanakia Wall Street - 5th floor, A <br />
-                  506-510, Andheri-Kurla Road, Andheri <br />
-                  East, Mumbai-400093
-                </span>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
@@ -355,7 +386,7 @@ const NachComponent = ({ setOpenModal }) => {
         </div>
         {error && (
           <p className="text-red-500 text-sm">
-            The LAN entered by you doesn’t exist in the database of valid
+            The LAN entered by you doesn&#39;t exist in the database of valid
             mandate, request you to reenter the correct LAN no or you may reach
             out to your local branch manager or contact us at:
             info.retail@ambit.co
