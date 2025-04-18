@@ -189,14 +189,14 @@ export default function LeaderShip() {
       ],
     },
 
-    {
-      name: "KENTARO KONISHI",
-      post: "Non-Executive Director",
-      src: twentyFour,
-      description: [
-        "Kentaro Konishi has held multiple management positions over the past eight years. From 2015 to 2018, he served as the CEO of Daiwa Capital Markets India, overseeing their operations in equity broking and investment banking in India. Between 2018 and 2019, he led their Shanghai operations, focusing on M&A advisory services in China. Following this, from 2019 to 2022, he held the position of President at Daiwa Cathay Capital Markets, managing equity broking activities in Taiwan. Between 2022 and 2024, he served as Deputy President of Daiwa Capital Markets Singapore Ltd, where the company conducts operations in equity broking, fixed income, wealth management, and investment banking operations. Since 2024, he serves as a Head of International Business Planning Dept in Daiwa Securities Group Co. Ltd.",
-      ],
-    },
+    // {
+    //   name: "KENTARO KONISHI",
+    //   post: "Non-Executive Director",
+    //   src: twentyFour,
+    //   description: [
+    //     "Kentaro Konishi has held multiple management positions over the past eight years. From 2015 to 2018, he served as the CEO of Daiwa Capital Markets India, overseeing their operations in equity broking and investment banking in India. Between 2018 and 2019, he led their Shanghai operations, focusing on M&A advisory services in China. Following this, from 2019 to 2022, he held the position of President at Daiwa Cathay Capital Markets, managing equity broking activities in Taiwan. Between 2022 and 2024, he served as Deputy President of Daiwa Capital Markets Singapore Ltd, where the company conducts operations in equity broking, fixed income, wealth management, and investment banking operations. Since 2024, he serves as a Head of International Business Planning Dept in Daiwa Securities Group Co. Ltd.",
+    //   ],
+    // },
   ];
   const advisor = [
     {
