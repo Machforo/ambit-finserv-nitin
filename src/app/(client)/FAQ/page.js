@@ -62,7 +62,7 @@ export default function FAQ() {
         <ul>
           <li>Call us on: +91 22 68410001</li>
           <li>Loan Enquiry: 9015790157</li>
-          <li>Email us at: info.retail@ambit.co</li>
+          <li>Email us at: customercare@ambit.co</li>
           <li> Our Branch network: <a aria-label="contact-us" target="_blank" className="text-red-500" href="https://finvest.ambit.co/contact-us">https://finvest.ambit.co/contact-us</a></li>
         </ul>
       ),
@@ -494,7 +494,7 @@ const NachComponent = ({ setOpenModal }) => {
             The LAN entered by you doesn’t exist in the database of valid
             mandate, request you to reenter the correct LAN no or you may reach
             out to your local branch manager or contact us at:
-            info.retail@ambit.co
+            customercare@ambit.co
           </p>
         )}
         {verified && !error  && (

@@ -142,7 +142,7 @@ export default function Footer() {
                     <li className="flex items-center space-x-2">
                       <CiMail fill="black" />
                       <span className="hover:text-[#F30402] duration-600">
-                        info.retail@ambit.co
+                      customercare@ambit.co
                       </span>
                     </li>
                     <li className="flex items-center space-x-2">
@@ -171,7 +171,7 @@ export default function Footer() {
                 <li className="flex items-center space-x-2">
                   <CiMail fill="black" />
                   <span className="hover:text-[#F30402] duration-600">
-                    info.retail@ambit.co
+                  customercare@ambit.co
                   </span>
                 </li>
                 <li className="flex items-center space-x-2">
@@ -389,7 +389,7 @@ const NachComponent = ({ setOpenModal }) => {
             The LAN entered by you doesn&#39;t exist in the database of valid
             mandate, request you to reenter the correct LAN no or you may reach
             out to your local branch manager or contact us at:
-            info.retail@ambit.co
+            customercare@ambit.co
           </p>
         )}
         {verified && !error && (

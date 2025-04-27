@@ -14,7 +14,7 @@ const InvestorsRedressal = ({ activeTab }) => {
           </p>
           <div className="flex items-center gap-2">
             <CiMail fill="red" className="w-4 h-4" />
-            info.retail@ambit.co
+            customercare@ambit.co
             <p></p>
           </div>
           <div className="flex items-center gap-2">

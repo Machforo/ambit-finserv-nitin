@@ -353,7 +353,7 @@ function HeroSection({
         </div>
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
-            info.retail@ambit.co
+          customercare@ambit.co
           </div>
           <div className="border-[1px] border-red-500 bg-white rounded-xl px-2 py-2 ">
             <LiaUserCheckSolid color="red" size={20} />

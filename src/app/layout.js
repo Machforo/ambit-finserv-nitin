@@ -162,7 +162,7 @@ export default function RootLayout({ children }) {
                   "@type": "ContactPoint",
                   telephone: "+91-9115998000",
                   contactType: "Customer Service",
-                  email: "info.retail@ambit.co",
+                  email: "customercare@ambit.co",
                   areaServed: "IN",
                   availableLanguage: ["en"],
                 },
