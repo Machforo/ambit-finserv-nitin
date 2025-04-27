@@ -473,6 +473,7 @@ function RegulatoryInformation() {
                 "2022-23",
                 "2023-24",
                 "2024-25",
+                "2025-26"
               ]}
               onYearChange={handleYearChange}
             />

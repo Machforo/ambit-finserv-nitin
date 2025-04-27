@@ -4,15 +4,14 @@ import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 
 const YearSelector = ({ data, onYearChange, selectedY = "2024-25" }) => {
   const [selected, setSelected] = useState(selectedY);
-  // Initial selected year
 
   const handleYearClick = (year) => {
-    setSelected(year); // Update selected year state
+    setSelected(year);
     onYearChange(year); // Pass the selected year to the parent component
   };
 
   return (
-    <div className="max-w-5xl mx-auto h-16 mb-2">
+    <div className="max-w-6xl mx-auto h-16 mb-2">
       <div className="flex items-center h-full justify-center">
         <FaAngleLeft
           // onClick={() => {
@@ -27,7 +26,7 @@ const YearSelector = ({ data, onYearChange, selectedY = "2024-25" }) => {
             key={index}
             onClick={() => handleYearClick(year)} // Use handleYearClick for consistency
             id={year}
-            className={`mx-4 sm:text-xl text-base cursor-pointer ${
+            className={`mx-2 sm:text-lg cursor-pointer ${
               selected === year && "underline underline-offset-1"
             }`}
           >
