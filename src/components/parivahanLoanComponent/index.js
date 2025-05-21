@@ -733,7 +733,7 @@ const ParivahanLoanComponent = () => {
             <p className="text-black lg:text-[16px] text-[14px] w-full md:w-3/4 lg:w-2/3 text-center  md:leading-5 leading-7 mt-3">
               *Ambit Finvest Private Limited (Ambit) may use the services of
               various agents on its behalf for the purpose of sales, marketing,
-              collections etc. of Ambit's products and services.
+              collections etc. of Ambit&#39;s products and services.
             </p>
           </div>
         </div>
