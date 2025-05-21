@@ -559,8 +559,8 @@ const ParivahanLoanComponent = () => {
       </div>
 
       {/* hjggcxvhvhvh hgvhvhggv */}
-      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[450px]">
-        <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
+      <div className="px-0 relative bg-[#f68c28] overflow-hidden  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[530px]">
+        <div className="flex flex-col pt-6 w-full px-5 md:px-0">
           <div className="">
             <h2 className="uppercase text-5xl md:text-5xl font-bold text-center text-black ">
               <span className="">required </span>
@@ -605,7 +605,7 @@ const ParivahanLoanComponent = () => {
                     width={100}
                     height={100}
                     src={Applicant.src}
-                     alt="Icon representing commercial vehicle loan options"
+                    alt="Icon representing commercial vehicle loan options"
                     className="scale-110"
                     // style={{ filter: "invert(100%)" }}
                     title="Explore Commercial Vehicle Loan Options"
@@ -728,7 +728,14 @@ const ParivahanLoanComponent = () => {
             </div>
           )}
 
-          <br />
+          {/* <br /> */}
+          <div className="flex items-center justify-center mt-10">
+            <p className="text-black lg:text-[16px] text-[14px] w-full md:w-3/4 lg:w-2/3 text-center  md:leading-5 leading-7 mt-3">
+              *Ambit Finvest Private Limited (Ambit) may use the services of
+              various agents on its behalf for the purpose of sales, marketing,
+              collections etc. of Ambit's products and services.
+            </p>
+          </div>
         </div>
       </div>
       <div

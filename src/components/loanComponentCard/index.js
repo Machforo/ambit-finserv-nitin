@@ -19,7 +19,6 @@ import FAQsComponent from "../FAQ";
 const VyaparLoanComponentCard = () => {
   const [selected, setSelected] = useState("Overview");
 
-
   const bg2 = "/OfferingsBg.jpeg";
   const penWriting = "/penWriting.webp";
   const faqData = [
@@ -169,7 +168,8 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           We offer competitive interest rates, it starts from 16% but the exact
-          rates depend on the loan amount, loan tenure, and borrower&#39;s profile.
+          rates depend on the loan amount, loan tenure, and borrower&#39;s
+          profile.
         </p>
       ),
     },
@@ -403,9 +403,13 @@ const VyaparLoanComponentCard = () => {
           </div>
         </div>
         <LoanCalculatorComponent
-          description={"Ambit Finvest offers flexible unsecured business loans. Just enter your details, and our loan calculator will estimate the amount you qualify for, helping you plan and compare business loans without collateral effortlessly."}
+          description={
+            "Ambit Finvest offers flexible unsecured business loans. Just enter your details, and our loan calculator will estimate the amount you qualify for, helping you plan and compare business loans without collateral effortlessly."
+          }
           eligibilityHeading={"Unsecured Business Loan Eligibility Calculator"}
-          eligibilitySubHeading={"Find out if you qualify for our collateral free business loan"}
+          eligibilitySubHeading={
+            "Find out if you qualify for our collateral free business loan"
+          }
           category={`${
             selected === "Eligibility Calculator" ? "Eligibility" : "EMI"
           }`}
@@ -588,8 +592,9 @@ const VyaparLoanComponentCard = () => {
             <span>Our Unsecured Business Loan Eligibility</span>
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
-          Get fast approval for a collateral-free business loan with minimal paperwork
-                    </p>
+            Get fast approval for a collateral-free business loan with minimal
+            paperwork
+          </p>
           <div className="flex items-center justify-center mb-2 p-6 mt-2">
             <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
               <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
@@ -678,10 +683,10 @@ const VyaparLoanComponentCard = () => {
         <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
           <div className="">
             <h2 className="uppercase text-4xl md:text-4xl font-bold text-center text-black ">
-            Collateral Free Loan Document Requirements
+              Collateral Free Loan Document Requirements
             </h2>
           </div>
-          <div className="flex  flex-row flex-wrap justify-center  px-4 mx-auto mt-16  gap-8">
+          <div className="flex flex-row flex-wrap justify-center  px-4 mx-auto mt-16  gap-8">
             <div className="text-black flex flex-col text-xl  items-center">
               <div className="bg-[#f30402]  rounded-full h-[120px] w-[120px] mb-1 flex justify-center items-center p-1  ">
                 <Image
@@ -758,12 +763,23 @@ const VyaparLoanComponentCard = () => {
               </p>
             </div> */}
           </div>
-          <br />
+          {/* <br />
+          <br /> */}
+          <div className="flex items-center justify-center mt-10">
+            <p className="text-black lg:text-[16px] text-[14px] w-full md:w-3/4 lg:w-2/3 text-center md:leading-5 leading-7 mt-3">
+              *Ambit Finvest Private Limited (Ambit) may use the services of
+              various agents on its behalf for the purpose of sales, marketing,
+              collections etc. of Ambit's products and services.
+            </p>
+          </div>
         </div>
       </div>
 
       <div>
-        <FAQsComponent faqs={faqData} heading={"Unsecured Business Loan FAQs"} />
+        <FAQsComponent
+          faqs={faqData}
+          heading={"Unsecured Business Loan FAQs"}
+        />
       </div>
 
       <div
