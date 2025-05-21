@@ -1,5 +1,5 @@
 "use client";
-import React, {useState } from "react";
+import React, { useState } from "react";
 import LoanCalculatorComponent from "../loanCalulatorComponent";
 import Image from "next/image";
 import First from "../../assets/images/loan.png";
@@ -81,8 +81,8 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           The processing time for a secured loan for business usually ranges
-          from a few days to a few weeks, depending on the lender&#39;s verification
-          process and the complexity of the collateral evaluation.
+          from a few days to a few weeks, depending on the lender&#39;s
+          verification process and the complexity of the collateral evaluation.
         </p>
       ),
     },
@@ -111,7 +111,8 @@ const VyaparLoanComponentCard = () => {
       answer: (
         <p>
           We offer competitive interest rates, it starts from 12% but specific
-          rates depend on the loan amount, collateral, and borrower&#39;s profile.
+          rates depend on the loan amount, collateral, and borrower&#39;s
+          profile.
         </p>
       ),
     },
@@ -371,13 +372,17 @@ const VyaparLoanComponentCard = () => {
         <LoanCalculatorComponent
           businessLoanHeading="Secured Business Loan EMI Calculator"
           eligibilityHeading={"Secured Business Loan Eligibility Calculator"}
-          eligibilitySubHeading={"Check How Much Secured Business Funding You Can Access."}
+          eligibilitySubHeading={
+            "Check How Much Secured Business Funding You Can Access."
+          }
           selectedItem={"Vyapar Loan"}
           category={`${
             selected === "Eligibility Calculator" ? "Eligibility" : "EMI"
           }`}
           innerHeading="Calculate your loan EMI with our business loan EMI calculator"
-          description={"Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you’re eligible for, allowing you to plan more effectively and compare loan options with ease."}
+          description={
+            "Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you’re eligible for, allowing you to plan more effectively and compare loan options with ease."
+          }
         />
       </div>
 
@@ -485,7 +490,9 @@ const VyaparLoanComponentCard = () => {
             Our Secured Business Loan Eligibility Criteria
           </h2>
           <p className="max-w-3xl mx-auto text-xl text-center px-8 mb-2">
-          Get fast approval for our collateral-based business loan with just a few basic requirements.          </p>
+            Get fast approval for our collateral-based business loan with just a
+            few basic requirements.{" "}
+          </p>
           <div className="flex items-center justify-center mb-2 p-6 mt-2">
             <div className="w-full md:w-[70%] lg:w-[58%] px-4 py-4 bg-[#ffffff] shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
               <div className="flex uppercase text-3xl font-semibold text-[#722e3e] justify-between items-center flex-wrap p-4 py-2">
@@ -552,8 +559,8 @@ const VyaparLoanComponentCard = () => {
         </div>
       </div>
 
-      <div className="px-0 relative bg-[#f68c28] overflow-hidden justify-center items-center  p-4 mt-0 w-screen flex flex-col md:flex-row lg:h-[530px]">
-        <div className="flex  flex-col pt-6 w-full   px-5 md:px-0">
+      <div className="px-0 relative bg-[#f68c28] overflow-hidden justify-center items-center  p-4 mt-0 w-screen flex flex-col md:flex-row xl:h-[530px] ">
+        <div className="flex  flex-col pt-6 w-full px-5 md:px-0">
           <div className="">
             <h2 className="uppercase text-3xl md:text-4xl font-bold text-center text-black ">
               Collateral Loan Document Requirements
@@ -636,12 +643,22 @@ const VyaparLoanComponentCard = () => {
               </p>
             </div>
           </div>
-          <br />
+          {/* <br /> */}
+          <div className="flex items-center justify-center mt-10">
+            <p className="text-black lg:text-[16px] text-[14px] w-full md:w-3/4 lg:w-2/3 text-center  md:leading-5 leading-7 mt-3 ">
+              *Ambit Finvest Private Limited (Ambit) may use the services of
+              various agents on its behalf for the purpose of sales, marketing,
+              collections etc. of Ambit's products and services.
+            </p>
+          </div>
         </div>
       </div>
 
       <div>
-        <FAQsComponent faqs={securedLoanFAQ} heading={"Secured Business Loan FAQs"} />
+        <FAQsComponent
+          faqs={securedLoanFAQ}
+          heading={"Secured Business Loan FAQs"}
+        />
       </div>
 
       <div
