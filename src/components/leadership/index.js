@@ -28,6 +28,7 @@ import twentyFour from "@/src/assets/images/LeaderShip/ken.png";
 import twentyfive from "@/src/assets/images/LeaderShip/ashok_wadhwa.png";
 import twentySix from "@/src/assets/images/LeaderShip/anil_jaggia.png";
 import twentySeven from "@/src/assets/images/LeaderShip/anil_mehta.png";
+import priyankaKumari from "@/src/assets/images/LeaderShip/priyanka.jpg";
 
 export default function LeaderShip() {
   const [selected, setSelected] = useState("board");
@@ -360,7 +361,7 @@ export default function LeaderShip() {
     },
     {
       name: "Premankur Jana",
-      post: "Head - Marketing & Business Intelligence Unit",
+      post: "Head - Chief Marketing Officer & Head - Business Intelligence Unit",
       src: twelve,
       description: [
         "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
@@ -442,6 +443,15 @@ export default function LeaderShip() {
       description: [
         "Mr. Amit Shukla is the Chief Technology Officer (CTO) at Ambit Finvest.",
         "Amit has around two decades of extensive experience in the technology space within the BFSI industry. His expertise spans Solution Architecture, Product Development, Engineering, Consulting, Support, Automation, Artificial Intelligence, Data Science, and Cybersecurity. His proficiency covers various areas.",
+      ],
+    },
+    {
+      name: "Priyanka Kumari",
+      post: "Head - Human Resources",
+      src: priyankaKumari,
+      description: [
+        "Ms. Priyanka heads the Human Resources function at Ambit Finvest.",
+        "She has over 13 years of extensive experience in BFSI sector. Priyanka has successfully led initiatives across talent acquisition, HR automation and analytics. She has been instrumental in transforming businesses through cutting edge technology and people processes and continues to redefine the role of HR in an agile work environment. Before joining Ambit Finvest, she has worked with Piramal Finance, Yes Bank, ICICI Bank. Ms. Kumari holds PGDM – HR from Balaji Institute of Modern Management, Pune.",
       ],
     },
   ];
