@@ -425,17 +425,17 @@ export default function LeaderShip() {
         "Ms. Talesara is a qualified Company Secretary and has a diploma in Finance from Symbiosis Centre for Distance Learning. She holds a Bachelor's degree in Commerce from Mohanlal Sukhadia University.",
       ],
     },
-    {
-      name: "Navin Mishra",
-      post: "Head - Human Resources",
-      src: ten,
-      description: [
-        "Mr. Navin heads the Human Resources function at Ambit Finvest.",
-        "He has over 18 years of extensive experience across Banking and Financial Services, Fintech, Technology & IT/ITES space, with expertise in Talent Acquisition, Talent Management, Performance Management, Employee Relations, and Learning and Development. He has been instrumental in designing and implementing retention programs to optimise the talent pipeline and providing value advisory in various aspects of talent and people strategy.",
-        "Before joining Ambit Finvest, he held significant positions with Fedbank Financial Services Ltd, DMI Finance Pvt Ltd, Sun Life Financial Services, Metlife, and GE Capital.",
-        "Mr. Mishra holds an MBA from Jaipur National University and a Bachelor of Arts degree from Delhi University.",
-      ],
-    },
+    // {
+    //   name: "Navin Mishra",
+    //   post: "Head - Human Resources",
+    //   src: ten,
+    //   description: [
+    //     "Mr. Navin heads the Human Resources function at Ambit Finvest.",
+    //     "He has over 18 years of extensive experience across Banking and Financial Services, Fintech, Technology & IT/ITES space, with expertise in Talent Acquisition, Talent Management, Performance Management, Employee Relations, and Learning and Development. He has been instrumental in designing and implementing retention programs to optimise the talent pipeline and providing value advisory in various aspects of talent and people strategy.",
+    //     "Before joining Ambit Finvest, he held significant positions with Fedbank Financial Services Ltd, DMI Finance Pvt Ltd, Sun Life Financial Services, Metlife, and GE Capital.",
+    //     "Mr. Mishra holds an MBA from Jaipur National University and a Bachelor of Arts degree from Delhi University.",
+    //   ],
+    // },
     {
       name: "Amit Shukla",
       post: "CTO",
