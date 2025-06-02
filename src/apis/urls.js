@@ -1,7 +1,9 @@
+import { add } from "date-fns";
+
 // export const apiBaseUrl = "https://ambit-finserv-backend.vercel.app";
-// export const apiBaseUrl = "https://3.7.244.206.nip.io";
-// export const apiBaseUrl = "http://localhost:8000";
 export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
+// export const apiBaseUrl = "http://localhost:8000";
+// export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
 
 const apiUrls = {
   auth: {
@@ -156,9 +158,18 @@ const apiUrls = {
   },
   loanApplications: {
     addLoanApplications: "/api/v1/loanApplications/add",
+    checkLoanApplications: "/api/v1/loanApplications/check",
     getLoanApplications: "/api/v1/loanApplications/get",
+    getLoanApplicationByID: "/api/v1/loanApplications/getId",
     updateLoanApplications: "/api/v1/loanApplications/update",
     deleteLoanApplications: "/api/v1/loanApplications/delete",
+  },
+  affiliateMarketing: {
+    addAffiliateMarketing: "/api/v1/affiliateMarketing/add",
+    checkAffiliateMarketing: "/api/v1/affiliateMarketing/check",
+    getAffiliateMarketing: "/api/v1/affiliateMarketing/get",
+    updateAffiliateMarketing: "/api/v1/affiliateMarketing/update",
+    deletAffiliateMarketing: "/api/v1/affiliateMarketing/delete",
   },
   subscriptions: {
     addSubscriptions: "/api/v1/subscriptions/add",
@@ -191,6 +202,7 @@ const apiUrls = {
   topupLoan: {
     addTopupLoan: "/api/v1/topupLoan/add",
     getTopupLoan: "/api/v1/topupLoan/get",
+    checkMobileNumber: "/api/v1/topupLoan/check-mobile",
   },
 };
 
