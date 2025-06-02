@@ -4,10 +4,8 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
 import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
-import ManImage from "@/src/assets/images/document-upload/man.png";
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
-import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -20,12 +18,6 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import { MdVerified } from "react-icons/md";
 import Link from "next/link";
 import SelectionInput from "@/src/components/SelectionInput";
-import {
-  cloneArrayBuffer,
-  loadPdfWithPasswordHandling,
-  removePdfPasswordAndGetFile,
-} from "@/src/utils/helpers";
-import { PasswordResponses } from "pdfjs-dist";
 
 const DocumentUpload = () => {
   const entityOptions = [
