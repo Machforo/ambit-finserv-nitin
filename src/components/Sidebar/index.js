@@ -441,7 +441,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     }`}
                   >
                     <IoDocumentText size={16} />
-                    Connector Agreement
+                    Connector Onboarding
                   </Link>
                   <Link
                     href="/admin/topupLoan"
