@@ -4,6 +4,8 @@ import { Input } from "@chakra-ui/react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import "./datePickerCss.css";
+import checkImage from "@/src/assets/images/check.png";
+import Image from "next/image";
 
 const SimpleInput = ({
   value = "",
@@ -16,6 +18,7 @@ const SimpleInput = ({
   name = "",
   onInput = () => {},
   placeholderStyle,
+  tick,
 }) => {
   const [inputValue, setInputValue] = useState(value);
   const [isFocused, setIsFocused] = useState(false);
@@ -56,20 +59,37 @@ const SimpleInput = ({
   };
 
   return (
-    <div className="w-full relative">
+    <div className="!w-full relative">
       {type === "date" ? (
         isIphone ? (
+          // <DatePicker
+          //   selected={inputValue ? new Date(inputValue) : null}
+          //   onChange={handleDateChange}
+          //   placeholderText="Date of Birth"
+          //   className="w-[29rem] text-[#000] border border-gray-300 pt-[12px] pb-[12px] focus:border-[#2c3e50] rounded mt-1 text-base cursor-pointer leading-[20px] px-8 box-border"
+          //   dateFormat="yyyy/MM/dd"
+          //   autoComplete="off"
+          //   required={required}
+          // />
           <DatePicker
             selected={inputValue ? new Date(inputValue) : null}
+            ref={dateRef}
             onChange={handleDateChange}
             placeholderText="Date of Birth"
-            className="w-[29rem] text-[#000] border border-gray-300 pt-[12px] pb-[12px] focus:border-[#2c3e50] rounded mt-1 text-base cursor-pointer leading-[20px] px-8 box-border"
+            wrapperClassName="w-full"
+            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black"
             dateFormat="dd/MM/yyyy"
             autoComplete="off"
             required={required}
+            showMonthDropdown
+            showYearDropdown
+            dropdownMode="select"
+            maxDate={new Date()}
+            yearDropdownItemNumber={100}
+            scrollableYearDropdown
           />
         ) : (
-          <div className="relative w-full">
+          <div className="relative !w-full">
             {/* <div
               className="w-full border border-gray-300 pt-[12px] pb-[8px] rounded-lg mt-1 px-4 h-[50px] relative focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
               onClick={onclick}
@@ -80,11 +100,17 @@ const SimpleInput = ({
               ref={dateRef}
               onChange={handleDateChange}
               placeholderText="Date of Birth"
-              className=" datepicker border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black xl:w-[16.2rem]"
+              wrapperClassName="w-full"
+              className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black"
               dateFormat="dd/MM/yyyy"
               autoComplete="off"
               required={required}
-              placeholderStyle="text-black"
+              showMonthDropdown
+              showYearDropdown
+              dropdownMode="select"
+              maxDate={new Date()}
+              yearDropdownItemNumber={100}
+              scrollableYearDropdown
             />
           </div>
         )
@@ -117,6 +143,33 @@ const SimpleInput = ({
             required={required}
           />
         </div>
+      ) : name === "OTP" ? (
+        <>
+          <Input
+            name={name}
+            value={inputValue}
+            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded-lg mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[50px]"
+            {...inputProps}
+            onChange={handleChange}
+            type={type}
+            autoComplete="off"
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            onKeyDown={(e) => {
+              if (e.which === 38 || e.which === 40) {
+                e.preventDefault();
+              }
+            }}
+            onInput={onInput}
+            onWheel={(e) => e.target.blur()}
+            required={required}
+          />
+          {tick && (
+            <span className="absolute top-1/2 transform -translate-y-1/2 right-3 mt-1 inline-block">
+              <Image src={checkImage} alt="Check Image" className="w-5 h-5" />
+            </span>
+          )}
+        </>
       ) : (
         <Input
           name={name}

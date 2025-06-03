@@ -1,64 +1,89 @@
 .datepicker {
-    width: 100%;
+  width: 100%;
+}
+@media (min-width: 320px) and (max-width: 376px) {
+  .datepicker {
+    width: 20rem;
   }
-  @media (min-width: 320px) and (max-width: 376px) {
-    .datepicker {
-      width: 24rem;
-    }
+}
+@media (max-width: 320px) {
+  .datepicker {
+    width: 19rem;
   }
-  @media (max-width: 320px) {
-    .datepicker {
-      width: 20rem;
-    }
+}
+@media (min-width: 376px) and (max-width: 426px) {
+  .datepicker {
+    width: 20rem;
   }
-  @media (min-width: 376px) and (max-width: 426px) {
-    .datepicker {
-      width: 25.5rem;
-    }
+}
+@media (min-width: 426px) and (max-width: 440px) {
+  .datepicker {
+    width: 29rem;
   }
-  @media (min-width: 426px) and (max-width: 440px) {
-    .datepicker {
-      width: 29rem;
-    }
+}
+@media (min-width: 440px) and (max-width: 640px) {
+  .datepicker {
+    width: 30rem;
   }
-  @media (min-width: 440px) and (max-width: 640px) {
-    .datepicker {
-      width: 20rem;
-    }
+}
+@media (min-width: 640px) and (max-width: 769px) {
+  .datepicker {
+    width: 31rem;
   }
-  @media (min-width: 640px) and (max-width: 769px) {
-    .datepicker {
-      width: 11.3rem;
-    }
+}
+@media (min-width: 769px) and (max-width: 1025px) {
+  .datepicker {
+    width: 8rem;
   }
-  @media (min-width: 769px) and (max-width: 1025px) {
-    .datepicker {
-      width: 14rem;
-    }
+}
+@media (min-width: 1025px) and (max-width: 1145px) {
+  .datepicker {
+    width: 9rem;
   }
-  @media (min-width: 1025px) and (max-width: 1441px) {
-    .datepicker {
-      width: 18rem;
-    }
+}
+@media (min-width: 1045px) and (max-width: 1180px) {
+  .datepicker {
+    width: 11rem;
   }
-  @media (min-width: 1441px) and (max-width: 1520px) {
-    .datepicker {
-      width: 18.5rem;
-    }
+}
+@media (min-width: 1180px) and (max-width: 1290px) {
+  .datepicker {
+    width: 11rem;
   }
-  @media (min-width: 1520px) and (max-width: 1769px) {
-    .datepicker {
-      width: 18.5rem;
-    }
+}
+@media (min-width: 1290px) and (max-width: 1360px) {
+  .datepicker {
+    width: 13rem;
   }
-  @media (min-width: 1769px) and (max-width: 2561px) {
-    .datepicker {
-      width: 22.5rem;
-    }
+}
+@media (min-width: 1360px) and (max-width: 1441px) {
+  .datepicker {
+    width: 15rem;
   }
-  
-  @media (min-width: 2561px) {
-    .datepicker {
-      width: 22.5rem;
-    }
+}
+@media (min-width: 1441px) and (max-width: 1520px) {
+  .datepicker {
+    width: 16.2rem;
   }
+}
+@media (min-width: 1520px) and (max-width: 1680px) {
+  .datepicker {
+    width: 17rem;
+  }
+}
+@media (min-width: 1680px) and (max-width: 1769px) {
+  .datepicker {
+    width: 19rem;
+  }
+}
+@media (min-width: 1769px) and (max-width: 2561px) {
+  .datepicker {
+    width: 20rem;
+  }
+}
+
+@media (min-width: 2561px) {
+  .datepicker {
+    width: 20rem;
+  }
+}
