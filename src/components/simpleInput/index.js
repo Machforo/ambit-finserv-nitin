@@ -77,7 +77,7 @@ const SimpleInput = ({
             onChange={handleDateChange}
             placeholderText="Date of Birth"
             wrapperClassName="w-full"
-            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black"
+            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
             dateFormat="dd/MM/yyyy"
             autoComplete="off"
             required={required}
@@ -91,7 +91,7 @@ const SimpleInput = ({
         ) : (
           <div className="relative !w-full">
             {/* <div
-              className="w-full border border-gray-300 pt-[12px] pb-[8px] rounded-lg mt-1 px-4 h-[50px] relative focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full border border-gray-300 pt-[12px] pb-[8px] rounded mt-1 px-4 h-[50px] relative focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
               onClick={onclick}
             ></div> */}
 
@@ -101,7 +101,7 @@ const SimpleInput = ({
               onChange={handleDateChange}
               placeholderText="Date of Birth"
               wrapperClassName="w-full"
-              className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black"
+              className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
               dateFormat="dd/MM/yyyy"
               autoComplete="off"
               required={required}
@@ -119,14 +119,14 @@ const SimpleInput = ({
           <div
             className={`absolute z-10 h-[93%] border border-[#b6b7bc] ${
               isFocused && "border-black border-2 "
-            } rounded-lg mt-1 flex justify-center items-center px-3`}
+            } rounded mt-1 flex justify-center items-center px-3`}
           >
             +91
           </div>
           <Input
             name={name}
             value={inputValue}
-            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] focus:border-[#b6b7bc] rounded-lg mt-1 py-[10px] pl-[3.8rem] leading-[20px] box-border relative cursor-pointer h-[50px]"
+            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] focus:border-[#b6b7bc] rounded mt-1 py-[10px] pl-[3.8rem] leading-[20px] box-border relative cursor-pointer h-[43px]"
             {...inputProps}
             onChange={handleChange}
             type={type}
@@ -148,7 +148,7 @@ const SimpleInput = ({
           <Input
             name={name}
             value={inputValue}
-            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded-lg mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[50px]"
+            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[43px]"
             {...inputProps}
             onChange={handleChange}
             type={type}
@@ -174,7 +174,7 @@ const SimpleInput = ({
         <Input
           name={name}
           value={inputValue}
-          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded-lg mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[50px]"
+          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[43px]"
           {...inputProps}
           onChange={handleChange}
           type={type}

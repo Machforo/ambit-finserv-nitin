@@ -33,7 +33,7 @@ const SelectionInput = ({
       <select
         name={name}
         value={inputValue}
-        className="w-full h-[50px] bg-white border border-gray-300  px-6 md:py-1 py-[6px] text-xl md:text-base outline-none focus:border-[#2c3e50] rounded mt-1 "
+        className="w-full h-[43px] bg-white border border-gray-300  px-6 md:py-1 py-[6px] text-xl md:text-base outline-none focus:border-[#2c3e50] rounded mt-1 "
         {...inputProps}
         onChange={handleChange}
         placeholder={placeholder}

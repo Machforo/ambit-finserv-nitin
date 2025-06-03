@@ -777,7 +777,7 @@ const DocumentUpload = () => {
                 }}
               >
                 I agree to receive communications and authorize Ambit Finvest to
-                contact me through SMS, Mail and Whatsapp.
+                contact me through RCS, SMS, Mail and Whatsapp.
               </span>
             </label>
           </div>
@@ -840,12 +840,12 @@ const DocumentUpload = () => {
   };
 
   return (
-    <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] ">
+    <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
       <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
           <img
             src={VyaparLoanApply.src}
-            className="h-full object-cover hidden xl:block w-full"
+            className="h-full object-cover object-top hidden xl:block w-full"
           />
         </div>
         <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0">
@@ -855,9 +855,9 @@ const DocumentUpload = () => {
           />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 md:px-10 xl:max-w-[50%]">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[48%] xl:mb-12">
           <div className="">
-            <div className="w-[100%]  py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
+            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
                 Secured Business Loan (Vyapar Loan)
               </h1>

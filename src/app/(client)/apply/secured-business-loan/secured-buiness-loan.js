@@ -418,7 +418,7 @@ const Vyapar = () => {
       }
     };
 
-      sendOtp();
+    sendOtp();
   }, [formData.mobile_number]); // Added isSubmitClicked to dependency array
 
   useEffect(() => {
