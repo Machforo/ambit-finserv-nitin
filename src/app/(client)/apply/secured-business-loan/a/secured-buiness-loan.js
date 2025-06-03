@@ -245,7 +245,7 @@ const Vyapar = ({ setNextClicked }) => {
               });
               // router.push("/affiliate-marketing/document-upload");
               router.push(
-                `/affiliate-marketing/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+                `/apply/secured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
               );
             },
             onFail: (error) => {
@@ -470,7 +470,7 @@ const Vyapar = ({ setNextClicked }) => {
                 style: { marginTop: "60px" },
               });
               setTimeout(() => {
-                router.push("/affiliate-marketing/document-upload");
+                router.push("/apply/secured-business-loan/a/document-upload");
               }, 4000);
             },
             onFail: async (error) => {
