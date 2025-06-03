@@ -19,6 +19,29 @@ const Navbar = () => {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isOpenModal, setOpenModal] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
+  const headerRef = useRef();
+
+  useEffect(() => {
+    const checkShowHeader = () => {
+      const elements = document.getElementsByClassName("showHeader");
+      if (elements.length > 0) {
+        headerRef.current.style.display = "none";
+      } else {
+        headerRef.current.style.display = "flex";
+      }
+    };
+
+    checkShowHeader(); // Initial check
+
+    // Optional: Watch DOM changes if dynamic
+    const observer = new MutationObserver(checkShowHeader);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const router = useRouter();
   const toggleMenu = () => {
@@ -41,6 +64,10 @@ const Navbar = () => {
   const onClickSubmit = () => {
     router.push("/apply");
   };
+  const onClickSubmitEMI = () => {
+    router.push("/payment-via-emi");
+  };
+
   const customStyles = {
     content: {
       top: "50%",
@@ -67,7 +94,6 @@ const Navbar = () => {
     { name: "Blogs", link: "/blog" },
     { name: "Contact Us", link: "/contact-us" },
     { name: "Pay EMI", link: "/payment-via-emi" },
-
   ];
   const [selectedOption, setSelectedOption] = useState(null);
 
@@ -81,11 +107,11 @@ const Navbar = () => {
   };
   const MoreOptions = [
     { name: "Partnerships", link: "/partnership" },
-    { name: "Connector Onboarding", link: "/connector-onboarding" },
+    { name: "Connector Onboarding", link: "/connector_onboarding" },
     { name: "Top-Up Loan", link: "/topup-loan" },
     { name: "Awards", link: "/awards" },
-
     { name: "FAQs", link: "/FAQ" },
+    // { name: "Pay EMI using QR", link: "/payment-via-emi" },
   ];
 
   let [open, setOpen] = useState(false);
@@ -110,7 +136,10 @@ const Navbar = () => {
 
           <div className="flex mr-2">
             <div className="border-[1px] md:hidden  border-red-500 bg-white rounded-xl z-10  px-2 py-2 ">
-             <a href="tel:+919015790157"> <IoCallOutline color="red" size={15} /></a>
+              <a href="tel:+919115998000">
+                {" "}
+                <IoCallOutline color="red" size={15} />
+              </a>
             </div>
 
             {/* Menu icon for mobile */}
@@ -198,6 +227,7 @@ const Navbar = () => {
       <div
         style={{ width: "100vw" }}
         className="bg-gray-600 px-2 md:px-10 py-1 sm:py-0 fixed top-[75px] z-40   w-full flex items-center justify-between md:justify-end  text-white"
+        ref={headerRef}
       >
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
           <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
@@ -279,6 +309,7 @@ const Navbar = () => {
 
         {/* </div> */}
       </div>
+
       <Modal
         isOpen={isOpenModal}
         onRequestClose={() => setOpenModal(false)}
