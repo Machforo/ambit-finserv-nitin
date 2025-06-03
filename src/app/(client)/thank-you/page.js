@@ -3,15 +3,34 @@ import React, { useEffect, useState } from "react";
 // import vCardsJS from "vcards-js";
 import BackgroundOne from "../../../assets/images/background-1.jpg";
 import BackgroundTwo from "../../../assets/images/background-2.png";
+import { useSearchParams } from "next/navigation";
 
 const ThankYouPage = () => {
   const [message, setMessage] = useState("");
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     setMessage(
       "Thank you for submitting your details! Our representative will reach out shortly from +1409331009. Kindly save this number to recognize the call."
     );
-  }, []);
+
+    // Check if user came from document upload pages
+    const referrer = document.referrer;
+    if (referrer.includes('/apply/secured-business-loan/a/document-upload') || 
+        referrer.includes('/apply/unsecured-business-loan/a/document-upload')) {
+      
+      // Generate click_id if not present in URL
+      const click_id = searchParams.get('click_id') || Math.floor(10000000 + Math.random() * 90000000).toString();
+      const revenue = searchParams.get('revenue') || "0";
+      
+      // Trigger offer conversion
+      const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Thankyou_page`;
+      
+      // Create and trigger pixel
+      const pixel = new Image();
+      pixel.src = conversionUrl;
+    }
+  }, [searchParams]);
 
   // const handleSaveContact = () => {
   //   const vCard = vCardsJS();

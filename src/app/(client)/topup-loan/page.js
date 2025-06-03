@@ -291,20 +291,20 @@ export default function TopupLoan() {
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium">
-                  Loan Account Number
-                </label>
-                <input
-                  {...register("loan_account_number")}
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                />
+                    <label className="block text-sm font-medium">
+                      Loan Account Number
+                    </label>
+                    <input
+                      {...register("loan_account_number")}
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                    />
                 {errors.mobile && (
-                  <p className="text-red-500 text-sm">
-                    {errors.loan_account_number
-                      ? errors.loan_account_number.message
-                      : ""}
-                  </p>
-                )}
+                      <p className="text-red-500 text-sm">
+                        {errors.loan_account_number
+                          ? errors.loan_account_number.message
+                          : ""}
+                      </p>
+                    )}
               </div>
               <div>
                 <label className="block text-sm font-medium">Full Name</label>
@@ -319,115 +319,115 @@ export default function TopupLoan() {
                 )}
               </div>
 
-              <div>
-                <label className="block text-sm font-medium">
-                  Mobile Number
-                </label>
-                <input
-                  {...register("mobile")}
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                  type="number"
-                  onWheel={(e) => {
-                    e.target.blur();
-                  }}
-                />
+                  <div>
+                    <label className="block text-sm font-medium">
+                      Mobile Number
+                    </label>
+                    <input
+                      {...register("mobile")}
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                      type="number"
+                      onWheel={(e) => {
+                        e.target.blur();
+                      }}
+                    />
                  <p className="absolute text-[8px]">
                       (OTP for verification will be sent to this mobile number)
                     </p>
-                {errors.mobile && (
+                    {errors.mobile && (
                   <p className="text-red-500 text-sm mt-4">
-                    {errors.mobile.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label className="block text-sm font-medium">OTP</label>
-                <input
-                  {...register("otp")}
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                  type="number"
-                  onWheel={(e) => {
-                    e.target.blur();
-                  }}
-                />
-                {errors.otp && (
+                        {errors.mobile.message}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium">OTP</label>
+                    <input
+                      {...register("otp")}
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                      type="number"
+                      onWheel={(e) => {
+                        e.target.blur();
+                      }}
+                    />
+                    {errors.otp && (
                   <p className="text-red-500 text-sm">{errors.otp.message}</p>
-                )}
-              </div>
-              <div>
+                    )}
+                  </div>
+                  <div>
                 <label className="block text-sm font-medium">Email ID</label>
-                <input
-                  {...register("email")}
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                />
-                {errors.email && (
+                    <input
+                      {...register("email")}
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                    />
+                    {errors.email && (
                   <p className="text-red-500 text-sm">{errors.email.message}</p>
-                )}
-              </div>
-              <div>
+                    )}
+                  </div>
+                  <div>
                 <label className="block text-sm font-medium">Location</label>
-                <input
-                  {...register("location")}
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                />
-                {errors.location && (
-                  <p className="text-red-500 text-sm">
-                    {errors.location.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label className="block text-sm font-medium">State</label>
-                <select
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                  {...register("state")}
-                >
-                  <option value="">Select State</option>
-                  {indianStates?.map((option, index) => (
-                    <option
-                      key={index}
-                      value={option.value}
-                      className="bg-white"
+                    <input
+                      {...register("location")}
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                    />
+                    {errors.location && (
+                      <p className="text-red-500 text-sm">
+                        {errors.location.message}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium">State</label>
+                    <select
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                      {...register("state")}
                     >
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
+                      <option value="">Select State</option>
+                      {indianStates?.map((option, index) => (
+                        <option
+                          key={index}
+                          value={option.value}
+                          className="bg-white"
+                        >
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
 
                 {/* <input
                   type="text"
                   {...register("state")}
                   className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
                 /> */}
-                {errors.state && (
+                    {errors.state && (
                   <p className="text-red-500 text-sm">{errors.state.message}</p>
-                )}
-              </div>
-              <div>
-                <label className="block text-sm font-medium">Pincode</label>
-                <input
-                  {...register("pincode")}
-                  className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                />
-                {errors.pincode && (
-                  <p className="text-red-500 text-sm">
-                    {errors.pincode.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label className="block text-sm font-medium">
-                  Upload 12 month bank statement (optional)
-                </label>
-                <PDFPicker
-                  id={"fileUpload"}
-                  containerStyle={{
-                    margin: "0 auto",
-                    marginTop: "10px",
-                  }}
-                  onSelect={handleUploadDocument}
-                />
-              </div>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium">Pincode</label>
+                    <input
+                      {...register("pincode")}
+                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                    />
+                    {errors.pincode && (
+                      <p className="text-red-500 text-sm">
+                        {errors.pincode.message}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium">
+                      Upload 12 month bank statement (optional)
+                    </label>
+                    <PDFPicker
+                      id={"fileUpload"}
+                      containerStyle={{
+                        margin: "0 auto",
+                        marginTop: "10px",
+                      }}
+                      onSelect={handleUploadDocument}
+                    />
+                  </div>
             </div>
             <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
               <input type="checkbox" required />

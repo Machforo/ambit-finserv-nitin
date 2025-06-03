@@ -220,12 +220,21 @@ const Vyapar = ({ setNextClicked }) => {
       if (otpVerification) {
         if (verify()) {
           const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
+          const click_id = Math.floor(10000000 + Math.random() * 90000000).toString(); // Generate 8 digit random number
 
           // Set cookie manually (expires in 1 year)
           const expirationDate = new Date(
             Date.now() + 365 * 24 * 60 * 60 * 1000
           ).toUTCString();
           document.cookie = `uniqueIDAffiliate=${uniqueID}; expires=${expirationDate}; path=/`;
+
+          // Trigger offer conversion
+          const revenue = formData.loan_amount || "0";
+          const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Next`;
+          
+          // Create and trigger pixel
+          const pixel = new Image();
+          pixel.src = conversionUrl;
 
           postQuery({
             url: apiUrls?.affiliateMarketing?.addAffiliateMarketing,
