@@ -550,7 +550,7 @@ export default function TopupLoan() {
           </p>
           <p>
             I/We hereby provide my consent and authorize the Company and/or its
-            affiliated partners to download my ‘Know Your Customer’
+            affiliated partners to download my &apos;Know Your Customer&apos;
             records/information from the Central KYC Registry. I am/We are aware
             that my/our KYC records/information would be downloaded from the
             Central KYC Registry, solely for performing customer due diligence
@@ -568,10 +568,10 @@ export default function TopupLoan() {
             Credit Facility applied for.
           </p>
           <p>
-            I/ We declare that I/ We have not made any payment in cash, bearer’s
+            I/ We declare that I/ We have not made any payment in cash, bearer&apos;s
             cheques and/ or by any other mode along with or in connection with
             this Application Form to the person collecting my/our Application
-            Form. I/ We shall not hold the Company’s employees/ representatives/
+            Form. I/ We shall not hold the Company&apos;s employees/ representatives/
             authorized agents/ service providers liable for any such payment
             made by me/ us to the person collecting this Application Form.
           </p>

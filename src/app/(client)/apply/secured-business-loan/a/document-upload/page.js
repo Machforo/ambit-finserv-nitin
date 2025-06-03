@@ -192,9 +192,10 @@ const DocumentUpload = () => {
 
   const handleFileChange = async (e) => {
     const { name, files } = e.target;
+    const file = files[0];
     setFormData((prev) => ({
       ...prev,
-      [name]: files[0],
+      [name]: file,
     }));
     toast.success("File selected successfully!");
     setShowUploadModal(false);
