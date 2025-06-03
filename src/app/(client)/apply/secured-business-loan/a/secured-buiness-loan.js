@@ -540,12 +540,12 @@ const Vyapar = ({ setNextClicked }) => {
   }, [enteredOtp]);
 
   return (
-    <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
+    <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[60px] showHeader">
       <div className="xl:flex w-screen relative flex-col justify-end items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
           <img
             src={VyaparLoanApply.src}
-            className="h-full object-cover hidden xl:block w-full object-left-bottom"
+            className="h-full object-cover object-top hidden xl:block w-full"
           />
         </div>
         <div className=" w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
@@ -555,10 +555,10 @@ const Vyapar = ({ setNextClicked }) => {
           />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[45%]">
+        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[52%]">
           <div className="">
-            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
-              <h1 className="uppercase text-md font-semibold text-center pt-3 my-1">
+            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[16px] bg-white">
+              <h1 className="uppercase text-md font-semibold text-center pt-1">
                 Secured Business Loan (Vyapar Loan)
               </h1>
               <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
@@ -600,9 +600,9 @@ const Vyapar = ({ setNextClicked }) => {
                  max-h-[2000px] opacity-100
                      overflow-hidden`}
                   >
-                    <div className="px-6">
+                    <div className="px-4">
                       <form
-                        className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-5"
+                        className="grid grid-cols-1 md:grid-cols-2 gap-3"
                         onSubmit={handleSubmit}
                       >
                         <div className="relative">
@@ -818,10 +818,10 @@ const Vyapar = ({ setNextClicked }) => {
                             )}
                         </div>
                         <div className="relative col-span-1 md:col-span-2">
-                          <label className="block font-medium text-sm md:mb-2 mb-6 mt-4">
+                          <label className="block font-medium text-sm md:mb-2 mb-6">
                             Is Your Business Registered On the GST Portal?
                           </label>
-                          <div className="flex items-center gap-x-3 border-b pb-2 border-gray-400 mt-4">
+                          <div className="flex items-center gap-x-3 border-b pb-2 border-gray-400 mt-2">
                             {gstPortal.map((option) => (
                               <label
                                 key={option.value}
