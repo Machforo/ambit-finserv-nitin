@@ -4,8 +4,10 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
 import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+import ManImage from "@/src/assets/images/document-upload/man.png";
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
+import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -18,6 +20,12 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import { MdVerified } from "react-icons/md";
 import Link from "next/link";
 import SelectionInput from "@/src/components/SelectionInput";
+// import {
+//   cloneArrayBuffer,
+//   loadPdfWithPasswordHandling,
+//   removePdfPasswordAndGetFile,
+// } from "@/src/utils/helpers";
+// import { PasswordResponses } from "pdfjs-dist";
 
 const DocumentUpload = () => {
   const entityOptions = [
@@ -124,9 +132,9 @@ const DocumentUpload = () => {
 
     setUniqueID(cookie);
 
-    // if (!cookie) {
-    //   router.push("/affiliate-marketing");
-    // }
+    if (!cookie) {
+      router.push("/affiliate-marketing");
+    }
   }, [router]);
 
   const [formData, setFormData] = useState({
@@ -193,12 +201,8 @@ const DocumentUpload = () => {
   const handleFileChange = async (e) => {
     const { name, files } = e.target;
     const file = files[0];
-    setFormData((prev) => ({
-      ...prev,
-      [name]: file,
-    }));
-    toast.success("File selected successfully!");
     setShowUploadModal(false);
+    toast.success("File selected successfully!");
     toast.info("Uploading file...");
     try {
       const base64String = await new Promise((resolve, reject) => {
@@ -227,17 +231,15 @@ const DocumentUpload = () => {
         onSuccess: (response) => {
           setFormData((prev) => ({
             ...prev,
-            [name]: { ...response?.data, _localFile: file }, // store server response and local file for preview
+            [name]: { url: response?.data, _localFile: file }, // store server response and local file for preview
           }));
           toast.success("File uploaded successfully!");
         },
         onFail: (error) => {
-          console.error(`Failed to upload ${name}:`, error);
           toast.error(`Failed to upload ${name}. Please try again.`);
         },
       });
     } catch (error) {
-      console.error("Error uploading file:", error);
       toast.error("An error occurred while uploading. Please try again.");
     }
   };
@@ -252,20 +254,20 @@ const DocumentUpload = () => {
       return;
     }
     if (uniqueID) {
+      setLoading(true);
       try {
-        setLoading(true);
         // Prepare uploadedFiles object from formData (use only server response, not local file)
         const uploadedFiles = {
-          Applicant_Aadhar_Card: formData.Applicant_Aadhar_Card,
-          CoApplicant_Aadhar_Card: formData.CoApplicant_Aadhar_Card,
-          Applicant_PAN_Card: formData.Applicant_PAN_Card,
-          CoApplicant_PAN_Card: formData.CoApplicant_PAN_Card,
-          oneYear_Bank_Statement: formData.oneYear_Bank_Statement,
-          GST_Returns: formData.GST_Returns,
+          Applicant_Aadhar_Card: formData.Applicant_Aadhar_Card.url,
+          CoApplicant_Aadhar_Card: formData.CoApplicant_Aadhar_Card.url,
+          Applicant_PAN_Card: formData.Applicant_PAN_Card.url,
+          CoApplicant_PAN_Card: formData.CoApplicant_PAN_Card.url,
+          oneYear_Bank_Statement: formData.oneYear_Bank_Statement.url,
+          GST_Returns: formData.GST_Returns.url,
           Business_Registration_Document:
-            formData.Business_Registration_Document,
-          Electricity_Bill_Home: formData.Electricity_Bill_Home,
-          Electricity_Bill_Office: formData.Electricity_Bill_Office,
+            formData.Business_Registration_Document.url,
+          Electricity_Bill_Home: formData.Electricity_Bill_Home.url,
+          Electricity_Bill_Office: formData.Electricity_Bill_Office.url,
         };
         // Remove _localFile before sending
         Object.keys(uploadedFiles).forEach((key) => {
@@ -287,16 +289,17 @@ const DocumentUpload = () => {
             document.cookie =
               "uniqueIDAffiliate=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
             router.push("/thank-you");
+            setLoading(false);
           },
           onFail: (error) => {
             console.error(error);
             toast.error("Submission failed. Please try again.");
+            setLoading(false);
           },
         });
       } catch (error) {
         console.error("Error during submission:", error);
         toast.error("An error occurred. Please try again.");
-      } finally {
         setLoading(false);
       }
     } else {
@@ -774,7 +777,7 @@ const DocumentUpload = () => {
                 }}
               >
                 I agree to receive communications and authorize Ambit Finvest to
-                contact me through RCS, SMS, Mail and Whatsapp.
+                contact me through SMS, Mail and Whatsapp.
               </span>
             </label>
           </div>
@@ -785,7 +788,7 @@ const DocumentUpload = () => {
 
   // Helper to check if all required fields are filled and valid for document upload
   const isFormValid = () => {
-    // All document fields must be filled
+    // All document fields must be uploaded (i.e., have server response, not just File)
     const requiredFields = [
       "Applicant_Aadhar_Card",
       "CoApplicant_Aadhar_Card",
@@ -800,8 +803,33 @@ const DocumentUpload = () => {
       "ownership_proof",
     ];
     for (const field of requiredFields) {
-      if (!formData[field]) {
-        return false;
+      // For file fields, check for either _localFile OR at least one server response key (id or url)
+      if (
+        [
+          "Applicant_Aadhar_Card",
+          "CoApplicant_Aadhar_Card",
+          "Applicant_PAN_Card",
+          "CoApplicant_PAN_Card",
+          "oneYear_Bank_Statement",
+          "GST_Returns",
+          "Business_Registration_Document",
+          "Electricity_Bill_Home",
+          "Electricity_Bill_Office",
+        ].includes(field)
+      ) {
+        if (
+          !formData[field] ||
+          (!formData[field]._localFile &&
+            !formData[field].id &&
+            !formData[field].url)
+        ) {
+          return false;
+        }
+      } else {
+        // For select fields
+        if (!formData[field]) {
+          return false;
+        }
       }
     }
     // Both checkboxes must be checked
