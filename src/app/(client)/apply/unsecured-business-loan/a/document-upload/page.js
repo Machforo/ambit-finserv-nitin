@@ -2,8 +2,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+import VyaparLoanApply from "@/src/assets/images/document-upload/unsecure-bussiness-loan-web.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/unsecure-bussiness-loan.jpg";
 import ManImage from "@/src/assets/images/document-upload/man.png";
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
@@ -294,7 +294,7 @@ const DocumentUpload = () => {
             // router.push("/thank-you");
             // Delay navigation by 3 seconds
             setTimeout(() => {
-              router.push("/thank-you");
+              router.push("/thank-you?type=unsecured-business-loan-cmp ");
             }, 3000); // 3000ms = 3 seconds
             setLoading(false);
           },
@@ -864,7 +864,7 @@ const DocumentUpload = () => {
           />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[48%] xl:mb-6">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[40%] xl:mb-6">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">

@@ -2,8 +2,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/secure-bussiness-loan.jpg";
 import ManImage from "@/src/assets/images/document-upload/man.png";
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
@@ -20,6 +20,8 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import { MdVerified } from "react-icons/md";
 import Link from "next/link";
 import SelectionInput from "@/src/components/SelectionInput";
+import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
+import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
 // import {
 //   cloneArrayBuffer,
 //   loadPdfWithPasswordHandling,
@@ -136,7 +138,7 @@ const DocumentUpload = () => {
     //   router.push("/affiliate-marketing");
     // }
     if (!cookie) {
-      router.push("/apply/unsecured-business-loan/a");
+      router.push("/apply/secured-business-loan/a");
     }
   }, [router]);
 
@@ -294,7 +296,7 @@ const DocumentUpload = () => {
             // router.push("/thank-you");
             // Delay navigation by 3 seconds
             setTimeout(() => {
-              router.push("/thank-you");
+              router.push("/thank-you?type=secured-business-loan-cmp");
             }, 3000); // 3000ms = 3 seconds
             setLoading(false);
           },
@@ -852,19 +854,21 @@ const DocumentUpload = () => {
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
       <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full object-cover object-top hidden xl:block w-full"
-          />
+          /> */}
+          <BusinessLoanBanner />
         </div>
         <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0">
-          <img
+          {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
-          />
+          /> */}
+          <SecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[48%] xl:mb-6">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mb-6">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
