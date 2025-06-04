@@ -5,8 +5,8 @@ import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+import VyaparLoanApply from "@/src/assets/images/document-upload/unsecure-bussiness-loan-web.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/unsecure-bussiness-loan.jpg";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -14,6 +14,8 @@ import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
+import UnSecureBusinessLoanBanner from "@/src/components/Banner-affiliate/UnsecureBanner";
+import UnSecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/UnSecureBannerMob";
 
 const Vyapar = ({ setNextClicked }) => {
   const [formData, setFormData] = useState({
@@ -274,19 +276,22 @@ const Vyapar = ({ setNextClicked }) => {
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
-              toast.success("Requst submitted successfully!", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
-              router.push(
-                `/apply/unsecured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-              );
+              // toast.success("Requst submitted successfully!", {
+              //   position: "top-right",
+              //   autoClose: 3000,
+              //   hideProgressBar: false,
+              //   closeOnClick: true,
+              //   pauseOnHover: true,
+              //   draggable: true,
+              //   progress: undefined,
+              //   style: { marginTop: "60px" },
+              // });
+
+              setTimeout(() => {
+                router.push(
+                  `/apply/unsecured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+                );
+              }, 3000);
             },
             onFail: (error) => {
               console.log(error, "seterrorlog");
@@ -583,19 +588,21 @@ const Vyapar = ({ setNextClicked }) => {
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[60px] showHeader">
       <div className="xl:flex w-screen relative flex-col justify-end items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full object-cover hidden xl:block w-full object-top"
-          />
+          /> */}
+          <UnSecureBusinessLoanBanner />
         </div>
-        <div className=" w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
-          <img
+        <div className=" w-full xl:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
+          {/* <img
             src={VyaparLoanApply2.src}
-            className="h-full w-full object-cover object-center xl:hidden block"
-          />
+            className="h-full w-full object-cover  xl:hidden block"
+          /> */}
+          <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[52%]">
+        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[42%]">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[16px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center pt-1">
