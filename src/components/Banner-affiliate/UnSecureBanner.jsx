@@ -23,7 +23,7 @@ export default function UnSecureBusinessLoanBanner() {
       {/* Content */}
       <div className="relative z-20 flex flex-col justify-between h-full text-white pt-10 ">
         <div className="relative z-20 flex flex-col justify-end min-h-[600px] px-6 text-white max-w-7xl">
-          <div className="flex justify-start mb-36">
+          <div className="flex justify-start mb-40">
             <div className="pl-10">
               <p className="text-[24px] tracking-wider font-medium mb-8 flex items-center gap-2">
                 <FaAward size={33} /> Ambit Finvest is an RBI registered NBFC
