@@ -88,7 +88,34 @@ const Vyapar = ({ setNextClicked }) => {
   const videoRef = useRef(null);
 
   const InputValue = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    // Update form data
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    // Live validate loan amount only
+    if (name === "loan_amount") {
+      if (!value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          loan_amount: "Loan Amount is required",
+        }));
+      } else if (parseInt(value) < 500000) {
+        setInputError((prev) => ({
+          ...prev,
+          loan_amount: "Minimum loan amount should be ₹5,00,000",
+        }));
+      } else {
+        setInputError((prev) => {
+          const updated = { ...prev };
+          delete updated.loan_amount;
+          return updated;
+        });
+      }
+    }
   };
 
   const preventInput = (e) => {
@@ -159,7 +186,10 @@ const Vyapar = ({ setNextClicked }) => {
     }
     if (!formData.loan_amount.trim()) {
       errors.loan_amount = "Loan Amount is required";
+    } else if (parseInt(formData.loan_amount) < 500000) {
+      errors.loan_amount = "Minimum loan amount should be ₹5,00,000";
     }
+
     if (!formData.constitution.trim()) {
       errors.constitution = "Constitution is required";
     }
@@ -180,6 +210,7 @@ const Vyapar = ({ setNextClicked }) => {
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
   };
+
   const verify = () => {
     const errors = {};
     if (
@@ -220,7 +251,9 @@ const Vyapar = ({ setNextClicked }) => {
       if (otpVerification) {
         if (verify()) {
           const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
-          const click_id = Math.floor(10000000 + Math.random() * 90000000).toString(); // Generate 8 digit random number
+          const click_id = Math.floor(
+            10000000 + Math.random() * 90000000
+          ).toString(); // Generate 8 digit random number
 
           // Set cookie manually (expires in 1 year)
           const expirationDate = new Date(
@@ -231,7 +264,7 @@ const Vyapar = ({ setNextClicked }) => {
           // Trigger offer conversion
           const revenue = formData.loan_amount || "0";
           const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Next`;
-          
+
           // Create and trigger pixel
           const pixel = new Image();
           pixel.src = conversionUrl;
@@ -754,12 +787,13 @@ const Vyapar = ({ setNextClicked }) => {
                             value={formData.loan_amount}
                             onChange={InputValue}
                           />
-                          {isSubmitClicked && inputError.loan_amount && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
+                          {inputError.loan_amount && (
+                            <p className="error absolute text-[9px] text-red-500 -mt-1">
                               {inputError.loan_amount}
                             </p>
                           )}
                         </div>
+
                         <div className="relative">
                           <SelectionInput
                             label="Select Constitution"
@@ -866,7 +900,7 @@ const Vyapar = ({ setNextClicked }) => {
 
                             <button
                               type="submit"
-                              className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                              className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
                                 loading || !isFormValid()
                                   ? "opacity-50 cursor-not-allowed"
                                   : "hover:bg-[#d40302]"

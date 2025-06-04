@@ -132,8 +132,11 @@ const DocumentUpload = () => {
 
     setUniqueID(cookie);
 
+    // if (!cookie) {
+    //   router.push("/affiliate-marketing");
+    // }
     if (!cookie) {
-      router.push("/affiliate-marketing");
+      router.push("/apply/unsecured-business-loan/a");
     }
   }, [router]);
 
@@ -202,8 +205,8 @@ const DocumentUpload = () => {
     const { name, files } = e.target;
     const file = files[0];
     setShowUploadModal(false);
-    toast.success("File selected successfully!");
-    toast.info("Uploading file...");
+    // toast.success("File selected successfully!");
+    // toast.info("Uploading file...");
     try {
       const base64String = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -233,7 +236,7 @@ const DocumentUpload = () => {
             ...prev,
             [name]: { url: response?.data, _localFile: file }, // store server response and local file for preview
           }));
-          toast.success("File uploaded successfully!");
+          // toast.success("File uploaded successfully!");
         },
         onFail: (error) => {
           toast.error(`Failed to upload ${name}. Please try again.`);
@@ -288,7 +291,11 @@ const DocumentUpload = () => {
             toast.success("Loan Application added successfully");
             document.cookie =
               "uniqueIDAffiliate=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-            router.push("/thank-you");
+            // router.push("/thank-you");
+            // Delay navigation by 3 seconds
+            setTimeout(() => {
+              router.push("/thank-you");
+            }, 3000); // 3000ms = 3 seconds
             setLoading(false);
           },
           onFail: (error) => {
@@ -447,40 +454,42 @@ const DocumentUpload = () => {
           </div>
         )}
         {/* Always allow .pdf,.jpg,.jpeg,.png except for bank statement */}
-        {name !== "oneYear_Bank_Statement" && (
-          <input
-            type="file"
-            accept=".pdf,.jpg,.jpeg,.png"
-            className="hidden"
-            onChange={(e) =>
-              handleFileChange({
-                target: {
-                  name,
-                  files: e.target.files,
-                },
-              })
-            }
-            name={name}
-            id={`${name}_input`}
-          />
-        )}
-        {name === "oneYear_Bank_Statement" && (
-          <input
-            type="file"
-            accept=".pdf"
-            className="hidden"
-            onChange={(e) =>
-              handleFileChange({
-                target: {
-                  name,
-                  files: e.target.files,
-                },
-              })
-            }
-            name={name}
-            id={`${name}_input`}
-          />
-        )}
+        {name !== "oneYear_Bank_Statement" ||
+          (name !== "Business_Registration_Document" && (
+            <input
+              type="file"
+              accept=".pdf,.jpg,.jpeg,.png"
+              className="hidden"
+              onChange={(e) =>
+                handleFileChange({
+                  target: {
+                    name,
+                    files: e.target.files,
+                  },
+                })
+              }
+              name={name}
+              id={`${name}_input`}
+            />
+          ))}
+        {name === "oneYear_Bank_Statement" ||
+          (name === "Business_Registration_Document" && (
+            <input
+              type="file"
+              accept=".pdf"
+              className="hidden"
+              onChange={(e) =>
+                handleFileChange({
+                  target: {
+                    name,
+                    files: e.target.files,
+                  },
+                })
+              }
+              name={name}
+              id={`${name}_input`}
+            />
+          ))}
       </div>
     </div>
   );
@@ -855,7 +864,7 @@ const DocumentUpload = () => {
           />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[48%] xl:mb-12">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[48%] xl:mb-6">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -906,7 +915,7 @@ const DocumentUpload = () => {
                         <button
                           type="submit"
                           onClick={handleSubmit}
-                          className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                          className={`bg-[#f30402] text-white font-bold py-2 px-10 rounded-full transition-colors duration-200 ${
                             loading || !isFormValid()
                               ? "opacity-50 cursor-not-allowed"
                               : "hover:bg-[#d40302]"
@@ -987,7 +996,8 @@ const DocumentUpload = () => {
                 type="file"
                 className="hidden"
                 accept={
-                  currentDocument === "oneYear_Bank_Statement"
+                  currentDocument === "oneYear_Bank_Statement" ||
+                  currentDocument === "Business_Registration_Document"
                     ? ".pdf"
                     : ".pdf,.jpg,.jpeg,.png"
                 }
@@ -1015,33 +1025,35 @@ const DocumentUpload = () => {
               </svg>
               <span>Upload File</span>
             </label>
-            {currentDocument !== "oneYear_Bank_Statement" && hasCamera && (
-              <button
-                onClick={handleCameraClick}
-                className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            {currentDocument !== "oneYear_Bank_Statement" &&
+              currentDocument !== "Business_Registration_Document" &&
+              hasCamera && (
+                <button
+                  onClick={handleCameraClick}
+                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                <span>Take Photo</span>
-              </button>
-            )}
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                  <span>Take Photo</span>
+                </button>
+              )}
           </div>
           <button
             onClick={() => setShowUploadModal(false)}
