@@ -6,7 +6,9 @@ import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/udyamLoanApply.jpg";
+// import VyaparLoanApply from "@/src/assets/images/udyamLoanApply.jpg";
+import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -14,19 +16,21 @@ import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
-import { is } from "immutable";
 
 const Udyam = () => {
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
   const campaign = searchParams.get("utm_campaign");
-  const { postQuery, loading: addFormLoading } = usePostQuery();
+  // const { postQuery, loading: addFormLoading } = usePostQuery();
+  const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(false);
+  const [agreedComms, setAgreedComms] = useState(false);
   const customStyles = {
     content: {
       top: "50%",
@@ -44,6 +48,22 @@ const Udyam = () => {
       zIndex: 50,
     },
   };
+  const getFormattedDate = (date) => {
+    const year = date.getFullYear();
+    let month = date.getMonth() + 1;
+    let day = date.getDate();
+
+    // Add leading zero if month or day is less than 10
+    if (month < 10) {
+      month = "0" + month;
+    }
+    if (day < 10) {
+      day = "0" + day;
+    }
+
+    return `${year}-${month}-${day}`;
+  };
+  const [page, setPage] = useState(1);
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
   const [formData, setFormData] = useState({
@@ -81,7 +101,6 @@ const Udyam = () => {
     ownership_proof: "",
     is_gst_registered: "",
   });
-  const [isSubmitClicked, setIsSubmitClicked] = useState(false);
 
   const InputValue = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -106,69 +125,61 @@ const Udyam = () => {
   const validate = () => {
     const errors = {};
 
-    if (!formData.first_name.trim()) {
-      errors.first_name = "Name is required";
+    const dob = new Date(formData.dob);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const monthDiff = today.getMonth() - dob.getMonth();
+    const dayDiff = today.getDate() - dob.getDate();
+
+    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+      age--;
     }
 
-    if (!formData?.dob) {
-      errors.dob = "Date of Birth is required";
-    } else {
-      const dob = new Date(formData.dob);
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const monthDiff = today.getMonth() - dob.getMonth();
-      const dayDiff = today.getDate() - dob.getDate();
+    if (age < 21 || age > 60) {
+      errors.dob = "Age should be between 21 and 60";
+    }
 
-      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-        age--;
-      }
+    // if (!formData.first_name.trim()) {
+    //   errors.firstName = "First Name is required";
+    // }
+    if (formData.city_name.trim().length < 2) {
+      errors.city = "Complete City Name is required";
+    }
+    // if (!validatePanCard(formData.pan_number)) {
+    //   errors.pan = "Enter valid pan number";
+    // }
 
-      if (age < 21 || age > 60) {
-        errors.dob = "Age should be between 21 and 60";
-      }
+    // if (!formData.last_name.trim()) {
+    //   errors.lastName = "Last Name is required";
+    // }
+
+    if (!formData.email.trim()) {
+      errors.Email = "Email is required";
+    } else if (!isValidEmail(formData.email)) {
+      errors.Email = "Invalid Email";
     }
 
     if (!formData.mobile_number.trim()) {
-      errors.mobile_number = "Mobile Number is required";
+      errors.Mobile = "Mobile Number is required";
     } else if (!isValidMobile(formData.mobile_number)) {
-      errors.mobile_number = "Invalid Mobile Number";
+      errors.Mobile = "Invalid Mobile Number";
     }
 
-    if (!formData.email.trim()) {
-      errors.email = "Email is required";
-    } else if (!isValidEmail(formData.email)) {
-      errors.email = "Invalid Email";
+    if (!formData.city_name.trim()) {
+      errors.city = "City is required";
     }
+
+    if (!formData.state_name.trim()) {
+      errors.state = "State is required";
+    }
+    // if (!formData.ownership_proof.trim()) {
+    //   errors.ownership_proof = "Ownership Proof is required";
+    // }
 
     if (!formData.pin_code.trim()) {
       errors.pin_code = "Pin-Code is required";
     } else if (!isValidPin(formData.pin_code)) {
       errors.pin_code = "Invalid pin code";
-    }
-
-    if (!formData.city_name.trim()) {
-      errors.city_name = "City is required";
-    } else if (formData.city_name.trim().length < 2) {
-      errors.city_name = "Complete City Name is required";
-    }
-
-    if (!formData.state_name.trim()) {
-      errors.state_name = "State is required";
-    }
-    if (!formData.loan_amount.trim()) {
-      errors.loan_amount = "Loan Amount is required";
-    }
-    if (!formData.constitution.trim()) {
-      errors.constitution = "Constitution is required";
-    }
-    if (!formData.ownership_proof.trim()) {
-      errors.ownership_proof = "Ownership Proof is required";
-    }
-    if (!formData.number_of_years_in_business.trim()) {
-      errors.number_of_years_in_business = "Years in Business is required";
-    }
-    if (!formData.is_gst_registered) {
-      errors.is_gst_registered = "GST Registration is required";
     }
 
     setInputError(errors);
@@ -177,11 +188,15 @@ const Udyam = () => {
   };
   const verify = () => {
     const errors = {};
+
+    // if (Number(formData.last_twelve_month_sales) < 100000) {
+    //   errors.sales = "Last twelve month sales should be greater than 100000";
+    // }
     if (
       Number(formData.number_of_years_in_business) > 20 ||
       Number(formData.number_of_years_in_business) < 1
     ) {
-      errors.number_of_years_in_business =
+      errors.YearsInBusiness =
         "Number of years in business should be between 1 to 20";
     }
 
@@ -208,18 +223,38 @@ const Udyam = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitClicked(true);
-    if (validate()) {
-      if (otpVerification) {
-        if (verify()) {
-          postQuery({
-            url: apiUrls?.loanApplications?.addLoanApplications,
-            postData: formData,
-            onSuccess: () => {
-              localStorage.setItem("thankyou", "form");
-
-              toast.success("Loan Application added successfully");
-              toast.success("Requst submitted successfully!", {
+    // Check if both checkboxes are checked
+    if (!agreedTerms || !agreedComms) {
+      toast.error(
+        "Please agree to the Terms and Conditions and Communications."
+      );
+      return;
+    }
+    if (otpVerification) {
+      if (verify()) {
+        postQuery({
+          url: apiUrls?.loanApplications?.addLoanApplications,
+          postData: formData,
+          onSuccess: () => {
+            localStorage.setItem("thankyou", "form");
+            toast.success("Loan Application added successfully");
+            toast.success("Requst submitted successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+            router.push("/thank-you");
+          },
+          onFail: (error) => {
+            console.log(error, "seterrorlog");
+            toast.error(
+              "A loan application with this mobile number already exists",
+              {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -228,27 +263,15 @@ const Udyam = () => {
                 draggable: true,
                 progress: undefined,
                 style: { marginTop: "60px" },
-              });
-              router.push("/thank-you");
-            },
-            onFail: (error) => {
-              console.log(error, "seterrorlog");
-              toast.error(
-                "A loan application with this mobile number already exists",
-                {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                }
+              }
+            );
+            setTimeout(() => {
+              router.push(
+                `/apply/unsecured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
               );
-            },
-          });
-        }
+            }, 3000);
+          },
+        });
       }
     }
     if (!otpVerification) {
@@ -263,6 +286,47 @@ const Udyam = () => {
         style: { marginTop: "60px" },
       });
     }
+  };
+
+  // Helper to check if all required fields are filled and valid, including OTP
+  const isFormValid = () => {
+    const requiredFields = [
+      "first_name",
+      "email",
+      "dob",
+      "mobile_number",
+      "pin_code",
+      "city_name",
+      "state_name",
+      "loan_amount",
+      "constitution",
+      "number_of_years_in_business",
+      // "business_annual_turnover",
+      "ownership_proof",
+      "is_gst_registered",
+    ];
+    for (const field of requiredFields) {
+      if (!formData[field] || formData[field].toString().trim() === "") {
+        return false;
+      }
+    }
+    // Both checkboxes must be checked
+    if (!agreedTerms || !agreedComms) {
+      return false;
+    }
+    // OTP must be entered and verified
+    if (
+      !enteredOtp ||
+      enteredOtp.toString().trim() === "" ||
+      !otpVerification
+    ) {
+      return false;
+    }
+    // Check if there are any input errors
+    if (Object.values(inputError).some((err) => err)) {
+      return false;
+    }
+    return true;
   };
 
   const entityOptions = [
@@ -423,9 +487,8 @@ const Udyam = () => {
       }
     };
 
-      sendOtp();
-  }, [formData.mobile_number]); // Added isSubmitClicked to dependency array
-
+    sendOtp();
+  }, [formData.mobile_number]);
   useEffect(() => {
     if (enteredOtp == otp) {
       setOtpVerification(true);
@@ -445,17 +508,23 @@ const Udyam = () => {
   }, [enteredOtp]);
 
   return (
-    <div className="pt-[65px]">
-      <div className="md:flex w-screen relative">
-        <div className="md:w-[50%] py-4">
+    <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
+      <div className="xl:flex w-screen xl:h-[850px] relative flex-col justify-end items-end">
+        <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
           <img
             src={VyaparLoanApply.src}
-            className="h-full object-cover hidden md:block"
+            className="h-full object-cover hidden xl:block w-full object-left-bottom"
           />
         </div>
-        <div className="md:w-[47%] pt-8 md:pt-20 mr-10 md:mr-0">
-          <div className="apply-container">
-            <div className="form-container bg-white">
+        <div className=" w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
+          <img
+            src={VyaparLoanApply2.src}
+            className="h-full w-full object-cover object-center xl:hidden block"
+          />
+        </div>
+        <div className="pt-8 md:pt-10 z-10 xl:max-w-[45%] xl:mr-10">
+          <div className="">
+            <div className="w-[100%] py-[10px] px-[25px] xl:mb-16 rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               {/* {page === 1 && ( */}
               <>
                 <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -463,11 +532,13 @@ const Udyam = () => {
                 </h1>
                 <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                   <span className="text-[#000] font-normal">
+                    {/* Loan Application Form Personal <br />
+                      Information (1/2) */}
                     Loan Application Form <br />
                   </span>
                 </h2>
-                <form className="grid sm:grid-cols-2 grid-cols-1 gap-8">
-                  <div className="relative">
+                <form className="grid sm:grid-cols-2 grid-cols-1 gap-4">
+                  <div>
                     <SimpleInput
                       label="Name"
                       type="text"
@@ -477,29 +548,27 @@ const Udyam = () => {
                       onChange={InputValue}
                       onInput={preventInput}
                     />
-                    {isSubmitClicked && inputError.first_name && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.first_name}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.first_name}
+                    </p>
                   </div>
                   <div className="relative">
                     <SimpleInput
                       label=""
                       type="date"
                       name="dob"
-                      placeholder="DD/MM/YYYY"
+                      placeholder="Date of Birth"
                       value={selectedDate}
                       onChange={handleDateChange}
                       placeholderStyle="text-gray-500"
                     />
-                    {isSubmitClicked && inputError.dob && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
+                    {inputError.dob && (
+                      <p className="error absolute text-[10px] text-red-500 mt-1">
                         {inputError.dob}
                       </p>
                     )}
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SimpleInput
                       label="Mobile"
                       type="number"
@@ -508,16 +577,11 @@ const Udyam = () => {
                       value={formData.mobile_number}
                       onChange={InputValue}
                     />
-                    {isSubmitClicked && inputError.mobile_number && (
-                      <p className="error absolute text-[9px] text-red-500 mt-4">
-                        {inputError.mobile_number}
-                      </p>
-                    )}
-                    <p className="absolute text-[9px]">
-                      (OTP for verification will be sent to this mobile number)
+                    <p className="error absolute text-[10px]">
+                      {inputError.mobile_number}
                     </p>
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SimpleInput
                       label="One Time Password"
                       type="number"
@@ -528,7 +592,7 @@ const Udyam = () => {
                     />
                     <p className="error absolute text-[10px]"></p>
                   </div>
-                  <div className="relative">
+                  <div>
                     <SimpleInput
                       label="Email"
                       type="email"
@@ -537,11 +601,9 @@ const Udyam = () => {
                       value={formData.email}
                       onChange={InputValue}
                     />
-                    {isSubmitClicked && inputError.email && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.email}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.email}
+                    </p>
                   </div>
                   <div className="relative ">
                     <SimpleInput
@@ -553,13 +615,11 @@ const Udyam = () => {
                       onChange={InputValue}
                       onInput={preventInput}
                     />
-                    {isSubmitClicked && inputError.pin_code && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.pin_code}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.pin_code}
+                    </p>
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SimpleInput
                       label="City"
                       type="text"
@@ -567,14 +627,19 @@ const Udyam = () => {
                       placeholder="City Name"
                       value={formData.city_name}
                       onChange={InputValue}
+                      onInput={(e) => {
+                        // Allow only letters and spaces
+                        e.target.value = e.target.value.replace(
+                          /[^a-zA-Z\s]/g,
+                          ""
+                        );
+                      }}
                     />
-                    {isSubmitClicked && inputError.city_name && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.city_name}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.city_name}
+                    </p>
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SelectionInput
                       label="State"
                       type="text"
@@ -584,28 +649,24 @@ const Udyam = () => {
                       value={formData.state_name}
                       onChange={InputValue}
                     />
-                    {isSubmitClicked && inputError.state_name && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.state_name}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.state_name}
+                    </p>
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SimpleInput
                       label="Loan Amount"
-                      type="text"
+                      type="number"
                       name="loan_amount"
                       placeholder="Enter Loan Amount"
                       value={formData.loan_amount}
                       onChange={InputValue}
                     />
-                    {isSubmitClicked && inputError.loan_amount && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.loan_amount}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.loan_amount}
+                    </p>
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SelectionInput
                       label="Select Constitution"
                       type="select"
@@ -615,13 +676,11 @@ const Udyam = () => {
                       value={formData.constitution}
                       onChange={handleConstitutionChange}
                     />
-                    {isSubmitClicked && inputError.constitution && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.constitution}
-                      </p>
-                    )}
+                    <p className="error text-[10px]">
+                      {inputError.constitution}
+                    </p>
                   </div>
-                  <div className="relative">
+                  <div>
                     <SelectionInput
                       label="Proof Of Business Ownership Proof"
                       type="select"
@@ -631,13 +690,11 @@ const Udyam = () => {
                       value={formData.ownership_proof}
                       onChange={InputValue}
                     />
-                    {isSubmitClicked && inputError.ownership_proof && (
-                      <p className="error absolute text-[9px] text-red-500 mt-1">
-                        {inputError.ownership_proof}
-                      </p>
-                    )}
+                    <p className="error absolute text-[10px]">
+                      {inputError.ownership_proof}
+                    </p>
                   </div>
-                  <div className="relative">
+                  <div className="">
                     <SelectionInput
                       label="No of Years in Yours Business"
                       type="number"
@@ -647,16 +704,51 @@ const Udyam = () => {
                       value={formData.number_of_years_in_business}
                       onChange={InputValue}
                     />
-                    {isSubmitClicked &&
-                      inputError.number_of_years_in_business && (
-                        <p className="error absolute text-[9px] text-red-500 mt-1">
-                          {inputError.number_of_years_in_business}
-                        </p>
-                      )}
+                    <p className="error text-[10px]">
+                      {inputError.number_of_years_in_business}
+                    </p>
                   </div>
+                  {/* <div className="">
+                    <SelectionInput
+                      label="Is Your Business Registered On the GST Portal?"
+                      type="text"
+                      name="gst_portal"
+                      options={gstPortal}
+                      placeholder="Is Your Business Registered On the GST Portal?*"
+                      value={formData.gst_portal}
+                      onChange={InputValue}
+                    />
+                    <p className="error text-[10px]">{inputError.gstPortal}</p>
+                  </div> */}
+                  {/* <div className="">
+                    <label className="block font-medium text-sm md:mb-2 mb-3 ">
+                      Is Your Business Registered On the GST Portal?
+                    </label>
+                    <div className="flex items-center gap-x-3 border-b-2 pb-2 border-gray-300">
+                      {gstPortal.map((option) => (
+                        <label
+                          key={option.value}
+                          className="flex items-center space-x-2"
+                        >
+                          <input
+                            type="radio"
+                            name="gst_portal"
+                            value={option.value}
+                            checked={formData.gst_portal === option.value}
+                            onChange={(e) => InputValue(e)}
+                            className="form-radio text-[#2c3e50]"
+                          />
+                          <span>{option.label}</span>
+                        </label>
+                      ))}
+                    </div>
+                    <p className="error text-[10px] mt-1 text-red-500">
+                      {inputError.gstPortal}
+                    </p>
+                  </div> */}
                 </form>
                 <>
-                  <div className=" pt-4 relative">
+                  <div className=" pt-4">
                     <label className="block font-medium text-sm md:mb-2 mb-3 ">
                       Is Your Business Registered On the GST Portal?
                     </label>
@@ -679,14 +771,123 @@ const Udyam = () => {
                           <span>{option.label}</span>
                         </label>
                       ))}
-                      {isSubmitClicked && inputError.is_gst_registered && (
-                        <p className="error text-[9px] text-red-500 mt-1">
-                          {inputError.is_gst_registered}
-                        </p>
-                      )}
                     </div>
+                    <p className="error text-[10px] mt-1 text-red-500">
+                      {inputError.is_gst_registered}
+                    </p>
                   </div>
-                  <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
+                  <label className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={agreedTerms}
+                      onChange={(e) => setAgreedTerms(e.target.checked)}
+                    />
+                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                      I agree to{" "}
+                      <span
+                        onClick={(e) => {
+                          e.stopPropagation(); // Prevent parent h1 click
+                          setOpenModal(true);
+                        }}
+                        className="text-red-500 cursor-pointer"
+                      >
+                        Terms and Conditions
+                      </span>{" "}
+                      and authorize Ambit Finvest to contact me.
+                    </h1>
+                  </label>
+
+                  <label className="flex items-start md:items-center">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={agreedComms}
+                      onChange={(e) => setAgreedComms(e.target.checked)}
+                    />
+
+                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                      I agree to receive communications and authorize Ambit
+                      Finvest to contact me through SMS, Mail and Whatsapp.
+                    </h1>
+                  </label>
+                </>
+              </>
+              {/* )} */}
+              {/* {page === 2 && (
+                <>
+                  <h1 className="uppercase text-2xl font-bold text-center my-4">
+                    Secured Business Loan (Udyam Loan)
+                  </h1>
+                  <h2 className="uppercase text-xl font-normal text-[#000] mb-5 whitespace-nowrap text-center my-2">
+                    <span className="text-[#000] font-normal">
+                      Loan Application Form - Personal Information (2/2)
+                    </span>
+                  </h2>
+
+                  <form className="flex-container">
+                    <div className="flex-item">
+                      <SimpleInput
+                        label="Business Name"
+                        type="text"
+                        name="business_name"
+                        placeholder="Business Name*"
+                        value={formData.business_name}
+                        onChange={InputValue}
+                      />
+                      <p className="error text-[10px]">{inputError.businessName}</p>
+
+                      <SimpleInput
+                        label="Last 12 months sales"
+                        type="number"
+                        name="last_twelve_month_sales"
+                        placeholder="Enter Last 12 months sales*"
+                        value={formData.last_twelve_month_sales}
+                        onChange={InputValue}
+                      />
+                      <p className="error text-[10px]">{inputError.sales}</p>
+                    </div>
+
+                    <div className="flex-item">
+                      <SimpleInput
+                        label="Business Pincode"
+                        type="number"
+                        name="business_pincode"
+                        placeholder="Business Pincode*"
+                        value={formData.business_pincode}
+                        onChange={InputValue}
+                      />
+                      <p className="error text-[10px]">{inputError.businessPincode}</p>
+
+                      <SelectionInput
+                        label="Select constitution"
+                        type="select"
+                        name="constitution"
+                        options={entityOptions}
+                        placeholder="Select constitution*"
+                        value={formData.constitution}
+                        onChange={InputValue}
+                      />
+                      <p className="error text-[10px]">{inputError.constitution}</p>
+                    </div>
+                    <div className="flex-item">
+                      <SelectionInput
+                        label="Number of Years in Business"
+                        type="number"
+                        name="number_of_years_in_business"
+                        options={numbers}
+                        placeholder="Number of Years in Business*"
+                        value={formData.number_of_years_in_business}
+                        onChange={InputValue}
+                      />
+                      <p className="error text-[10px]">{inputError.YearsInBusiness}</p>
+                    </div>
+                  </form>
+                </>
+              )} */}
+              {/* {page === 2 && (
+                 <>
+                  <div className="flex mb-2">
                     <input type="checkbox" required />
                     <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                       I agree to{" "}
@@ -700,23 +901,71 @@ const Udyam = () => {
                     </h1>
                   </div>
 
-                  <div className="flex items-start md:items-center">
+                  <div className="flex">
                     <input type="checkbox" required />
 
                     <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                       I agree to receive communications and authorize Ambit
-                      Finvest to contact me through RCS, SMS, Mail and Whatsapp.
+                      Finvest to contact me through SMS, Mail and Whatsapp.
                     </h1>
                   </div>
-                </>
-              </>
+                </> 
+              )} */}
               <div className="flex justify-center pt-1">
-                <button
+                {/* {page === 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setPage(1)}
+                    className="bg-gray-500 text-white font-bold py-2 px-4 rounded mr-2"
+                  >
+                    Back
+                  </button>
+                )} */}
+                {/* <button
                   type="submit"
                   onClick={handleSubmit}
                   className="bg-[#f30402] mt-4 md:mt-0 text-white font-bold py-2 px-4 rounded"
                 >
+                  {page === 1 ? "Save & Continue" : "Submit"}
                   Submit
+                </button> */}
+                <button
+                  type="submit"
+                  className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                    loading || !isFormValid()
+                      ? "opacity-50 cursor-not-allowed"
+                      : "hover:bg-[#d40302]"
+                  }`}
+                  disabled={loading || !isFormValid()}
+                  onClick={handleSubmit}
+                >
+                  {loading ? (
+                    <div className="flex items-center">
+                      <svg
+                        className="animate-spin h-5 w-5 mr-2 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                        ></path>
+                      </svg>
+                      Submitting...
+                    </div>
+                  ) : (
+                    "Submit"
+                  )}
                 </button>
               </div>
             </div>
