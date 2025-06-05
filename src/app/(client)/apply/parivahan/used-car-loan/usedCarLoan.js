@@ -278,7 +278,9 @@ const UsedCarLoan = () => {
                   style: { marginTop: "60px" },
                 }
               );
-              router.push("/thank-you");
+              setTimeout(() => {
+                router.push("/thank-you?type=used-car-loan-lead");
+              }, 2000);
             },
             onFail: () => {
               toast.error(
@@ -494,7 +496,9 @@ const UsedCarLoan = () => {
                           onChange={InputValue}
                           onInput={preventInput}
                         />
-                        <p className="error absolute text-[10px]">{inputError.firstName}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.firstName}
+                        </p>
                       </div>
                       <div className="relative">
                         <SimpleInput
@@ -505,13 +509,14 @@ const UsedCarLoan = () => {
                           value={formData.email}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.Email}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.Email}
+                        </p>
                       </div>
-
                     </div>
 
                     <div className="flex-item">
-                    <div className="relative mb-7">
+                      <div className="relative mb-7">
                         <SimpleInput
                           label="Last Name"
                           type="text"
@@ -521,7 +526,9 @@ const UsedCarLoan = () => {
                           onChange={InputValue}
                           onInput={preventInput}
                         />
-                        <p className="error absolute text-[10px]">{inputError.lastName}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.lastName}
+                        </p>
                       </div>
 
                       <div className="relative">
@@ -533,7 +540,9 @@ const UsedCarLoan = () => {
                           value={selectedDate}
                           onChange={handleDateChange}
                         />
-                        <p className="error absolute text-[10px]">{inputError.dob}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.dob}
+                        </p>
                       </div>
                     </div>
 
@@ -547,7 +556,9 @@ const UsedCarLoan = () => {
                           value={formData.mobile_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.Mobile}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.Mobile}
+                        </p>
                       </div>
                       <div className="relative">
                         <SimpleInput
@@ -558,13 +569,14 @@ const UsedCarLoan = () => {
                           value={formData.pan_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.pan}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.pan}
+                        </p>
                       </div>
-
                     </div>
 
                     <div className="flex-item">
-                    <div className="relative mb-7">
+                      <div className="relative mb-7">
                         <SimpleInput
                           label="One Time Password"
                           type="number"
@@ -585,7 +597,9 @@ const UsedCarLoan = () => {
                           value={formData.aadhar_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.aadhar}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.aadhar}
+                        </p>
                       </div>
                     </div>
 
@@ -600,7 +614,9 @@ const UsedCarLoan = () => {
                           onChange={InputValue}
                           onInput={preventInput}
                         />
-                        <p className="error absolute text-[10px]">{inputError.pin_code}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.pin_code}
+                        </p>
                       </div>
                       <div className="relative">
                         <SimpleInput
@@ -611,7 +627,9 @@ const UsedCarLoan = () => {
                           value={formData.dl_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.driving}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.driving}
+                        </p>
                       </div>
                     </div>
 
@@ -625,7 +643,9 @@ const UsedCarLoan = () => {
                           value={formData.city_name}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.city}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.city}
+                        </p>
                       </div>
                       <div className="relative">
                         <SelectionInput
@@ -637,7 +657,9 @@ const UsedCarLoan = () => {
                           value={formData.state_name}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.state}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.state}
+                        </p>
                       </div>
                     </div>
 
@@ -696,7 +718,9 @@ const UsedCarLoan = () => {
                           value={formData.customer_profile}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.profile}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.profile}
+                        </p>
                       </div>
                     </div>
 
@@ -711,7 +735,9 @@ const UsedCarLoan = () => {
                           value={formData.income}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">{inputError.income}</p>
+                        <p className="error absolute text-[10px]">
+                          {inputError.income}
+                        </p>
                       </div>
                     </div>
                   </form>
@@ -737,7 +763,9 @@ const UsedCarLoan = () => {
                         value={formData.business_name}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">{inputError.businessName}</p>
+                      <p className="error text-[10px]">
+                        {inputError.businessName}
+                      </p>
 
                       <SimpleInput
                         label="Last 12 months sales"
@@ -759,7 +787,9 @@ const UsedCarLoan = () => {
                         value={formData.business_pincode}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">{inputError.businessPincode}</p>
+                      <p className="error text-[10px]">
+                        {inputError.businessPincode}
+                      </p>
 
                       <SelectionInput
                         label="Select constitution"
@@ -770,7 +800,9 @@ const UsedCarLoan = () => {
                         value={formData.constitution}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">{inputError.constitution}</p>
+                      <p className="error text-[10px]">
+                        {inputError.constitution}
+                      </p>
                     </div>
                     <div className="flex-item">
                       <SelectionInput
@@ -782,7 +814,9 @@ const UsedCarLoan = () => {
                         value={formData.number_of_years_in_business}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">{inputError.YearsInBusiness}</p>
+                      <p className="error text-[10px]">
+                        {inputError.YearsInBusiness}
+                      </p>
                     </div>
                   </form>
                 </>
