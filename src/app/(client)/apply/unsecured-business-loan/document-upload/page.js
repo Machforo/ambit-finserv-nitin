@@ -901,7 +901,7 @@ const UnsecuredDocumentUploadForm = () => {
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
-                Unsecured Business Loan (Vyapar Loan)
+              Unsecured Business Loan (Udyam Loan)
               </h1>
               <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                 <span className="text-[#000] font-normal">
