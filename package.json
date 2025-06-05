@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.4.1",
     "@chakra-ui/icons": "^1.1.5",
     "@chakra-ui/react": "^2.8.2",
     "@chakra-ui/system": "^1.12.1",
@@ -35,6 +36,7 @@
     "json-as-xlsx": "^2.5.6",
     "moment": "^2.30.1",
     "next": "^14.0.4",
+    "pdfjs-dist": "^5.3.31",
     "react": "18",
     "react-datepicker": "^8.0.0",
     "react-dom": "^18",
