@@ -441,20 +441,45 @@ const DocumentUpload = () => {
       canvas.height = videoRef.current.videoHeight;
       canvas.getContext("2d").drawImage(videoRef.current, 0, 0);
 
-      canvas.toBlob((blob) => {
+      canvas.toBlob(async (blob) => {
         const file = new File([blob], `${currentDocument}_${Date.now()}.jpg`, {
           type: "image/jpeg",
         });
-        setFormData((prev) => ({
-          ...prev,
-          [currentDocument]: file,
-        }));
+
+        // Upload the captured image just like handleFileChange does
+        try {
+          const base64String = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = (error) => reject(error);
+            reader.readAsDataURL(file);
+          });
+          const fileType = "image";
+          const postData = { base64String, fileType };
+          const uploadUrl = apiUrls?.upload?.uploadImage;
+          await postQuery({
+            url: uploadUrl,
+            postData,
+            onSuccess: (response) => {
+              setFormData((prev) => ({
+                ...prev,
+                [currentDocument]: { url: response?.data, _localFile: file },
+              }));
+              // toast.success("Photo captured and uploaded successfully!");
+            },
+            onFail: (error) => {
+              toast.error("Failed to upload captured photo. Please try again.");
+            },
+          });
+        } catch (error) {
+          toast.error("An error occurred while uploading. Please try again.");
+        }
+
         setShowCamera(false);
         if (cameraStream) {
           cameraStream.getTracks().forEach((track) => track.stop());
         }
         setCameraStream(null);
-        toast.success("Photo captured successfully!");
       }, "image/jpeg");
     }
   };
