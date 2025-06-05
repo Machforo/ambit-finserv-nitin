@@ -20,11 +20,12 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import SelectionInput from "@/src/components/SelectionInput";
 import Link from "next/link";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import {
-  cloneArrayBuffer,
-  loadPdfWithPasswordHandling,
-  removePdfPasswordAndGetFile,
-} from "@/src/utils/helpers";
+import dynamic from 'next/dynamic';
+
+// Dynamically import PDF handling functions
+const PDFHandler = dynamic(() => import('@/src/utils/helpers'), {
+  ssr: false,
+});
 
 const optionsMap = {
   proprietorship_firm: [
@@ -89,30 +90,33 @@ const UnsecuredDocumentUploadForm = () => {
   const handleFile = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    // const buffer = await file.arrayBuffer();
-    const arrayBuffer = await file.arrayBuffer();
 
-    const result = await loadPdfWithPasswordHandling(arrayBuffer, askPassword);
+    try {
+      if (typeof window !== 'undefined') {
+        const arrayBuffer = await file.arrayBuffer();
+        const result = await PDFHandler.loadPdfWithPasswordHandling(arrayBuffer, askPassword);
 
-    // const result = await loadPdfWithPasswordHandling(buffer, askPassword);
-    console.log(result, "result");
-
-    if (result.success) {
-      // setMessage("PDF loaded successfully.");
-      const { pdf, password } = result;
-      const pdfData = (await pdf?.getData()).buffer;
-      const newBuffer = cloneArrayBuffer(pdfData);
-      const newFile = await removePdfPasswordAndGetFile(newBuffer, password);
-      return newFile;
-    } else if (result.error === PasswordResponses.NEED_PASSWORD) {
-      toast.error("Password required but not provided.");
-      return;
-    } else if (result.error === PasswordResponses.INCORRECT_PASSWORD) {
-      toast.error("Incorrect password.");
-      return;
-    } else {
-      toast.error("Failed to load PDF.");
-      return;
+        if (result.success) {
+          const { pdf, password } = result;
+          const pdfData = (await pdf?.getData()).buffer;
+          const newBuffer = PDFHandler.cloneArrayBuffer(pdfData);
+          const newFile = await PDFHandler.removePdfPasswordAndGetFile(newBuffer, password);
+          return newFile;
+        } else if (result.error === 'NEED_PASSWORD') {
+          toast.error("Password required but not provided.");
+          return;
+        } else if (result.error === 'INCORRECT_PASSWORD') {
+          toast.error("Incorrect password.");
+          return;
+        } else {
+          toast.error("Failed to load PDF.");
+          return;
+        }
+      }
+      return file;
+    } catch (error) {
+      console.error('Error handling PDF:', error);
+      return file;
     }
   };
 
@@ -255,21 +259,20 @@ const UnsecuredDocumentUploadForm = () => {
   const handleFileChange = async (e) => {
     const { name, files } = e.target;
     let fileToUpload;
+    
     if (name === "oneYear_Bank_Statement") {
       fileToUpload = await handleFile(e);
+    } else {
+      fileToUpload = files[0];
     }
+
     setFormData((prev) => ({
       ...prev,
-      [name]: fileToUpload ? fileToUpload : files[0],
+      [name]: fileToUpload || files[0],
     }));
 
     toast.success("File selected successfully!");
     setShowUploadModal(false);
-
-    // Show password modal only when bank statement is selected
-    // if (name === "oneYear_Bank_Statement") {
-    //   setShowPasswordModal(true);
-    // }
   };
 
   const handlePasswordSubmit = () => {
