@@ -298,7 +298,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               }
 
               // router.push("/apply/secured-business-loan/document-upload");
-              router.push("/thank-you");
+              setTimeout(() => {
+                router.push("/thank-you?type=secured-business-loan-lead");
+              }, 2000);
               // router.push(
               //   `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
               // );

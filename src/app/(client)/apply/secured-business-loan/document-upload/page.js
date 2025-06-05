@@ -359,7 +359,10 @@ const DocumentUploadForm = () => {
               toast.success("Loan Application added successfully");
               // document.cookie =
               //   "uniqueID=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-              router.push("/thank-you");
+              // router.push("/thank-you");
+              setTimeout(() => {
+                router.push("/thank-you?type=secured-business-loan-lead");
+              }, 2000);
             },
             onFail: (error) => {
               console.error(error);
@@ -870,7 +873,7 @@ const DocumentUploadForm = () => {
                 }}
               >
                 I agree to receive communications and authorize Ambit Finvest to
-                contact me through SMS, Mail and Whatsapp.
+                contact me through RCS, SMS, Mail and Whatsapp.
               </span>
             </label>
           </div>

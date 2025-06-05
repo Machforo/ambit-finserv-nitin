@@ -248,7 +248,10 @@ const Udyam = () => {
               progress: undefined,
               style: { marginTop: "60px" },
             });
-            router.push("/thank-you");
+            // router.push("/thank-you");
+            setTimeout(() => {
+              router.push("/thank-you?type=unsecured-business-loan-lead");
+            }, 2000);
           },
           onFail: (error) => {
             console.log(error, "seterrorlog");
