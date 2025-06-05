@@ -2,8 +2,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import VyaparLoanApply from "@/src/assets/images/document-upload/unsecure-bussiness-loan-web.jpg";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/unsecure-bussiness-loan.jpg";
+import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/secure-bussiness-loan.jpg";
 import ManImage from "@/src/assets/images/document-upload/man.png";
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
@@ -20,6 +20,8 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import { MdVerified } from "react-icons/md";
 import Link from "next/link";
 import SelectionInput from "@/src/components/SelectionInput";
+import UnSecureBusinessLoanBanner from "@/src/components/Banner-affiliate/UnSecureBanner";
+import UnSecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/UnSecureBannerMob";
 // import {
 //   cloneArrayBuffer,
 //   loadPdfWithPasswordHandling,
@@ -90,6 +92,7 @@ const DocumentUpload = () => {
   const router = useRouter();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
   const searchParams = useSearchParams();
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
 
   const handleConstitutionChange = (e) => {
     const value = e.target.value;
@@ -165,6 +168,8 @@ const DocumentUpload = () => {
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [agreedComms, setAgreedComms] = useState(false);
   const [hasCamera, setHasCamera] = useState(false);
+  const [pendingBankStatementFile, setPendingBankStatementFile] =
+    useState(null);
 
   const customStyles = {
     content: {
@@ -201,10 +206,32 @@ const DocumentUpload = () => {
     },
   };
 
+  const passwordModalStyles = {
+    content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
+      bottom: "auto",
+      marginRight: "-50%",
+      transform: "translate(-50%, -50%)",
+      padding: "20px",
+      width: "350px",
+      zIndex: 50,
+    },
+    overlay: {
+      zIndex: 50,
+    },
+  };
+
   const handleFileChange = async (e) => {
     const { name, files } = e.target;
     const file = files[0];
     setShowUploadModal(false);
+    if (name === "oneYear_Bank_Statement") {
+      setPendingBankStatementFile(file);
+      setShowPasswordModal(true);
+      return;
+    }
     // toast.success("File selected successfully!");
     // toast.info("Uploading file...");
     try {
@@ -244,6 +271,48 @@ const DocumentUpload = () => {
       });
     } catch (error) {
       toast.error("An error occurred while uploading. Please try again.");
+    }
+  };
+
+  // Handle password modal save for bank statement
+  const handleBankStatementPasswordSave = async () => {
+    if (!formData.password) {
+      toast.error("Password is required");
+      return;
+    }
+    if (!pendingBankStatementFile) {
+      toast.error("No bank statement file selected.");
+      return;
+    }
+    setShowPasswordModal(false);
+    try {
+      const file = pendingBankStatementFile;
+      const base64String = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = (error) => reject(error);
+        reader.readAsDataURL(file);
+      });
+      const postData = { base64String, password: formData.password };
+      const uploadUrl = apiUrls?.upload?.uploadDocument;
+      await postQuery({
+        url: uploadUrl,
+        postData,
+        onSuccess: (response) => {
+          setFormData((prev) => ({
+            ...prev,
+            oneYear_Bank_Statement: { url: response?.data, _localFile: file },
+          }));
+          setPendingBankStatementFile(null);
+        },
+        onFail: (error) => {
+          toast.error("Failed to upload bank statement. Please try again.");
+          setPendingBankStatementFile(null);
+        },
+      });
+    } catch (error) {
+      toast.error("An error occurred while uploading. Please try again.");
+      setPendingBankStatementFile(null);
     }
   };
 
@@ -294,7 +363,7 @@ const DocumentUpload = () => {
             // router.push("/thank-you");
             // Delay navigation by 3 seconds
             setTimeout(() => {
-              router.push("/thank-you?type=unsecured-business-loan-cmp ");
+              router.push("/thank-you?type=unsecured-business-loan-cmp");
             }, 3000); // 3000ms = 3 seconds
             setLoading(false);
           },
@@ -453,43 +522,30 @@ const DocumentUpload = () => {
             </span>
           </div>
         )}
-        {/* Always allow .pdf,.jpg,.jpeg,.png except for bank statement */}
-        {name !== "oneYear_Bank_Statement" ||
-          (name !== "Business_Registration_Document" && (
-            <input
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png"
-              className="hidden"
-              onChange={(e) =>
-                handleFileChange({
-                  target: {
-                    name,
-                    files: e.target.files,
-                  },
-                })
-              }
-              name={name}
-              id={`${name}_input`}
-            />
-          ))}
-        {name === "oneYear_Bank_Statement" ||
-          (name === "Business_Registration_Document" && (
-            <input
-              type="file"
-              accept=".pdf"
-              className="hidden"
-              onChange={(e) =>
-                handleFileChange({
-                  target: {
-                    name,
-                    files: e.target.files,
-                  },
-                })
-              }
-              name={name}
-              id={`${name}_input`}
-            />
-          ))}
+        {/* Only bank statement triggers password modal, all others upload directly */}
+        {name === "oneYear_Bank_Statement" ? (
+          <input
+            type="file"
+            accept=".pdf"
+            className="hidden"
+            onChange={handleFileChange}
+            name={name}
+            id={`${name}_input`}
+          />
+        ) : (
+          <input
+            type="file"
+            accept={
+              name === "Business_Registration_Document"
+                ? ".pdf"
+                : ".pdf,.jpg,.jpeg,.png"
+            }
+            className="hidden"
+            onChange={handleFileChange}
+            name={name}
+            id={`${name}_input`}
+          />
+        )}
       </div>
     </div>
   );
@@ -852,19 +908,21 @@ const DocumentUpload = () => {
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
       <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full object-cover object-top hidden xl:block w-full"
-          />
+          /> */}
+          <UnSecureBusinessLoanBanner />
         </div>
         <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0">
-          <img
+          {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
-          />
+          /> */}
+          <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[40%] xl:mb-6">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mb-6">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -1175,6 +1233,49 @@ const DocumentUpload = () => {
             I/We hereby agree that the rate of interest is in accordance with
             Interest Rate Policy of the Company.
           </p>
+        </div>
+      </Modal>
+
+      {/* Password Modal */}
+      <Modal
+        isOpen={showPasswordModal}
+        onRequestClose={() => {
+          if (!formData.password) {
+            toast.error("Password is required for bank statement");
+            return;
+          }
+          setShowPasswordModal(false);
+        }}
+        style={passwordModalStyles}
+      >
+        <div className="flex flex-col space-y-4">
+          <h3 className="text-lg font-medium text-center">
+            Enter Bank Statement Password
+          </h3>
+          <p className="text-sm text-gray-600">
+            Please enter the password for your 12-month bank statement PDF.
+          </p>
+          <input
+            type="text"
+            className="border border-gray-300 rounded-lg p-2"
+            placeholder="Enter password"
+            value={formData.password}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                password: e.target.value,
+              }))
+            }
+            required
+          />
+          <div className="flex justify-between space-x-4">
+            <button
+              onClick={handleBankStatementPasswordSave}
+              className="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex-1"
+            >
+              Save Password
+            </button>
+          </div>
         </div>
       </Modal>
 

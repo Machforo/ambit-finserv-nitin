@@ -4,10 +4,23 @@ import React, { useEffect, useState } from "react";
 import BackgroundOne from "../../../assets/images/background-1.jpg";
 import BackgroundTwo from "../../../assets/images/background-2.png";
 import { useSearchParams } from "next/navigation";
+import dynamic from 'next/dynamic';
+
+// Create a client-side only component for the tracking pixel
+const TrackingPixel = dynamic(() => Promise.resolve(({ click_id, revenue }) => {
+  useEffect(() => {
+    const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Thankyou_page`;
+    const pixel = new Image();
+    pixel.src = conversionUrl;
+  }, [click_id, revenue]);
+  return null;
+}), { ssr: false });
 
 const ThankYouPage = () => {
   const [message, setMessage] = useState("");
   const searchParams = useSearchParams();
+  const [showTracking, setShowTracking] = useState(false);
+  const [trackingData, setTrackingData] = useState(null);
 
   useEffect(() => {
     setMessage(
@@ -23,12 +36,8 @@ const ThankYouPage = () => {
       const click_id = searchParams.get('click_id') || Math.floor(10000000 + Math.random() * 90000000).toString();
       const revenue = searchParams.get('revenue') || "0";
       
-      // Trigger offer conversion
-      const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Thankyou_page`;
-      
-      // Create and trigger pixel
-      const pixel = new Image();
-      pixel.src = conversionUrl;
+      setTrackingData({ click_id, revenue });
+      setShowTracking(true);
     }
   }, [searchParams]);
 
@@ -93,6 +102,14 @@ const ThankYouPage = () => {
           Save Contact
         </button>
       </div>
+
+      {/* Tracking Pixel */}
+      {showTracking && trackingData && (
+        <TrackingPixel 
+          click_id={trackingData.click_id} 
+          revenue={trackingData.revenue} 
+        />
+      )}
     </div>
   );
 };
