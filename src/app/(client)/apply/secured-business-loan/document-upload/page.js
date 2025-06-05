@@ -870,7 +870,7 @@ const DocumentUploadForm = () => {
                 }}
               >
                 I agree to receive communications and authorize Ambit Finvest to
-                contact me through SMS, Mail and Whatsapp.
+                contact me through RCS, SMS, Mail and Whatsapp.
               </span>
             </label>
           </div>
