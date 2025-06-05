@@ -14,7 +14,7 @@ import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
-import UnSecureBusinessLoanBanner from "@/src/components/Banner-affiliate/UnsecureBanner";
+import UnSecureBusinessLoanBanner from "@/src/components/Banner-affiliate/UnSecureBanner";
 import UnSecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/UnSecureBannerMob";
 
 const Vyapar = ({ setNextClicked }) => {
