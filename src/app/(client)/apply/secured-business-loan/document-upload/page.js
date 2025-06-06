@@ -20,10 +20,10 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import SelectionInput from "@/src/components/SelectionInput";
 import Link from "next/link";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Dynamically import PDF handling functions
-const PDFHandler = dynamic(() => import('@/src/utils/helpers'), {
+const PDFHandler = dynamic(() => import("@/src/utils/helpers"), {
   ssr: false,
 });
 
@@ -92,20 +92,26 @@ const DocumentUploadForm = () => {
     if (!file) return;
 
     try {
-      if (typeof window !== 'undefined') {
+      if (typeof window !== "undefined") {
         const arrayBuffer = await file.arrayBuffer();
-        const result = await PDFHandler.loadPdfWithPasswordHandling(arrayBuffer, askPassword);
+        const result = await PDFHandler.loadPdfWithPasswordHandling(
+          arrayBuffer,
+          askPassword
+        );
 
         if (result.success) {
           const { pdf, password } = result;
           const pdfData = (await pdf?.getData()).buffer;
           const newBuffer = PDFHandler.cloneArrayBuffer(pdfData);
-          const newFile = await PDFHandler.removePdfPasswordAndGetFile(newBuffer, password);
+          const newFile = await PDFHandler.removePdfPasswordAndGetFile(
+            newBuffer,
+            password
+          );
           return newFile;
-        } else if (result.error === 'NEED_PASSWORD') {
+        } else if (result.error === "NEED_PASSWORD") {
           toast.error("Password required but not provided.");
           return;
-        } else if (result.error === 'INCORRECT_PASSWORD') {
+        } else if (result.error === "INCORRECT_PASSWORD") {
           toast.error("Incorrect password.");
           return;
         } else {
@@ -115,7 +121,7 @@ const DocumentUploadForm = () => {
       }
       return file;
     } catch (error) {
-      console.error('Error handling PDF:', error);
+      console.error("Error handling PDF:", error);
       return file;
     }
   };
@@ -154,7 +160,6 @@ const DocumentUploadForm = () => {
     // Business_Registration_Document: null,
   });
 
-  const searchParams = useSearchParams();
   const { postQuery, loading, setLoading } = usePostQuery();
   const { putQuery } = usePutQuery();
   const { getQuery } = useGetQuery(); // Initialize getQuery
@@ -169,6 +174,10 @@ const DocumentUploadForm = () => {
   // Add state for checkboxes
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [agreedComms, setAgreedComms] = useState(false);
+  const searchParams = useSearchParams();
+  const source = searchParams.get("utm_source") || " ";
+  const medium = searchParams.get("utm_medium") || " ";
+  const campaign = searchParams.get("utm_campaign") || " ";
 
   useEffect(() => {
     const constitution = searchParams.get("constitution");
@@ -259,7 +268,7 @@ const DocumentUploadForm = () => {
   const handleFileChange = async (e) => {
     const { name, files } = e.target;
     let fileToUpload;
-    
+
     if (name === "oneYear_Bank_Statement") {
       fileToUpload = await handleFile(e);
     } else {
@@ -353,6 +362,9 @@ const DocumentUploadForm = () => {
               oneYear_Bank_Statement: uploadedFiles.oneYear_Bank_Statement,
               ownershipDocument: uploadedFiles.ownershipDocument,
               password: formData.password,
+              utm_source: source,
+              utm_medium: medium,
+              utm_campaign: campaign,
             },
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");

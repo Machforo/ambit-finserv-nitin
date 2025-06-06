@@ -91,8 +91,11 @@ const DocumentUpload = () => {
   const [uniqueID, setUniqueID] = useState(null);
   const router = useRouter();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
-  const searchParams = useSearchParams();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const searchParams = useSearchParams();
+  const source = searchParams.get("utm_source") || " ";
+  const medium = searchParams.get("utm_medium") || " ";
+  const campaign = searchParams.get("utm_campaign") || " ";
 
   const handleConstitutionChange = (e) => {
     const value = e.target.value;
@@ -354,6 +357,9 @@ const DocumentUpload = () => {
             ...uploadedFiles,
             constitution: formData.constitution,
             ownership_proof: formData.ownership_proof,
+            utm_source: source,
+            utm_medium: medium,
+            utm_campaign: campaign,
           },
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
@@ -947,7 +953,7 @@ const DocumentUpload = () => {
           <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mb-6">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[38%] xl:mb-8">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">

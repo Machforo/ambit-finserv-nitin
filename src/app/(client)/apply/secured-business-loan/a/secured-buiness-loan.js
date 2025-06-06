@@ -37,9 +37,9 @@ const Vyapar = ({ setNextClicked }) => {
     loan_type: "Vyapar Loan",
   });
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source");
-  const medium = searchParams.get("utm_medium");
-  const campaign = searchParams.get("utm_campaign");
+  const source = searchParams.get("utm_source") || " ";
+  const medium = searchParams.get("utm_medium") || " ";
+  const campaign = searchParams.get("utm_campaign") || " ";
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
@@ -274,7 +274,13 @@ const Vyapar = ({ setNextClicked }) => {
 
           postQuery({
             url: apiUrls?.affiliateMarketing?.addAffiliateMarketing,
-            postData: { uniqueID, ...formData },
+            postData: {
+              uniqueID,
+              ...formData,
+              utm_source: source,
+              utm_medium: medium,
+              utm_campaign: campaign,
+            },
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
@@ -606,8 +612,8 @@ const Vyapar = ({ setNextClicked }) => {
         </div>
 
         <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[48%]">
-          <div className="">
-            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[16px] bg-white">
+          <div className="py-[16px]">
+            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg mb-5 bg-white">
               <h1 className="uppercase text-md font-semibold text-center pt-1">
                 Secured Business Loan (Vyapar Loan)
               </h1>
@@ -908,7 +914,7 @@ const Vyapar = ({ setNextClicked }) => {
 
                             <button
                               type="submit"
-                              className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                              className={`bg-[#f30402] text-white font-bold py-2 px-10 rounded-full transition-colors duration-200 ${
                                 loading || !isFormValid()
                                   ? "opacity-50 cursor-not-allowed"
                                   : "hover:bg-[#d40302]"

@@ -36,9 +36,9 @@ const Vyapar = ({ setNextClicked }) => {
     loan_type: "Vyapar Loan",
   });
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source");
-  const medium = searchParams.get("utm_medium");
-  const campaign = searchParams.get("utm_campaign");
+  const source = searchParams.get("utm_source") || " ";
+  const medium = searchParams.get("utm_medium") || " ";
+  const campaign = searchParams.get("utm_campaign") || " ";
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
@@ -272,7 +272,13 @@ const Vyapar = ({ setNextClicked }) => {
 
           postQuery({
             url: apiUrls?.affiliateMarketing?.addAffiliateMarketing,
-            postData: { uniqueID, ...formData },
+            postData: {
+              uniqueID,
+              ...formData,
+              utm_source: source,
+              utm_medium: medium,
+              utm_campaign: campaign,
+            },
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
@@ -594,7 +600,7 @@ const Vyapar = ({ setNextClicked }) => {
           /> */}
           <UnSecureBusinessLoanBanner />
         </div>
-        <div className=" w-full xl:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
+        <div className="w-full xl:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
           {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover  xl:hidden block"
@@ -602,9 +608,9 @@ const Vyapar = ({ setNextClicked }) => {
           <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[42%]">
-          <div className="">
-            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[16px] bg-white">
+        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[43%]">
+          <div className="py-[16px]">
+            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg mb-6 bg-white">
               <h1 className="uppercase text-md font-semibold text-center pt-1">
                 Unsecured Business Loan (Udyam Loan)
               </h1>
