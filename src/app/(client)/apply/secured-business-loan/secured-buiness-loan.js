@@ -41,9 +41,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   }, [prefilledData]);
 
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source");
-  const medium = searchParams.get("utm_medium");
-  const campaign = searchParams.get("utm_campaign");
+  const source = searchParams.get("utm_source") || " ";
+  const medium = searchParams.get("utm_medium") || " ";
+  const campaign = searchParams.get("utm_campaign") || " ";
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
@@ -232,7 +232,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
           postQuery({
             url: apiUrls?.loanApplications?.addLoanApplications,
-            postData: { uniqueID, ...formData },
+            postData: {
+              uniqueID,
+              ...formData,
+              utm_source: source,
+              utm_medium: medium,
+              utm_campaign: campaign,
+            },
             onSuccess: async () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");

@@ -43,7 +43,7 @@ export default function UnSecureBusinessLoanBanner() {
         </div>
 
         {/* Bottom Info Bar */}
-        <div className="mt-10 bg-gradient-to-r from-[#30131b] to-[#540017] pl-4 h-[100px] flex items-center">
+        {/* <div className="mt-10 bg-gradient-to-r from-[#30131b] to-[#540017] pl-4 h-[100px] flex items-center">
           <div className="flex flex-row items-center justify-start w-full max-w-6xl gap-x-8">
             <div className="text-white text-lg font-semibold tracking-wider">
               Business Loans up to ₹ 50 Lakhs
@@ -61,7 +61,7 @@ export default function UnSecureBusinessLoanBanner() {
               Minimal Documentation
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

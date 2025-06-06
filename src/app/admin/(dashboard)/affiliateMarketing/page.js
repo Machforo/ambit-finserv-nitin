@@ -49,6 +49,10 @@ const AffiliateMarketing = () => {
 
   const columns = [
     {
+      Header: "Lead ID",
+      accessor: "uniqueID",
+    },
+    {
       Header: "Loan Type",
       accessor: "loan_type",
     },
@@ -289,6 +293,7 @@ const AffiliateMarketing = () => {
 
   const handleDownloadExcel = () => {
     const dataForExcel = data.map((item) => ({
+      "Lead ID": item.uniqueId,
       "Loan Type": item.loan_type,
       "First Name": item.first_name,
       "Last Name": item.last_name,
@@ -329,6 +334,7 @@ const AffiliateMarketing = () => {
       {
         sheet: "AffiliateMarketing",
         columns: [
+          { label: "Lead ID", value: "Lead ID" },
           { label: "Loan Type", value: "Loan Type" },
           { label: "First Name", value: "First Name" },
           { label: "Last Name", value: "Last Name" },
