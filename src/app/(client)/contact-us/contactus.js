@@ -6,7 +6,7 @@ import HeroSection from "@/src/components/heroSection";
 import banner from "@/src/assets/images/conatct-us11.png";
 import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
 import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -14,12 +14,17 @@ import NewsLetter from "@/src/components/newsLetter";
 import CustomersRedressal from "@/src/components/BranchLocator/CustomersRedressal";
 import InvestorsRedressal from "@/src/components/BranchLocator/InvestorsRedressal";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+// import BranchLocators from "./contact-us/branch-locator/page";
 
-const Contact = () => {
+const Contact = ({ redirect = "", currentPage = "" }) => {
   const [activeTab, setActiveTab] = useState("a");
   const [addressData, setAddressData] = useState([]);
   const [branchAddress, setBranchAddress] = useState([]);
   const { getQuery, loading } = useGetQuery();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const sliderImages = [
     {
       image: banner,
@@ -44,31 +49,17 @@ const Contact = () => {
     });
   }, []);
 
-  // function convertData(responseData) {
-  //   const result = [];
-  //   const states = {};
-
-  //   responseData.forEach(branch => {
-  //     const { state, branch_location, branch_address } = branch;
-  //     if (!states[state]) {
-  //       states[state] = { state: state, cities: [] };
-  //     }
-  //     states[state].cities.push({ branch_location, branch_address });
-  //   });
-
-  //   for (const key in states) {
-  //     result.push(states[key]);
-  //   }
-
-  //   return result;
-  // }
-
-  // const convertedData = convertData(branchAddress);
-
   const handleTabChange = (tab) => {
     setActiveTab(tab);
   };
   const [selected, setSelected] = useState("Address");
+
+  useEffect(() => {
+    if (searchParams.get("activeTab")) {
+      setSelected(searchParams.get("activeTab"));
+    }
+  }, [searchParams]);
+
   const items = [
     {
       title: "Address",
@@ -95,7 +86,10 @@ const Contact = () => {
         ),
       },
       additionalData: "Address Additional Data",
-      onClick: () => setSelected("Address"),
+      onClick: () => {
+        router.push("/contact-us?activeTab=Address");
+        setSelected("Address");
+      },
     },
 
     {
@@ -108,9 +102,15 @@ const Contact = () => {
         ),
       },
       additionalData: "Branch Locator Additional Data",
-      onClick: () => setSelected("Branch Locator"),
+      onClick: () => {
+        router.push(
+          `/contact-us/branch-locator?activeTab=${encodeURIComponent(
+            "Branch Locator"
+          )}`
+        );
+        setSelected("Branch Locator");
+      },
     },
-
     {
       title: "Grievances Redressal",
       content: {
@@ -139,7 +139,14 @@ const Contact = () => {
         ),
       },
       additionalData: "Grievances Redressal free no Additional Data",
-      onClick: () => setSelected("Grievances Redressal"),
+      onClick: () => {
+        router.push(
+          `/contact-us/grievances-redressal?activeTab=${encodeURIComponent(
+            "Grievances Redressal"
+          )}`
+        );
+        setSelected("Grievances Redressal");
+      },
     },
   ];
   return (
@@ -177,4 +184,12 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+const ContactPage = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Contact currentPage="contact-us" />
+    </Suspense>
+  );
+};
+
+export default ContactPage;
