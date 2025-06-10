@@ -40,7 +40,6 @@ const Vyapar = ({ setNextClicked }) => {
   const source = searchParams.get("utm_source") || " ";
   const medium = searchParams.get("utm_medium") || " ";
   const campaign = searchParams.get("utm_campaign") || " ";
-  // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
@@ -254,9 +253,11 @@ const Vyapar = ({ setNextClicked }) => {
       if (otpVerification) {
         if (verify()) {
           const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
-          const click_id = Math.floor(
-            10000000 + Math.random() * 90000000
-          ).toString(); // Generate 8 digit random number
+          const click_id = searchParams.get("click_id") || " ";
+
+          // const click_id = Math.floor(
+          //   10000000 + Math.random() * 90000000
+          // ).toString(); // Generate 8 digit random number
 
           // Set cookie manually (expires in 1 year)
           const expirationDate = new Date(
