@@ -361,7 +361,7 @@ export default function LeaderShip() {
     },
     {
       name: "Premankur Jana",
-      post: "Head - Chief Marketing Officer & Head - Business Intelligence Unit",
+      post: "Chief Analytics Officer & Chief Marketing Officer",
       src: twelve,
       description: [
         "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
