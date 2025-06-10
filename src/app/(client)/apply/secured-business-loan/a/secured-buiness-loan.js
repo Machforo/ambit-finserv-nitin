@@ -5,8 +5,6 @@ import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web.jpg";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/secure-bussiness-loan.jpg";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -299,7 +297,7 @@ const Vyapar = ({ setNextClicked }) => {
 
               setTimeout(() => {
                 router.push(
-                  `/apply/secured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+                  `/apply/secured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
                 );
               }, 3000);
             },
@@ -525,8 +523,10 @@ const Vyapar = ({ setNextClicked }) => {
                 style: { marginTop: "60px" },
               });
               setTimeout(() => {
-                router.push("/apply/secured-business-loan/a/document-upload");
-              }, 4000);
+                router.push(
+                  `/apply/secured-business-loan/a/document-upload?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
+                );
+              }, 3000);
             },
             onFail: async (error) => {
               console.log(error, "seterrorlog");
