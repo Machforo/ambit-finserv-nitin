@@ -296,7 +296,7 @@ const Vyapar = ({ setNextClicked }) => {
 
               setTimeout(() => {
                 router.push(
-                  `/apply/unsecured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+                  `/apply/unsecured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
                 );
               }, 3000);
             },
@@ -522,8 +522,8 @@ const Vyapar = ({ setNextClicked }) => {
                 style: { marginTop: "60px" },
               });
               setTimeout(() => {
-                router.push("/apply/unsecured-business-loan/a/document-upload");
-              }, 4000);
+                router.push(`/apply/unsecured-business-loan/a/document-upload?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`);
+              }, 3000);
             },
             onFail: async (error) => {
               console.log(error, "seterrorlog");
