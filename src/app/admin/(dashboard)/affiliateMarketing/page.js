@@ -75,6 +75,13 @@ const AffiliateMarketing = () => {
     {
       Header: "Date of Birth",
       accessor: "dob",
+      render: (value) => {
+        return (
+          <p className="font-medium text-black">
+            {value?.dob ? moment(value?.dob).format("DD MMM YYYY") : "-"}
+          </p>
+        );
+      },
     },
     {
       Header: "Mobile Number",
@@ -277,18 +284,18 @@ const AffiliateMarketing = () => {
       },
     },
 
-    // {
-    //   Header: "UTM Campaign",
-    //   accessor: "utm_campaign",
-    // },
-    // {
-    //   Header: "UTM Source",
-    //   accessor: "utm_source",
-    // },
-    // {
-    //   Header: "UTM Medium",
-    //   accessor: "utm_medium",
-    // },
+    {
+      Header: "UTM Campaign",
+      accessor: "utm_campaign",
+    },
+    {
+      Header: "UTM Source",
+      accessor: "utm_source",
+    },
+    {
+      Header: "UTM Medium",
+      accessor: "utm_medium",
+    },
   ];
 
   const handleDownloadExcel = () => {
