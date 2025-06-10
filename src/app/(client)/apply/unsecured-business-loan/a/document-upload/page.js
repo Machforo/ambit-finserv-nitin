@@ -520,7 +520,7 @@ const DocumentUpload = () => {
           </svg>
           <span>Upload Document</span>
         </button>
-        {formData[name] && formData[name]._localFile && (
+        {/* {formData[name] && formData[name]._localFile && (
           <div className="text-sm text-gray-600 relative flex items-center gap-3 overflow-hidden mx-2">
             {formData[name]._localFile.type.startsWith("image/") ? (
               <Link
@@ -546,8 +546,24 @@ const DocumentUpload = () => {
                   size={30}
                   className="text-gray-700 hover:text-red-600 transition-transform duration-300 transform hover:scale-110"
                 />
-              </Link>
+              </Link> 
             ) : null}
+            <span className="absolute right-0 bg-white">
+              <Image src={checkImage} alt="check" className="w-5 h-5" />
+            </span>
+          </div>
+        )} */}
+        {formData[name] && formData[name]._localFile && (
+          <div className="text-sm text-gray-600 relative flex items-center gap-3 overflow-hidden mx-2">
+            <a
+              href={URL.createObjectURL(formData[name]._localFile)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="truncate max-w-[25rem] xl:max-w-[9rem] underline text-blue-600 hover:text-blue-800"
+              title={formData[name]._localFile.name}
+            >
+              {formData[name]._localFile.name}
+            </a>
             <span className="absolute right-0 bg-white">
               <Image src={checkImage} alt="check" className="w-5 h-5" />
             </span>
@@ -858,7 +874,7 @@ const DocumentUpload = () => {
             </label>
           </div>
           <div className="flex items-start md:items-center">
-            <label className="flex items-start md:items-center cursor-pointer w-full">
+            <label className="flex items-start cursor-pointer w-full">
               <input
                 type="checkbox"
                 required
@@ -867,7 +883,7 @@ const DocumentUpload = () => {
                 onChange={(e) => setAgreedComms(e.target.checked)}
               />
               <span
-                className="md:text-[0.65rem] text-base italic text-center ml-2 select-none"
+                className="md:text-[0.65rem] text-base italic leading-5 ml-2 select-none"
                 onClick={() => {
                   if (!agreedComms) setAgreedComms(true);
                 }}
@@ -939,17 +955,9 @@ const DocumentUpload = () => {
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
       <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          {/* <img
-            src={VyaparLoanApply.src}
-            className="h-full object-cover object-top hidden xl:block w-full"
-          /> */}
           <UnSecureBusinessLoanBanner />
         </div>
-        <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0">
-          {/* <img
-            src={VyaparLoanApply2.src}
-            className="h-full w-full object-cover object-center xl:hidden block"
-          /> */}
+        <div className="w-full xl:hidden block h-[350px] md:h-[500px] lg:h-[610px] xl:h-[500px] z-0">
           <UnSecureBusinessLoanBannerMob />
         </div>
 

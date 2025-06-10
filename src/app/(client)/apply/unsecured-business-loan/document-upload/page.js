@@ -868,7 +868,7 @@ const UnsecuredDocumentUploadForm = () => {
             </label>
           </div>
           <div className="flex items-start md:items-center">
-            <label className="flex items-start md:items-center cursor-pointer w-full">
+            <label className="flex items-start cursor-pointer w-full">
               <input
                 type="checkbox"
                 required
