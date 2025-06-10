@@ -547,32 +547,15 @@ const DocumentUpload = () => {
         </button>
         {formData[name] && formData[name]._localFile && (
           <div className="text-sm text-gray-600 relative flex items-center gap-3 overflow-hidden mx-2">
-            {formData[name]._localFile.type.startsWith("image/") ? (
-              <Link
-                href={URL.createObjectURL(formData[name]._localFile)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm"
-                title="Preview Image"
-              >
-                <FaImage
-                  size={30}
-                  className="text-gray-700 hover:text-blue-500 transition-transform duration-300 transform hover:scale-110"
-                />
-              </Link>
-            ) : formData[name]._localFile.type === "application/pdf" ? (
-              <Link
-                href={URL.createObjectURL(formData[name]._localFile)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm"
-              >
-                <FaFilePdf
-                  size={30}
-                  className="text-gray-700 hover:text-red-600 transition-transform duration-300 transform hover:scale-110"
-                />
-              </Link>
-            ) : null}
+            <a
+              href={URL.createObjectURL(formData[name]._localFile)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="truncate max-w-[25rem] xl:max-w-[10rem] underline text-blue-600 hover:text-blue-800"
+              title={formData[name]._localFile.name}
+            >
+              {formData[name]._localFile.name}
+            </a>
             <span className="absolute right-0 bg-white">
               <Image src={checkImage} alt="check" className="w-5 h-5" />
             </span>
@@ -883,7 +866,7 @@ const DocumentUpload = () => {
             </label>
           </div>
           <div className="flex items-start md:items-center">
-            <label className="flex items-start md:items-center cursor-pointer w-full">
+            <label className="flex items-start cursor-pointer w-full">
               <input
                 type="checkbox"
                 required
@@ -892,7 +875,7 @@ const DocumentUpload = () => {
                 onChange={(e) => setAgreedComms(e.target.checked)}
               />
               <span
-                className="md:text-[0.65rem] text-base italic text-center ml-2 select-none"
+                className="md:text-[0.65rem] text-base italic ml-2 select-none leading-5"
                 onClick={() => {
                   if (!agreedComms) setAgreedComms(true);
                 }}
@@ -970,7 +953,7 @@ const DocumentUpload = () => {
           /> */}
           <BusinessLoanBanner />
         </div>
-        <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0">
+        <div className="w-full xl:hidden block h-[350px] md:h-[500px] lg:h-[600px] xl:h-[500px] z-0">
           {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
