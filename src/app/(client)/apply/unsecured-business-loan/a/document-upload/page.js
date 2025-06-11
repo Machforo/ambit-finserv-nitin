@@ -961,7 +961,7 @@ const DocumentUpload = () => {
           <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[38%] xl:mb-8">
+        <div className="pt-8 md:pt-0 z-10 md:mr-6 w-full xl:max-w-[40%] xl:mb-8">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -1003,7 +1003,7 @@ const DocumentUpload = () => {
                   </div>
 
                   <div className="transition-all duration-300 ease-in-out max-h-[2000px] opacity-100 overflow-hidden">
-                    <div className="p-6">
+                    <div className="p-4">
                       <CollapsibleForm
                         handleFileChange={handleFileChange}
                         formData={formData}
