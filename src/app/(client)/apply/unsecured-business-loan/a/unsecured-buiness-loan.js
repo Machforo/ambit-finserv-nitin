@@ -47,6 +47,7 @@ const Vyapar = ({ setNextClicked }) => {
   const [enteredOtp, setEnteredOtp] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
   const [tick, setTick] = useState(false);
+  const [mobileExists, setMobileExists] = useState(false); // Track if mobile already exists
 
   const customStyles = {
     content: {
@@ -250,6 +251,24 @@ const Vyapar = ({ setNextClicked }) => {
 
     if (validate()) {
       if (otpVerification) {
+        if (mobileExists) {
+          toast.success("Loan application already exists", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+          setTimeout(() => {
+            router.push(
+              `/apply/unsecured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
+            );
+          }, 3000);
+          return;
+        }
         if (verify()) {
           const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
           // const click_id = Math.floor(
@@ -506,12 +525,13 @@ const Vyapar = ({ setNextClicked }) => {
             url: apiUrls?.affiliateMarketing?.checkAffiliateMarketing,
             postData: { mobile_number: formData.mobile_number },
             onSuccess: (response) => {
-              const expirationDate = new Date(
-                Date.now() + 365 * 24 * 60 * 60 * 1000
-              ).toUTCString();
-              document.cookie = `uniqueIDAffiliate=${response.data}; expires=${expirationDate}; path=/`;
-
-              toast.success("Loan application already exists", {
+              setMobileExists(true);
+              // Send OTP anyway
+              const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+              setOtp(generatedOtp);
+              const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+              axios.get(url).then(() => setOtpSent(true));
+              toast.success("OTP Sent Successfully!", {
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
@@ -521,35 +541,24 @@ const Vyapar = ({ setNextClicked }) => {
                 progress: undefined,
                 style: { marginTop: "60px" },
               });
-              setTimeout(() => {
-                router.push(`/apply/unsecured-business-loan/a/document-upload?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`);
-              }, 3000);
             },
             onFail: async (error) => {
-              console.log(error, "seterrorlog");
-
+              setMobileExists(false);
+              // Send OTP as usual
               const generatedOtp = Math.floor(1000 + Math.random() * 9000);
               setOtp(generatedOtp);
-
               const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-
-              try {
-                const response = await axios.get(url);
-                console.log("OTP sent successfully:", response);
-                setOtpSent(true);
-              } catch (error) {
-              } finally {
-                toast.success("OTP Sent Successfully!", {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                });
-              }
+              axios.get(url).then(() => setOtpSent(true));
+              toast.success("OTP Sent Successfully!", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
             },
           });
         } catch (error) {

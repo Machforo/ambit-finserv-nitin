@@ -230,13 +230,12 @@ const DocumentUpload = () => {
     const { name, files } = e.target;
     const file = files[0];
     setShowUploadModal(false);
-    if (name === "oneYear_Bank_Statement") {
-      setPendingBankStatementFile(file);
-      setShowPasswordModal(true);
-      return;
-    }
-    // toast.success("File selected successfully!");
-    // toast.info("Uploading file...");
+    // Directly upload bank statement file without password modal
+    // if (name === "oneYear_Bank_Statement") {
+    //   setPendingBankStatementFile(file);
+    //   setShowPasswordModal(true);
+    //   return;
+    // }
     try {
       const base64String = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -266,7 +265,6 @@ const DocumentUpload = () => {
             ...prev,
             [name]: { url: response?.data, _localFile: file }, // store server response and local file for preview
           }));
-          // toast.success("File uploaded successfully!");
         },
         onFail: (error) => {
           toast.error(`Failed to upload ${name}. Please try again.`);
@@ -953,7 +951,7 @@ const DocumentUpload = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
-      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
+      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-start xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
           <UnSecureBusinessLoanBanner />
         </div>
@@ -961,7 +959,7 @@ const DocumentUpload = () => {
           <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[38%] xl:mb-8">
+        <div className="pt-8 md:pt-0 z-10 md:mr-6 w-full xl:max-w-[40%] xl:mt-14">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -1003,7 +1001,7 @@ const DocumentUpload = () => {
                   </div>
 
                   <div className="transition-all duration-300 ease-in-out max-h-[2000px] opacity-100 overflow-hidden">
-                    <div className="p-6">
+                    <div className="p-4">
                       <CollapsibleForm
                         handleFileChange={handleFileChange}
                         formData={formData}
@@ -1275,7 +1273,7 @@ const DocumentUpload = () => {
         </div>
       </Modal>
 
-      {/* Password Modal */}
+      {/* Password Modal (temporarily disabled)
       <Modal
         isOpen={showPasswordModal}
         onRequestClose={() => {
@@ -1317,6 +1315,7 @@ const DocumentUpload = () => {
           </div>
         </div>
       </Modal>
+      */}
 
       {/* Camera Modal */}
       {showCamera && (
