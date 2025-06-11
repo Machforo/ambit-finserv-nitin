@@ -77,7 +77,7 @@ const SimpleInput = ({
             onChange={handleDateChange}
             placeholderText="Date of Birth"
             wrapperClassName="w-full"
-            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
+            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] rounded mt-1 py-[10px] px-3 leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
             dateFormat="dd/MM/yyyy"
             autoComplete="off"
             required={required}
@@ -101,7 +101,7 @@ const SimpleInput = ({
               onChange={handleDateChange}
               placeholderText="Date of Birth"
               wrapperClassName="w-full"
-              className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
+              className="!w-full border border-[#b6b7bc] pt-[12px] text-[14px] pb-[8px] rounded mt-1 py-[10px] px-3 leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
               dateFormat="dd/MM/yyyy"
               autoComplete="off"
               required={required}
@@ -119,14 +119,14 @@ const SimpleInput = ({
           <div
             className={`absolute z-10 h-[93%] border border-[#b6b7bc] ${
               isFocused && "border-black border-2 "
-            } rounded mt-1 flex justify-center items-center px-3`}
+            } rounded mt-1 flex justify-center items-center text-[14px] px-3`}
           >
             +91
           </div>
           <Input
             name={name}
             value={inputValue}
-            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] focus:border-[#b6b7bc] rounded mt-1 py-[10px] pl-[3.8rem] leading-[20px] box-border relative cursor-pointer h-[43px]"
+            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] focus:border-[#b6b7bc] rounded mt-1 py-[10px] lg:pl-[3.6rem] pl-[4.6rem] leading-[20px] box-border relative cursor-pointer h-[43px]"
             {...inputProps}
             onChange={handleChange}
             type={type}
@@ -148,7 +148,7 @@ const SimpleInput = ({
           <Input
             name={name}
             value={inputValue}
-            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[43px]"
+            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] rounded mt-1 px-3 leading-[20px] box-border relative cursor-pointer h-[43px]"
             {...inputProps}
             onChange={handleChange}
             type={type}
@@ -174,7 +174,7 @@ const SimpleInput = ({
         <Input
           name={name}
           value={inputValue}
-          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[43px]"
+          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] rounded mt-1 py-[10px] px-3 leading-[20px] box-border relative cursor-pointer h-[43px]"
           {...inputProps}
           onChange={handleChange}
           type={type}
@@ -196,13 +196,13 @@ const SimpleInput = ({
         <>
           {name === "mobile_number" ? (
             <span
-              className={`absolute ${placeholderStyle} left-[4.1rem] transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
+              className={`absolute ${placeholderStyle} lg:left-[3.8rem] left-[4.6rem] text-[14px] transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
             >
               {placeholder}
             </span>
           ) : (
             <span
-              className={`absolute ${placeholderStyle} left-7 transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
+              className={`absolute ${placeholderStyle} left-4 text-[14px] transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
             >
               {placeholder}
             </span>

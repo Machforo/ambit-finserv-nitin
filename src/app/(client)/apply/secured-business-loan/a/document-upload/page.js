@@ -230,13 +230,12 @@ const DocumentUpload = () => {
     const { name, files } = e.target;
     const file = files[0];
     setShowUploadModal(false);
-    if (name === "oneYear_Bank_Statement") {
-      setPendingBankStatementFile(file);
-      setShowPasswordModal(true);
-      return;
-    }
-    // toast.success("File selected successfully!");
-    // toast.info("Uploading file...");
+    // Directly upload bank statement file without password modal
+    // if (name === "oneYear_Bank_Statement") {
+    //   setPendingBankStatementFile(file);
+    //   setShowPasswordModal(true);
+    //   return;
+    // }
     try {
       const base64String = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -266,7 +265,6 @@ const DocumentUpload = () => {
             ...prev,
             [name]: { url: response?.data, _localFile: file }, // store server response and local file for preview
           }));
-          // toast.success("File uploaded successfully!");
         },
         onFail: (error) => {
           toast.error(`Failed to upload ${name}. Please try again.`);
@@ -945,23 +943,15 @@ const DocumentUpload = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
-      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
+      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-start xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          {/* <img
-            src={VyaparLoanApply.src}
-            className="h-full object-cover object-top hidden xl:block w-full"
-          /> */}
           <BusinessLoanBanner />
         </div>
         <div className="w-full xl:hidden block h-[350px] md:h-[500px] lg:h-[600px] xl:h-[500px] z-0">
-          {/* <img
-            src={VyaparLoanApply2.src}
-            className="h-full w-full object-cover object-center xl:hidden block"
-          /> */}
           <SecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mb-11">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mt-14">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -1275,8 +1265,8 @@ const DocumentUpload = () => {
         </div>
       </Modal>
 
-      {/* Password Modal */}
-      <Modal
+      {/* Password Modal (temporarily disabled) */}
+      {/* <Modal
         isOpen={showPasswordModal}
         onRequestClose={() => {
           if (!formData.password) {
@@ -1316,7 +1306,7 @@ const DocumentUpload = () => {
             </button>
           </div>
         </div>
-      </Modal>
+      </Modal> */}
 
       {/* Camera Modal */}
       {showCamera && (
