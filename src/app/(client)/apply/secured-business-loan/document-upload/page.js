@@ -21,6 +21,8 @@ import SelectionInput from "@/src/components/SelectionInput";
 import Link from "next/link";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import dynamic from "next/dynamic";
+import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
+import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
 
 // Dynamically import PDF handling functions
 const PDFHandler = dynamic(() => import("@/src/utils/helpers"), {
@@ -870,7 +872,7 @@ const DocumentUploadForm = () => {
             </label>
           </div>
           <div className="flex items-start md:items-center">
-            <label className="flex items-start md:items-center cursor-pointer w-full">
+            <label className="flex items-start cursor-pointer w-full">
               <input
                 type="checkbox"
                 required
@@ -879,7 +881,7 @@ const DocumentUploadForm = () => {
                 onChange={(e) => setAgreedComms(e.target.checked)}
               />
               <span
-                className="md:text-[0.65rem] text-base italic text-center ml-2 select-none"
+                className="md:text-[0.65rem] text-base italic leading-5 ml-2 select-none"
                 onClick={() => {
                   if (!agreedComms) setAgreedComms(true);
                 }}
@@ -896,21 +898,23 @@ const DocumentUploadForm = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px]">
-      <div className="xl:flex flex-col w-screen xl:h-[840px] relative flex justify-end xl:items-end">
+      <div className="xl:flex flex-col w-screen xl:h-[840px] relative flex justify-start xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full hidden xl:block w-full xl:h-full object-cover"
-          />
+          /> */}
+          <BusinessLoanBanner />
         </div>
         <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
-          <img
+          {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
-          />
+          /> */}
+          <SecureBusinessLoanBannerMob />
         </div>
 
-        <div className="z-10 md:px-10 xl:max-w-[50%] xl:mb-20">
+        <div className="z-10 md:pl-10 md:pr-6 xl:max-w-[48%] xl:mt-12">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -958,7 +962,7 @@ const DocumentUploadForm = () => {
                         <button
                           type="submit"
                           onClick={handleSubmit}
-                          className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                          className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
                             loading || !isFormValid()
                               ? "opacity-50 cursor-not-allowed"
                               : "hover:bg-[#d40302]"

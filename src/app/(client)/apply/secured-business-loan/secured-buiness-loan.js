@@ -12,6 +12,8 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
+import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
+import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
 
 const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [formData, setFormData] = useState({
@@ -106,6 +108,24 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       e.target.value = newValue;
     }
   };
+
+  const handleLoanAmountChange = (e) => {
+    const value = e.target.value;
+    setFormData({ ...formData, loan_amount: value });
+    
+    // Live validation for loan amount
+    if (value && Number(value) < 500000) {
+      setInputError(prev => ({
+        ...prev,
+        loan_amount: "Minimum loan amount should be ₹5,00,000"
+      }));
+    } else {
+      setInputError(prev => ({
+        ...prev,
+        loan_amount: ""
+      }));
+    }
+  };
   const handleDateChange = (event) => {
     setFormData({ ...formData, dob: event.target.value });
     setSelectedDate(event.target.value);
@@ -164,6 +184,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     }
     if (!formData.loan_amount.trim()) {
       errors.loan_amount = "Loan Amount is required";
+    } else if (Number(formData.loan_amount) < 500000) {
+      errors.loan_amount = "Minimum loan amount should be ₹5,00,000";
     }
     if (!formData.constitution.trim()) {
       errors.constitution = "Constitution is required";
@@ -222,110 +244,191 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       if (otpVerification) {
         if (verify()) {
           setSubmitting(true); // Set submitting to true when submission starts
-          const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
 
-          // Set cookie manually (expires in 1 year)
-          const expirationDate = new Date(
-            Date.now() + 365 * 24 * 60 * 60 * 1000
-          ).toUTCString();
-          document.cookie = `uniqueID=${uniqueID}; expires=${expirationDate}; path=/`;
-
-          postQuery({
-            url: apiUrls?.loanApplications?.addLoanApplications,
-            postData: {
-              uniqueID,
-              ...formData,
-              utm_source: source,
-              utm_medium: medium,
-              utm_campaign: campaign,
-            },
-            onSuccess: async () => {
-              localStorage.setItem("thankyou", "form");
-              toast.success("Loan Application added successfully");
-              // toast.success("Request submitted successfully!", {
-              //   position: "top-right",
-              //   autoClose: 3000,
-              //   hideProgressBar: false,
-              //   closeOnClick: true,
-              //   pauseOnHover: true,
-              //   draggable: true,
-              //   progress: undefined,
-              //   style: { marginTop: "60px" },
-              // });
-
-              // Make the API call to send the WhatsApp message
-              try {
-                const response = await axios.post(
-                  "/api/unified/v2/send",
-                  {
-                    mobile_number: formData.mobile_number,
-                  },
-                  {
-                    headers: {
-                      "Content-Type": "application/json",
-                    },
-                  }
-                );
-
-                if (response?.data?.success) {
-                  // WhatsApp message sent successfully
-                  // toast.success("WhatsApp message sent successfully!", { ... });
-                } else {
-                  console.error(
-                    "Failed to send WhatsApp message:",
-                    response?.data?.error || response.statusText
+          // First check if loan application already exists
+          try {
+            postQuery({
+              url: apiUrls?.loanApplications?.checkLoanApplications,
+              postData: { mobile_number: formData.mobile_number },
+              onSuccess: (response) => {
+                const expirationDate = new Date(
+                  Date.now() + 365 * 24 * 60 * 60 * 1000
+                ).toUTCString();
+                document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
+                toast.success("Loan application already exists");
+                setTimeout(() => {
+                  router.push(
+                    `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
                   );
-                  toast.error("Failed to send WhatsApp message.", {
-                    position: "top-right",
-                    autoClose: 3000,
-                    hideProgressBar: false,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    style: { marginTop: "60px" },
-                  });
-                }
-              } catch (error) {
-                console.error("Error sending WhatsApp message:", error);
-                toast.error(
-                  "Error sending WhatsApp message. Please try again.",
-                  {
-                    position: "top-right",
-                    autoClose: 3000,
-                    hideProgressBar: false,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    style: { marginTop: "60px" },
-                  }
+                }, 3000);
+                setSubmitting(false);
+              },
+              onFail: async (error) => {
+                // No existing application found, create new one
+                console.log(
+                  error,
+                  "No existing application found, creating new one"
                 );
-              }
 
-              // router.push("/apply/secured-business-loan/document-upload");
-              setTimeout(() => {
-                router.push("/thank-you?type=secured-business-loan-lead");
-              }, 2000);
-              // router.push(
-              //   `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-              // );
-            },
-            onFail: (error) => {
-              console.log(error, "seterrorlog");
+                const uniqueID = Math.floor(
+                  1000 + Math.random() * 9000
+                ).toString();
 
-              toast.error("Loan application already exists", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
-            },
-          });
+                // Set cookie manually (expires in 1 year)
+                const expirationDate = new Date(
+                  Date.now() + 365 * 24 * 60 * 60 * 1000
+                ).toUTCString();
+                document.cookie = `uniqueID=${uniqueID}; expires=${expirationDate}; path=/`;
+
+                postQuery({
+                  url: apiUrls?.loanApplications?.addLoanApplications,
+                  postData: {
+                    uniqueID,
+                    ...formData,
+                    utm_source: source,
+                    utm_medium: medium,
+                    utm_campaign: campaign,
+                  },
+                  onSuccess: async () => {
+                    localStorage.setItem("thankyou", "form");
+                    toast.success("Loan Application added successfully");
+
+                    // Make the API call to send the WhatsApp message
+                    try {
+                      const whatsappBody = {
+                        apiver: "1.0",
+                        whatsapp: {
+                          ver: "1.0",
+                          dlr: {
+                            url: "",
+                          },
+                          messages: [
+                            {
+                              id: "messageId1",
+                              addresses: [
+                                {
+                                  address_seq_id: "addressSeq1",
+                                  to: [
+                                    {
+                                      whatsappid: formData.mobile_number,
+                                      name: formData.first_name || "Customer",
+                                      seq: "optional-seq-id",
+                                    },
+                                  ],
+                                  personalization_data: {
+                                    name: formData.first_name || "Customer",
+                                  },
+                                },
+                              ],
+                              content: [
+                                {
+                                  type: "text",
+                                  value: `Dear ${
+                                    formData.first_name || "Customer"
+                                  },
+
+Thank you for applying for a Secured Business Loan with Ambit Finvest Private Limited.
+
+Your loan application has been successfully submitted and is currently under review. Our team will contact you shortly with the next steps.
+
+For any queries, please contact us at +91 9115998000 or email customercare@ambit.co
+
+Best regards,
+Customer Service Team
+Ambit Finvest Private Limited`,
+                                },
+                              ],
+                              from: {
+                                whatsappid: "919115998000",
+                                name: "Ambit Finvest",
+                              },
+                              category: "Marketing Category",
+                            },
+                          ],
+                        },
+                      };
+
+                      const whatsappHeaders = {
+                        Authorization:
+                          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
+                        "x-client-id": "AmbitFin_infbw19li53wxdn",
+                        "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+                        "Content-Type": "application/json",
+                      };
+
+                      const response = await fetch("/api/unified/v2/send", {
+                        method: "POST",
+                        headers: whatsappHeaders,
+                        body: JSON.stringify(whatsappBody),
+                      });
+
+                      if (response.ok) {
+                        const result = await response.json();
+                        console.log(
+                          "WhatsApp message sent successfully:",
+                          result
+                        );
+                        // WhatsApp message sent successfully
+                      } else {
+                        console.error(
+                          "Failed to send WhatsApp message:",
+                          response.status,
+                          response.statusText
+                        );
+                        toast.error("Failed to send WhatsApp message.", {
+                          position: "top-right",
+                          autoClose: 3000,
+                          hideProgressBar: false,
+                          closeOnClick: true,
+                          pauseOnHover: true,
+                          draggable: true,
+                          progress: undefined,
+                          style: { marginTop: "60px" },
+                        });
+                      }
+                    } catch (error) {
+                      console.error("Error sending WhatsApp message:", error);
+                      toast.error(
+                        "Error sending WhatsApp message. Please try again.",
+                        {
+                          position: "top-right",
+                          autoClose: 3000,
+                          hideProgressBar: false,
+                          closeOnClick: true,
+                          pauseOnHover: true,
+                          draggable: true,
+                          progress: undefined,
+                          style: { marginTop: "60px" },
+                        }
+                      );
+                    }
+
+                    setTimeout(() => {
+                      router.push("/thank-you?type=secured-business-loan-lead");
+                    }, 2000);
+                    setSubmitting(false);
+                  },
+                  onFail: (error) => {
+                    console.log(error, "Error adding loan application");
+                    toast.error("Error submitting loan application", {
+                      position: "top-right",
+                      autoClose: 3000,
+                      hideProgressBar: false,
+                      closeOnClick: true,
+                      pauseOnHover: true,
+                      draggable: true,
+                      progress: undefined,
+                      style: { marginTop: "60px" },
+                    });
+                    setSubmitting(false);
+                  },
+                });
+              },
+            });
+          } catch (error) {
+            console.error("Error checking loan application:", error);
+            setSubmitting(false);
+          }
         }
       }
       if (!otpVerification) {
@@ -341,7 +444,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         });
       }
     }
-    setSubmitting(false); // Reset submitting to false after submission
   };
 
   // Helper to check if all required fields are filled and valid, including OTP
@@ -510,48 +612,27 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     const sendOtp = async () => {
       if (isValidMobile(formData.mobile_number)) {
         try {
-          postQuery({
-            url: apiUrls?.loanApplications?.checkLoanApplications,
-            postData: { mobile_number: formData.mobile_number },
-            onSuccess: (response) => {
-              const expirationDate = new Date(
-                Date.now() + 365 * 24 * 60 * 60 * 1000
-              ).toUTCString();
-              document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
-              toast.success("Loan application already exists");
-              setTimeout(() => {
-                // router.push("/apply/secured-business-loan/document-upload");
-                router.push(
-                  `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-                );
-              }, 3000);
-            },
-            onFail: async (error) => {
-              console.log(error, "seterrorlog");
+          const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+          setOtp(generatedOtp);
 
-              const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-              setOtp(generatedOtp);
+          const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
 
-              const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-
-              try {
-                const response = await axios.get(url);
-                setOtpSent(true);
-              } catch (error) {
-              } finally {
-                toast.success("OTP Sent Successfully!", {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                });
-              }
-            },
-          });
+          try {
+            const response = await axios.get(url);
+            setOtpSent(true);
+          } catch (error) {
+          } finally {
+            toast.success("OTP Sent Successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          }
         } catch (error) {
           console.error("Error sending OTP:", error);
           toast.error("Error sending OTP. Please try again.", {
@@ -569,7 +650,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     };
 
     sendOtp();
-  }, [formData.mobile_number]); // Added isSubmitClicked to dependency array
+  }, [formData.mobile_number]);
 
   useEffect(() => {
     if (enteredOtp == otp) {
@@ -593,21 +674,23 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
-      <div className="xl:flex w-screen relative flex-col justify-end items-end">
+      <div className="xl:flex w-screen relative flex-col justify-start items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full object-cover hidden xl:block w-full object-left-bottom"
-          />
+          /> */}
+          <BusinessLoanBanner />
         </div>
         <div className=" w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
-          <img
+          {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
-          />
+          /> */}
+          <SecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 xl:max-w-[45%] xl:mr-10">
+        <div className="pt-8 md:pt-10 z-10 xl:max-w-[42%] xl:mr-6">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -792,9 +875,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             name="loan_amount"
                             placeholder="Enter Loan Amount"
                             value={formData.loan_amount}
-                            onChange={InputValue}
+                            onChange={handleLoanAmountChange}
+                            min="500000"
                           />
-                          {isSubmitClicked && inputError.loan_amount && (
+                          {inputError.loan_amount && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.loan_amount}
                             </p>
@@ -899,7 +983,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           <div className="flex justify-center py-4 w-full items-center col-span-1">
                             <button
                               type="submit"
-                              className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                              className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
                                 loading || !isFormValid()
                                   ? "opacity-50 cursor-not-allowed"
                                   : "hover:bg-[#d40302]"
