@@ -5,13 +5,14 @@ import Image from "next/image";
 import { images } from "@/src/assets/images";
 import { LoginContext } from "@/src/app/admin/layout";
 import { IoIosArrowDown } from "react-icons/io";
-import { MdSpaceDashboard } from "react-icons/md";
+import { MdOutlineAssuredWorkload, MdSpaceDashboard } from "react-icons/md";
 import { IoDocuments } from "react-icons/io5";
 import { BsQrCodeScan } from "react-icons/bs";
 import {
   FaAddressCard,
   FaBlog,
   FaNewspaper,
+  FaRegAddressBook,
   FaUserGraduate,
 } from "react-icons/fa6";
 import { GrGallery } from "react-icons/gr";
@@ -22,17 +23,18 @@ import { GrCompliance } from "react-icons/gr";
 import { HiOutlineDocumentReport } from "react-icons/hi";
 import { TbCopy } from "react-icons/tb";
 import { MdOutlineLocalPostOffice } from "react-icons/md";
-import { SiLibreoffice } from "react-icons/si";
+import { SiCoinmarketcap, SiLibreoffice } from "react-icons/si";
 import { BsPostcard } from "react-icons/bs";
 import { AiOutlineFundProjectionScreen } from "react-icons/ai";
 import { TbGiftCard } from "react-icons/tb";
 import { FaPodcast } from "react-icons/fa";
 import { MdOutlineFactCheck } from "react-icons/md";
-import { GiPiggyBank } from "react-icons/gi";
+import { GiPiggyBank, GiSwipeCard } from "react-icons/gi";
 import { MdSubscriptions } from "react-icons/md";
 import { CiBoxList } from "react-icons/ci";
 import { GiLaurelsTrophy } from "react-icons/gi";
 import { IoDocumentText } from "react-icons/io5";
+import { PiAddressBookFill } from "react-icons/pi";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
@@ -388,7 +390,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        <FaAddressCard size={16} />
+                        <FaRegAddressBook size={16} />
                         Address
                       </Link>
                       <Link
@@ -398,7 +400,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                           "bg-graydark dark:bg-meta-4"
                         }`}
                       >
-                        <FaAddressCard size={16} />
+                        <PiAddressBookFill size={16} />
                         Branch Address
                       </Link>
                     </div>
@@ -420,7 +422,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <GiPiggyBank size={16} />
+                    <SiCoinmarketcap size={16} />
                     Affiliate Marketing
                   </Link>
                   <Link
@@ -430,7 +432,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <GiPiggyBank size={16} />
+                    <GiSwipeCard size={16} />
                     E-Cards
                   </Link>
                   <Link
@@ -450,7 +452,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
-                    <IoDocumentText size={16} />
+                    <MdOutlineAssuredWorkload size={16} />
                     Top-Up Loan
                   </Link>
 

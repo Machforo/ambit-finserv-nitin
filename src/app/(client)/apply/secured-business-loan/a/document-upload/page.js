@@ -230,13 +230,12 @@ const DocumentUpload = () => {
     const { name, files } = e.target;
     const file = files[0];
     setShowUploadModal(false);
-    if (name === "oneYear_Bank_Statement") {
-      setPendingBankStatementFile(file);
-      setShowPasswordModal(true);
-      return;
-    }
-    // toast.success("File selected successfully!");
-    // toast.info("Uploading file...");
+    // Directly upload bank statement file without password modal
+    // if (name === "oneYear_Bank_Statement") {
+    //   setPendingBankStatementFile(file);
+    //   setShowPasswordModal(true);
+    //   return;
+    // }
     try {
       const base64String = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -266,7 +265,6 @@ const DocumentUpload = () => {
             ...prev,
             [name]: { url: response?.data, _localFile: file }, // store server response and local file for preview
           }));
-          // toast.success("File uploaded successfully!");
         },
         onFail: (error) => {
           toast.error(`Failed to upload ${name}. Please try again.`);
@@ -547,32 +545,15 @@ const DocumentUpload = () => {
         </button>
         {formData[name] && formData[name]._localFile && (
           <div className="text-sm text-gray-600 relative flex items-center gap-3 overflow-hidden mx-2">
-            {formData[name]._localFile.type.startsWith("image/") ? (
-              <Link
-                href={URL.createObjectURL(formData[name]._localFile)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm"
-                title="Preview Image"
-              >
-                <FaImage
-                  size={30}
-                  className="text-gray-700 hover:text-blue-500 transition-transform duration-300 transform hover:scale-110"
-                />
-              </Link>
-            ) : formData[name]._localFile.type === "application/pdf" ? (
-              <Link
-                href={URL.createObjectURL(formData[name]._localFile)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm"
-              >
-                <FaFilePdf
-                  size={30}
-                  className="text-gray-700 hover:text-red-600 transition-transform duration-300 transform hover:scale-110"
-                />
-              </Link>
-            ) : null}
+            <a
+              href={URL.createObjectURL(formData[name]._localFile)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="truncate max-w-[25rem] xl:max-w-[10rem] underline text-blue-600 hover:text-blue-800"
+              title={formData[name]._localFile.name}
+            >
+              {formData[name]._localFile.name}
+            </a>
             <span className="absolute right-0 bg-white">
               <Image src={checkImage} alt="check" className="w-5 h-5" />
             </span>
@@ -883,7 +864,7 @@ const DocumentUpload = () => {
             </label>
           </div>
           <div className="flex items-start md:items-center">
-            <label className="flex items-start md:items-center cursor-pointer w-full">
+            <label className="flex items-start cursor-pointer w-full">
               <input
                 type="checkbox"
                 required
@@ -892,7 +873,7 @@ const DocumentUpload = () => {
                 onChange={(e) => setAgreedComms(e.target.checked)}
               />
               <span
-                className="md:text-[0.65rem] text-base italic text-center ml-2 select-none"
+                className="md:text-[0.65rem] text-base italic ml-2 select-none leading-5"
                 onClick={() => {
                   if (!agreedComms) setAgreedComms(true);
                 }}
@@ -962,23 +943,15 @@ const DocumentUpload = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
-      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-end xl:items-end">
+      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-start xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          {/* <img
-            src={VyaparLoanApply.src}
-            className="h-full object-cover object-top hidden xl:block w-full"
-          /> */}
           <BusinessLoanBanner />
         </div>
-        <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0">
-          {/* <img
-            src={VyaparLoanApply2.src}
-            className="h-full w-full object-cover object-center xl:hidden block"
-          /> */}
+        <div className="w-full xl:hidden block h-[350px] md:h-[500px] lg:h-[600px] xl:h-[500px] z-0">
           <SecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mb-11">
+        <div className="pt-8 md:pt-0 z-10 md:mr-10 w-full xl:max-w-[42%] xl:mt-14">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -1292,8 +1265,8 @@ const DocumentUpload = () => {
         </div>
       </Modal>
 
-      {/* Password Modal */}
-      <Modal
+      {/* Password Modal (temporarily disabled) */}
+      {/* <Modal
         isOpen={showPasswordModal}
         onRequestClose={() => {
           if (!formData.password) {
@@ -1333,7 +1306,7 @@ const DocumentUpload = () => {
             </button>
           </div>
         </div>
-      </Modal>
+      </Modal> */}
 
       {/* Camera Modal */}
       {showCamera && (

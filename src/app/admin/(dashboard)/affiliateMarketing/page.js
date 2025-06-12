@@ -9,6 +9,8 @@ import xlsx from "json-as-xlsx";
 import moment from "moment";
 import Button from "@/src/components/button";
 import { AiOutlineFilePdf } from "react-icons/ai";
+import { FiDownload } from "react-icons/fi";
+import { downloadAffiliateMarketingFiles } from "@/src/utils/downloadUtils";
 
 const AffiliateMarketing = () => {
   const [loading, setLoading] = useState(false);
@@ -16,6 +18,7 @@ const AffiliateMarketing = () => {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [loanType, setLoanType] = useState("");
+  const [downloadingRows, setDownloadingRows] = useState(new Set());
   const { getQuery } = useGetQuery();
 
   const fetchedAffiliateMarketing = async () => {
@@ -46,6 +49,44 @@ const AffiliateMarketing = () => {
   useEffect(() => {
     fetchedAffiliateMarketing();
   }, []);
+
+  const downloadAllFilesAsZip = async (rowData) => {
+    const rowKey = rowData.uniqueID || rowData.id || Math.random().toString();
+
+    // Add this row to downloading state
+    setDownloadingRows((prev) => new Set(prev).add(rowKey));
+
+    try {
+      console.log("Starting download for row:", rowData);
+      await downloadAffiliateMarketingFiles(rowData);
+
+      // If we reach here, the download was successful
+      console.log("Download completed successfully");
+    } catch (error) {
+      console.error("Download error:", error);
+
+      // Don't show alert for user-cancelled actions or manual download messages
+      if (
+        error.message.includes("Files are being opened in new tabs") ||
+        error.message.includes("Downloaded URL list file") ||
+        error.message.includes("Download cancelled by user")
+      ) {
+        console.log("User chose manual download option:", error.message);
+      } else {
+        // Show alert only for actual errors
+        alert(
+          `Download Error:\n\n${error.message}\n\nPlease try again or contact support if the issue persists.`
+        );
+      }
+    } finally {
+      // Remove this row from downloading state
+      setDownloadingRows((prev) => {
+        const newSet = new Set(prev);
+        newSet.delete(rowKey);
+        return newSet;
+      });
+    }
+  };
 
   const columns = [
     {
@@ -156,6 +197,32 @@ const AffiliateMarketing = () => {
       accessor: "is_gst_registered",
     },
     {
+      Header: "Applicant Aadhar Card",
+      accessor: "Applicant_Aadhar_Card",
+      render: (value) => (
+        <a
+          className="cursor-pointer"
+          target="_blank"
+          href={value?.Applicant_Aadhar_Card}
+        >
+          <AiOutlineFilePdf />
+        </a>
+      ),
+    },
+    {
+      Header: "CoApplicant Aadhar Card",
+      accessor: "CoApplicant_Aadhar_Card",
+      render: (value) => (
+        <a
+          className="cursor-pointer"
+          target="_blank"
+          href={value?.CoApplicant_Aadhar_Card}
+        >
+          <AiOutlineFilePdf />
+        </a>
+      ),
+    },
+    {
       Header: "Applicant PAN Card",
       accessor: "Applicant_PAN_Card",
       render: (value) => (
@@ -163,6 +230,19 @@ const AffiliateMarketing = () => {
           className="cursor-pointer"
           target="_blank"
           href={value?.Applicant_PAN_Card}
+        >
+          <AiOutlineFilePdf />
+        </a>
+      ),
+    },
+    {
+      Header: "CoApplicant PAN Card",
+      accessor: "CoApplicant_PAN_Card",
+      render: (value) => (
+        <a
+          className="cursor-pointer"
+          target="_blank"
+          href={value?.CoApplicant_PAN_Card}
         >
           <AiOutlineFilePdf />
         </a>
@@ -191,32 +271,6 @@ const AffiliateMarketing = () => {
       ),
     },
     {
-      Header: "CoApplicant PAN Card",
-      accessor: "CoApplicant_PAN_Card",
-      render: (value) => (
-        <a
-          className="cursor-pointer"
-          target="_blank"
-          href={value?.CoApplicant_PAN_Card}
-        >
-          <AiOutlineFilePdf />
-        </a>
-      ),
-    },
-    {
-      Header: "CoApplicant Aadhar Card",
-      accessor: "CoApplicant_Aadhar_Card",
-      render: (value) => (
-        <a
-          className="cursor-pointer"
-          target="_blank"
-          href={value?.CoApplicant_Aadhar_Card}
-        >
-          <AiOutlineFilePdf />
-        </a>
-      ),
-    },
-    {
       Header: "Business Registration Document",
       accessor: "Business_Registration_Document",
       render: (value) => (
@@ -224,19 +278,6 @@ const AffiliateMarketing = () => {
           className="cursor-pointer"
           target="_blank"
           href={value?.Business_Registration_Document}
-        >
-          <AiOutlineFilePdf />
-        </a>
-      ),
-    },
-    {
-      Header: "Applicant Aadhar Card",
-      accessor: "Applicant_Aadhar_Card",
-      render: (value) => (
-        <a
-          className="cursor-pointer"
-          target="_blank"
-          href={value?.Applicant_Aadhar_Card}
         >
           <AiOutlineFilePdf />
         </a>
@@ -268,7 +309,6 @@ const AffiliateMarketing = () => {
         </a>
       ),
     },
-
     {
       Header: "Date",
       accessor: "updatedAt",
@@ -283,7 +323,6 @@ const AffiliateMarketing = () => {
         return <p>{moment(value?.updatedAt).format("h:mm A")}</p>;
       },
     },
-
     {
       Header: "UTM Campaign",
       accessor: "utm_campaign",
@@ -296,11 +335,61 @@ const AffiliateMarketing = () => {
       Header: "UTM Medium",
       accessor: "utm_medium",
     },
+    {
+      Header: "Download All Files",
+      accessor: "download_all",
+      render: (row) => {
+        const rowKey = row.uniqueID || row.id || Math.random().toString();
+        const isDownloading = downloadingRows.has(rowKey);
+
+        // Count available files for this row
+        const availableFiles = [
+          "Applicant_Aadhar_Card",
+          "CoApplicant_Aadhar_Card",
+          "Applicant_PAN_Card",
+          "CoApplicant_PAN_Card",
+          "oneYear_Bank_Statement",
+          "GST_Returns",
+          "Business_Registration_Document",
+          "Electricity_Bill_Home",
+          "Electricity_Bill_Office",
+        ].filter(
+          (field) =>
+            row[field] &&
+            row[field].trim() !== "" &&
+            row[field].toLowerCase() !== "null" &&
+            row[field].toLowerCase() !== "undefined"
+        ).length;
+
+        return (
+          <div className="flex flex-col items-center gap-1">
+            <Button
+              title={
+                <div className="flex items-center gap-1">
+                  <FiDownload size={14} />
+                  {isDownloading ? "Processing..." : "Download ZIP"}
+                </div>
+              }
+              classNames={`${
+                isDownloading ? "!bg-gray-400" : "!bg-green-600"
+              } !text-white !px-3 !py-1 !text-sm`}
+              onClick={() => downloadAllFilesAsZip(row)}
+              disabled={isDownloading}
+            />
+            <span className="text-xs text-gray-500">
+              {availableFiles === 0
+                ? "No files"
+                : `${availableFiles} file${availableFiles !== 1 ? "s" : ""}`}
+            </span>
+          </div>
+        );
+      },
+    },
   ];
 
   const handleDownloadExcel = () => {
     const dataForExcel = data.map((item) => ({
-      "Lead ID": item.uniqueId,
+      "Lead ID": item.uniqueID,
       "Loan Type": item.loan_type,
       "First Name": item.first_name,
       "Last Name": item.last_name,
