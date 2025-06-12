@@ -21,6 +21,8 @@ import SelectionInput from "@/src/components/SelectionInput";
 import Link from "next/link";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import dynamic from "next/dynamic";
+import UnSecureBusinessLoanBanner from "@/src/components/Banner-affiliate/UnSecureBanner";
+import UnSecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/UnSecureBannerMob";
 
 // Dynamically import PDF handling functions
 const PDFHandler = dynamic(() => import("@/src/utils/helpers"), {
@@ -78,6 +80,7 @@ const UnsecuredDocumentUploadForm = () => {
   const [ownershipOptions, setOwnershipOptions] = useState([]);
   const [message, setMessage] = useState("");
   const searchParams = useSearchParams();
+    const params = useSearchParams();
   const source = searchParams.get("utm_source") || " ";
   const medium = searchParams.get("utm_medium") || " ";
   const campaign = searchParams.get("utm_campaign") || " ";
@@ -145,7 +148,7 @@ const UnsecuredDocumentUploadForm = () => {
     }
 
     if (!params.get("lead_id") && !cookie) {
-      router.push("/apply/secured-business-loan");
+      router.push("/apply/unsecured-business-loan");
     }
   }, [router]);
 
@@ -877,7 +880,7 @@ const UnsecuredDocumentUploadForm = () => {
                 onChange={(e) => setAgreedComms(e.target.checked)}
               />
               <span
-                className="md:text-[0.65rem] text-base italic text-center ml-2 select-none"
+                className="md:text-[0.65rem] text-base leading-5 italic ml-2 select-none"
                 onClick={() => {
                   if (!agreedComms) setAgreedComms(true);
                 }}
@@ -894,21 +897,23 @@ const UnsecuredDocumentUploadForm = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px]">
-      <div className="xl:flex flex-col w-screen xl:h-[840px] relative flex justify-end xl:items-end">
+      <div className="xl:flex flex-col w-screen xl:h-[840px] relative flex justify-start xl:items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full hidden xl:block w-full xl:h-full object-cover"
-          />
+          /> */}
+          <UnSecureBusinessLoanBanner />
         </div>
-        <div className="w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
-          <img
+        <div className="w-full xl:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
+          {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
-          />
+          /> */}
+          <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="z-10 md:px-10 xl:max-w-[50%] xl:mb-20">
+        <div className="z-10 md:pl-10 md:pr-6 xl:max-w-[44%] xl:mt-20">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -956,7 +961,7 @@ const UnsecuredDocumentUploadForm = () => {
                         <button
                           type="submit"
                           onClick={handleSubmit}
-                          className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                          className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
                             loading || !isFormValid()
                               ? "opacity-50 cursor-not-allowed"
                               : "hover:bg-[#d40302]"

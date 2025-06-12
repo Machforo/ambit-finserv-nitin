@@ -16,6 +16,8 @@ import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
+import UnSecureBusinessLoanBanner from "@/src/components/Banner-affiliate/UnSecureBanner";
+import UnSecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/UnSecureBannerMob";
 
 const Udyam = () => {
   const searchParams = useSearchParams();
@@ -103,7 +105,24 @@ const Udyam = () => {
   });
 
   const InputValue = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    
+    // Live validation for loan amount
+    if (name === "loan_amount") {
+      const amount = parseFloat(value);
+      if (value && amount < 500000) {
+        setInputError(prev => ({
+          ...prev,
+          loan_amount: "Minimum loan amount should be ₹5,00,000"
+        }));
+      } else {
+        setInputError(prev => ({
+          ...prev,
+          loan_amount: ""
+        }));
+      }
+    }
   };
 
   const preventInput = (e) => {
@@ -182,6 +201,13 @@ const Udyam = () => {
       errors.pin_code = "Invalid pin code";
     }
 
+    // Loan amount validation
+    if (!formData.loan_amount.trim()) {
+      errors.loan_amount = "Loan Amount is required";
+    } else if (Number(formData.loan_amount) < 500000) {
+      errors.loan_amount = "Minimum loan amount should be ₹5,00,000";
+    }
+
     setInputError(errors);
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
@@ -238,16 +264,6 @@ const Udyam = () => {
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
             toast.success("Loan Application added successfully");
-            toast.success("Requst submitted successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
             // router.push("/thank-you");
             setTimeout(() => {
               router.push("/thank-you?type=unsecured-business-loan-lead");
@@ -255,8 +271,8 @@ const Udyam = () => {
           },
           onFail: (error) => {
             console.log(error, "seterrorlog");
-            toast.error(
-              "A loan application with this mobile number already exists",
+            toast.success(
+              "A loan application already exists",
               {
                 position: "top-right",
                 autoClose: 3000,
@@ -512,22 +528,24 @@ const Udyam = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
-      <div className="xl:flex w-screen xl:h-[850px] relative flex-col justify-end items-end">
+      <div className="xl:flex w-screen xl:h-[850px] relative flex-col justify-start items-end">
         <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
-          <img
+          {/* <img
             src={VyaparLoanApply.src}
             className="h-full object-cover hidden xl:block w-full object-left-bottom"
-          />
+          /> */}
+          <UnSecureBusinessLoanBanner />
         </div>
-        <div className=" w-full xl:hidden block h-[350px] md:h-[500px] z-0 ">
-          <img
+        <div className=" w-full xl:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
+          {/* <img
             src={VyaparLoanApply2.src}
             className="h-full w-full object-cover object-center xl:hidden block"
-          />
+          /> */}
+          <UnSecureBusinessLoanBannerMob />
         </div>
-        <div className="pt-8 md:pt-10 z-10 xl:max-w-[45%] xl:mr-10">
+        <div className="pt-8 md:pt-10 z-10 w-full xl:max-w-[39%] xl:mr-6">
           <div className="">
-            <div className="w-[100%] py-[10px] px-[25px] xl:mb-16 rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
+            <div className="w-[100%] py-[10px] px-[25px] xl:mt-16 rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               {/* {page === 1 && ( */}
               <>
                 <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -779,7 +797,7 @@ const Udyam = () => {
                       {inputError.is_gst_registered}
                     </p>
                   </div>
-                  <label className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
+                  <label className="flex items-start md:items-center cursor-pointer mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
                     <input
                       type="checkbox"
                       required
@@ -800,20 +818,23 @@ const Udyam = () => {
                       and authorize Ambit Finvest to contact me.
                     </h1>
                   </label>
-
-                  <label className="flex items-start md:items-center">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={agreedComms}
-                      onChange={(e) => setAgreedComms(e.target.checked)}
-                    />
-
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to receive communications and authorize Ambit
+                  <div className="flex items-start md:items-center">
+                    <label className="flex items-start cursor-pointer w-full">
+                      <input
+                        type="checkbox"
+                        required
+                        className="text-[#f30402] mt-1"
+                        checked={agreedComms}
+                        onChange={(e) => setAgreedComms(e.target.checked)}
+                      />
+                      <span
+                        className="md:text-[0.65rem] text-base italic leading-5 ml-2 select-none"
+                      >
+                        I agree to receive communications and authorize Ambit
                       Finvest to contact me through SMS, Mail and Whatsapp.
-                    </h1>
-                  </label>
+                      </span>
+                    </label>
+                  </div>
                 </>
               </>
               {/* )} */}
@@ -934,7 +955,7 @@ const Udyam = () => {
                 </button> */}
                 <button
                   type="submit"
-                  className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                  className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
                     loading || !isFormValid()
                       ? "opacity-50 cursor-not-allowed"
                       : "hover:bg-[#d40302]"
