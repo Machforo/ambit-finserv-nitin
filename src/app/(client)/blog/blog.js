@@ -81,7 +81,7 @@ export default function BlogPage() {
               item?.title ===
               "Business Loans in India: Types, Eligibility, & Required Documents"
             ) {
-              route = "business-loans-types-eligibility-documents";
+              route = "unsecured-business-loan-everything-you-need-to-know";
             }
 
             if (
