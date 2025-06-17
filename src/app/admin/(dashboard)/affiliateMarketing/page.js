@@ -189,6 +189,11 @@ const AffiliateMarketing = () => {
       accessor: "number_of_years_in_business",
     },
     {
+      Header: "Business Annual Turnover",
+      accessor: "business_annual_turnover",
+    },
+
+    {
       Header: "Ownership Proof",
       accessor: "ownership_proof",
     },
@@ -411,6 +416,7 @@ const AffiliateMarketing = () => {
       "Last Twelve Month Sales": item.last_twelve_month_sales,
       Constitution: item.constitution,
       "Number of Years in Business": item.number_of_years_in_business,
+      "Business Annual Turnover": item.business_annual_turnover,
       "Ownership Proof": item.ownership_proof,
       "Is business gst registered": item.is_gst_registered,
       Date: moment(item.updatedAt).format("DD MMM YYYY"),
@@ -457,6 +463,10 @@ const AffiliateMarketing = () => {
           {
             label: "Number of Years in Business",
             value: "Number of Years in Business",
+          },
+          {
+            label: "Business Annual Turnover",
+            value: "Business Annual Turnover",
           },
           { label: "Ownership Proof", value: "Ownership Proof" },
           {
