@@ -74,14 +74,14 @@ export default function BlogPage() {
               item?.title ===
               "Unsecured Business Loans in India - A Complete Guide for MSMEs"
             ) {
-              route = "business-loans-types-eligibility-documents";
+              route = "unsecured-business-loan-everything-you-need-to-know";
             }
 
             if (
               item?.title ===
               "Business Loans in India: Types, Eligibility, & Required Documents"
             ) {
-              route = "unsecured-business-loan-everything-you-need-to-know";
+              route = "business-loans-types-eligibility-documents";
             }
 
             if (
