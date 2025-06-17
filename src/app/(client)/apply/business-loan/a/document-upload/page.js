@@ -2,12 +2,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web.jpg";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/secure-bussiness-loan.jpg";
-import ManImage from "@/src/assets/images/document-upload/man.png";
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
-import axios from "axios";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,7 +11,7 @@ import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import checkImage from "@/src/assets/images/check.png";
 import Image from "next/image";
-import { FaChevronRight, FaFilePdf, FaImage } from "react-icons/fa";
+import { FaChevronRight} from "react-icons/fa";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import { MdVerified } from "react-icons/md";
 import Link from "next/link";
@@ -142,7 +138,7 @@ const DocumentUpload = () => {
     //   router.push("/affiliate-marketing");
     // }
     if (!cookie) {
-      router.push("/apply/secured-business-loan/a");
+      router.push("/apply/business-loan/a");
     }
   }, [router]);
 

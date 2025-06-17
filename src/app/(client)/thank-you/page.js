@@ -29,7 +29,7 @@ const ThankYouPage = () => {
 
     // Check if user came from document upload pages
     const referrer = document.referrer;
-    if (referrer.includes('/apply/secured-business-loan/a/document-upload') || 
+    if (referrer.includes('/apply/business-loan/a/document-upload') || 
         referrer.includes('/apply/unsecured-business-loan/a/document-upload')) {
       
       // Generate click_id if not present in URL

@@ -10,9 +10,7 @@ import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import Modal from "react-modal";
-import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
-import SecureBanner from "@/src/components/Banner-affiliate/SecureBanner";
 import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
 import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
 
@@ -263,7 +261,7 @@ const Vyapar = ({ setNextClicked }) => {
           });
           setTimeout(() => {
             router.push(
-              `/apply/secured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
+              `/apply/business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
             );
           }, 3000);
           return;
@@ -316,7 +314,7 @@ const Vyapar = ({ setNextClicked }) => {
 
               setTimeout(() => {
                 router.push(
-                  `/apply/secured-business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
+                  `/apply/business-loan/a/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`
                 );
               }, 3000);
             },
@@ -623,7 +621,7 @@ const Vyapar = ({ setNextClicked }) => {
           <div className="py-[16px]">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg mb-5 bg-white">
               <h1 className="uppercase text-md font-semibold text-center pt-1">
-                Secured Business Loan (Vyapar Loan)
+                Business Loan (Vyapar Loan)
               </h1>
               <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                 <span className="text-[#000] font-normal">
