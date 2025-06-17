@@ -4,17 +4,21 @@ import React, { useEffect, useState } from "react";
 import BackgroundOne from "../../../assets/images/background-1.jpg";
 import BackgroundTwo from "../../../assets/images/background-2.png";
 import { useSearchParams } from "next/navigation";
-import dynamic from 'next/dynamic';
+import dynamic from "next/dynamic";
 
 // Create a client-side only component for the tracking pixel
-const TrackingPixel = dynamic(() => Promise.resolve(({ click_id, revenue }) => {
-  useEffect(() => {
-    const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Thankyou_page`;
-    const pixel = new Image();
-    pixel.src = conversionUrl;
-  }, [click_id, revenue]);
-  return null;
-}), { ssr: false });
+const TrackingPixel = dynamic(
+  () =>
+    Promise.resolve(({ click_id, revenue }) => {
+      useEffect(() => {
+        const conversionUrl = `https://utils.follow.whistle.mobi/pixel.php?click_id=${click_id}&revenue=${revenue}&goal_name=Thankyou_page`;
+        const pixel = new Image();
+        pixel.src = conversionUrl;
+      }, [click_id, revenue]);
+      return null;
+    }),
+  { ssr: false }
+);
 
 const ThankYouPage = () => {
   const [message, setMessage] = useState("");
@@ -29,13 +33,17 @@ const ThankYouPage = () => {
 
     // Check if user came from document upload pages
     const referrer = document.referrer;
-    if (referrer.includes('/apply/business-loan/a/document-upload') || 
-        referrer.includes('/apply/unsecured-business-loan/a/document-upload')) {
-      
+    if (
+      referrer.includes("/apply/secured-business-loan/a/document-upload") ||
+      referrer.includes("/apply/business-loan/a/document-upload") ||
+      referrer.includes("/apply/unsecured-business-loan/a/document-upload")
+    ) {
       // Generate click_id if not present in URL
-      const click_id = searchParams.get('click_id') || Math.floor(10000000 + Math.random() * 90000000).toString();
-      const revenue = searchParams.get('revenue') || "0";
-      
+      const click_id =
+        searchParams.get("click_id") ||
+        Math.floor(10000000 + Math.random() * 90000000).toString();
+      const revenue = searchParams.get("revenue") || "0";
+
       setTrackingData({ click_id, revenue });
       setShowTracking(true);
     }
@@ -105,9 +113,9 @@ const ThankYouPage = () => {
 
       {/* Tracking Pixel */}
       {showTracking && trackingData && (
-        <TrackingPixel 
-          click_id={trackingData.click_id} 
-          revenue={trackingData.revenue} 
+        <TrackingPixel
+          click_id={trackingData.click_id}
+          revenue={trackingData.revenue}
         />
       )}
     </div>
