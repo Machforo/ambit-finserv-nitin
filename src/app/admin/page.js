@@ -48,6 +48,9 @@ const LoginPage = () => {
             // Role-based routing logic moved here
             const role = result?.user?.role;
             switch (role) {
+              case 'affiliate_marketing':
+                router.push('/admin/affiliateMarketing');
+                break;
               case 'eauction_user':
                 router.push('/admin/e-auction');
                 break;
