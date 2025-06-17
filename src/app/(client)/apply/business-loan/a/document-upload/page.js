@@ -363,7 +363,7 @@ const DocumentUpload = () => {
             // router.push("/thank-you");
             // Delay navigation by 3 seconds
             setTimeout(() => {
-              router.push("/thank-you?type=secured-business-loan-cmp");
+              router.push("/thank-you?type=business-loan-cmp");
             }, 3000); // 3000ms = 3 seconds
             setLoading(false);
           },
@@ -951,7 +951,7 @@ const DocumentUpload = () => {
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
-                Secured Business Loan (Vyapar Loan)
+                Business Loan (Vyapar Loan)
               </h1>
               <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                 <span className="text-[#000] font-normal">
