@@ -601,27 +601,19 @@ const Vyapar = ({ setNextClicked }) => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[60px] showHeader">
-      <div className="xl:flex w-screen relative flex-col justify-end items-end">
-        <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
-          {/* <img
-            src={VyaparLoanApply.src}
-            className="h-full object-cover object-top hidden xl:block w-full"
-          /> */}
+      <div className="lg:flex w-screen relative flex-col justify-start items-end">
+        <div className="absolute top-0 left-0 w-full hidden lg:block h-full z-0 ">
           <BusinessLoanBanner />
         </div>
-        <div className=" w-full xl:hidden block h-[350px] lg:h-[550px] md:h-[500px] z-0 ">
-          {/* <img
-            src={VyaparLoanApply2.src}
-            className="h-full w-full object-cover object-center xl:hidden block"
-          /> */}
+        <div className="w-full lg:hidden block h-[350px] md:h-[500px] z-0 ">
           <SecureBusinessLoanBannerMob />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full xl:max-w-[48%]">
+        <div className="pt-8 md:pt-10 z-10 md:px-10 w-full lg:max-w-[48%]">
           <div className="py-[16px]">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg mb-5 bg-white">
               <h1 className="uppercase text-md font-semibold text-center pt-1">
-                Business Loan (Vyapar Loan)
+                Business Loan
               </h1>
               <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                 <span className="text-[#000] font-normal">

@@ -939,11 +939,11 @@ const DocumentUpload = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[60px] ">
-      <div className="xl:flex flex-col xl:h-[820px] w-screen relative flex justify-start xl:items-end">
-        <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
+      <div className="lg:flex flex-col xl:h-[820px] w-screen relative flex justify-start xl:items-end">
+        <div className="absolute top-0 left-0 w-full hidden lg:block h-full z-0">
           <BusinessLoanBanner />
         </div>
-        <div className="w-full xl:hidden block h-[350px] md:h-[500px] lg:h-[600px] xl:h-[500px] z-0">
+        <div className="w-full lg:hidden block h-[350px] md:h-[500px] z-0">
           <SecureBusinessLoanBannerMob />
         </div>
 
@@ -951,7 +951,7 @@ const DocumentUpload = () => {
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
-                Business Loan (Vyapar Loan)
+                Business Loan
               </h1>
               <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
                 <span className="text-[#000] font-normal">

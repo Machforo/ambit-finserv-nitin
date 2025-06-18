@@ -897,23 +897,15 @@ const UnsecuredDocumentUploadForm = () => {
 
   return (
     <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px]">
-      <div className="xl:flex flex-col w-screen xl:h-[840px] relative flex justify-start xl:items-end">
-        <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0">
-          {/* <img
-            src={VyaparLoanApply.src}
-            className="h-full hidden xl:block w-full xl:h-full object-cover"
-          /> */}
+      <div className="lg:flex flex-col w-screen xl:h-[840px] relative flex justify-start items-end">
+        <div className="absolute top-0 left-0 w-full hidden lg:block h-full z-0">
           <UnSecureBusinessLoanBanner />
         </div>
-        <div className="w-full xl:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
-          {/* <img
-            src={VyaparLoanApply2.src}
-            className="h-full w-full object-cover object-center xl:hidden block"
-          /> */}
+        <div className="w-full lg:hidden block h-[300px] lg:h-[550px] md:h-[500px] z-0 ">
           <UnSecureBusinessLoanBannerMob />
         </div>
 
-        <div className="z-10 md:pl-10 md:pr-6 xl:max-w-[44%] xl:mt-20">
+        <div className="z-10 lg:pl-10 lg:pr-6 lg:max-w-[44%] xl:mt-20">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
