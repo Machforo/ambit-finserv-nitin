@@ -161,7 +161,7 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
         </div>
       </div>
-      <div>
+      {/* <div>
         <div className="bg-white mb-4 shadow-md border-l-4 border-red-500 pl-2">
           <h3 className="text-lg font-bold">
             Contact Person for Investor Grievances
@@ -191,6 +191,43 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
         </div>
       </div>
+ */}
+
+
+
+
+
+
+      <div>
+        <div className="bg-white mb-4 shadow-md border-l-4 border-red-500 pl-2">
+          <h3 className="text-lg font-bold">
+            Contact Person for Investor Grievances
+          </h3>
+          <div className="flex items-center gap-2">
+            <BsPerson fill="red" className="w-4 h-4" />
+            <p>Ms. Divya Soni</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <BsPerson fill="red" className="w-4 h-4" />
+            <p>Company Secretary</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <CiLocationOn fill="red" className="w-4 h-4" />
+            <p>
+            A506-A510, Kanakia Wall Street, Andheri-Kurla Road, Chakala, Andheri (East) Mumbai - 400093
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <MdOutlineCall fill="red" className="w-4 h-4" />
+            <p>022 - 68410001</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <CiMail fill="red" className="w-4 h-4" />
+            <p>investors.mld@ambit.co / afpl.compliance@ambit.co</p>
+          </div>
+        </div>
+      </div>
+
       {/* <div className="mt-3">
       <hr /> <hr /> <hr />
       <div className="mt-2 text-[22px]">Sachet Portal</div>
