@@ -112,17 +112,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const handleLoanAmountChange = (e) => {
     const value = e.target.value;
     setFormData({ ...formData, loan_amount: value });
-    
+
     // Live validation for loan amount
     if (value && Number(value) < 500000) {
-      setInputError(prev => ({
+      setInputError((prev) => ({
         ...prev,
-        loan_amount: "Minimum loan amount should be ₹5,00,000"
+        loan_amount: "Minimum loan amount should be ₹5,00,000",
       }));
     } else {
-      setInputError(prev => ({
+      setInputError((prev) => ({
         ...prev,
-        loan_amount: ""
+        loan_amount: "",
       }));
     }
   };
@@ -236,6 +236,85 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   };
   const router = useRouter();
 
+  const sendWhatsAppMessage = async (mobileNumber, firstName = "Customer") => {
+    try {
+      const body = {
+        apiver: "1.0",
+        whatsapp: {
+          ver: "1.0",
+          messages: [
+            {
+              id: "messageId1",
+              addresses: [
+                {
+                  address_seq_id: "addressSeq1",
+                  to: [
+                    {
+                      whatsappid: formData.mobile_number,
+                      name: formData.first_name || "Customer",
+                      seq: "optional-seq-id",
+                    },
+                  ],
+                  personalization_data: {
+                    name: formData.first_name || "Customer",
+                  },
+                },
+              ],
+              content: [
+                {
+                  type: "text",
+                  value: `Dear ${formData.first_name}...`,
+                },
+              ],
+              from: {
+                whatsappid: "919115998000",
+                name: "Ambit Finvest",
+              },
+              category: "Marketing Category",
+            },
+          ],
+        },
+      };
+
+      const headers = {
+        Authorization:
+          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
+        "x-client-id": "AmbitFin_infbw19li53wxdn",
+        "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+        "Content-Type": "application/json",
+      };
+
+      const response = await fetch("/api/unified/v2/send", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      });
+
+    const result = await response.json(); // Always read and inspect response
+
+    if (response.ok && result.status === "Success") {
+      console.log("WhatsApp message sent successfully:", result);
+      toast.success("WhatsApp message sent successfully!", {
+        style: { marginTop: "60px" },
+      });
+    } else {
+      console.error("Failed to send WhatsApp message:", result);
+      toast.error(
+        `Failed to send WhatsApp message: ${result.statustext || "Unknown error"}`,
+        {
+          style: { marginTop: "60px" },
+        }
+      );
+    }
+
+    } catch (error) {
+      console.error("WhatsApp Error:", error);
+      toast.error("Error sending WhatsApp message.", {
+        style: { marginTop: "60px" },
+      });
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitClicked(true);
@@ -293,115 +372,121 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                     localStorage.setItem("thankyou", "form");
                     toast.success("Loan Application added successfully");
 
+                    // Send WhatsApp Message
+                    await sendWhatsAppMessage(
+                      formData.mobile_number,
+                      formData.first_name
+                    );
+
                     // Make the API call to send the WhatsApp message
-                    try {
-                      const whatsappBody = {
-                        apiver: "1.0",
-                        whatsapp: {
-                          ver: "1.0",
-                          dlr: {
-                            url: "",
-                          },
-                          messages: [
-                            {
-                              id: "messageId1",
-                              addresses: [
-                                {
-                                  address_seq_id: "addressSeq1",
-                                  to: [
-                                    {
-                                      whatsappid: formData.mobile_number,
-                                      name: formData.first_name || "Customer",
-                                      seq: "optional-seq-id",
-                                    },
-                                  ],
-                                  personalization_data: {
-                                    name: formData.first_name || "Customer",
-                                  },
-                                },
-                              ],
-                              content: [
-                                {
-                                  type: "text",
-                                  value: `Dear ${
-                                    formData.first_name || "Customer"
-                                  },
+                    //                     try {
+                    //                       const whatsappBody = {
+                    //                         apiver: "1.0",
+                    //                         whatsapp: {
+                    //                           ver: "1.0",
+                    //                           dlr: {
+                    //                             url: "",
+                    //                           },
+                    //                           messages: [
+                    //                             {
+                    //                               id: "messageId1",
+                    //                               addresses: [
+                    //                                 {
+                    //                                   address_seq_id: "addressSeq1",
+                    //                                   to: [
+                    //                                     {
+                    //                                       whatsappid: formData.mobile_number,
+                    //                                       name: formData.first_name || "Customer",
+                    //                                       seq: "optional-seq-id",
+                    //                                     },
+                    //                                   ],
+                    //                                   personalization_data: {
+                    //                                     name: formData.first_name || "Customer",
+                    //                                   },
+                    //                                 },
+                    //                               ],
+                    //                               content: [
+                    //                                 {
+                    //                                   type: "text",
+                    //                                   value: `Dear ${
+                    //                                     formData.first_name || "Customer"
+                    //                                   },
 
-Thank you for applying for a Secured Business Loan with Ambit Finvest Private Limited.
+                    // Thank you for applying for a Secured Business Loan with Ambit Finvest Private Limited.
 
-Your loan application has been successfully submitted and is currently under review. Our team will contact you shortly with the next steps.
+                    // Your loan application has been successfully submitted and is currently under review. Our team will contact you shortly with the next steps.
 
-For any queries, please contact us at +91 9115998000 or email customercare@ambit.co
+                    // For any queries, please contact us at +91 9115998000 or email customercare@ambit.co
 
-Best regards,
-Customer Service Team
-Ambit Finvest Private Limited`,
-                                },
-                              ],
-                              from: {
-                                whatsappid: "919115998000",
-                                name: "Ambit Finvest",
-                              },
-                              category: "Marketing Category",
-                            },
-                          ],
-                        },
-                      };
+                    // Best regards,
+                    // Customer Service Team
+                    // Ambit Finvest Private Limited`,
+                    //                                 },
+                    //                               ],
+                    //                               from: {
+                    //                                 whatsappid: "919115998000",
+                    //                                 name: "Ambit Finvest",
+                    //                               },
+                    //                               category: "Marketing Category",
+                    //                             },
+                    //                           ],
+                    //                         },
+                    //                       };
 
-                      const whatsappHeaders = {
-                        Authorization:
-                          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
-                        "x-client-id": "AmbitFin_infbw19li53wxdn",
-                        "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
-                        "Content-Type": "application/json",
-                      };
+                    //                       const whatsappHeaders = {
+                    //                         Authorization:
+                    //                           "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
+                    //                         "x-client-id": "AmbitFin_infbw19li53wxdn",
+                    //                         "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
+                    //                         "Content-Type": "application/json",
+                    //                       };
 
-                      const response = await fetch("/api/unified/v2/send", {
-                        method: "POST",
-                        headers: whatsappHeaders,
-                        body: JSON.stringify(whatsappBody),
-                      });
+                    //                       const response = await fetch("/api/unified/v2/send", {
+                    //                         method: "POST",
+                    //                         headers: whatsappHeaders,
+                    //                         body: JSON.stringify(whatsappBody),
+                    //                       });
 
-                      if (response.ok) {
-                        const result = await response.json();
-                        console.log(
-                          "WhatsApp message sent successfully:",
-                          result
-                        );
-                        // WhatsApp message sent successfully
-                      } else {
-                        console.error(
-                          "Failed to send WhatsApp message:",
-                          response.status,
-                          response.statusText
-                        );
-                        toast.error("Failed to send WhatsApp message.", {
-                          position: "top-right",
-                          autoClose: 3000,
-                          hideProgressBar: false,
-                          closeOnClick: true,
-                          pauseOnHover: true,
-                          draggable: true,
-                          progress: undefined,
-                          style: { marginTop: "60px" },
-                        });
-                      }
-                    } catch (error) {
-                      console.error("Error sending WhatsApp message:", error);
-                      toast.error(
-                        "Error sending WhatsApp message. Please try again.",
-                        {
-                          position: "top-right",
-                          autoClose: 3000,
-                          hideProgressBar: false,
-                          closeOnClick: true,
-                          pauseOnHover: true,
-                          draggable: true,
-                          progress: undefined,
-                          style: { marginTop: "60px" },
-                        }
-                      );
-                    }
+                    //                       if (response.ok) {
+                    //                         const result = await response.json();
+                    //                         console.log(
+                    //                           "WhatsApp message sent successfully:",
+                    //                           result
+                    //                         );
+                    //                         // WhatsApp message sent successfully
+                    //                       } else {
+                    //                         console.error(
+                    //                           "Failed to send WhatsApp message:",
+                    //                           response.status,
+                    //                           response.statusText
+                    //                         );
+                    //                         toast.error("Failed to send WhatsApp message.", {
+                    //                           position: "top-right",
+                    //                           autoClose: 3000,
+                    //                           hideProgressBar: false,
+                    //                           closeOnClick: true,
+                    //                           pauseOnHover: true,
+                    //                           draggable: true,
+                    //                           progress: undefined,
+                    //                           style: { marginTop: "60px" },
+                    //                         });
+                    //                       }
+                    //                     } catch (error) {
+                    //                       console.error("Error sending WhatsApp message:", error);
+                    //                       toast.error(
+                    //                         "Error sending WhatsApp message. Please try again.",
+                    //                         {
+                    //                           position: "top-right",
+                    //                           autoClose: 3000,
+                    //                           hideProgressBar: false,
+                    //                           closeOnClick: true,
+                    //                           pauseOnHover: true,
+                    //                           draggable: true,
+                    //                           progress: undefined,
+                    //                           style: { marginTop: "60px" },
+                    //                         }
+                    //                       );
+                    //                     }
 
                     setTimeout(() => {
                       router.push("/thank-you?type=secured-business-loan-lead");

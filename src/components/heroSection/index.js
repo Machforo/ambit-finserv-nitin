@@ -99,11 +99,11 @@ function HeroSection({
                 />
               </div>
               {item?.showKeys !== false && (
-                <div className="z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 text-white">
-                  {nbfc && (
+                <div className={`z-[1] -mt-[47px] sm:-mt-14 md:-mt-10 ml-8 md:ml-16 ${item.textColor === 'black' ? 'text-black' : 'text-white'}`}>
+                  {nbfc && !item.showOnlyHeading1 && (
                     <div className="flex items-center mt-4">
                       <img
-                        style={{ filter: "invert(100%)" }}
+                        style={{ filter: item.textColor === 'black' ? "invert(0%)" : "invert(100%)" }}
                         src={nbfcb.src}
                         className="h-6 w-6 md:w-8 md:h-8"
                       />
@@ -116,9 +116,17 @@ function HeroSection({
                   )}
 
                   <h1 className="sm:font-bold font-medium text-lg md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8">
-                    {item.heading1} <br /> {item.heading2} <br/> {item?.heading3}
+                    {item.showOnlyHeading1 ? (
+                      <span dangerouslySetInnerHTML={{ __html: item.heading1 }} />
+                    ) : (
+                      <>
+                        {item.heading1} <br /> 
+                        {item.heading2 && <>{item.heading2} <br/></>}
+                        {item?.heading3}
+                      </>
+                    )}
                   </h1>
-                  {visible && (
+                  {visible && !item.showOnlyHeading1 && (
                     <div>
                       <div className="hidden md:flex lg:flex-row flex-col lg:items-center gap-4">
                         <div className="flex items-center gap-2">
@@ -181,18 +189,29 @@ function HeroSection({
                       )}
                     </div>
                   )}
-                  {showButtonForEmi && (
+                  {showButtonForEmi && !item.showOnlyHeading1 && (
                     <Button
                       title="Pay EMI"
                       onClick={onClickSubmit}
                       classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
                     />
                   )}
-                  {ShowApplyNow && (
+                  {ShowApplyNow && !item.showOnlyHeading1 && (
                     <Button
                       title="Apply Now"
                       onClick={onNewClick}
                       classNames="bg-[#fff] !text-[#f30402] rounded-md cursor-pointer mt-16"
+                    />
+                  )}
+                  {item.button && item.showOnlyHeading1 && (
+                    <Button
+                      title={item.button}
+                      onClick={onClickSubmit}
+                      classNames={`hover:scale-110 scale-110 !px-6 !py-2 md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] ${
+                        item.textColor === 'black' 
+                          ? 'bg-[#722e3e] !text-white border-[#722e3e]' 
+                          : 'bg-white !text-[#722e3e] border-white'
+                      }`}
                     />
                   )}
                 </div>
