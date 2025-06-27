@@ -164,7 +164,7 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
         </div>
       </div>
-      <div>
+      {/* <div>
         <div className="bg-white mb-4 shadow-md border-l-4 border-red-500 pl-2">
           <h3 className="text-lg font-bold">
             Contact Person for Investor Grievances
@@ -194,6 +194,13 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
         </div>
       </div>
+ */}
+
+
+
+
+
+
       <div>
         <div className="bg-white mb-4 shadow-md border-l-4 border-red-500 pl-2">
           <h3 className="text-lg font-bold">
@@ -210,8 +217,7 @@ const InvestorsRedressal = ({ activeTab }) => {
           <div className="flex items-center gap-2">
             <CiLocationOn fill="red" className="w-4 h-4" />
             <p>
-              A506-A510, Kanakia Wall Street, Andheri-Kurla Road, Chakala,
-              Andheri (East) Mumbai - 400093
+            A506-A510, Kanakia Wall Street, Andheri-Kurla Road, Chakala, Andheri (East) Mumbai - 400093
             </p>
           </div>
           <div className="flex items-center gap-2">
