@@ -85,7 +85,9 @@ function HeroSectionMobile({
             >
               <div className="absolute top-0 left-0 w-full">
                 <img
-                  className={` w-screen object-cover  ${
+                  className={` w-screen ${
+                    item.showOnlyHeading1 ? 'object-cover object-left' : 'object-cover'
+                  }  ${
                     !visible && "md:h-9 h-[38rem]"
                   } ${visible && "h-[38rem] md:h-96"} `}
                   src={item?.image?.src}
@@ -110,7 +112,11 @@ function HeroSectionMobile({
                     </div>
                   )}
 
-                  <h1 className={`${item?.className} w-[240px] sm:font-bold font-medium text-[1.5rem] md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8`}>
+                  <h1 className={`${item?.className} ${
+                    item.showOnlyHeading1 
+                      ? 'text-center w-full mx-auto text-[2.2rem] leading-tight font-bold pl-8' 
+                      : 'w-[240px] text-[1.5rem]'
+                  } sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8`}>
                     {item.showOnlyHeading1 ? (
                       <span dangerouslySetInnerHTML={{ __html: item.heading1 }} />
                     ) : (

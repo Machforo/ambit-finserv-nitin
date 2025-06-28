@@ -16,7 +16,8 @@ import banner4 from "../../assets/images/banner/H4.jpg";
 
 import bannerForMobile1 from "../../assets/images/loan1.png";
 import bannerForMobile2 from "../../assets/images/loan2.png";
-import bannerForMobile3 from "../../assets/images/loan3.png";
+import bannerForMobile3 from "../../assets/images/loan3.png"; 
+import bannerForMobile4 from "../../assets/images/loan4.jpeg";
 
 import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
@@ -111,7 +112,7 @@ export default function Home() {
       heading2: "with Confidence",
     },
     {
-      image: banner4,
+      image: bannerForMobile4,
       alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
       heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
       textColor: "black",
