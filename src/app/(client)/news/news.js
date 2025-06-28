@@ -110,7 +110,7 @@ const News = () => {
         )}
         {selected == "Press Release" && (
           <div>
-            <YearSelector data={[2023, 2024]} onYearChange={handleYearChange} />
+            <YearSelector data={[2023, 2024,2025]} onYearChange={handleYearChange} />
             {filteredNewsData
               ?.filter((item) => item?.news_type === "press-release")
               ?.map((item, index) => (
