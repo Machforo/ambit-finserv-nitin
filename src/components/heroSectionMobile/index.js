@@ -52,8 +52,26 @@ function HeroSectionMobile({
       zIndex: 50,
     },
   };
-  const onClickSubmit = () => {
-    router.push(link);
+  const onClickSubmit = (item) => {
+    console.log('onClickSubmit called with item:', item);
+    console.log('item.module:', item?.module);
+    console.log('item.link:', item?.link);
+    console.log('default link:', link);
+    
+    // Check for module first, then link, then default
+    const redirectUrl = item?.module || item?.link || link;
+    
+    if (redirectUrl) {
+      console.log('Redirecting to:', redirectUrl);
+      
+      // If it's an external URL (starts with http/https), open in new tab
+      if (redirectUrl.startsWith('http://') || redirectUrl.startsWith('https://')) {
+        window.open(redirectUrl, '_blank');
+      } else {
+        // If it's a relative path, use router.push
+        router.push(redirectUrl);
+      }
+    }
   };
 
   return (
@@ -85,7 +103,9 @@ function HeroSectionMobile({
             >
               <div className="absolute top-0 left-0 w-full">
                 <img
-                  className={` w-screen object-cover  ${
+                  className={` w-screen ${
+                    item.showOnlyHeading1 ? 'object-cover object-left' : 'object-cover'
+                  }  ${
                     !visible && "md:h-9 h-[38rem]"
                   } ${visible && "h-[38rem] md:h-96"} `}
                   src={item?.image?.src}
@@ -94,11 +114,11 @@ function HeroSectionMobile({
               </div>
 
               {item?.showKeys !== false && (
-                <div className="z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 text-white">
-                  {nbfc && (
+                <div className={`z-[1] -mt-[117px] sm:-mt-14 md:-mt-10 ml-4 mr-8 md:ml-16 ${item.textColor === 'black' ? 'text-black' : 'text-white'}`}>
+                  {nbfc && !item.showOnlyHeading1 && (
                     <div className="flex items-center mt-4 mb-4">
                       <img
-                        style={{ filter: "invert(100%)" }}
+                        style={{ filter: item.textColor === 'black' ? "invert(0%)" : "invert(100%)" }}
                         src={nbfcb.src}
                         className="h-8 w-8 md:w-8 md:h-8"
                       />
@@ -110,12 +130,22 @@ function HeroSectionMobile({
                     </div>
                   )}
 
-                  <h1 className={`${item?.className} w-[240px] sm:font-bold font-medium text-[1.5rem] md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8`}>
-                    {item.heading1} <br /> {item.heading2}
-                    {item.heading2 === "" ? "" : <br />}
-                    {item?.heading3}
+                  <h1 className={`${item?.className} ${
+                    item.showOnlyHeading1 
+                      ? 'text-center w-full mx-auto text-[2.2rem] leading-tight font-bold pl-8' 
+                      : 'w-[240px] text-[1.5rem]'
+                  } sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8`}>
+                    {item.showOnlyHeading1 ? (
+                      <span dangerouslySetInnerHTML={{ __html: item.heading1 }} />
+                    ) : (
+                      <>
+                        {item.heading1} <br /> {item.heading2}
+                        {item.heading2 === "" ? "" : <br />}
+                        {item?.heading3}
+                      </>
+                    )}
                   </h1>
-                  {visible && (
+                  {visible && !item.showOnlyHeading1 && (
                     <div>
                       <div className="hidden md:flex lg:flex-row flex-col lg:items-center gap-4">
                         <div className="flex items-center gap-2">
@@ -165,7 +195,7 @@ function HeroSectionMobile({
                       <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
                         {buttonVisible && !parivahan && (
                           <Button
-                            onClick={onClickSubmit}
+                            onClick={() => onClickSubmit(item)}
                             classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
                           />
                         )}
@@ -183,6 +213,19 @@ function HeroSectionMobile({
                           />
                         )}
                       </div>
+                    </div>
+                  )}
+                  {item.button && item.showOnlyHeading1 && (
+                    <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
+                      <Button
+                        title={item.button}
+                        onClick={() => onClickSubmit(item)}
+                        classNames={`w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8 ${
+                          item.textColor === 'black' 
+                            ? 'bg-[#722e3e] !text-white border-[#722e3e]' 
+                            : 'bg-white !text-[#722e3e] border-white'
+                        }`}
+                      />
                     </div>
                   )}
                 </div>

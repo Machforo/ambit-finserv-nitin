@@ -141,7 +141,10 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
           <div className="flex items-center gap-2">
             <BsPerson fill="red" className="w-4 h-4" />
-            <p>Associate Vice President, MUFG Intime India Private Limited (erstwhile Link In time India Private Limited)</p>
+            <p>
+              Associate Vice President, MUFG Intime India Private Limited
+              (erstwhile Link In time India Private Limited)
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <CiLocationOn fill="red" className="w-4 h-4" />
@@ -227,7 +230,6 @@ const InvestorsRedressal = ({ activeTab }) => {
           </div>
         </div>
       </div>
-
       {/* <div className="mt-3">
       <hr /> <hr /> <hr />
       <div className="mt-2 text-[22px]">Sachet Portal</div>

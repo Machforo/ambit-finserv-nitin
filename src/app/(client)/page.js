@@ -12,10 +12,12 @@ import AwardsCarousel from "@/src/components/awardsCarousel";
 import banner1 from "../../assets/images/banner/H1.png";
 import banner2 from "../../assets/images/banner/h2.png";
 import banner3 from "../../assets/images/banner/H3.png";
+import banner4 from "../../assets/images/banner/H4.jpg";
 
 import bannerForMobile1 from "../../assets/images/loan1.png";
 import bannerForMobile2 from "../../assets/images/loan2.png";
-import bannerForMobile3 from "../../assets/images/loan3.png";
+import bannerForMobile3 from "../../assets/images/loan3.png"; 
+import bannerForMobile4 from "../../assets/images/loan4.jpeg";
 
 import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
@@ -73,6 +75,15 @@ export default function Home() {
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
     },
+    {
+      image: banner4,
+      alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
+      heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
+      textColor: "black",
+      showOnlyHeading1: true,
+      button: "Read More",
+      module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
+    },
   ];
 
   const sliderImagesForMobile = [
@@ -101,6 +112,15 @@ export default function Home() {
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
     },
+    {
+      image: bannerForMobile4,
+      alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
+      heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
+      textColor: "black",
+      showOnlyHeading1: true,
+      button: "Read More",
+      module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
+    },
   ];
 
   const fetchDashboard = async () => {
@@ -123,7 +143,7 @@ export default function Home() {
     <main className="relative">
       <BackToTop />
       <div className="show-web-only">
-        <HeroSection sliderImages={sliderImages} />
+        <HeroSection sliderImages={sliderImages}  />
       </div>
       <div className="show-mobile-only">
         <HeroSectionForMobile sliderImages={sliderImagesForMobile} />
