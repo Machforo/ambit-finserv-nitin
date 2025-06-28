@@ -82,6 +82,7 @@ export default function Home() {
       textColor: "black",
       showOnlyHeading1: true,
       button: "Read More",
+      module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
     },
   ];
 
@@ -118,6 +119,7 @@ export default function Home() {
       textColor: "black",
       showOnlyHeading1: true,
       button: "Read More",
+      module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
     },
   ];
 
@@ -141,7 +143,7 @@ export default function Home() {
     <main className="relative">
       <BackToTop />
       <div className="show-web-only">
-        <HeroSection sliderImages={sliderImages} />
+        <HeroSection sliderImages={sliderImages}  />
       </div>
       <div className="show-mobile-only">
         <HeroSectionForMobile sliderImages={sliderImagesForMobile} />

@@ -52,8 +52,26 @@ function HeroSectionMobile({
       zIndex: 50,
     },
   };
-  const onClickSubmit = () => {
-    router.push(link);
+  const onClickSubmit = (item) => {
+    console.log('onClickSubmit called with item:', item);
+    console.log('item.module:', item?.module);
+    console.log('item.link:', item?.link);
+    console.log('default link:', link);
+    
+    // Check for module first, then link, then default
+    const redirectUrl = item?.module || item?.link || link;
+    
+    if (redirectUrl) {
+      console.log('Redirecting to:', redirectUrl);
+      
+      // If it's an external URL (starts with http/https), open in new tab
+      if (redirectUrl.startsWith('http://') || redirectUrl.startsWith('https://')) {
+        window.open(redirectUrl, '_blank');
+      } else {
+        // If it's a relative path, use router.push
+        router.push(redirectUrl);
+      }
+    }
   };
 
   return (
@@ -177,7 +195,7 @@ function HeroSectionMobile({
                       <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
                         {buttonVisible && !parivahan && (
                           <Button
-                            onClick={onClickSubmit}
+                            onClick={() => onClickSubmit(item)}
                             classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
                           />
                         )}
@@ -201,7 +219,7 @@ function HeroSectionMobile({
                     <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
                       <Button
                         title={item.button}
-                        onClick={onClickSubmit}
+                        onClick={() => onClickSubmit(item)}
                         classNames={`w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8 ${
                           item.textColor === 'black' 
                             ? 'bg-[#722e3e] !text-white border-[#722e3e]' 

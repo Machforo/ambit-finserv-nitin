@@ -23,8 +23,8 @@ import Link from "next/link";
 function HeroSection({
   sliderImages = [],
   visible = true,
-  link = "/apply",
   nbfc = true,
+  link = "/apply",
   buttonVisible = true,
   parivahan = false,
   logo1,
@@ -56,8 +56,26 @@ function HeroSection({
       zIndex: 50,
     },
   };
-  const onClickSubmit = () => {
-    router.push(link);
+  const onClickSubmit = (item) => {
+    console.log('onClickSubmit called with item:', item);
+    console.log('item.module:', item?.module);
+    console.log('item.link:', item?.link);
+    console.log('default link:', link);
+    
+    // Check for module first, then link, then default
+    const redirectUrl = item?.module || item?.link || link;
+    
+    if (redirectUrl) {
+      console.log('Redirecting to:', redirectUrl);
+      
+      // If it's an external URL (starts with http/https), open in new tab
+      if (redirectUrl.startsWith('http://') || redirectUrl.startsWith('https://')) {
+        window.open(redirectUrl, '_blank');
+      } else {
+        // If it's a relative path, use router.push
+        router.push(redirectUrl);
+      }
+    }
   };
 
   return (
@@ -177,7 +195,7 @@ function HeroSection({
                       </div>
                       {buttonVisible && !parivahan && (
                         <Button
-                          onClick={onClickSubmit}
+                          onClick={() => onClickSubmit(item)}
                           classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
                         />
                       )}
@@ -192,7 +210,7 @@ function HeroSection({
                   {showButtonForEmi && !item.showOnlyHeading1 && (
                     <Button
                       title="Pay EMI"
-                      onClick={onClickSubmit}
+                      onClick={() => onClickSubmit(item)}
                       classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
                     />
                   )}
@@ -206,7 +224,7 @@ function HeroSection({
                   {item.button && item.showOnlyHeading1 && (
                     <Button
                       title={item.button}
-                      onClick={onClickSubmit}
+                      onClick={() => onClickSubmit(item)}
                       classNames={`hover:scale-110 scale-110 !px-6 !py-2 md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] ${
                         item.textColor === 'black' 
                           ? 'bg-[#722e3e] !text-white border-[#722e3e]' 
