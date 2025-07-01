@@ -131,10 +131,42 @@ const Vyapar = ({ setNextClicked }) => {
       e.target.value = newValue;
     }
   };
-  const handleDateChange = (event) => {
-    setFormData({ ...formData, dob: event.target.value });
-    setSelectedDate(event.target.value);
+ const handleDateChange = (event) => {
+    const dobValue = event.target.value;
+    setFormData({ ...formData, dob: dobValue });
+    setSelectedDate(dobValue);
+
+    // Clear DOB error and validate age in real-time
+    if (dobValue) {
+      const dob = new Date(dobValue);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      const dayDiff = today.getDate() - dob.getDate();
+
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+
+      if (age < 21 || age > 60) {
+        setInputError((prev) => ({
+          ...prev,
+          dob: "Age should be between 21 and 60",
+        }));
+      } else {
+        setInputError((prev) => ({
+          ...prev,
+          dob: "",
+        }));
+      }
+    } else {
+      setInputError((prev) => ({
+        ...prev,
+        dob: "",
+      }));
+    }
   };
+
   const validate = () => {
     const errors = {};
 
@@ -686,7 +718,7 @@ const Vyapar = ({ setNextClicked }) => {
                             onChange={handleDateChange}
                             placeholderStyle="text-gray-500"
                           />
-                          {isSubmitClicked && inputError.dob && (
+                          {inputError.dob && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.dob}
                             </p>
@@ -700,6 +732,7 @@ const Vyapar = ({ setNextClicked }) => {
                             placeholder="Mobile Number"
                             value={formData.mobile_number}
                             onChange={InputValue}
+                            disabled={otpVerification}
                           />
                           {isSubmitClicked && inputError.mobile_number && (
                             <p className="error absolute text-[9px] text-red-500 mt-3">
@@ -707,8 +740,9 @@ const Vyapar = ({ setNextClicked }) => {
                             </p>
                           )}
                           <p className="absolute text-[8px]">
-                            (OTP for verification will be sent to this mobile
-                            number)
+                            {otpVerification
+                              ? "(Mobile number verified)"
+                              : "(OTP for verification will be sent to this mobile number)"}
                           </p>
                         </div>
                         <div className="relative">

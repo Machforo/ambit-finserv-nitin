@@ -19,6 +19,7 @@ const SimpleInput = ({
   onInput = () => {},
   placeholderStyle,
   tick,
+  disabled = false,
 }) => {
   const [inputValue, setInputValue] = useState(value);
   const [isFocused, setIsFocused] = useState(false);
@@ -141,6 +142,7 @@ const SimpleInput = ({
             onInput={onInput}
             onWheel={(e) => e.target.blur()}
             required={required}
+            disabled={disabled}
           />
         </div>
       ) : name === "OTP" ? (
@@ -163,6 +165,7 @@ const SimpleInput = ({
             onInput={onInput}
             onWheel={(e) => e.target.blur()}
             required={required}
+            disabled={disabled}
           />
           {tick && (
             <span className="absolute top-1/2 transform -translate-y-1/2 right-3 mt-1 inline-block">
@@ -189,6 +192,7 @@ const SimpleInput = ({
           onInput={onInput}
           onWheel={(e) => e.target.blur()}
           required={required}
+          disabled={disabled}
         />
       )}
       {/* Floating Placeholder */}

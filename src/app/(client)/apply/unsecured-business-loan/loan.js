@@ -107,19 +107,19 @@ const Udyam = () => {
   const InputValue = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-    
+
     // Live validation for loan amount
     if (name === "loan_amount") {
       const amount = parseFloat(value);
       if (value && amount < 500000) {
-        setInputError(prev => ({
+        setInputError((prev) => ({
           ...prev,
-          loan_amount: "Minimum loan amount should be ₹5,00,000"
+          loan_amount: "Minimum loan amount should be ₹5,00,000",
         }));
       } else {
-        setInputError(prev => ({
+        setInputError((prev) => ({
           ...prev,
-          loan_amount: ""
+          loan_amount: "",
         }));
       }
     }
@@ -136,11 +136,41 @@ const Udyam = () => {
     }
   };
   const handleDateChange = (event) => {
-    setFormData({ ...formData, dob: event.target.value });
-    setSelectedDate(event.target.value);
+    const dobValue = event.target.value;
+    setFormData({ ...formData, dob: dobValue });
+    setSelectedDate(dobValue);
 
-    // You can perform any additional actions here based on the updated date
+    // Clear DOB error and validate age in real-time
+    if (dobValue) {
+      const dob = new Date(dobValue);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      const dayDiff = today.getDate() - dob.getDate();
+
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+
+      if (age < 21 || age > 60) {
+        setInputError((prev) => ({
+          ...prev,
+          dob: "Age should be between 21 and 60",
+        }));
+      } else {
+        setInputError((prev) => ({
+          ...prev,
+          dob: "",
+        }));
+      }
+    } else {
+      setInputError((prev) => ({
+        ...prev,
+        dob: "",
+      }));
+    }
   };
+  
   const validate = () => {
     const errors = {};
 
@@ -271,19 +301,16 @@ const Udyam = () => {
           },
           onFail: (error) => {
             console.log(error, "seterrorlog");
-            toast.success(
-              "A loan application already exists",
-              {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              }
-            );
+            toast.success("A loan application already exists", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
             setTimeout(() => {
               router.push(
                 `/apply/unsecured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
@@ -589,9 +616,15 @@ const Udyam = () => {
                       placeholder="Mobile Number"
                       value={formData.mobile_number}
                       onChange={InputValue}
+                      disabled={otpVerification} 
                     />
                     <p className="error absolute text-[10px]">
                       {inputError.mobile_number}
+                    </p>
+                    <p className="absolute text-[8px]">
+                      {otpVerification
+                        ? "(Mobile number verified)"
+                        : "(OTP for verification will be sent to this mobile number)"}
                     </p>
                   </div>
                   <div className="">
@@ -819,11 +852,9 @@ const Udyam = () => {
                         checked={agreedComms}
                         onChange={(e) => setAgreedComms(e.target.checked)}
                       />
-                      <span
-                        className="md:text-[0.65rem] text-base italic leading-5 ml-2 select-none"
-                      >
+                      <span className="md:text-[0.65rem] text-base italic leading-5 ml-2 select-none">
                         I agree to receive communications and authorize Ambit
-                      Finvest to contact me through SMS, Mail and Whatsapp.
+                        Finvest to contact me through SMS, Mail and Whatsapp.
                       </span>
                     </label>
                   </div>
