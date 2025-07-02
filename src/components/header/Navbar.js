@@ -136,7 +136,7 @@ const Navbar = () => {
 
           <div className="flex mr-2">
             <div className="border-[1px] md:hidden  border-red-500 bg-white rounded-xl z-10  px-2 py-2 ">
-              <a href="tel:+919115998000">
+              <a href="tel:02263108701">
                 {" "}
                 <IoCallOutline color="red" size={15} />
               </a>
