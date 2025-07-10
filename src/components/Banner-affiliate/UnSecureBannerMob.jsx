@@ -23,7 +23,7 @@ export default function UnSecureBusinessLoanBannerMob() {
         {/* Right Side - Text Content */}
         <div className="w-full md:pl-20  md:pr-6 mt-16 pl-10">
           <p className="text-lg md:text-[24px] text-gray-700 mb-1">
-            <span className="inline-block text-orange-600 font-semibold">
+            <span className="inline-block text-red-700 font-semibold">
               🏅 Ambit Finvest
             </span>{" "}
             is an RBI registered NBFC
