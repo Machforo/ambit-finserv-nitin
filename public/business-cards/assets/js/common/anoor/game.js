@@ -3838,10 +3838,9 @@ function GetFriendlyName(pname) {
 
 
 function chatonwhatsapp() {
-
-  //message = "I am interested in the products that Anur offers. I would like to connect to know more."//.split(' ').join('%20')
-  //var text="number:"+number+"message:"+message;
-  window.open('https://api.whatsapp.com/send?phone=' + 919115998000);
+  var rawNumber = window.params.whatsapp_no;
+var whatsapp = rawNumber.replace(/\D/g, '');
+window.open('https://api.whatsapp.com/send?phone=' + whatsapp);
 }
 
 function appdownload() {
