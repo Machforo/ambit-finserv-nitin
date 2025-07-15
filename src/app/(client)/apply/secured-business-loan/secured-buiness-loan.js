@@ -87,6 +87,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "",
+    otp: "",
   });
   const [isSubmitClicked, setIsSubmitClicked] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
@@ -235,8 +236,75 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       errors.is_gst_registered = "GST Registration is required";
     }
 
+    // Add OTP validation
+    if (!enteredOtp || enteredOtp.toString().trim() === "") {
+      errors.otp = "OTP is required";
+    } else if (!otpVerification) {
+      errors.otp = "OTP verification failed";
+    }
+
     setInputError(errors);
+
+    // If there are errors, scroll to the first field with an error
+    if (Object.keys(errors).length > 0) {
+      scrollToFirstError(errors);
+    }
+
     return Object.keys(errors).length === 0;
+  };
+
+  // Helper function to scroll to the first field with an error
+  const scrollToFirstError = (errors) => {
+    // Define the order of fields as they appear in the form
+    const fieldOrder = [
+      'first_name',
+      'dob', 
+      'mobile_number',
+      'otp',
+      'email',
+      'pin_code',
+      'city_name',
+      'state_name',
+      'loan_amount',
+      'constitution',
+      'ownership_proof',
+      'number_of_years_in_business',
+      'business_annual_turnover',
+      'is_gst_registered'
+    ];
+
+    // Find the first field with an error
+    const firstErrorField = fieldOrder.find(field => errors[field]);
+
+    if (firstErrorField) {
+      // Create a selector based on the field name
+      let selector;
+      if (firstErrorField === 'is_gst_registered') {
+        // For radio buttons, scroll to the label
+        selector = 'input[name="is_gst_registered"]';
+      } else if (firstErrorField === 'otp') {
+        // For OTP field
+        selector = 'input[name="OTP"]';
+      } else {
+        // For other inputs, use name attribute
+        selector = `input[name="${firstErrorField}"], select[name="${firstErrorField}"]`;
+      }
+
+      const element = document.querySelector(selector);
+      if (element) {
+        // Scroll to the element with some offset for better visibility
+        element.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'center',
+          inline: 'nearest'
+        });
+        
+        // Optional: Focus the element after scrolling
+        setTimeout(() => {
+          element.focus();
+        }, 500);
+      }
+    }
   };
   const verify = () => {
     const errors = {};
@@ -349,7 +417,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitClicked(true);
 
     if (validate()) {
       if (otpVerification) {
@@ -549,6 +616,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         }
       }
       if (!otpVerification) {
+        // Scroll to OTP field when verification is required
+        const otpElement = document.querySelector('input[name="OTP"]');
+        if (otpElement) {
+          otpElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center',
+            inline: 'nearest'
+          });
+          setTimeout(() => {
+            otpElement.focus();
+          }, 500);
+        }
+        
         toast.error("OTP Verification is Required", {
           position: "top-right",
           autoClose: 3000,
@@ -773,6 +853,12 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     if (enteredOtp == otp) {
       setOtpVerification(true);
       setTick(true);
+      
+      // Clear OTP error when verification is successful
+      setInputError((prev) => ({
+        ...prev,
+        otp: "",
+      }));
 
       toast.success("OTP Verified Successfully!", {
         position: "top-right",
@@ -856,7 +942,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             onChange={InputValue}
                             onInput={preventInput}
                           />
-                          {isSubmitClicked && inputError.first_name && (
+                          {inputError.first_name && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.first_name}
                             </p>
@@ -888,7 +974,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             onChange={InputValue}
                             disabled={otpVerification}
                           />
-                          {isSubmitClicked && inputError.mobile_number && (
+                          {inputError.mobile_number && (
                             <p className="error absolute text-[9px] text-red-500 mt-3">
                               {inputError.mobile_number}
                             </p>
@@ -910,6 +996,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             onChange={(e) => setEnteredOtp(e.target.value)}
                             tick={tick}
                           />
+                          {inputError.otp && (
+                            <p className="error absolute text-[9px] text-red-500 mt-1">
+                              {inputError.otp}
+                            </p>
+                          )}
                         </div>
                         <div className="relative">
                           <SimpleInput
@@ -920,7 +1011,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.email}
                             onChange={InputValue}
                           />
-                          {isSubmitClicked && inputError.email && (
+                          {inputError.email && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.email}
                             </p>
@@ -936,7 +1027,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             onChange={InputValue}
                             onInput={preventInput}
                           />
-                          {isSubmitClicked && inputError.pin_code && (
+                          {inputError.pin_code && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.pin_code}
                             </p>
@@ -958,7 +1049,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                               );
                             }}
                           />
-                          {isSubmitClicked && inputError.city_name && (
+                          {inputError.city_name && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.city_name}
                             </p>
@@ -974,7 +1065,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.state_name}
                             onChange={InputValue}
                           />
-                          {isSubmitClicked && inputError.state_name && (
+                          {inputError.state_name && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.state_name}
                             </p>
@@ -1006,7 +1097,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.constitution} // Pre-filled value
                             onChange={handleConstitutionChange}
                           />
-                          {isSubmitClicked && inputError.constitution && (
+                          {inputError.constitution && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.constitution}
                             </p>
@@ -1022,7 +1113,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.ownership_proof}
                             onChange={InputValue}
                           />
-                          {isSubmitClicked && inputError.ownership_proof && (
+                          {inputError.ownership_proof && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.ownership_proof}
                             </p>
@@ -1038,8 +1129,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.number_of_years_in_business}
                             onChange={InputValue}
                           />
-                          {isSubmitClicked &&
-                            inputError.number_of_years_in_business && (
+                          {inputError.number_of_years_in_business && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
                                 {inputError.number_of_years_in_business}
                               </p>
@@ -1055,8 +1145,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.business_annual_turnover}
                             onChange={InputValue}
                           />
-                          {isSubmitClicked &&
-                            inputError.business_annual_turnover && (
+                          {inputError.business_annual_turnover && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
                                 {inputError.business_annual_turnover}
                               </p>
@@ -1085,8 +1174,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                                 <span>{option.label}</span>
                               </label>
                             ))}
-                            {isSubmitClicked &&
-                              inputError.is_gst_registered && (
+                            {inputError.is_gst_registered && (
                                 <p className="error text-[9px] text-red-500 mt-1">
                                   {inputError.is_gst_registered}
                                 </p>
@@ -1096,11 +1184,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             <button
                               type="submit"
                               className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
-                                loading || !isFormValid()
+                                loading
                                   ? "opacity-50 cursor-not-allowed"
                                   : "hover:bg-[#d40302]"
                               }`}
-                              disabled={loading || !isFormValid()}
+                              disabled={loading}
                             >
                               {loading ? (
                                 <div className="flex items-center">
