@@ -102,24 +102,78 @@ const Udyam = () => {
     number_of_years_in_business: "",
     ownership_proof: "",
     is_gst_registered: "",
+    otp: "",
+    terms: "",
+    communications: "",
   });
 
   const InputValue = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
 
-    // Live validation for loan amount
-    if (name === "loan_amount") {
-      const amount = parseFloat(value);
-      if (value && amount < 500000) {
+    // Real-time validation for all fields
+    if (value && value.trim() !== "") {
+      // Clear error for the current field
+      setInputError((prev) => ({
+        ...prev,
+        [name]: "",
+      }));
+
+      // Additional validation for specific fields
+      if (name === "email" && !isValidEmail(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          email: "Invalid Email",
+        }));
+      } else if (name === "mobile_number" && !isValidMobile(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          mobile_number: "Invalid Mobile Number",
+        }));
+      } else if (name === "pin_code" && !isValidPin(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          pin_code: "Invalid pin code",
+        }));
+      } else if (name === "city_name" && value.trim().length < 2) {
+        setInputError((prev) => ({
+          ...prev,
+          city_name: "Complete City Name is required",
+        }));
+      } else if (name === "first_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          first_name: "Name is required",
+        }));
+      } else if (name === "state_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          state_name: "State is required",
+        }));
+      } else if (name === "loan_amount" && Number(value) < 500000) {
         setInputError((prev) => ({
           ...prev,
           loan_amount: "Minimum loan amount should be ₹5,00,000",
         }));
-      } else {
+      } else if (name === "constitution" && !value.trim()) {
         setInputError((prev) => ({
           ...prev,
-          loan_amount: "",
+          constitution: "Constitution is required",
+        }));
+      } else if (name === "ownership_proof" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          ownership_proof: "Ownership Proof is required",
+        }));
+      } else if (name === "number_of_years_in_business" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          number_of_years_in_business: "Years in Business is required",
+        }));
+      } else if (name === "is_gst_registered" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          is_gst_registered: "GST Registration is required",
         }));
       }
     }
@@ -174,56 +228,39 @@ const Udyam = () => {
   const validate = () => {
     const errors = {};
 
-    const dob = new Date(formData.dob);
-    const today = new Date();
-    let age = today.getFullYear() - dob.getFullYear();
-    const monthDiff = today.getMonth() - dob.getMonth();
-    const dayDiff = today.getDate() - dob.getDate();
-
-    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-      age--;
+    if (!formData.first_name.trim()) {
+      errors.first_name = "Name is required";
     }
 
-    if (age < 21 || age > 60) {
-      errors.dob = "Age should be between 21 and 60";
-    }
+    if (!formData?.dob) {
+      errors.dob = "Date of Birth is required";
+    } else {
+      const dob = new Date(formData.dob);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      const dayDiff = today.getDate() - dob.getDate();
 
-    // if (!formData.first_name.trim()) {
-    //   errors.firstName = "First Name is required";
-    // }
-    if (formData.city_name.trim().length < 2) {
-      errors.city = "Complete City Name is required";
-    }
-    // if (!validatePanCard(formData.pan_number)) {
-    //   errors.pan = "Enter valid pan number";
-    // }
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
 
-    // if (!formData.last_name.trim()) {
-    //   errors.lastName = "Last Name is required";
-    // }
-
-    if (!formData.email.trim()) {
-      errors.Email = "Email is required";
-    } else if (!isValidEmail(formData.email)) {
-      errors.Email = "Invalid Email";
+      if (age < 21 || age > 60) {
+        errors.dob = "Age should be between 21 and 60";
+      }
     }
 
     if (!formData.mobile_number.trim()) {
-      errors.Mobile = "Mobile Number is required";
+      errors.mobile_number = "Mobile Number is required";
     } else if (!isValidMobile(formData.mobile_number)) {
-      errors.Mobile = "Invalid Mobile Number";
+      errors.mobile_number = "Invalid Mobile Number";
     }
 
-    if (!formData.city_name.trim()) {
-      errors.city = "City is required";
+    if (!formData.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!isValidEmail(formData.email)) {
+      errors.email = "Invalid Email";
     }
-
-    if (!formData.state_name.trim()) {
-      errors.state = "State is required";
-    }
-    // if (!formData.ownership_proof.trim()) {
-    //   errors.ownership_proof = "Ownership Proof is required";
-    // }
 
     if (!formData.pin_code.trim()) {
       errors.pin_code = "Pin-Code is required";
@@ -231,16 +268,124 @@ const Udyam = () => {
       errors.pin_code = "Invalid pin code";
     }
 
-    // Loan amount validation
+    if (!formData.city_name.trim()) {
+      errors.city_name = "City is required";
+    } else if (formData.city_name.trim().length < 2) {
+      errors.city_name = "Complete City Name is required";
+    }
+
+    if (!formData.state_name.trim()) {
+      errors.state_name = "State is required";
+    }
+
     if (!formData.loan_amount.trim()) {
       errors.loan_amount = "Loan Amount is required";
     } else if (Number(formData.loan_amount) < 500000) {
       errors.loan_amount = "Minimum loan amount should be ₹5,00,000";
     }
 
+    if (!formData.constitution.trim()) {
+      errors.constitution = "Constitution is required";
+    }
+
+    if (!formData.ownership_proof.trim()) {
+      errors.ownership_proof = "Ownership Proof is required";
+    }
+
+    if (!formData.number_of_years_in_business.trim()) {
+      errors.number_of_years_in_business = "Years in Business is required";
+    }
+
+    if (!formData.is_gst_registered) {
+      errors.is_gst_registered = "GST Registration is required";
+    }
+
+    // Add OTP validation
+    if (!enteredOtp || enteredOtp.toString().trim() === "") {
+      errors.otp = "OTP is required";
+    } else if (!otpVerification) {
+      errors.otp = "OTP verification failed";
+    }
+
+    // Add checkbox validation
+    if (!agreedTerms) {
+      errors.terms = "Please agree to Terms and Conditions";
+    }
+
+    if (!agreedComms) {
+      errors.communications = "Please agree to Communications";
+    }
+
     setInputError(errors);
+
+    // If there are errors, scroll to the first field with an error
+    if (Object.keys(errors).length > 0) {
+      scrollToFirstError(errors);
+    }
+
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
+  };
+
+  // Helper function to scroll to the first field with an error
+  const scrollToFirstError = (errors) => {
+    // Define the order of fields as they appear in the form
+    const fieldOrder = [
+      'first_name',
+      'dob', 
+      'mobile_number',
+      'otp',
+      'email',
+      'pin_code',
+      'city_name',
+      'state_name',
+      'loan_amount',
+      'constitution',
+      'ownership_proof',
+      'number_of_years_in_business',
+      'is_gst_registered',
+      'terms',
+      'communications'
+    ];
+
+    // Find the first field with an error
+    const firstErrorField = fieldOrder.find(field => errors[field]);
+
+    if (firstErrorField) {
+      // Create a selector based on the field name
+      let selector;
+      if (firstErrorField === 'is_gst_registered') {
+        // For radio buttons, scroll to the label
+        selector = 'input[name="is_gst_registered"]';
+      } else if (firstErrorField === 'otp') {
+        // For OTP field
+        selector = 'input[name="OTP"]';
+      } else if (firstErrorField === 'terms') {
+        // For terms checkbox
+        selector = 'input[type="checkbox"]:first-of-type';
+      } else if (firstErrorField === 'communications') {
+        // For communications checkbox
+        selector = 'input[type="checkbox"]:last-of-type';
+      } else {
+        // For other inputs, use name attribute
+        selector = `input[name="${firstErrorField}"], select[name="${firstErrorField}"]`;
+      }
+
+      const element = document.querySelector(selector);
+      if (element) {
+        // Scroll to the element with some offset for better visibility
+        element.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'center',
+          inline: 'nearest'
+        });
+        
+        // Optional: Focus the element after scrolling
+        setTimeout(() => {
+          element.focus();
+        }, 500);
+      }
+    }
   };
   const verify = () => {
     const errors = {};
@@ -279,101 +424,71 @@ const Udyam = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Check if both checkboxes are checked
-    if (!agreedTerms || !agreedComms) {
-      toast.error(
-        "Please agree to the Terms and Conditions and Communications."
-      );
-      return;
-    }
-    if (otpVerification) {
-      if (verify()) {
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
-          onSuccess: () => {
-            localStorage.setItem("thankyou", "form");
-            toast.success("Loan Application added successfully");
-            // router.push("/thank-you");
-            setTimeout(() => {
-              router.push("/thank-you?type=unsecured-business-loan-lead");
-            }, 2000);
-          },
-          onFail: (error) => {
-            console.log(error, "seterrorlog");
-            toast.success("A loan application already exists", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-            setTimeout(() => {
-              router.push(
-                `/apply/unsecured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-              );
-            }, 3000);
-          },
+
+    if (validate()) {
+      if (otpVerification) {
+        if (verify()) {
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+            postData: formData,
+            onSuccess: () => {
+              localStorage.setItem("thankyou", "form");
+              toast.success("Loan Application added successfully");
+              // router.push("/thank-you");
+              setTimeout(() => {
+                router.push("/thank-you?type=unsecured-business-loan-lead");
+              }, 2000);
+            },
+            onFail: (error) => {
+              console.log(error, "seterrorlog");
+              toast.success("A loan application already exists", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+              setTimeout(() => {
+                router.push(
+                  `/apply/unsecured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+                );
+              }, 3000);
+            },
+          });
+        }
+      }
+      if (!otpVerification) {
+        // Scroll to OTP field when verification is required
+        const otpElement = document.querySelector('input[name="OTP"]');
+        if (otpElement) {
+          otpElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center',
+            inline: 'nearest'
+          });
+          setTimeout(() => {
+            otpElement.focus();
+          }, 500);
+        }
+        
+        toast.error("OTP Verification is Required", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
         });
       }
     }
-    if (!otpVerification) {
-      toast.error("OTP Verification is Required", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-    }
   };
 
-  // Helper to check if all required fields are filled and valid, including OTP
-  const isFormValid = () => {
-    const requiredFields = [
-      "first_name",
-      "email",
-      "dob",
-      "mobile_number",
-      "pin_code",
-      "city_name",
-      "state_name",
-      "loan_amount",
-      "constitution",
-      "number_of_years_in_business",
-      // "business_annual_turnover",
-      "ownership_proof",
-      "is_gst_registered",
-    ];
-    for (const field of requiredFields) {
-      if (!formData[field] || formData[field].toString().trim() === "") {
-        return false;
-      }
-    }
-    // Both checkboxes must be checked
-    if (!agreedTerms || !agreedComms) {
-      return false;
-    }
-    // OTP must be entered and verified
-    if (
-      !enteredOtp ||
-      enteredOtp.toString().trim() === "" ||
-      !otpVerification
-    ) {
-      return false;
-    }
-    // Check if there are any input errors
-    if (Object.values(inputError).some((err) => err)) {
-      return false;
-    }
-    return true;
-  };
+
 
   const entityOptions = [
     { value: "proprietorship_firm", label: "Proprietorship Firm" },
@@ -538,6 +653,13 @@ const Udyam = () => {
   useEffect(() => {
     if (enteredOtp == otp) {
       setOtpVerification(true);
+      
+      // Clear OTP error when verification is successful
+      setInputError((prev) => ({
+        ...prev,
+        otp: "",
+      }));
+      
       toast.success("OTP Verified Successfully!", {
         position: "top-right",
         autoClose: 3000,
@@ -588,9 +710,11 @@ const Udyam = () => {
                       onChange={InputValue}
                       onInput={preventInput}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.first_name}
-                    </p>
+                    {inputError.first_name && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.first_name}
+                      </p>
+                    )}
                   </div>
                   <div className="relative">
                     <SimpleInput
@@ -618,9 +742,11 @@ const Udyam = () => {
                       onChange={InputValue}
                       disabled={otpVerification} 
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.mobile_number}
-                    </p>
+                    {inputError.mobile_number && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.mobile_number}
+                      </p>
+                    )}
                     <p className="absolute text-[8px]">
                       {otpVerification
                         ? "(Mobile number verified)"
@@ -634,9 +760,22 @@ const Udyam = () => {
                       name="OTP"
                       placeholder="OTP"
                       value={enteredOtp}
-                      onChange={(e) => setEnteredOtp(e.target.value)}
+                      onChange={(e) => {
+                        setEnteredOtp(e.target.value);
+                        // Clear OTP error when user starts typing
+                        if (e.target.value && e.target.value.trim() !== "") {
+                          setInputError((prev) => ({
+                            ...prev,
+                            otp: "",
+                          }));
+                        }
+                      }}
                     />
-                    <p className="error absolute text-[10px]"></p>
+                    {inputError.otp && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.otp}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <SimpleInput
@@ -647,9 +786,11 @@ const Udyam = () => {
                       value={formData.email}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.email}
-                    </p>
+                    {inputError.email && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.email}
+                      </p>
+                    )}
                   </div>
                   <div className="relative ">
                     <SimpleInput
@@ -661,9 +802,11 @@ const Udyam = () => {
                       onChange={InputValue}
                       onInput={preventInput}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.pin_code}
-                    </p>
+                    {inputError.pin_code && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.pin_code}
+                      </p>
+                    )}
                   </div>
                   <div className="">
                     <SimpleInput
@@ -681,9 +824,11 @@ const Udyam = () => {
                         );
                       }}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.city_name}
-                    </p>
+                    {inputError.city_name && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.city_name}
+                      </p>
+                    )}
                   </div>
                   <div className="">
                     <SelectionInput
@@ -695,9 +840,11 @@ const Udyam = () => {
                       value={formData.state_name}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.state_name}
-                    </p>
+                    {inputError.state_name && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.state_name}
+                      </p>
+                    )}
                   </div>
                   <div className="">
                     <SimpleInput
@@ -708,9 +855,11 @@ const Udyam = () => {
                       value={formData.loan_amount}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.loan_amount}
-                    </p>
+                    {inputError.loan_amount && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.loan_amount}
+                      </p>
+                    )}
                   </div>
                   <div className="">
                     <SelectionInput
@@ -722,9 +871,11 @@ const Udyam = () => {
                       value={formData.constitution}
                       onChange={handleConstitutionChange}
                     />
-                    <p className="error text-[10px]">
-                      {inputError.constitution}
-                    </p>
+                    {inputError.constitution && (
+                      <p className="error text-[10px] text-red-500">
+                        {inputError.constitution}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <SelectionInput
@@ -736,9 +887,11 @@ const Udyam = () => {
                       value={formData.ownership_proof}
                       onChange={InputValue}
                     />
-                    <p className="error absolute text-[10px]">
-                      {inputError.ownership_proof}
-                    </p>
+                    {inputError.ownership_proof && (
+                      <p className="error absolute text-[10px] text-red-500">
+                        {inputError.ownership_proof}
+                      </p>
+                    )}
                   </div>
                   <div className="">
                     <SelectionInput
@@ -750,9 +903,11 @@ const Udyam = () => {
                       value={formData.number_of_years_in_business}
                       onChange={InputValue}
                     />
-                    <p className="error text-[10px]">
-                      {inputError.number_of_years_in_business}
-                    </p>
+                    {inputError.number_of_years_in_business && (
+                      <p className="error text-[10px] text-red-500">
+                        {inputError.number_of_years_in_business}
+                      </p>
+                    )}
                   </div>
                   {/* <div className="">
                     <SelectionInput
@@ -827,7 +982,13 @@ const Udyam = () => {
                       type="checkbox"
                       required
                       checked={agreedTerms}
-                      onChange={(e) => setAgreedTerms(e.target.checked)}
+                      onChange={(e) => {
+                        setAgreedTerms(e.target.checked);
+                        // Clear terms error when checkbox is checked
+                        if (e.target.checked) {
+                          setInputError(prev => ({ ...prev, terms: "" }));
+                        }
+                      }}
                     />
                     <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                       I agree to{" "}
@@ -843,6 +1004,11 @@ const Udyam = () => {
                       and authorize Ambit Finvest to contact me.
                     </h1>
                   </label>
+                  {inputError.terms && (
+                    <p className="error text-[10px] text-red-500 mb-2">
+                      {inputError.terms}
+                    </p>
+                  )}
                   <div className="flex items-start md:items-center">
                     <label className="flex items-start cursor-pointer w-full">
                       <input
@@ -850,7 +1016,13 @@ const Udyam = () => {
                         required
                         className="text-[#f30402] mt-1"
                         checked={agreedComms}
-                        onChange={(e) => setAgreedComms(e.target.checked)}
+                        onChange={(e) => {
+                          setAgreedComms(e.target.checked);
+                          // Clear communications error when checkbox is checked
+                          if (e.target.checked) {
+                            setInputError(prev => ({ ...prev, communications: "" }));
+                          }
+                        }}
                       />
                       <span className="md:text-[0.65rem] text-base italic leading-5 ml-2 select-none">
                         I agree to receive communications and authorize Ambit
@@ -858,6 +1030,11 @@ const Udyam = () => {
                       </span>
                     </label>
                   </div>
+                  {inputError.communications && (
+                    <p className="error text-[10px] text-red-500 mt-1">
+                      {inputError.communications}
+                    </p>
+                  )}
                 </>
               </>
               {/* )} */}
@@ -979,11 +1156,11 @@ const Udyam = () => {
                 <button
                   type="submit"
                   className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
-                    loading || !isFormValid()
+                    loading
                       ? "opacity-50 cursor-not-allowed"
                       : "hover:bg-[#d40302]"
                   }`}
-                  disabled={loading || !isFormValid()}
+                  disabled={loading}
                   onClick={handleSubmit}
                 >
                   {loading ? (
