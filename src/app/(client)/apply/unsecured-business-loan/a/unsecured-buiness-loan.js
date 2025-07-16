@@ -860,19 +860,14 @@ const Vyapar = ({ setNextClicked }) => {
                             placeholder="OTP"
                             value={enteredOtp}
                             onChange={(e) => {
-                              const otpValue = e.target.value;
-                              setEnteredOtp(otpValue);
-                              
-                              // Real-time OTP validation
-                              setInputError((prev) => {
-                                const updated = { ...prev };
-                                if (!otpValue || otpValue.toString().trim() === "") {
-                                  updated.otp = "OTP is required";
-                                } else {
-                                  delete updated.otp;
-                                }
-                                return updated;
-                              });
+                              setEnteredOtp(e.target.value);
+                              // Clear OTP error when user starts typing
+                              if (e.target.value && e.target.value.trim() !== "") {
+                                setInputError((prev) => ({
+                                  ...prev,
+                                  otp: "",
+                                }));
+                              }
                             }}
                             tick={tick}
                           />

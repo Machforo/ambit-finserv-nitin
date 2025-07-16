@@ -130,7 +130,120 @@ const UsedCarLoan = () => {
   });
 
   const InputValue = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+
+    // Real-time validation for all fields
+    if (value && value.trim() !== "") {
+      // Clear error for the current field
+      setInputError((prev) => ({
+        ...prev,
+        [name]: "",
+      }));
+
+      // Additional validation for specific fields
+      if (name === "email" && !isValidEmail(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          Email: "Invalid Email",
+        }));
+      } else if (name === "mobile_number" && !isValidMobile(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          Mobile: "Invalid Mobile Number",
+        }));
+      } else if (name === "pin_code" && !isValidPin(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          pin_code: "Invalid pin code",
+        }));
+      } else if (name === "city_name" && value.trim().length < 2) {
+        setInputError((prev) => ({
+          ...prev,
+          city: "Complete City Name is required",
+        }));
+      } else if (name === "first_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          firstName: "First Name is required",
+        }));
+      } else if (name === "last_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          lastName: "Last Name is required",
+        }));
+      } else if (name === "pan_number" && !validatePanCard(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          pan: "Enter valid pan number",
+        }));
+      } else if (name === "aadhar_number" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          aadhar: "Aadhar Number is required",
+        }));
+      } else if (name === "dl_number" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          driving: "Driving License Number is required",
+        }));
+      } else if (name === "state_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          state: "State is required",
+        }));
+      } else if (name === "loan_amount" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          loanAmount: "Loan Amount is required",
+        }));
+      } else if (name === "loan_duration" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          loanDuration: "Loan Duration is required",
+        }));
+      } else if (name === "income" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          income: "Income is required",
+        }));
+      } else if (name === "resident_ownership" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          residentOwnership: "Resident Ownership is required",
+        }));
+      } else if (name === "customer_profile" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          profile: "Customer Profile is required",
+        }));
+      } else if (name === "business_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          businessName: "Business Name is required",
+        }));
+      } else if (name === "business_pincode" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          businessPincode: "Business Pincode is required",
+        }));
+      } else if (name === "last_twelve_month_sales" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          sales: "Last Twelve Month Sales is required",
+        }));
+      } else if (name === "constitution" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          constitution: "Constitution is required",
+        }));
+      } else if (name === "number_of_years_in_business" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          YearsInBusiness: "Years in Business is required",
+        }));
+      }
+    }
   };
   const preventInput = (e) => {
     if (
@@ -147,9 +260,39 @@ const UsedCarLoan = () => {
     }
   };
   const handleDateChange = (event) => {
-    setFormData({ ...formData, dob: event.target.value });
-    setSelectedDate(event.target.value);
-    // You can perform any additional actions here based on the updated date
+    const dobValue = event.target.value;
+    setFormData({ ...formData, dob: dobValue });
+    setSelectedDate(dobValue);
+
+    // Clear DOB error and validate age in real-time
+    if (dobValue) {
+      const dob = new Date(dobValue);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDiff = today.getMonth() - dob.getMonth();
+      const dayDiff = today.getDate() - dob.getDate();
+
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+
+      if (age < 18 || age > 60) {
+        setInputError((prev) => ({
+          ...prev,
+          dob: "Age should be between 18 and 60",
+        }));
+      } else {
+        setInputError((prev) => ({
+          ...prev,
+          dob: "",
+        }));
+      }
+    } else {
+      setInputError((prev) => ({
+        ...prev,
+        dob: "",
+      }));
+    }
   };
   const validate = () => {
     const errors = {};

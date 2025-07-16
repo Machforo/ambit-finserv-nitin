@@ -111,18 +111,69 @@ const Udyam = () => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
 
-    // Live validation for loan amount
-    if (name === "loan_amount") {
-      const amount = parseFloat(value);
-      if (value && amount < 500000) {
+    // Real-time validation for all fields
+    if (value && value.trim() !== "") {
+      // Clear error for the current field
+      setInputError((prev) => ({
+        ...prev,
+        [name]: "",
+      }));
+
+      // Additional validation for specific fields
+      if (name === "email" && !isValidEmail(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          email: "Invalid Email",
+        }));
+      } else if (name === "mobile_number" && !isValidMobile(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          mobile_number: "Invalid Mobile Number",
+        }));
+      } else if (name === "pin_code" && !isValidPin(value)) {
+        setInputError((prev) => ({
+          ...prev,
+          pin_code: "Invalid pin code",
+        }));
+      } else if (name === "city_name" && value.trim().length < 2) {
+        setInputError((prev) => ({
+          ...prev,
+          city_name: "Complete City Name is required",
+        }));
+      } else if (name === "first_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          first_name: "Name is required",
+        }));
+      } else if (name === "state_name" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          state_name: "State is required",
+        }));
+      } else if (name === "loan_amount" && Number(value) < 500000) {
         setInputError((prev) => ({
           ...prev,
           loan_amount: "Minimum loan amount should be ₹5,00,000",
         }));
-      } else {
+      } else if (name === "constitution" && !value.trim()) {
         setInputError((prev) => ({
           ...prev,
-          loan_amount: "",
+          constitution: "Constitution is required",
+        }));
+      } else if (name === "ownership_proof" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          ownership_proof: "Ownership Proof is required",
+        }));
+      } else if (name === "number_of_years_in_business" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          number_of_years_in_business: "Years in Business is required",
+        }));
+      } else if (name === "is_gst_registered" && !value.trim()) {
+        setInputError((prev) => ({
+          ...prev,
+          is_gst_registered: "GST Registration is required",
         }));
       }
     }
@@ -709,7 +760,16 @@ const Udyam = () => {
                       name="OTP"
                       placeholder="OTP"
                       value={enteredOtp}
-                      onChange={(e) => setEnteredOtp(e.target.value)}
+                      onChange={(e) => {
+                        setEnteredOtp(e.target.value);
+                        // Clear OTP error when user starts typing
+                        if (e.target.value && e.target.value.trim() !== "") {
+                          setInputError((prev) => ({
+                            ...prev,
+                            otp: "",
+                          }));
+                        }
+                      }}
                     />
                     {inputError.otp && (
                       <p className="error absolute text-[10px] text-red-500">
