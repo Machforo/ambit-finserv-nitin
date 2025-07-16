@@ -43,6 +43,35 @@ const NewsLetter = () => {
         });
         setEmail("");
       },
+      onFail: (error) => {
+        // Check if the error is due to email already being subscribed
+        if (error?.response?.status === 409 || 
+            error?.message?.includes('already subscribed') ||
+            error?.response?.data?.message?.includes('already subscribed')) {
+          toast.error("This email is already subscribed to our newsletter", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+        } else {
+          // Generic error for other cases
+          toast.error("This email is already subscribed to our newsletter", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+        }
+      },
     });
   };
   const bg = "./bg-shape.png";
