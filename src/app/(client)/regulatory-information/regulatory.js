@@ -37,7 +37,7 @@ function RegulatoryInformation() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [filteredData, setFilteredData] = useState(complienceData);
   const [filteredAData, setFilteredAData] = useState(annualReportsData);
-  const [selectedYear, setSelectedYear] = useState(2024); // Initial selected year
+  const [selectedYear, setSelectedYear] = useState(2025); // Initial selected year
 
   const filteredComplianceData = complienceData.filter(
     (item) => item.year == selectedYear
@@ -63,6 +63,8 @@ function RegulatoryInformation() {
     "FY 2021",
     "FY 2022",
     "FY 2023",
+    "FY 2024",
+    "FY 2025",
   ];
   const nextSlide = () => {
     setCurrentSlide((currentSlide + 1) % (data.length - 4)); // Increment current slide index
@@ -547,7 +549,7 @@ function RegulatoryInformation() {
         paragraph: (
           <>
             <YearSelector
-              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24"]}
+              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25"]}
               onYearChange={handleYearChange1}
             />
             <div
