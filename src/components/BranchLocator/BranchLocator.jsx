@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from "react";
 import { IoMdCall } from "react-icons/io";
 import { RiDirectionLine } from "react-icons/ri";
+import { FaSearch } from "react-icons/fa";
+
 const BranchLocator = ({ branchAddress }) => {
   // State for dropdown open/close and selected city
   console.log(branchAddress, "branchAddress");
@@ -10,11 +12,51 @@ const BranchLocator = ({ branchAddress }) => {
   const [isOpen, setOpen] = useState({});
   const [selectedCity, setSelectedCity] = useState({});
   const [locationList, setLocationList] = useState();
-  // console.log(branchAddress);
+  const [searchQuery, setSearchQuery] = useState({}); // Add search state for each state
+
   // Function to handle dropdown click
   const handleDropdownClick = (state) => {
     setOpen((prevState) => ({ [state]: !prevState[state] }));
+    // Clear search when opening dropdown
+    if (!isOpen[state]) {
+      setSearchQuery((prev) => ({ ...prev, [state]: "" }));
+    }
   };
+
+  // Function to handle search input change
+  const handleSearchChange = (state, value) => {
+    setSearchQuery((prev) => ({ ...prev, [state]: value }));
+  };
+
+  // Function to get filtered and sorted cities for a state
+  const getFilteredCities = (state) => {
+    const stateLocations = branchAddress.filter((item) => item.state === state);
+    let allCities = [];
+
+    stateLocations.forEach((location) => {
+      if (Array.isArray(location.branch_location)) {
+        allCities.push(...location.branch_location);
+      } else {
+        allCities.push(location.branch_location);
+      }
+    });
+
+    // Remove duplicates and sort alphabetically
+    const uniqueCities = [...new Set(allCities)].sort((a, b) => 
+      a.toLowerCase().localeCompare(b.toLowerCase())
+    );
+
+    // Filter based on search query
+    const searchTerm = searchQuery[state] || "";
+    if (searchTerm.trim() === "") {
+      return uniqueCities;
+    }
+
+    return uniqueCities.filter(city => 
+      city.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  };
+
   const uniqueStates = Array.from(
     new Set(branchAddress.map((item) => item.state))
   );
@@ -204,38 +246,36 @@ const BranchLocator = ({ branchAddress }) => {
                         aria-orientation="vertical"
                         aria-labelledby={`options-menu-${state}`}
                       >
+                        {/* Search Box */}
+                        <div className="px-3 py-2 border-b border-gray-200">
+                          <div className="relative">
+                            <FaSearch className="absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm" />
+                            <input
+                              type="text"
+                              placeholder="Search cities..."
+                              value={searchQuery[state] || ""}
+                              onChange={(e) => handleSearchChange(state, e.target.value)}
+                              className="w-full pl-8 pr-3 py-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                            />
+                          </div>
+                        </div>
+                        
                         <div className="py-1 h-60 overflow-y-auto" role="none">
-                          {branchAddress
-                            .filter((item) => item.state === state)
-                            .map((location, cityIndex) =>
-                              Array.isArray(location.branch_location) ? (
-                                location.branch_location.map((city, index) => (
-                                  <p
-                                    key={index}
-                                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                    onClick={() =>
-                                      handleCitySelect(city, state)
-                                    }
-                                  >
-                                    {city}
-                                  </p>
-                                ))
-                              ) : (
-                                <p
-                                  key={cityIndex}
-                                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                  onClick={() =>
-                                    handleCitySelect(
-                                      location.branch_address,
-                                      location.branch_location
-                                    )
-                                  }
-                                >
-                                  {location.branch_location}
-                                </p>
-                              )
-                            )}
-                        </div>{" "}
+                          {getFilteredCities(state).map((city, index) => (
+                            <p
+                              key={index}
+                              className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
+                              onClick={() => handleCitySelect(city, state)}
+                            >
+                              {city}
+                            </p>
+                          ))}
+                          {getFilteredCities(state).length === 0 && (
+                            <p className="block px-4 py-2 text-sm text-gray-500 italic">
+                              No cities found
+                            </p>
+                          )}
+                        </div>
                       </div>
                     )}
                   </div>
