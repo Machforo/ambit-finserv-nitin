@@ -756,30 +756,15 @@ export default function QRCForm() {
       <div className="bg-white shadow-2xl overflow-hidden">
         <div className="grid lg:grid-cols-2 gap-0">
           {/* Left Side - Image */}
-          <div className="relative ">
-            {/* <div className="text-center text-white space-y-6"> */}
-            <div className="relative mx-auto w-full h-full">
+          <div className="relative flex items-center justify-center min-h-[350px] md:min-h-[600px] lg:min-h-[600px]">
+            <div className="relative w-full h-[100%] mx-auto">
               <Image
-                src="/query.jpg"
+                src="/qrc-form.jpg"
                 alt="Contact Us"
                 fill
-                className="object-cover object-bottom filter brightness-110"
+                className="object-cover object-center filter brightness-110"
               />
             </div>
-            {/* <h1 className="text-4xl font-bold mb-4">
-                We&apos;re Here to Help
-              </h1>
-              <p className="text-lg opacity-90 leading-relaxed">
-                Have a question, request, or complaint? We value your feedback
-                and are committed to providing you with the best service
-                possible.
-              </p> */}
-            {/* <div className="flex items-center justify-center space-x-4 mt-8">
-                <div className="w-12 h-1 bg-white/30 rounded"></div>
-                <div className="w-8 h-1 bg-white rounded"></div>
-                <div className="w-12 h-1 bg-white/30 rounded"></div>
-              </div> */}
-            {/* </div> */}
           </div>
 
           {/* Right Side - Form */}
@@ -959,7 +944,7 @@ export default function QRCForm() {
                 </div>
 
                 <DocumentUploadField
-                  label="Supporting Documents"
+                  label="Please attach supporting documents (Payment Receipt/CIBIL Report/TDS Certificate)"
                   name="supportingDocuments"
                   formData={formData}
                   openUploadModal={openUploadModal}
