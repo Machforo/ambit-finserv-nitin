@@ -3,7 +3,7 @@ import BackToTop from "@/src/components/BackToTop";
 import banner from "@/src/assets/images/banner/bannerr1.jpeg";
 import banner1 from "@/src/assets/images/banner/secondbanner.jpeg";
 import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
-import NewsLetter from "@/src/components/newsLetter";
+// import NewsLetter from "@/src/components/newsLetter";
 
 
 export const metadata = {
@@ -180,7 +180,7 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </div>
-      <NewsLetter />
+      {/* <NewsLetter /> */}
     </div>
   );
 };
