@@ -205,6 +205,10 @@ const apiUrls = {
     getTopupLoan: "/api/v1/topupLoan/get",
     checkMobileNumber: "/api/v1/topupLoan/check-mobile",
   },
+  qrcForm: {
+    addQRCForm: "/api/v1/qrForm/create",
+    getQRCForm: "/api/v1/qrForm/get",
+  }
 };
 
 export default apiUrls;
