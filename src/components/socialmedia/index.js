@@ -42,7 +42,7 @@ const SocialMediaIcons = () => {
     },
     {
       icon: <FaLinkedin />,
-      url: `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
+      url: `https://www.linkedin.com/showcase/ambitfinvest/?mini=true&url=${encodeURIComponent(
         currentUrl
       )}`,
       bgColor: "bg-blue-100",

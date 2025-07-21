@@ -220,7 +220,7 @@ export default function RootLayout({ children }) {
               sameAs: [
                 "https://www.facebook.com/ambitfinvest",
                 "https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA==",
-                "https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in",
+                "https://www.linkedin.com/showcase/ambitfinvest/",
               ],
             }),
           }}

@@ -70,7 +70,7 @@ export default function Footer() {
             <a 
               aria-label="linkedin"
               target="_blank"
-              href="https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in"
+              href="https://www.linkedin.com/showcase/ambitfinvest/"
             >
               <FaLinkedin
                 fill="black"

@@ -284,7 +284,7 @@ const Navbar = () => {
           <a
             className="hidden md:inline-flex"
             target="_blank"
-            href="https://www.linkedin.com/company/ambit-private-limited/?originalSubdomain=in"
+            href="https://www.linkedin.com/showcase/ambitfinvest/"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
