@@ -107,8 +107,8 @@ const Navbar = () => {
   };
   const MoreOptions = [
     { name: "Partnerships", link: "/partnership" },
-    { name: "Connector Onboarding", link: "/connector_onboarding" },
-    { name: "Top-Up Loan", link: "/topup-loan" },
+    // { name: "Connector Onboarding", link: "/connector_onboarding" },
+    // { name: "Top-Up Loan", link: "/topup-loan" },
     { name: "Awards", link: "/awards" },
     { name: "FAQs", link: "/FAQ" },
     // { name: "Pay EMI using QR", link: "/payment-via-emi" },
