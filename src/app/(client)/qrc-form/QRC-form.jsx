@@ -534,8 +534,8 @@ export default function QRCForm() {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              CustomerId: "5",
-              Authorization: "Bearer UPsujtdKhLmjGN2hMiFV7EwUPoGMNn43",
+              CustomerId: "4",
+              Authorization: "Bearer UPsujtdKhLmjGN2hMifV7EwUPoGMNn67",
               "X-API-Key": "{{token}}",
             },
             body: JSON.stringify(simplify360Data),

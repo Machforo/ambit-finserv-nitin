@@ -74,6 +74,10 @@ const nextConfig = {
       {
         source: "/api/user-manual",
         destination:"https://ambittestbucket.s3.eu-north-1.amazonaws.com/FAQs+related+to+your+loan+account.pdf"
+      },
+      {
+        source: "/api/simplify360/createticket",
+        destination: "https://data3.simplify360.com/bmapi/feedbackform/v1/createticket",
       }
     ];
   },
