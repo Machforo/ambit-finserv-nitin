@@ -30,7 +30,7 @@ const ClientLayout = ({ children }) => {
       {children}
       <Footer />
       
-      {/* Simplify360 Widget Scripts */}
+      {/* Simplify360 Widget Scripts
       <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
       <Script
         src="https://d2m39s2m8ekg0f.cloudfront.net/Simplify360Chat.js"
@@ -296,7 +296,7 @@ const ClientLayout = ({ children }) => {
             }
           });
         `}
-      </Script>
+      </Script> */}
     </>
   );
 };
