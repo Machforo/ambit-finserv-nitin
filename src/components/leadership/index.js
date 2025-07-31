@@ -305,6 +305,18 @@ export default function LeaderShip() {
       ],
     },
     {
+      name: "Prateek Garg",
+      post: "Head - B2B Business",
+      src: eleven,
+      description: [
+        "Mr. Prateek Garg heads the Unsecured-Prime Business, along with Banking Correspondent/Co-lending Partnerships and the Digital Lending Business at Ambit Finvest.",
+        "He has over 13 years of experience in the lending space, with extensive experience in Mid & Large Corporate Loan Origination, Syndication, Structured Credit, and Securitization of MSME loans. He has played an instrumental role in setting up the Banking Correspondent/Co-lending Channel and Securitization businesses for secured and unsecured loan products.",
+        "Before joining Ambit, he worked with Barclays Bank, Yes Bank, and Clix Capital.",
+        "Mr. Garg holds an MBA from IIM Mumbai (Erstwhile NITIE) and a Bachelor of Engineering (Hons.) from BITS Pilani. He is also a Chartered Financial Analyst from the CFA Institute, USA.",
+      ],
+    },
+
+    {
       name: "Subramaniam Iyer",
       post: "Head of Vehicle Finance",
       src: seventeen,
@@ -327,58 +339,12 @@ export default function LeaderShip() {
       ],
     },
     {
-      name: "Hansraj Thakur",
-      post: "Head of Secured-Prime LAP and Education K-12 Business",
-      src: six,
+      name: "Amit Shukla",
+      post: "CTO",
+      src: four,
       description: [
-        "Mr. Hansraj Thakur heads the Secured-Prime LAP and Education K-12 business at Ambit Finvest.",
-        "He has more than 25 years of experience in Wholesale Banking, Mid-Market, and MSME lending, with a proven track record of scaling and managing sustainable and profitable businesses.",
-        "Prior to joining Ambit, he worked with Indostar Capital as Head of Secured and Unsecured MSME Business, where he was instrumental in setting up and scaling the MSME business to an AUM of ₹2500+ crores. Previously, he worked with Standard Chartered Bank as Head - India & South Asia Business for Medium and Small Businesses, where he managed an asset book of ₹12000+ crores and a liability book of ₹3500+ crores. He has also held the position of Head SME at IDFC Bank and worked with other organisations such as Global Trust Bank, Development Credit Bank, and Shriram Investment Services.",
-        "Mr. Thakur has completed his MBA from Chetana’s Institute of Management & Research. He also holds a degree in B.com from Rizvi College.",
-      ],
-    },
-    {
-      name: "Umashankar Iyer",
-      post: "Head of Unsecured-Direct Business",
-      src: twenty,
-      description: [
-        "Mr. Umashankar Iyer heads the Unsecured-Direct Business at Ambit Finvest.",
-        "He has more than 25 years of experience in the lending industry, with expertise spanning Sales, Portfolio Management, Product Management, and Channel management.",
-        "Prior to joining Ambit, he worked with Kinara Capital as Head of Sales. Previously, he held substantial positions at Muthoot Fincorp, Fullerton India, and Shriram Transport Finance.",
-        "Mr. Iyer completed his MBA from Adam Smith University (UK) and Vinayaka University. He earned his Bachelor of Science in Electronics from Bangalore University.",
-      ],
-    },
-    {
-      name: "Prateek Garg",
-      post: "Head - B2B Business",
-      src: eleven,
-      description: [
-        "Mr. Prateek Garg heads the Unsecured-Prime Business, along with Banking Correspondent/Co-lending Partnerships and the Digital Lending Business at Ambit Finvest.",
-        "He has over 13 years of experience in the lending space, with extensive experience in Mid & Large Corporate Loan Origination, Syndication, Structured Credit, and Securitization of MSME loans. He has played an instrumental role in setting up the Banking Correspondent/Co-lending Channel and Securitization businesses for secured and unsecured loan products.",
-        "Before joining Ambit, he worked with Barclays Bank, Yes Bank, and Clix Capital.",
-        "Mr. Garg holds an MBA from IIM Mumbai (Erstwhile NITIE) and a Bachelor of Engineering (Hons.) from BITS Pilani. He is also a Chartered Financial Analyst from the CFA Institute, USA.",
-      ],
-    },
-    {
-      name: "Premankur Jana",
-      post: "Chief Analytics Officer & Chief Marketing Officer",
-      src: twelve,
-      description: [
-        "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
-        "He has more than 13 years of experience in the lending space across diverse roles like Credit Underwriting and Loan Origination across MSME, Mid and Large Corporate segments, Syndication, Structured Finance, Strategy, Marketing, and Business Intelligence & Analytics functions. He has played a pivotal role in setting up and scaling the Marketing Function and executing several Strategic and Digital Transformation projects.",
-        "Before joining Ambit Finvest, he worked with L&T Finance, Axis Bank, and Wipro Technologies.",
-        "Mr. Jana holds an MBA from SP Jain Institute of Management and Research, Mumbai, and a degree in Bachelor of Technology from West Bengal University of Technology.",
-      ],
-    },
-    {
-      name: "Abhijeet Singh",
-      post: "Head - Alliances",
-      src: one,
-      description: [
-        "Mr. Abhijeet Singh heads the Strategic Alliances function at Ambit Finvest.",
-        "He has more than 15 years of experience in the lending space, with expertise spanning Credit Underwriting, Sales, and Structured Finance, and has played an instrumental role in credit automation and setting up the scorecard-based underwriting ecosystem.",
-        "Before joining Ambit Finvest, he worked with South Indian Bank, Yes Bank, and Fintree Finance.",
-        "Mr. Singh holds an MBA from Alliance Business School. He has also attended leadership and digital transformation courses at IIM-Ahmedabad.",
+        "Mr. Amit Shukla is the Chief Technology Officer (CTO) at Ambit Finvest.",
+        "Amit has around two decades of extensive experience in the technology space within the BFSI industry. His expertise spans Solution Architecture, Product Development, Engineering, Consulting, Support, Automation, Artificial Intelligence, Data Science, and Cybersecurity. His proficiency covers various areas.",
       ],
     },
     {
@@ -403,6 +369,41 @@ export default function LeaderShip() {
         "Mr. Lohia holds an MBA in Finance from IBS, Hyderabad, and Diploma in Treasury & Risk management from IIBF.",
       ],
     },
+
+
+    // {
+    //   name: "Hansraj Thakur",
+    //   post: "Head of Secured-Prime LAP and Education K-12 Business",
+    //   src: six,
+    //   description: [
+    //     "Mr. Hansraj Thakur heads the Secured-Prime LAP and Education K-12 business at Ambit Finvest.",
+    //     "He has more than 25 years of experience in Wholesale Banking, Mid-Market, and MSME lending, with a proven track record of scaling and managing sustainable and profitable businesses.",
+    //     "Prior to joining Ambit, he worked with Indostar Capital as Head of Secured and Unsecured MSME Business, where he was instrumental in setting up and scaling the MSME business to an AUM of ₹2500+ crores. Previously, he worked with Standard Chartered Bank as Head - India & South Asia Business for Medium and Small Businesses, where he managed an asset book of ₹12000+ crores and a liability book of ₹3500+ crores. He has also held the position of Head SME at IDFC Bank and worked with other organisations such as Global Trust Bank, Development Credit Bank, and Shriram Investment Services.",
+    //     "Mr. Thakur has completed his MBA from Chetana’s Institute of Management & Research. He also holds a degree in B.com from Rizvi College.",
+    //   ],
+    // },
+    // {
+    //   name: "Umashankar Iyer",
+    //   post: "Head of Unsecured-Direct Business",
+    //   src: twenty,
+    //   description: [
+    //     "Mr. Umashankar Iyer heads the Unsecured-Direct Business at Ambit Finvest.",
+    //     "He has more than 25 years of experience in the lending industry, with expertise spanning Sales, Portfolio Management, Product Management, and Channel management.",
+    //     "Prior to joining Ambit, he worked with Kinara Capital as Head of Sales. Previously, he held substantial positions at Muthoot Fincorp, Fullerton India, and Shriram Transport Finance.",
+    //     "Mr. Iyer completed his MBA from Adam Smith University (UK) and Vinayaka University. He earned his Bachelor of Science in Electronics from Bangalore University.",
+    //   ],
+    // },
+    {
+      name: "Premankur Jana",
+      post: "Chief Analytics Officer & Chief Marketing Officer",
+      src: twelve,
+      description: [
+        "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
+        "He has more than 13 years of experience in the lending space across diverse roles like Credit Underwriting and Loan Origination across MSME, Mid and Large Corporate segments, Syndication, Structured Finance, Strategy, Marketing, and Business Intelligence & Analytics functions. He has played a pivotal role in setting up and scaling the Marketing Function and executing several Strategic and Digital Transformation projects.",
+        "Before joining Ambit Finvest, he worked with L&T Finance, Axis Bank, and Wipro Technologies.",
+        "Mr. Jana holds an MBA from SP Jain Institute of Management and Research, Mumbai, and a degree in Bachelor of Technology from West Bengal University of Technology.",
+      ],
+    },
     {
       name: "Vaseem Khan",
       post: "Head - Operations",
@@ -425,6 +426,27 @@ export default function LeaderShip() {
         "Ms. Talesara is a qualified Company Secretary and has a diploma in Finance from Symbiosis Centre for Distance Learning. She holds a Bachelor's degree in Commerce from Mohanlal Sukhadia University.",
       ],
     },
+    {
+      name: "Priyanka Kumari",
+      post: "Head - Human Resources",
+      src: priyankaKumari,
+      description: [
+        "Ms. Priyanka heads the Human Resources function at Ambit Finvest.",
+        "She has over 13 years of extensive experience in BFSI sector. Priyanka has successfully led initiatives across talent acquisition, HR automation and analytics. She has been instrumental in transforming businesses through cutting edge technology and people processes and continues to redefine the role of HR in an agile work environment. Before joining Ambit Finvest, she has worked with Piramal Finance, Yes Bank, ICICI Bank. Ms. Kumari holds PGDM – HR from Balaji Institute of Modern Management, Pune.",
+      ],
+    },
+
+    {
+      name: "Abhijeet Singh",
+      post: "Head - Alliances",
+      src: one,
+      description: [
+        "Mr. Abhijeet Singh heads the Strategic Alliances function at Ambit Finvest.",
+        "He has more than 15 years of experience in the lending space, with expertise spanning Credit Underwriting, Sales, and Structured Finance, and has played an instrumental role in credit automation and setting up the scorecard-based underwriting ecosystem.",
+        "Before joining Ambit Finvest, he worked with South Indian Bank, Yes Bank, and Fintree Finance.",
+        "Mr. Singh holds an MBA from Alliance Business School. He has also attended leadership and digital transformation courses at IIM-Ahmedabad.",
+      ],
+    },
     // {
     //   name: "Navin Mishra",
     //   post: "Head - Human Resources",
@@ -436,24 +458,6 @@ export default function LeaderShip() {
     //     "Mr. Mishra holds an MBA from Jaipur National University and a Bachelor of Arts degree from Delhi University.",
     //   ],
     // },
-    {
-      name: "Amit Shukla",
-      post: "CTO",
-      src: four,
-      description: [
-        "Mr. Amit Shukla is the Chief Technology Officer (CTO) at Ambit Finvest.",
-        "Amit has around two decades of extensive experience in the technology space within the BFSI industry. His expertise spans Solution Architecture, Product Development, Engineering, Consulting, Support, Automation, Artificial Intelligence, Data Science, and Cybersecurity. His proficiency covers various areas.",
-      ],
-    },
-    {
-      name: "Priyanka Kumari",
-      post: "Head - Human Resources",
-      src: priyankaKumari,
-      description: [
-        "Ms. Priyanka heads the Human Resources function at Ambit Finvest.",
-        "She has over 13 years of extensive experience in BFSI sector. Priyanka has successfully led initiatives across talent acquisition, HR automation and analytics. She has been instrumental in transforming businesses through cutting edge technology and people processes and continues to redefine the role of HR in an agile work environment. Before joining Ambit Finvest, she has worked with Piramal Finance, Yes Bank, ICICI Bank. Ms. Kumari holds PGDM – HR from Balaji Institute of Modern Management, Pune.",
-      ],
-    },
   ];
   return (
     <div id="leadership" className="w-screen">
