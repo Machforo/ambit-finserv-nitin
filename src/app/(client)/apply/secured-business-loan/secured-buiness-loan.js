@@ -5,8 +5,8 @@ import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+// import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
+// import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -502,11 +502,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 ).toUTCString();
                 document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
                 toast.success("Loan application already exists");
-                setTimeout(() => {
-                  router.push(
-                    `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-                  );
-                }, 3000);
+                // setTimeout(() => {
+                //   router.push(
+                //     `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+                //   );
+                // }, 3000);
                 setSubmitting(false);
               },
               onFail: async (error) => {

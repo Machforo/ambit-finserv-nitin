@@ -7,8 +7,8 @@ import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 // import VyaparLoanApply from "@/src/assets/images/udyamLoanApply.jpg";
-import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+// import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
+// import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -451,11 +451,11 @@ const Udyam = () => {
                 progress: undefined,
                 style: { marginTop: "60px" },
               });
-              setTimeout(() => {
-                router.push(
-                  `/apply/unsecured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-                );
-              }, 3000);
+              // setTimeout(() => {
+              //   router.push(
+              //     `/apply/unsecured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+              //   );
+              // }, 3000);
             },
           });
         }
