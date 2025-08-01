@@ -4,16 +4,18 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
+import EnhancedDatePicker from "@/src/components/EnhancedDatePicker/EnhancedDatePicker";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-// import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-// import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
+import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/new-banner-mobile-view.jpg";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
-import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
-import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
+import Script from "next/script";
+import Modal from "react-modal";
+import { RxCross2 } from "react-icons/rx";
 
 const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [formData, setFormData] = useState({
@@ -43,9 +45,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   }, [prefilledData]);
 
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source") || " ";
-  const medium = searchParams.get("utm_medium") || " ";
-  const campaign = searchParams.get("utm_campaign") || " ";
+  const source = searchParams.get("utm_source");
+  const medium = searchParams.get("utm_medium");
+  const campaign = searchParams.get("utm_campaign");
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
@@ -53,11 +55,15 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
+  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
   const [tick, setTick] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const customStyles = {
     content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
       bottom: "auto",
       marginRight: "-50%",
       transform: "translate(-50%, -50%)",
@@ -68,6 +74,28 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     },
     overlay: {
       zIndex: 50,
+    },
+  };
+
+  const otpModalStyles = {
+    content: {
+      top: "50%",
+      left: "50%",
+      right: "auto",
+      bottom: "auto",
+      marginRight: "-50%",
+      transform: "translate(-50%, -50%)",
+      padding: "20px",
+      width: "400px",
+      height: "auto",
+      zIndex: 60,
+      borderRadius: "10px",
+      border: "none",
+      boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
+    },
+    overlay: {
+      zIndex: 60,
+      backgroundColor: "rgba(0,0,0,0.5)",
     },
   };
   const [selectedDate, setSelectedDate] = useState();
@@ -87,84 +115,18 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "",
-    otp: "",
   });
   const [isSubmitClicked, setIsSubmitClicked] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
   const [currentDocument, setCurrentDocument] = useState(null);
   const [cameraStream, setCameraStream] = useState(null);
   const videoRef = useRef(null);
+  // Add state for checkboxes
+  const [agreedTerms, setAgreedTerms] = useState(false);
+  const [agreedComms, setAgreedComms] = useState(false);
 
   const InputValue = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-
-    // Real-time validation for all fields
-    if (value && value.trim() !== "") {
-      // Clear error for the current field
-      setInputError((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-
-      // Additional validation for specific fields
-      if (name === "email" && !isValidEmail(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          email: "Invalid Email",
-        }));
-      } else if (name === "mobile_number" && !isValidMobile(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          mobile_number: "Invalid Mobile Number",
-        }));
-      } else if (name === "pin_code" && !isValidPin(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          pin_code: "Invalid pin code",
-        }));
-      } else if (name === "city_name" && value.trim().length < 2) {
-        setInputError((prev) => ({
-          ...prev,
-          city_name: "Complete City Name is required",
-        }));
-      } else if (name === "first_name" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          first_name: "Name is required",
-        }));
-      } else if (name === "state_name" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          state_name: "State is required",
-        }));
-      } else if (name === "constitution" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          constitution: "Constitution is required",
-        }));
-      } else if (name === "ownership_proof" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          ownership_proof: "Ownership Proof is required",
-        }));
-      } else if (name === "number_of_years_in_business" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          number_of_years_in_business: "Years in Business is required",
-        }));
-      } else if (name === "business_annual_turnover" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          business_annual_turnover: "Business Annual Turnover is required",
-        }));
-      } else if (name === "is_gst_registered" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          is_gst_registered: "GST Registration is required",
-        }));
-      }
-    }
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const preventInput = (e) => {
@@ -176,61 +138,29 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       const newValue = e.target.value.slice(0, 6);
       e.target.value = newValue;
     }
-  };
-
-  const handleLoanAmountChange = (e) => {
-    const value = e.target.value;
-    setFormData({ ...formData, loan_amount: value });
-
-    // Live validation for loan amount
-    if (value && Number(value) < 500000) {
-      setInputError((prev) => ({
-        ...prev,
-        loan_amount: "Minimum loan amount should be ₹5,00,000",
-      }));
-    } else {
-      setInputError((prev) => ({
-        ...prev,
-        loan_amount: "",
-      }));
+    if (e.target.name === "loan_amount") {
+      // Allow only numbers and decimal point, remove other characters
+      const newValue = e.target.value.replace(/[^\d.]/g, '');
+      // Ensure only one decimal point
+      const parts = newValue.split('.');
+      if (parts.length > 2) {
+        e.target.value = parts[0] + '.' + parts.slice(1).join('');
+      } else {
+        // Check if the amount exceeds 3 crore (30,000,000)
+        const numValue = parseFloat(newValue);
+        if (!isNaN(numValue) && numValue > 30000000) {
+          // Limit to 3 crore
+          e.target.value = '30000000';
+        } else {
+          e.target.value = newValue;
+        }
+      }
     }
   };
   const handleDateChange = (event) => {
-    const dobValue = event.target.value;
-    setFormData({ ...formData, dob: dobValue });
-    setSelectedDate(dobValue);
-
-    // Clear DOB error and validate age in real-time
-    if (dobValue) {
-      const dob = new Date(dobValue);
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const monthDiff = today.getMonth() - dob.getMonth();
-      const dayDiff = today.getDate() - dob.getDate();
-
-      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-        age--;
-      }
-
-      if (age < 21 || age > 60) {
-        setInputError((prev) => ({
-          ...prev,
-          dob: "Age should be between 21 and 60",
-        }));
-      } else {
-        setInputError((prev) => ({
-          ...prev,
-          dob: "",
-        }));
-      }
-    } else {
-      setInputError((prev) => ({
-        ...prev,
-        dob: "",
-      }));
-    }
+    setFormData({ ...formData, dob: event.target.value });
+    setSelectedDate(event.target.value);
   };
-
   const validate = () => {
     const errors = {};
 
@@ -285,8 +215,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     }
     if (!formData.loan_amount.trim()) {
       errors.loan_amount = "Loan Amount is required";
-    } else if (Number(formData.loan_amount) < 500000) {
-      errors.loan_amount = "Minimum loan amount should be ₹5,00,000";
+    } else if (!isValidLoanAmount(formData.loan_amount)) {
+      errors.loan_amount = "Loan amount should be between ₹2,00,000 and ₹3,00,00,000";
     }
     if (!formData.constitution.trim()) {
       errors.constitution = "Constitution is required";
@@ -304,75 +234,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       errors.is_gst_registered = "GST Registration is required";
     }
 
-    // Add OTP validation
-    if (!enteredOtp || enteredOtp.toString().trim() === "") {
-      errors.otp = "OTP is required";
-    } else if (!otpVerification) {
-      errors.otp = "OTP verification failed";
-    }
-
     setInputError(errors);
-
-    // If there are errors, scroll to the first field with an error
-    if (Object.keys(errors).length > 0) {
-      scrollToFirstError(errors);
-    }
-
     return Object.keys(errors).length === 0;
-  };
-
-  // Helper function to scroll to the first field with an error
-  const scrollToFirstError = (errors) => {
-    // Define the order of fields as they appear in the form
-    const fieldOrder = [
-      'first_name',
-      'dob', 
-      'mobile_number',
-      'otp',
-      'email',
-      'pin_code',
-      'city_name',
-      'state_name',
-      'loan_amount',
-      'constitution',
-      'ownership_proof',
-      'number_of_years_in_business',
-      'business_annual_turnover',
-      'is_gst_registered'
-    ];
-
-    // Find the first field with an error
-    const firstErrorField = fieldOrder.find(field => errors[field]);
-
-    if (firstErrorField) {
-      // Create a selector based on the field name
-      let selector;
-      if (firstErrorField === 'is_gst_registered') {
-        // For radio buttons, scroll to the label
-        selector = 'input[name="is_gst_registered"]';
-      } else if (firstErrorField === 'otp') {
-        // For OTP field
-        selector = 'input[name="OTP"]';
-      } else {
-        // For other inputs, use name attribute
-        selector = `input[name="${firstErrorField}"], select[name="${firstErrorField}"]`;
-      }
-
-      const element = document.querySelector(selector);
-      if (element) {
-        // Scroll to the element with some offset for better visibility
-        element.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'center',
-          inline: 'nearest'
-        });
-        
-        // Optional: Focus the element after scrolling
-        setTimeout(() => {
-          element.focus();
-        }, 500);
-      }
-    }
   };
   const verify = () => {
     const errors = {};
@@ -402,301 +265,190 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     const pinRegex = /^[0-9]{6}$/;
     return pinRegex.test(pin_code);
   };
+
+  const isValidLoanAmount = (amount) => {
+    // Remove any non-digit characters except decimal point
+    const cleanAmount = amount.toString().replace(/[^\d.]/g, '');
+    const numAmount = parseFloat(cleanAmount);
+    
+    // Check if it's a valid number
+    if (isNaN(numAmount)) {
+      return false;
+    }
+    
+    // Check minimum and maximum loan amounts (in rupees)
+    const minAmount = 200000; // 2,00,000 rupees (2 lakh)
+    const maxAmount = 30000000; // 3,00,00,000 rupees (3 crore)
+    
+    return numAmount >= minAmount && numAmount <= maxAmount;
+  };
   const router = useRouter();
 
-  const sendWhatsAppMessage = async (mobileNumber, firstName = "Customer") => {
-    try {
-      const body = {
-        apiver: "1.0",
-        whatsapp: {
-          ver: "1.0",
-          messages: [
-            {
-              id: "messageId1",
-              addresses: [
-                {
-                  address_seq_id: "addressSeq1",
-                  to: [
-                    {
-                      whatsappid: formData.mobile_number,
-                      name: formData.first_name || "Customer",
-                      seq: "optional-seq-id",
-                    },
-                  ],
-                  personalization_data: {
-                    name: formData.first_name || "Customer",
-                  },
-                },
-              ],
-              content: [
-                {
-                  type: "text",
-                  value: `Dear ${formData.first_name}...`,
-                },
-              ],
-              from: {
-                whatsappid: "919115998000",
-                name: "Ambit Finvest",
-              },
-              category: "Marketing Category",
-            },
-          ],
-        },
-      };
-
-      const headers = {
-        Authorization:
-          "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
-        "x-client-id": "AmbitFin_infbw19li53wxdn",
-        "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
-        "Content-Type": "application/json",
-      };
-
-      const response = await fetch("/api/unified/v2/send", {
-        method: "POST",
-        headers,
-        body: JSON.stringify(body),
-      });
-
-    const result = await response.json(); // Always read and inspect response
-
-    if (response.ok && result.status === "Success") {
-      console.log("WhatsApp message sent successfully:", result);
-      toast.success("WhatsApp message sent successfully!", {
-        style: { marginTop: "60px" },
-      });
-    } else {
-      console.error("Failed to send WhatsApp message:", result);
-      // toast.error(
-      //   `Failed to send WhatsApp message: ${result.statustext || "Unknown error"}`,
-      //   {
-      //     style: { marginTop: "60px" },
-      //   }
-      // );
+  const scrollToFirstError = () => {
+    // Find the first field with an error
+    const errorFields = Object.keys(inputError).filter(key => inputError[key]);
+    if (errorFields.length > 0) {
+      const firstErrorField = errorFields[0];
+      const errorElement = document.querySelector(`[name="${firstErrorField}"]`);
+      if (errorElement) {
+        // Enhanced smooth scrolling with fallback
+        try {
+          errorElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center',
+            inline: 'nearest'
+          });
+        } catch (error) {
+          // Fallback for browsers that don't support smooth scrolling
+          errorElement.scrollIntoView();
+        }
+        
+        // Add a small delay before focusing to ensure scroll completes
+        setTimeout(() => {
+          errorElement.focus();
+        }, 300);
+      }
     }
+  };
 
-    } catch (error) {
-      console.error("WhatsApp Error:", error);
-      toast.error("Error sending WhatsApp message.", {
-        style: { marginTop: "60px" },
-      });
+  const handleGetOtp = () => {
+    if (!formData.mobile_number.trim()) {
+      toast.error("Please enter mobile number first");
+      return;
+    }
+    if (!isValidMobile(formData.mobile_number)) {
+      toast.error("Please enter a valid mobile number");
+      return;
+    }
+    setIsOtpModalOpen(true);
+  };
+
+  const handleOtpSubmit = () => {
+    if (enteredOtp == otp) {
+      setOtpVerification(true);
+      setTick(true);
+      setIsOtpModalOpen(false);
+      toast.success("OTP Verified Successfully!");
+    } else {
+      toast.error("Invalid OTP. Please try again.");
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitClicked(true);
+
+    // Check if both checkboxes are checked
+    if (!agreedTerms || !agreedComms) {
+      toast.error(
+        "Please agree to the Terms and Conditions and Communications."
+      );
+      return;
+    }
 
     if (validate()) {
       if (otpVerification) {
         if (verify()) {
           setSubmitting(true); // Set submitting to true when submission starts
+          const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
 
-          // First check if loan application already exists
-          try {
-            postQuery({
-              url: apiUrls?.loanApplications?.checkLoanApplications,
-              postData: { mobile_number: formData.mobile_number },
-              onSuccess: (response) => {
-                const expirationDate = new Date(
-                  Date.now() + 365 * 24 * 60 * 60 * 1000
-                ).toUTCString();
-                document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
-                toast.success("Loan application already exists");
-                // setTimeout(() => {
-                //   router.push(
-                //     `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-                //   );
-                // }, 3000);
-                setSubmitting(false);
-              },
-              onFail: async (error) => {
-                // No existing application found, create new one
-                console.log(
-                  error,
-                  "No existing application found, creating new one"
+          // Set cookie manually (expires in 1 year)
+          const expirationDate = new Date(
+            Date.now() + 365 * 24 * 60 * 60 * 1000
+          ).toUTCString();
+          document.cookie = `uniqueID=${uniqueID}; expires=${expirationDate}; path=/`;
+
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+            postData: { uniqueID, ...formData },
+            onSuccess: async () => {
+              localStorage.setItem("thankyou", "form");
+              toast.success("Loan Application added successfully");
+              // toast.success("Request submitted successfully!", {
+              //   position: "top-right",
+              //   autoClose: 3000,
+              //   hideProgressBar: false,
+              //   closeOnClick: true,
+              //   pauseOnHover: true,
+              //   draggable: true,
+              //   progress: undefined,
+              //   style: { marginTop: "60px" },
+              // });
+
+              // Make the API call to send the WhatsApp message
+              try {
+                const response = await axios.post(
+                  "/api/unified/v2/send",
+                  {
+                    mobile_number: formData.mobile_number,
+                  },
+                  {
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                  }
                 );
 
-                const uniqueID = Math.floor(
-                  1000 + Math.random() * 9000
-                ).toString();
+                if (response?.data?.success) {
+                  // WhatsApp message sent successfully
+                  // toast.success("WhatsApp message sent successfully!", { ... });
+                } else {
+                  console.error(
+                    "Failed to send WhatsApp message:",
+                    response?.data?.error || response.statusText
+                  );
+                  toast.error("Failed to send WhatsApp message.", {
+                    position: "top-right",
+                    autoClose: 3000,
+                    hideProgressBar: false,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                    draggable: true,
+                    progress: undefined,
+                    style: { marginTop: "60px" },
+                  });
+                }
+              } catch (error) {
+                console.error("Error sending WhatsApp message:", error);
+                toast.error(
+                  "Error sending WhatsApp message. Please try again.",
+                  {
+                    position: "top-right",
+                    autoClose: 3000,
+                    hideProgressBar: false,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                    draggable: true,
+                    progress: undefined,
+                    style: { marginTop: "60px" },
+                  }
+                );
+              }
 
-                // Set cookie manually (expires in 1 year)
-                const expirationDate = new Date(
-                  Date.now() + 365 * 24 * 60 * 60 * 1000
-                ).toUTCString();
-                document.cookie = `uniqueID=${uniqueID}; expires=${expirationDate}; path=/`;
+              // router.push("/apply/secured-business-loan/document-upload");
+              router.push("/thank-you");
+              // router.push(
+              //   `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+              // );
+            },
+            onFail: (error) => {
+              console.log(error, "seterrorlog");
 
-                postQuery({
-                  url: apiUrls?.loanApplications?.addLoanApplications,
-                  postData: {
-                    uniqueID,
-                    ...formData,
-                    utm_source: source,
-                    utm_medium: medium,
-                    utm_campaign: campaign,
-                  },
-                  onSuccess: async () => {
-                    localStorage.setItem("thankyou", "form");
-                    toast.success("Loan Application added successfully");
-
-                    // Send WhatsApp Message
-                    await sendWhatsAppMessage(
-                      formData.mobile_number,
-                      formData.first_name
-                    );
-
-                    // Make the API call to send the WhatsApp message
-                    //                     try {
-                    //                       const whatsappBody = {
-                    //                         apiver: "1.0",
-                    //                         whatsapp: {
-                    //                           ver: "1.0",
-                    //                           dlr: {
-                    //                             url: "",
-                    //                           },
-                    //                           messages: [
-                    //                             {
-                    //                               id: "messageId1",
-                    //                               addresses: [
-                    //                                 {
-                    //                                   address_seq_id: "addressSeq1",
-                    //                                   to: [
-                    //                                     {
-                    //                                       whatsappid: formData.mobile_number,
-                    //                                       name: formData.first_name || "Customer",
-                    //                                       seq: "optional-seq-id",
-                    //                                     },
-                    //                                   ],
-                    //                                   personalization_data: {
-                    //                                     name: formData.first_name || "Customer",
-                    //                                   },
-                    //                                 },
-                    //                               ],
-                    //                               content: [
-                    //                                 {
-                    //                                   type: "text",
-                    //                                   value: `Dear ${
-                    //                                     formData.first_name || "Customer"
-                    //                                   },
-
-                    // Thank you for applying for a Secured Business Loan with Ambit Finvest Private Limited.
-
-                    // Your loan application has been successfully submitted and is currently under review. Our team will contact you shortly with the next steps.
-
-                    // For any queries, please contact us at +91 9115998000 or email customercare@ambit.co
-
-                    // Best regards,
-                    // Customer Service Team
-                    // Ambit Finvest Private Limited`,
-                    //                                 },
-                    //                               ],
-                    //                               from: {
-                    //                                 whatsappid: "919115998000",
-                    //                                 name: "Ambit Finvest",
-                    //                               },
-                    //                               category: "Marketing Category",
-                    //                             },
-                    //                           ],
-                    //                         },
-                    //                       };
-
-                    //                       const whatsappHeaders = {
-                    //                         Authorization:
-                    //                           "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJJbmZpbml0byIsImlhdCI6MTcyODAzMTEyOSwic3ViIjoiQW1iaXRGaW5faW5mYncxOWxpNTN3eGRuIn0.ulokvdamqaPmCFEeHENyF28vVOT9wt11RRkcNPIdTdw",
-                    //                         "x-client-id": "AmbitFin_infbw19li53wxdn",
-                    //                         "x-client-password": "qz933bfoi1t6et6ek2szsclhrdtexiey",
-                    //                         "Content-Type": "application/json",
-                    //                       };
-
-                    //                       const response = await fetch("/api/unified/v2/send", {
-                    //                         method: "POST",
-                    //                         headers: whatsappHeaders,
-                    //                         body: JSON.stringify(whatsappBody),
-                    //                       });
-
-                    //                       if (response.ok) {
-                    //                         const result = await response.json();
-                    //                         console.log(
-                    //                           "WhatsApp message sent successfully:",
-                    //                           result
-                    //                         );
-                    //                         // WhatsApp message sent successfully
-                    //                       } else {
-                    //                         console.error(
-                    //                           "Failed to send WhatsApp message:",
-                    //                           response.status,
-                    //                           response.statusText
-                    //                         );
-                    //                         toast.error("Failed to send WhatsApp message.", {
-                    //                           position: "top-right",
-                    //                           autoClose: 3000,
-                    //                           hideProgressBar: false,
-                    //                           closeOnClick: true,
-                    //                           pauseOnHover: true,
-                    //                           draggable: true,
-                    //                           progress: undefined,
-                    //                           style: { marginTop: "60px" },
-                    //                         });
-                    //                       }
-                    //                     } catch (error) {
-                    //                       console.error("Error sending WhatsApp message:", error);
-                    //                       toast.error(
-                    //                         "Error sending WhatsApp message. Please try again.",
-                    //                         {
-                    //                           position: "top-right",
-                    //                           autoClose: 3000,
-                    //                           hideProgressBar: false,
-                    //                           closeOnClick: true,
-                    //                           pauseOnHover: true,
-                    //                           draggable: true,
-                    //                           progress: undefined,
-                    //                           style: { marginTop: "60px" },
-                    //                         }
-                    //                       );
-                    //                     }
-
-                    setTimeout(() => {
-                      router.push("/thank-you?type=secured-business-loan-lead");
-                    }, 2000);
-                    setSubmitting(false);
-                  },
-                  onFail: (error) => {
-                    console.log(error, "Error adding loan application");
-                    toast.error("Error submitting loan application", {
-                      position: "top-right",
-                      autoClose: 3000,
-                      hideProgressBar: false,
-                      closeOnClick: true,
-                      pauseOnHover: true,
-                      draggable: true,
-                      progress: undefined,
-                      style: { marginTop: "60px" },
-                    });
-                    setSubmitting(false);
-                  },
-                });
-              },
-            });
-          } catch (error) {
-            console.error("Error checking loan application:", error);
-            setSubmitting(false);
-          }
+              toast.error("Loan application already exists", {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                style: { marginTop: "60px" },
+              });
+            },
+          });
         }
       }
       if (!otpVerification) {
-        // Scroll to OTP field when verification is required
-        const otpElement = document.querySelector('input[name="OTP"]');
-        if (otpElement) {
-          otpElement.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'center',
-            inline: 'nearest'
-          });
-          setTimeout(() => {
-            otpElement.focus();
-          }, 500);
-        }
-        
         toast.error("OTP Verification is Required", {
           position: "top-right",
           autoClose: 3000,
@@ -708,7 +460,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           style: { marginTop: "60px" },
         });
       }
+    } else {
+      // Validation failed, scroll to first error
+      setTimeout(() => {
+        scrollToFirstError();
+      }, 100);
     }
+    setSubmitting(false); // Reset submitting to false after submission
   };
 
   // Helper to check if all required fields are filled and valid, including OTP
@@ -739,6 +497,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       enteredOtp.toString().trim() === "" ||
       !otpVerification
     ) {
+      return false;
+    }
+    // Both checkboxes must be checked
+    if (!agreedTerms || !agreedComms) {
       return false;
     }
     // Check if there are any input errors
@@ -867,14 +629,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       ownership_proof: "",
     }));
     setOwnershipOptions(optionsMap[value] || []);
-    
-    // Clear constitution error when value is selected
-    if (value && value.trim() !== "") {
-      setInputError((prev) => ({
-        ...prev,
-        constitution: "",
-      }));
-    }
   };
   const gstPortal = [
     { value: "Yes", label: "Yes" },
@@ -883,29 +637,52 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   useEffect(() => {
     const sendOtp = async () => {
-      if (isValidMobile(formData.mobile_number)) {
+      if (isValidMobile(formData.mobile_number) && isOtpModalOpen) {
         try {
-          const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-          setOtp(generatedOtp);
+          postQuery({
+            url: apiUrls?.loanApplications?.checkLoanApplications,
+            postData: { mobile_number: formData.mobile_number },
+            onSuccess: (response) => {
+              const expirationDate = new Date(
+                Date.now() + 365 * 24 * 60 * 60 * 1000
+              ).toUTCString();
+              document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
+              toast.success("Loan application already exists");
+              // setTimeout(() => {
+              //   // router.push("/apply/secured-business-loan/document-upload");
+              //   router.push(
+              //     `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
+              //   );
+              // }, 3000);
+            },
+            onFail: async (error) => {
+              console.log(error, "seterrorlog");
 
-          const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+              const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+              setOtp(generatedOtp);
 
-          try {
-            const response = await axios.get(url);
-            setOtpSent(true);
-          } catch (error) {
-          } finally {
-            toast.success("OTP Sent Successfully!", {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
-            });
-          }
+              const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+
+              try {
+                const response = await axios.get(url);
+                setOtpSent(true);
+              } catch (error) {
+                console.error("Error sending SMS:", error);
+              } finally {
+                setOtpSent(true); // Always enable OTP field regardless of SMS API success
+                toast.success("OTP Sent Successfully!", {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+                });
+              }
+            },
+          });
         } catch (error) {
           console.error("Error sending OTP:", error);
           toast.error("Error sending OTP. Please try again.", {
@@ -923,18 +700,12 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     };
 
     sendOtp();
-  }, [formData.mobile_number]);
+  }, [formData.mobile_number, isOtpModalOpen]); // Added isOtpModalOpen to dependency array
 
   useEffect(() => {
     if (enteredOtp == otp) {
       setOtpVerification(true);
       setTick(true);
-      
-      // Clear OTP error when verification is successful
-      setInputError((prev) => ({
-        ...prev,
-        otp: "",
-      }));
 
       toast.success("OTP Verified Successfully!", {
         position: "top-right",
@@ -952,16 +723,39 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   }, [enteredOtp]);
 
   return (
-    <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
-      <div className="lg:flex w-screen relative flex-col justify-start items-end">
-        <div className="absolute top-0 left-0 w-full hidden lg:block h-full z-0 ">
-          <BusinessLoanBanner />
+    <>
+      <Script
+        id="hotjar-script"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(h,o,t,j,a,r){
+                h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+                h._hjSettings={hjid:6481444,hjsv:6};
+                a=o.getElementsByTagName('head')[0];
+                r=o.createElement('script');r.async=1;
+                r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+                a.appendChild(r);
+            })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+          `,
+        }}
+      />
+      <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
+        <div className="xl:flex w-screen relative flex-col justify-end items-end">
+        <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
+          <img
+            src={VyaparLoanApply.src}
+            className="h-full object-cover hidden xl:block w-full object-left-bottom"
+          />
         </div>
-        <div className=" w-full lg:hidden block h-[350px] md:h-[500px] z-0 ">
-          <SecureBusinessLoanBannerMob />
+        <div className=" w-full xl:hidden block h-[280px] md:h-[500px] z-0 ">
+          <img
+            src={VyaparLoanApply2.src}
+            className="h-full w-full object-contain object-left xl:hidden block"
+          />
         </div>
 
-        <div className="pt-8 md:pt-10 z-10 lg:max-w-[42%] lg:mr-6">
+        <div className="pt-8 md:pt-10 z-10 xl:max-w-[45%] xl:mr-10">
           <div className="">
             <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
               <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -1018,75 +812,52 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             onChange={InputValue}
                             onInput={preventInput}
                           />
-                          {inputError.first_name && (
+                          {isSubmitClicked && inputError.first_name && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.first_name}
                             </p>
                           )}
                         </div>
                         <div className="relative !w-full">
-                          <SimpleInput
-                            label=""
-                            type="date"
-                            name="dob"
-                            placeholder="DD/MM/YYYY"
+                          <EnhancedDatePicker
                             value={selectedDate}
                             onChange={handleDateChange}
-                            placeholderStyle="text-gray-500"
+                            placeholder="Date of Birth"
+                            error={isSubmitClicked ? inputError.dob : ""}
+                            minAge={21}
+                            maxAge={60}
+                            label=""
                           />
-                          {inputError.dob && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.dob}
-                            </p>
-                          )}
                         </div>
                         <div className="relative">
-                          <SimpleInput
-                            label="Mobile"
-                            type="number"
-                            name="mobile_number"
-                            placeholder="Mobile Number"
-                            value={formData.mobile_number}
-                            onChange={InputValue}
-                            disabled={otpVerification}
-                          />
-                          {inputError.mobile_number && (
+                          <div className="relative">
+                            <SimpleInput
+                              label="Mobile"
+                              type="tel"
+                              name="mobile_number"
+                              placeholder="Mobile Number"
+                              value={formData.mobile_number}
+                              onChange={InputValue}
+                            />
+                            <button
+                              type="button"
+                              onClick={handleGetOtp}
+                              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded-md transition-colors duration-200"
+                            >
+                              Get OTP
+                            </button>
+                          </div>
+                          {isSubmitClicked && inputError.mobile_number && (
                             <p className="error absolute text-[9px] text-red-500 mt-3">
                               {inputError.mobile_number}
                             </p>
                           )}
                           <p className="absolute text-[8px]">
-                            {otpVerification 
-                              ? "(Mobile number verified)" 
-                              : "(OTP for verification will be sent to this mobile number)"
-                            }
+                            (OTP for verification will be sent to this mobile
+                            number)
                           </p>
                         </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="One Time Password"
-                            type="number"
-                            name="OTP"
-                            placeholder="OTP"
-                            value={enteredOtp}
-                            onChange={(e) => {
-                              setEnteredOtp(e.target.value);
-                              // Clear OTP error when user starts typing
-                              if (e.target.value && e.target.value.trim() !== "") {
-                                setInputError((prev) => ({
-                                  ...prev,
-                                  otp: "",
-                                }));
-                              }
-                            }}
-                            tick={tick}
-                          />
-                          {inputError.otp && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.otp}
-                            </p>
-                          )}
-                        </div>
+
                         <div className="relative">
                           <SimpleInput
                             label="Email"
@@ -1096,7 +867,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.email}
                             onChange={InputValue}
                           />
-                          {inputError.email && (
+                          {isSubmitClicked && inputError.email && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.email}
                             </p>
@@ -1105,14 +876,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         <div className="relative ">
                           <SimpleInput
                             label="Pin Code"
-                            type="number"
+                            type="tel"
                             name="pin_code"
                             placeholder="Pin Code"
                             value={formData.pin_code}
                             onChange={InputValue}
                             onInput={preventInput}
                           />
-                          {inputError.pin_code && (
+                          {isSubmitClicked && inputError.pin_code && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.pin_code}
                             </p>
@@ -1134,7 +905,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                               );
                             }}
                           />
-                          {inputError.city_name && (
+                          {isSubmitClicked && inputError.city_name && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.city_name}
                             </p>
@@ -1150,7 +921,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.state_name}
                             onChange={InputValue}
                           />
-                          {inputError.state_name && (
+                          {isSubmitClicked && inputError.state_name && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.state_name}
                             </p>
@@ -1159,14 +930,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         <div className="relative">
                           <SimpleInput
                             label="Loan Amount"
-                            type="number"
+                            type="tel"
                             name="loan_amount"
                             placeholder="Enter Loan Amount"
                             value={formData.loan_amount}
-                            onChange={handleLoanAmountChange}
-                            min="500000"
+                            onChange={InputValue}
+                            onInput={preventInput}
                           />
-                          {inputError.loan_amount && (
+                          {isSubmitClicked && inputError.loan_amount && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.loan_amount}
                             </p>
@@ -1182,7 +953,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.constitution} // Pre-filled value
                             onChange={handleConstitutionChange}
                           />
-                          {inputError.constitution && (
+                          {isSubmitClicked && inputError.constitution && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.constitution}
                             </p>
@@ -1198,7 +969,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.ownership_proof}
                             onChange={InputValue}
                           />
-                          {inputError.ownership_proof && (
+                          {isSubmitClicked && inputError.ownership_proof && (
                             <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.ownership_proof}
                             </p>
@@ -1214,7 +985,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.number_of_years_in_business}
                             onChange={InputValue}
                           />
-                          {inputError.number_of_years_in_business && (
+                          {isSubmitClicked &&
+                            inputError.number_of_years_in_business && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
                                 {inputError.number_of_years_in_business}
                               </p>
@@ -1230,7 +1002,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             value={formData.business_annual_turnover}
                             onChange={InputValue}
                           />
-                          {inputError.business_annual_turnover && (
+                          {isSubmitClicked &&
+                            inputError.business_annual_turnover && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
                                 {inputError.business_annual_turnover}
                               </p>
@@ -1259,16 +1032,72 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                                 <span>{option.label}</span>
                               </label>
                             ))}
-                            {inputError.is_gst_registered && (
+                            {isSubmitClicked &&
+                              inputError.is_gst_registered && (
                                 <p className="error text-[9px] text-red-500 mt-1">
                                   {inputError.is_gst_registered}
                                 </p>
                               )}
                           </div>
+                          
+                          {/* Agreement Section */}
+                          <div className="relative col-span-1 md:col-span-2">
+                            <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3">
+                              <label className="flex items-start md:items-center cursor-pointer w-full">
+                                <input
+                                  type="checkbox"
+                                  required
+                                  className="w-4 h-4 text-[#f30402] mt-1"
+                                  checked={agreedTerms}
+                                  onChange={(e) => setAgreedTerms(e.target.checked)}
+                                />
+                                <span
+                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none"
+                                  onClick={() => {
+                                    if (!agreedTerms) setAgreedTerms(true);
+                                  }}
+                                >
+                                  I agree to{" "}
+                                  <span
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setOpenModal(true);
+                                      if (!agreedTerms) setAgreedTerms(true);
+                                    }}
+                                    className="text-red-500 cursor-pointer hover:text-red-600 underline"
+                                  >
+                                    Terms and Conditions
+                                  </span>{" "}
+                                  and authorize Ambit Finvest to contact me.
+                                </span>
+                              </label>
+                            </div>
+                            <div className="flex items-start md:items-center">
+                              <label className="flex items-start md:items-center cursor-pointer w-full">
+                                <input
+                                  type="checkbox"
+                                  required
+                                  className="w-4 h-4 text-[#f30402] mt-1"
+                                  checked={agreedComms}
+                                  onChange={(e) => setAgreedComms(e.target.checked)}
+                                />
+                                <span
+                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none"
+                                  onClick={() => {
+                                    if (!agreedComms) setAgreedComms(true);
+                                  }}
+                                >
+                                  I agree to receive communications and authorize Ambit Finvest to
+                                  contact me through SMS, Mail and Whatsapp.
+                                </span>
+                              </label>
+                            </div>
+                          </div>
+                          
                           <div className="flex justify-center py-4 w-full items-center col-span-1">
                             <button
                               type="submit"
-                              className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
+                              className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
                                 loading
                                   ? "opacity-50 cursor-not-allowed"
                                   : "hover:bg-[#d40302]"
@@ -1314,8 +1143,432 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           </div>
         </div>
       </div>
-      <WhyChooseUs />
       <ToastContainer />
+
+      {/* Simplify360 Widget Scripts */}
+      <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
+      <Script
+        src="https://d2m39s2m8ekg0f.cloudfront.net/Simplify360Chat.js"
+        strategy="afterInteractive"
+      />
+      <Script id="simplify360-config" strategy="afterInteractive">
+        {`
+          window.getAppConfiguration = () => ({
+            allowMicrophone: false,
+            autoFullScreen: true,
+            enableLoader: true,
+            host: "cometd.simplify360.com",
+            loghost: "data3.simplify360.com",
+            token: "SkFDdlkxWkhNejM3QWdHc2d3TU9uQT09",
+            configId: 3713,
+            anonymous: true,
+            timer: 4,
+            timerPopUp: "We are here to help you",
+            timerInterval: [1, 15, 30, 45, 120],
+            timerMessages: ["", "", "", "How may I help you", "Do you need any help"],
+            hideChatHis: true,
+            notification: {
+              isEnabled: false,
+              audio: "notification.mp3",
+            },
+            configDetails: {
+              welcomeMessage:
+                "Hi there! Welcome to Chesterfield. <br> How can I help you today?",
+              introductionMessage: "Ask Pragati?",
+              brandIcon:
+                "https://attachment-downloads-prod.s3.amazonaws.com/whatsapp/ask_pragati.png",
+              brandName: "Ask Pragati",
+              isHome: true,
+              iconHeight: "100px",
+              iconWidth: "100px",
+              iconRadius: "21px",
+              iconFontSize: 40,
+              iconFontColor: "#fff",
+              iconFont: "String",
+              iconText: "String",
+              defaultBotName: "Ask Pragati",
+              header: "Hello!",
+              headerMessage: " ",
+              showPreviousSession: false,
+              showAgents: true,
+              showAgentInfo: true,
+              startConversationMessage: "Start a Conversation",
+              agentIndroductionMessage: "Our team typically replies in a few minutes",
+              chatHistoryIntroductionMessage:
+                "Want to take a peek at the chat history?",
+              sessionCloseMessage:
+                "Your conversation is closed. Thank you for contacting us!",
+              sendChatTranscript: true,
+              showForm: false,
+              skipForm: true,
+              startNewSession: true,
+              A1iInColumn: true,
+              allowManualSessionEnd: false,
+              closeCoversationManually: false,
+              inActiveDuration: 120,
+              inActiveMessage:
+                "You were inactive for more than 2 minutes now, so the session is closed. If there is still some problem existing please start a new conversation.",
+              displayFooter: true,
+              footerText: "Powered by",
+              footerBrandText: "",
+              footerLink: "https://www.simplify360.com/",
+              footerIcon:
+                "https://attachment-downloads-prod.s3.amazonaws.com/footer.png",
+              brandMessage: "myDhan",
+              brandWelcomeMessage: "",
+              brandSubMessage:
+                "Revolutionizing wealth management through unique assets like whiskey, rice, gold, and plane seats.",
+              brandChannelSubMessage:
+                "We help you get more Engagement on your YouTube video by promoting it to Relevant Audiences using Google Ads.",
+              channelIntroText: "Talk to us on your favorite channel",
+              contactFormIntroText: "This is contact form text",
+              offline: false,
+              offlineText: "We are currently offline!",
+              offlineIntroText:
+                "We are currently offline! Please contact us for more details",
+              noconversation: "No Conversation Found",
+              hideFAQ: true,
+              isHome: true,
+            },
+            designDetails: {
+              closeConversationButtonBackGround:
+                "linear-gradient(124deg, rgb(0, 90, 255) 0%, rgb(18, 24, 164) 54%, rgb(14, 86, 197) 100%, rgb(0, 212, 255) 100%)",
+              inputBorderColor: "rgb(201 208 251)",
+              mainMenuButtonColor: "#FFF",
+              mainMenuButtonBackground: "#3F51B7",
+              mainMenubuttonBorderRadius: 20,
+              loaderColor: "#3E50B5",
+              dropDownFontColor: "#3F50B6",
+              dropDownFontFamily: "Poppins",
+              dropDownFontSize: "13px",
+              dropDownFontWeight: 600,
+              buttonHighlightTextColor: "#FFF",
+              buttonBackgroundColor: "#FFF",
+              buttonTextColor: "#3E59B5",
+              buttonHighlightBackgroundColor: "#20295C",
+              icon: "",
+              iconHeight: 70,
+              iconWidth: 75,
+              iconRadius: 10,
+              iconFont: "sans-serif;",
+              iconFontSize: 40,
+              iconFontColor: "#FFFFFF",
+              messageFont: "sans-serif;",
+              messageFontSize: 12,
+              messageFontColor: "rgb(74, 111, 138)",
+              senderMessageColor: "#FFF",
+              recieverMessageColor: "#0066B3",
+              ReceiverMessageFont: "poppins",
+              ReceiverMessageFontSize: "13px",
+              recieverMessageFontColor: "#fff",
+              messageTimeFontSize: 10,
+              messageTimeFontColor: "#3F51B7",
+              senderMessageFontColor: "#20295C",
+              senderFontWeight: 500,
+              SenderMessageFont: "poppins",
+              SenderMessageFontSize: "13px",
+              headerColor:
+                "linear-gradient(135deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
+              headerTopColor:
+                "linear-gradient(135deg, rgb(242, 245, 251) 0%, rgb(242, 245, 251) 100%)",
+              headerBackgroundImage: "",
+              headerHeight: 250,
+              headerFont: "poppins",
+              headerFontSize: 22,
+              headerFontColor: "#1F175C",
+              headerMessageFont: "poppins",
+              headerMessageFontSize: 20,
+              headerMessageFontColor: "#FFFFFF",
+              selectionButtonColor:
+                "linear-gradient(135deg, rgb(48, 71, 236) 0%, rgb(15, 34, 167) 100%)",
+              selectionButtonTextColor: "rgb(74 111 138 / 75%)",
+              selectionButtonFont: "poppins",
+              selectionButtonFontSize: "13px",
+              pageBackgroundColor: "#FFFFFF",
+              selectionButtonsvgColor: "rgb(255, 255, 255)",
+              selectionButtonsvgHeight: "50px",
+              selectionButtonsvgWidth: "50px",
+              selectionButtonBkgColor: "rgb(39 63 216)",
+              selectionButtonTextBkgColor: "#FFFFFF",
+              innerButtonSVGColor: "rgb(39 63 216)",
+              convHeaderFontSize: 14,
+              convHeaderFont: "poppins",
+              footerFontColor: "#AAAAAA",
+              footerFont: "sans-serif",
+              footerFontSize: 12,
+              brandHeight: 30,
+              brandRadius: 10,
+              brandWidth: 30,
+              messageCloseTextFontColor: "#DC143C",
+              formButtonText: "Submit",
+              formButtonBackground: "rgb(31, 23, 92)",
+              formButtonColor: "#fff",
+              subHeaderFont: "poppins",
+              subHeaderFontSize: 12,
+              subHeaderFontColor: "rgba(74, 111, 138)",
+              convHeaderMessageFontColor: "rgb(31, 23, 92)",
+              listItemFontColor: "rgb(39 63 216)",
+              paddingText: "7px 10px",
+              launchIcon:
+                "https://attachment-downloads-prod.s3.amazonaws.com/whatsapp/ask_pragati.png",
+              launchIconHeight: "100px",
+              launchIconWidth: "100px",
+              contactFormButtonText: " ",
+            },
+            popupMessage: [
+              {
+                time: "00:00:05",
+                text: "Hii All",
+              },
+              {
+                time: "00:00:15",
+                text: "Hello buddy",
+              },
+              {
+                time: "00:01:00",
+                text: "Welcom to chatbot",
+              },
+              {
+                time: "00:01:05",
+                text: "How may I help you",
+              },
+              {
+                time: "00:01:15",
+                text: "How may I help you",
+              },
+            ],
+            form: [
+              {
+                selposition: 1,
+                displayName: true,
+                selmultiple: false,
+                active: true,
+                primaryField: true,
+                updatedOn: "2025-07-14 07:05:17.0",
+                label: "Phone Number",
+                createdOn: "2025-07-14 07:05:17.0",
+                required: false,
+                webId: 501,
+                seltype: "txtBox",
+                id: 1388,
+                validate: "None",
+              },
+              {
+                selposition: 2,
+                displayName: false,
+                selmultiple: false,
+                active: true,
+                primaryField: true,
+                updatedOn: "2025-07-14 07:05:17.0",
+                label: "Name",
+                createdOn: "2025-07-14 07:05:17.0",
+                required: false,
+                webId: 501,
+                seltype: "txtBox",
+                id: 1389,
+                validate: "None",
+              },
+            ],
+            showReset: false,
+            newConversation: false,
+            autoPopup: false,
+            forceCloseButton: false,
+            showGif: false,
+            showLogo: true,
+            hideAttachment: false,
+            autoFullScreen: false,
+            hideNewConversation: false,
+            chatRetry: false,
+            showFooter: true,
+            showReset: true,
+            isHome: true,
+            chatWidth: 450,
+            chatHeight: 550,
+          });
+
+          // Initialize when script is ready
+          if (typeof Simplify360Chat !== 'undefined') {
+            Simplify360Chat.init(getAppConfiguration());
+          } else {
+            window.addEventListener('load', function() {
+              if (typeof Simplify360Chat !== 'undefined') {
+                Simplify360Chat.init(getAppConfiguration());
+              }
+            });
+          }
+        `}
+      </Script>
+      <Script id="simplify360-device" strategy="afterInteractive">
+        {`
+          document.addEventListener("DOMContentLoaded", () => {
+            const userAgent = navigator.userAgent.toLowerCase();
+            let deviceType = "desktop";
+            if (/mobi|android|iphone|ipad|tablet/.test(userAgent)) {
+              deviceType = "mobile";
+            }
+            if (typeof Simplify360Chat !== 'undefined') {
+              Simplify360Chat.setUser({ src: deviceType, isApp: true });
+            }
+          });
+        `}
+      </Script>
+
+      {/* OTP Modal */}
+      <Modal
+        isOpen={isOtpModalOpen}
+        onRequestClose={() => setIsOtpModalOpen(false)}
+        style={otpModalStyles}
+      >
+        <div className="text-center">
+          <h3 className="text-lg font-semibold mb-4">Enter OTP</h3>
+          <p className="text-sm text-gray-600 mb-4">
+            We have sent an OTP to {formData.mobile_number}
+          </p>
+          
+          <div className="mb-4">
+            <input
+              type="text"
+              value={enteredOtp}
+              onChange={(e) => setEnteredOtp(e.target.value)}
+              placeholder="Enter 4-digit OTP"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+              maxLength={4}
+            />
+          </div>
+          
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={handleOtpSubmit}
+              className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-md transition-colors duration-200"
+            >
+              Verify OTP
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOtpModalOpen(false)}
+              className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 px-4 rounded-md transition-colors duration-200"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Terms and Conditions Modal */}
+      <Modal
+        isOpen={isOpenModal}
+        onRequestClose={() => setOpenModal(false)}
+        style={customStyles}
+      >
+        <button
+          className="absolute top-1 right-0 w-[30px] h-[30px]"
+          style={{ color: "black" }}
+          onClick={() => setOpenModal(false)}
+        >
+          <RxCross2 size={24} />
+        </button>
+        <div className="text-sm flex flex-col space-y-2 p-4">
+          <p>
+            By proceeding, I/We hereby confirm that I/We have read, understood,
+            accept and hereby agree to abide by all terms and conditions
+            including the disclaimer pertaining to the aforementioned loan
+            facility which is available in the website of the Company and I/We
+            hereby voluntarily accord my Aadhaar consent and also hereby
+            authorize the Company and its representatives to contact me/us
+            through phone call, SMS, WhatsApp and/or any other mode (this shall
+            override any registration by myself/us under DNC/NDNC) and also to
+            make any enquires regarding my/our aforementioned application as
+            they may consider necessary at their sole discretion. I/We also
+            authorize the Company to make any enquiry(ies) with NSDL/Credit
+            bureau and/ or any regulatory authority and/ or any such third party
+            regarding my/our PAN, Credit history and/ or for any other
+            verification(s).
+          </p>
+          <p>
+            I/We have no insolvency proceedings initiated against me/any of us,
+            nor have I/We ever been adjudicated as insolvent except for the
+            legal proceedings, the particulars whereof are given herein below.
+          </p>
+          <p>
+            I hereby confirm that I am not a Politically Exposed Person in terms
+            of applicable regulations prescribed by Reserve Bank of India.
+          </p>
+          <p>
+            I/We confirm that no amount of the Credit Facility shall be used for
+            anti-social purposes or for money laundering activities or for any
+            purpose other than the purpose for which the Credit Facility is
+            sanctioned and that the Company has the right to recall the entire
+            amount of the Credit Facility, if the Credit Facility is used for
+            any purpose other than as declared by me/us.
+          </p>
+          <p>
+            I/We hereby provide my consent and authorize the Company and/or its
+            affiliated partners to download my &#39;Know Your Customer&#39;
+            records/information from the Central KYC Registry. I am/We are aware
+            that my/our KYC records/information would be downloaded from the
+            Central KYC Registry, solely for performing customer due diligence
+            on me/us in order to process my/ our loan application. I/We further
+            declare that the data/ information on the Central KYC Registry is
+            updated and has not been subjected to any change, as on the date of
+            making the loan application.
+          </p>
+          <p>
+            I/We hereby also confirm that all the documents submitted and also
+            the information furnished to the Company to process my/our loan
+            application are true, correct and complete and up to date in all
+            respects and I/We have not suppressed and/ or withheld any
+            information provided otherwise whether in writing or orally for the
+            Credit Facility applied for.
+          </p>
+          <p>
+            I/ We declare that I/ We have not made any payment in cash,
+            bearer&#39;s cheques and/ or by any other mode along with or in
+            connection with this Application Form to the person collecting
+            my/our Application Form. I/ We shall not hold the Company&#39;s
+            employees/ representatives/ authorized agents/ service providers
+            liable for any such payment made by me/ us to the person collecting
+            this Application Form.
+          </p>
+          <p>
+            I/We acknowledge that the Company does not in any manner make any
+            representation, promise, statement and/ or endorsement in respect of
+            any other product or services, which may be provided by the Company
+            and I/ we will not be responsible or liable in any manner whatsoever
+            for the same. I/ We understand that the Company is a LENDER,
+            registered with the RBI and would be lending in the required Credit
+            Facility.
+          </p>
+          <p>
+            I/We hereby also confirm that my/ our consent and declarations as
+            provided herein will remain valid and abiding on me/ us even if any
+            of the details mentioned herein above (including my/ our e-mail and/
+            or mobile number) changes, in which case, I/we shall forthwith
+            inform the Company about such change.
+          </p>
+          <p>
+            I/We have no objection to sharing of my name, mobile number, e-mail
+            ID, PAN and /or such other information, with the Company and/ or its
+            group companies and/ or its agents, representatives for providing
+            me/us information on various products, offers and services provided
+            by the Company and/ or its group companies through any mode
+            (including but not limited to telephone calls, SMS/e-mails, letters
+            etc.).
+          </p>
+          <p>
+            I/ We understand that status of this Application Form will be known
+            to me/ us within seven working days, on my e-mail ID and/or mobile
+            number specified in this Application Form, from the date of
+            submission of this Application Form along with all necessary
+            documents desired by the Company duly signed by the applicant/
+            co-applicant(s) and guarantor(s), as the case may be.
+          </p>
+          <p>
+            I/We hereby agree that the rate of interest is in accordance with
+            Interest Rate Policy of the Company.
+          </p>
+        </div>
+      </Modal>
 
       {/* Camera Modal */}
       {showCamera && (
@@ -1364,7 +1617,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 };
 
