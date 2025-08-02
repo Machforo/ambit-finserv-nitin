@@ -1,12 +1,18 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import Footer from "@/src/components/Footer";
 import Navbar from "@/src/components/header/Navbar";
 import React from "react";
+import { usePathname } from "next/navigation";
 
 const ClientLayout = ({ children }) => {
+  const pathname = usePathname();
+  
+  // Check if we're on the secured business loan page
+  const isSecuredBusinessLoanPage = pathname === "/apply/secured-business-loan";
+  
   useEffect(() => {
     const handleWheel = (e) => {
       if (
@@ -28,15 +34,17 @@ const ClientLayout = ({ children }) => {
     <>
       <Navbar />
       {children}
-      <Footer />
+      {!isSecuredBusinessLoanPage && <Footer />}
       
-       {/* Simplify360 Widget Scripts */}
-      <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
-      <Script
-        src="https://d2m39s2m8ekg0f.cloudfront.net/Simplify360Chat.js"
-        strategy="afterInteractive"
-      />
-      <Script id="simplify360-config" strategy="afterInteractive">
+      {/* Simplify360 Widget Scripts - Only show when not on secured business loan page */}
+      {!isSecuredBusinessLoanPage && (
+        <>
+          <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
+          <Script
+            src="https://d2m39s2m8ekg0f.cloudfront.net/Simplify360Chat.js"
+            strategy="afterInteractive"
+          />
+          <Script id="simplify360-config" strategy="afterInteractive">
         {`
           window.getAppConfiguration = () => ({
             allowMicrophone: false,
@@ -282,21 +290,23 @@ const ClientLayout = ({ children }) => {
             });
           }
         `}
-      </Script>
-      <Script id="simplify360-device" strategy="afterInteractive">
-        {`
-          document.addEventListener("DOMContentLoaded", () => {
-            const userAgent = navigator.userAgent.toLowerCase();
-            let deviceType = "desktop";
-            if (/mobi|android|iphone|ipad|tablet/.test(userAgent)) {
-              deviceType = "mobile";
-            }
-            if (typeof Simplify360Chat !== 'undefined') {
-              Simplify360Chat.setUser({ src: deviceType, isApp: true });
-            }
-          });
-        `}
-      </Script>
+          </Script>
+          <Script id="simplify360-device" strategy="afterInteractive">
+            {`
+              document.addEventListener("DOMContentLoaded", () => {
+                const userAgent = navigator.userAgent.toLowerCase();
+                let deviceType = "desktop";
+                if (/mobi|android|iphone|ipad|tablet/.test(userAgent)) {
+                  deviceType = "mobile";
+                }
+                if (typeof Simplify360Chat !== 'undefined') {
+                  Simplify360Chat.setUser({ src: deviceType, isApp: true });
+                }
+              });
+            `}
+          </Script>
+        </>
+      )}
     </>
   );
 };

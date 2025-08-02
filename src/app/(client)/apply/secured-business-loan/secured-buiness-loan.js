@@ -702,25 +702,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     sendOtp();
   }, [formData.mobile_number, isOtpModalOpen]); // Added isOtpModalOpen to dependency array
 
-  useEffect(() => {
-    if (enteredOtp == otp) {
-      setOtpVerification(true);
-      setTick(true);
-
-      toast.success("OTP Verified Successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-    } else {
-      setOtpVerification(false);
-    }
-  }, [enteredOtp]);
+  // Removed the useEffect that was auto-verifying OTP
+  // OTP verification now only happens when user clicks "Verify OTP" button
 
   return (
     <>
