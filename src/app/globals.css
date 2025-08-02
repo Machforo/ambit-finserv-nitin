@@ -15,7 +15,9 @@ body {
   font-size: 16px;
   font-family: "Jost, sans-serif";
 }
-
+/* input{
+  caret-color: transparent;
+} */
 @media (max-width: 1024px) {
   html,
   body {
@@ -41,6 +43,15 @@ body {
   top: 83% !important;
 } */
 
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
 .swiper-button-next,
 .swiper-button-prev {
   position: absolute;
@@ -59,34 +70,31 @@ body {
   font-size: 30px !important;
 }
 
-.swiper-pagination-clickable .swiper-pagination-bullet{
+.swiper-pagination-clickable .swiper-pagination-bullet {
   height: 7px !important;
   width: 7px !important;
 }
-.swiper-pagination-bullet-active{
+.swiper-pagination-bullet-active {
   background: #722e3e !important;
   height: 7px !important;
   width: 7px !important;
 }
 
-
-.show-web-only{
-display: block;
+.show-web-only {
+  display: block;
 }
-.show-mobile-only{
+.show-mobile-only {
   display: none;
-  }
+}
 
-
-
-@media only screen and (max-width: 600px){
-  .show-web-only{
+@media only screen and (max-width: 600px) {
+  .show-web-only {
     display: none;
   }
-  .show-mobile-only{
+  .show-mobile-only {
     display: block;
   }
-  .inner-blog-box{
+  .inner-blog-box {
     display: none;
   }
 }
@@ -107,7 +115,7 @@ display: block;
     z-index: 20;
   }
 
-  /* &:after {
+  &:after {
     background: #fff;
 
     content: "";
@@ -121,7 +129,7 @@ display: block;
     z-index: -10;
 
     animation: slideAnimation 4s linear infinite;
-  } */
+  }
 }
 
 @keyframes slideAnimation {
@@ -193,4 +201,15 @@ display: block;
   font-size: 12px;
   font-style: italic;
   color: #8c8c8c;
+}
+
+/* Simplify360 Chat Widget Custom Positioning */
+.s360-startup-float-message-container {
+  z-index: 999 !important;
+  bottom: 135px !important;
+}
+.s360-startup-float-container.s360-startup-float-container {
+  bottom: 0px !important;
+  right: 0px !important;
+  top: 35px !important;
 }
