@@ -78,7 +78,7 @@ const SimpleInput = ({
             onChange={handleDateChange}
             placeholderText="Date of Birth"
             wrapperClassName="w-full"
-            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] rounded mt-1 py-[10px] px-3 leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
+            className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black"
             dateFormat="dd/MM/yyyy"
             autoComplete="off"
             required={required}
@@ -92,7 +92,7 @@ const SimpleInput = ({
         ) : (
           <div className="relative !w-full">
             {/* <div
-              className="w-full border border-gray-300 pt-[12px] pb-[8px] rounded mt-1 px-4 h-[50px] relative focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="w-full border border-gray-300 pt-[12px] pb-[8px] rounded-lg mt-1 px-4 h-[50px] relative focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
               onClick={onclick}
             ></div> */}
 
@@ -102,7 +102,7 @@ const SimpleInput = ({
               onChange={handleDateChange}
               placeholderText="Date of Birth"
               wrapperClassName="w-full"
-              className="!w-full border border-[#b6b7bc] pt-[12px] text-[14px] pb-[8px] rounded mt-1 py-[10px] px-3 leading-[20px] box-border relative cursor-pointer h-[43px] text-black"
+              className="!w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] px-[25px] leading-[20px] box-border relative cursor-pointer h-[50px] text-black"
               dateFormat="dd/MM/yyyy"
               autoComplete="off"
               required={required}
@@ -116,46 +116,48 @@ const SimpleInput = ({
           </div>
         )
       ) : name === "mobile_number" ? (
-        <div className="relative w-full ">
-          <div
-            className={`absolute z-10 h-[93%] border border-[#b6b7bc] ${
-              isFocused && "border-black border-2 "
-            } rounded mt-1 flex justify-center items-center text-[14px] px-3`}
-          >
-            +91
-          </div>
-          <Input
-            name={name}
-            value={inputValue}
-            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] focus:border-[#b6b7bc] rounded mt-1 py-[10px] lg:pl-[3.6rem] pl-[4.6rem] leading-[20px] box-border relative cursor-pointer h-[43px]"
-            {...inputProps}
-            onChange={handleChange}
-            type={type}
-            autoComplete="off"
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            onKeyDown={(e) => {
-              if (e.which === 38 || e.which === 40) {
-                e.preventDefault();
-              }
-            }}
-            onInput={onInput}
-            onWheel={(e) => e.target.blur()}
-            required={required}
-            disabled={disabled}
-          />
-        </div>
+        <Input
+          name={name}
+          value={inputValue}
+          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] focus:border-[#b6b7bc] rounded-lg mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[50px]"
+          {...inputProps}
+          onChange={handleChange}
+          type="tel"
+          maxLength={10}
+          autoComplete="off"
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          onKeyDown={(e) => {
+            if (e.which === 38 || e.which === 40) {
+              e.preventDefault();
+            }
+          }}
+          onInput={(e) => {
+            // Remove all non-digit characters
+            e.target.value = e.target.value.replace(/\D/g, '');
+            // Limit to 10 digits
+            if (e.target.value.length > 10) {
+              e.target.value = e.target.value.slice(0, 10);
+            }
+            // Call the original onInput function
+            if (onInput) onInput(e);
+          }}
+          onWheel={(e) => e.target.blur()}
+          required={required}
+        />
       ) : name === "OTP" ? (
         <>
           <Input
             name={name}
             value={inputValue}
-            className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] rounded mt-1 px-3 leading-[20px] box-border relative cursor-pointer h-[43px]"
+            className={`w-full border border-[#b6b7bc] pt-[12px] pb-[8px] rounded-lg mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative h-[50px] ${
+              disabled ? 'bg-gray-100 cursor-not-allowed opacity-60' : 'cursor-pointer'
+            }`}
             {...inputProps}
             onChange={handleChange}
             type={type}
             autoComplete="off"
-            onFocus={() => setIsFocused(true)}
+            onFocus={() => !disabled && setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             onKeyDown={(e) => {
               if (e.which === 38 || e.which === 40) {
@@ -177,7 +179,7 @@ const SimpleInput = ({
         <Input
           name={name}
           value={inputValue}
-          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px] text-[14px] rounded mt-1 py-[10px] px-3 leading-[20px] box-border relative cursor-pointer h-[43px]"
+          className="w-full border border-[#b6b7bc] pt-[12px] pb-[8px]  rounded-lg mt-1 py-[10px] xl:px-[25px] lg:px-[22px] md:px-[19px] px-[14px] leading-[20px] box-border relative cursor-pointer h-[50px]"
           {...inputProps}
           onChange={handleChange}
           type={type}
@@ -192,7 +194,6 @@ const SimpleInput = ({
           onInput={onInput}
           onWheel={(e) => e.target.blur()}
           required={required}
-          disabled={disabled}
         />
       )}
       {/* Floating Placeholder */}
@@ -200,13 +201,13 @@ const SimpleInput = ({
         <>
           {name === "mobile_number" ? (
             <span
-              className={`absolute ${placeholderStyle} lg:left-[3.8rem] left-[4.6rem] text-[14px] transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
+              className={`absolute ${placeholderStyle} left-7 transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
             >
               {placeholder}
             </span>
           ) : (
             <span
-              className={`absolute ${placeholderStyle} left-4 text-[14px] transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
+              className={`absolute ${placeholderStyle} left-7 transition-all duration-300 text-black pointer-events-none whitespace-nowrap overflow-hidden top-1/2 -translate-y-1/2 mt-1`}
             >
               {placeholder}
             </span>
