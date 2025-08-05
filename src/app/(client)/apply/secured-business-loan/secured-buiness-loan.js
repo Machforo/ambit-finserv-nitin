@@ -54,6 +54,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
+  const [otpTimer, setOtpTimer] = useState(0);
+  const [canResendOtp, setCanResendOtp] = useState(true);
   const [isOpenModal, setOpenModal] = useState(false);
   const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
   const [tick, setTick] = useState(false);
@@ -98,6 +100,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       backgroundColor: "rgba(0,0,0,0.5)",
     },
   };
+
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
 
@@ -320,6 +323,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       toast.error("Please enter a valid mobile number");
       return;
     }
+    if (!canResendOtp) {
+      toast.error("Please wait before requesting another OTP");
+      return;
+    }
     setIsOtpModalOpen(true);
   };
 
@@ -328,6 +335,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       setOtpVerification(true);
       setTick(true);
       setIsOtpModalOpen(false);
+      setOtpTimer(0);
+      setCanResendOtp(true);
       toast.success("OTP Verified Successfully!");
     } else {
       toast.error("Invalid OTP. Please try again.");
@@ -410,19 +419,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 }
               } catch (error) {
                 console.error("Error sending WhatsApp message:", error);
-                toast.error(
-                  "Error sending WhatsApp message. Please try again.",
-                  {
-                    position: "top-right",
-                    autoClose: 3000,
-                    hideProgressBar: false,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    style: { marginTop: "60px" },
-                  }
-                );
+                // toast.error(
+                //   "Error sending WhatsApp message. Please try again.",
+                //   {
+                //     position: "top-right",
+                //     autoClose: 3000,
+                //     hideProgressBar: false,
+                //     closeOnClick: true,
+                //     pauseOnHover: true,
+                //     draggable: true,
+                //     progress: undefined,
+                //     style: { marginTop: "60px" },
+                //   }
+                // );
               }
 
               // router.push("/apply/secured-business-loan/document-upload");
@@ -433,6 +442,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             },
             onFail: (error) => {
               console.log(error, "seterrorlog");
+              // router.push("/apply/loan-already-exists");
 
               toast.error("Loan application already exists", {
                 position: "top-right",
@@ -648,12 +658,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               ).toUTCString();
               document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
               toast.success("Loan application already exists");
-              // setTimeout(() => {
-              //   // router.push("/apply/secured-business-loan/document-upload");
-              //   router.push(
-              //     `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-              //   );
-              // }, 3000);
+              // Immediate redirect without delay
+              // try {
+              //   router.push("/apply/loan-already-exists");
+              //   console.log("Redirecting to loan-already-exists page");
+              // } catch (error) {
+              //   console.error("Error redirecting:", error);
+              // }
             },
             onFail: async (error) => {
               console.log(error, "seterrorlog");
@@ -666,10 +677,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               try {
                 const response = await axios.get(url);
                 setOtpSent(true);
+                // Start timer for resend OTP (30 seconds)
+                setOtpTimer(30);
+                setCanResendOtp(false);
               } catch (error) {
                 console.error("Error sending SMS:", error);
               } finally {
                 setOtpSent(true); // Always enable OTP field regardless of SMS API success
+                // Start timer for resend OTP (30 seconds)
+                setOtpTimer(30);
+                setCanResendOtp(false);
                 toast.success("OTP Sent Successfully!", {
                   position: "top-right",
                   autoClose: 3000,
@@ -701,6 +718,25 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
     sendOtp();
   }, [formData.mobile_number, isOtpModalOpen]); // Added isOtpModalOpen to dependency array
+
+  // Timer effect for OTP resend
+  useEffect(() => {
+    let interval;
+    if (otpTimer > 0) {
+      interval = setInterval(() => {
+        setOtpTimer((prev) => {
+          if (prev <= 1) {
+            setCanResendOtp(true);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [otpTimer]);
 
   // Removed the useEffect that was auto-verifying OTP
   // OTP verification now only happens when user clicks "Verify OTP" button
@@ -810,6 +846,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             minAge={21}
                             maxAge={60}
                             label=""
+                            forceMobile={true}
                           />
                         </div>
                         <div className="relative">
@@ -822,13 +859,30 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                               value={formData.mobile_number}
                               onChange={InputValue}
                             />
-                            <button
-                              type="button"
-                              onClick={handleGetOtp}
-                              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded-md transition-colors duration-200"
-                            >
-                              Get OTP
-                            </button>
+                            {otpVerification ? (
+                              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
+                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                </svg>
+                                Verified
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={handleGetOtp}
+                                disabled={otpSent && !otpVerification}
+                                className={`absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-xs px-3 py-1 rounded-md transition-colors duration-200 ${
+                                  otpSent && !otpVerification 
+                                    ? 'bg-gray-400 cursor-not-allowed' 
+                                    : 'bg-red-600 hover:bg-red-700'
+                                }`}
+                              >
+                                {otpSent && !otpVerification 
+                                  ? (otpTimer > 0 ? `Resend (${otpTimer}s)` : 'Resend OTP') 
+                                  : 'Get OTP'
+                                }
+                              </button>
+                            )}
                           </div>
                           {isSubmitClicked && inputError.mobile_number && (
                             <p className="error absolute text-[9px] text-red-500 mt-3">
@@ -996,7 +1050,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           <label className="block font-medium text-sm md:mb-2 mb-6 mt-4">
                             Is Your Business Registered On the GST Portal?
                           </label>
-                          <div className="flex items-center gap-x-3 border-b pb-2 border-gray-400 mt-4">
+                          <div className="flex items-center gap-x-8 border-b pb-2 border-gray-400 mt-4">
                             {gstPortal.map((option) => (
                               <label
                                 key={option.value}
@@ -1026,54 +1080,52 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           {/* Agreement Section */}
                           <div className="relative col-span-1 md:col-span-2">
                             <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3">
-                              <label className="flex items-start md:items-center cursor-pointer w-full">
+                              <div className="flex items-start md:items-center cursor-pointer w-full">
                                 <input
                                   type="checkbox"
                                   required
-                                  className="w-4 h-4 text-[#f30402] mt-1"
+                                  className="w-5 h-5 text-[#f30402] mt-1 cursor-pointer"
                                   checked={agreedTerms}
                                   onChange={(e) => setAgreedTerms(e.target.checked)}
+                                  id="terms-checkbox"
                                 />
-                                <span
-                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none"
-                                  onClick={() => {
-                                    if (!agreedTerms) setAgreedTerms(true);
-                                  }}
+                                <label
+                                  htmlFor="terms-checkbox"
+                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none cursor-pointer"
                                 >
                                   I agree to{" "}
                                   <span
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       setOpenModal(true);
-                                      if (!agreedTerms) setAgreedTerms(true);
+                                      setAgreedTerms(true);
                                     }}
                                     className="text-red-500 cursor-pointer hover:text-red-600 underline"
                                   >
                                     Terms and Conditions
                                   </span>{" "}
                                   and authorize Ambit Finvest to contact me.
-                                </span>
-                              </label>
+                                </label>
+                              </div>
                             </div>
                             <div className="flex items-start md:items-center">
-                              <label className="flex items-start md:items-center cursor-pointer w-full">
+                              <div className="flex items-start md:items-center cursor-pointer w-full">
                                 <input
                                   type="checkbox"
                                   required
-                                  className="w-4 h-4 text-[#f30402] mt-1"
+                                  className="w-5 h-5 text-[#f30402] mt-1 cursor-pointer"
                                   checked={agreedComms}
                                   onChange={(e) => setAgreedComms(e.target.checked)}
+                                  id="comms-checkbox"
                                 />
-                                <span
-                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none"
-                                  onClick={() => {
-                                    if (!agreedComms) setAgreedComms(true);
-                                  }}
+                                <label
+                                  htmlFor="comms-checkbox"
+                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none cursor-pointer"
                                 >
                                   I agree to receive communications and authorize Ambit Finvest to
                                   contact me through SMS, Mail and Whatsapp.
-                                </span>
-                              </label>
+                                </label>
+                              </div>
                             </div>
                           </div>
                           
@@ -1414,7 +1466,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               value={enteredOtp}
               onChange={(e) => setEnteredOtp(e.target.value)}
               placeholder="Enter 4-digit OTP"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               maxLength={4}
             />
           </div>

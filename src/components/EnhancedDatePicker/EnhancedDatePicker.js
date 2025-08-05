@@ -27,16 +27,9 @@ const EnhancedDatePicker = ({
   const minDate = new Date(today.getFullYear() - maxAge, today.getMonth(), today.getDate());
   const maxDate = new Date(today.getFullYear() - minAge, today.getMonth(), today.getDate());
 
-  // Detect mobile device
+  // Always use mobile input (typing) regardless of screen size
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
+    setIsMobile(true);
   }, []);
 
   // Initialize from value prop
@@ -215,110 +208,76 @@ const EnhancedDatePicker = ({
       )}
       
       <div className="relative">
-        {isMobile ? (
-          // Mobile: Input-based date picker
-          <input
-            ref={inputRef}
-            type="text"
-            inputMode="numeric"
-            value={inputValue}
-            onChange={(e) => {
-              let value = e.target.value;
-              const digits = value.replace(/\D/g, '');
-              
-              // Auto-formatting: add slashes after 2 and 4 digits
-              if (digits.length >= 2 && !value.includes('/')) {
-                value = digits.slice(0, 2) + '/';
-                if (digits.length >= 4) {
-                  value += digits.slice(2, 4) + '/';
-                  if (digits.length >= 6) {
-                    value += digits.slice(4, 8);
-                  } else {
-                    value += digits.slice(4);
-                  }
+        {/* Always use input-based date picker (mobile behavior) */}
+        <input
+          ref={inputRef}
+          type="text"
+          inputMode="numeric"
+          value={inputValue}
+          onChange={(e) => {
+            let value = e.target.value;
+            const digits = value.replace(/\D/g, '');
+            
+            // Auto-formatting: add slashes after 2 and 4 digits
+            if (digits.length >= 2 && !value.includes('/')) {
+              value = digits.slice(0, 2) + '/';
+              if (digits.length >= 4) {
+                value += digits.slice(2, 4) + '/';
+                if (digits.length >= 6) {
+                  value += digits.slice(4, 8);
                 } else {
-                  value += digits.slice(2);
-                }
-              } else if (value.includes('/')) {
-                // Handle existing slashes - add second slash after month
-                const parts = value.split('/');
-                if (parts.length >= 2 && parts[1] && parts[1].length >= 2 && !value.includes('/', value.indexOf('/') + 1)) {
-                  // Add second slash after month
-                  const beforeSlash = value.substring(0, value.indexOf('/') + 1);
-                  const afterSlash = value.substring(value.indexOf('/') + 1);
-                  const monthDigits = afterSlash.replace(/\D/g, '').slice(0, 2);
-                  value = beforeSlash + monthDigits + '/';
-                  if (afterSlash.replace(/\D/g, '').length > 2) {
-                    value += afterSlash.replace(/\D/g, '').slice(2);
-                  }
-                }
-              }
-              
-              setInputValue(value);
-              
-              // Validation
-              if (value.length >= 8) {
-                const validation = validateDate(value);
-                setIsValid(validation.isValid);
-                if (validation.isValid) {
-                  const parts = value.split('/');
-                  if (parts.length === 3) {
-                    const day = parts[0].padStart(2, '0');
-                    const month = parts[1].padStart(2, '0');
-                    const year = parts[2];
-                    const dateString = `${year}-${month}-${day}`;
-                    onChange({ target: { name: 'dob', value: dateString } });
-                  }
+                  value += digits.slice(4);
                 }
               } else {
-                setIsValid(true);
+                value += digits.slice(2);
               }
-            }}
-            onKeyDown={handleKeyDown}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-            placeholder={placeholder}
-            disabled={disabled}
-            className={`w-full px-3 py-[10px] border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200 ${getBorderColor()} ${getBackgroundColor()} ${
-              disabled ? 'cursor-not-allowed' : 'cursor-text'
-            }`}
-          />
-        ) : (
-          // Desktop: Calendar-based date picker
-          <DatePicker
-            ref={datePickerRef}
-            value={selectedDate}
-            onChange={handleDateChange}
-            placeholder={placeholder}
-            disabled={disabled}
-            format="DD/MM/YYYY"
-            calendarPosition="bottom-center"
-            inputClass={`w-full px-3 py-[10px] border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200 ${getBorderColor()} ${getBackgroundColor()} ${
-              disabled ? 'cursor-not-allowed' : 'cursor-pointer'
-            }`}
-            containerClassName="w-full"
-            calendarClassName="shadow-lg border border-gray-200 rounded-lg"
-            // Enhanced calendar options for better UX
-            showOtherDays={false}
-            weekDays={["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]}
-            months={[
-              "January", "February", "March", "April", "May", "June",
-              "July", "August", "September", "October", "November", "December"
-            ]}
-            // Year dropdown for easy year selection
-            yearDropdownItemNumber={maxAge - minAge + 1}
-            scrollableYearDropdown={true}
-            // Date range restrictions
-            minDate={minDate}
-            maxDate={maxDate}
-            // Make calendar appear only on focus
-            open={false}
-            onOpenPickNewDate={false}
-          />
-        )}
+            } else if (value.includes('/')) {
+              // Handle existing slashes - add second slash after month
+              const parts = value.split('/');
+              if (parts.length >= 2 && parts[1] && parts[1].length >= 2 && !value.includes('/', value.indexOf('/') + 1)) {
+                // Add second slash after month
+                const beforeSlash = value.substring(0, value.indexOf('/') + 1);
+                const afterSlash = value.substring(value.indexOf('/') + 1);
+                const monthDigits = afterSlash.replace(/\D/g, '').slice(0, 2);
+                value = beforeSlash + monthDigits + '/';
+                if (afterSlash.replace(/\D/g, '').length > 2) {
+                  value += afterSlash.replace(/\D/g, '').slice(2);
+                }
+              }
+            }
+            
+            setInputValue(value);
+            
+            // Validation
+            if (value.length >= 8) {
+              const validation = validateDate(value);
+              setIsValid(validation.isValid);
+              if (validation.isValid) {
+                const parts = value.split('/');
+                if (parts.length === 3) {
+                  const day = parts[0].padStart(2, '0');
+                  const month = parts[1].padStart(2, '0');
+                  const year = parts[2];
+                  const dateString = `${year}-${month}-${day}`;
+                  onChange({ target: { name: 'dob', value: dateString } });
+                }
+              }
+            } else {
+              setIsValid(true);
+            }
+          }}
+          onKeyDown={handleKeyDown}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          placeholder={placeholder}
+          disabled={disabled}
+          className={`w-full px-3 py-[10px] border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200 ${getBorderColor()} ${getBackgroundColor()} ${
+            disabled ? 'cursor-not-allowed' : 'cursor-text'
+          }`}
+        />
         
         {/* Success indicator */}
-        {((isMobile && isValid && inputValue.length === 10) || (!isMobile && selectedDate)) && !error && (
+        {(isValid && inputValue.length === 10) && !error && (
           <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
             <svg className="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -328,16 +287,16 @@ const EnhancedDatePicker = ({
       </div>
 
       {/* Error message */}
-      {(error || (isMobile && !isValid && inputValue.length === 10)) && (
+      {(error || (!isValid && inputValue.length === 10)) && (
         <p className="mt-1 text-xs text-red-500">
           {error || (inputValue.length === 10 ? validateDate(inputValue).message : '')}
         </p>
       )}
 
       {/* Help text */}
-      {!error && ((isMobile && !inputValue) || (!isMobile && !selectedDate)) && (
+      {!error && !inputValue && (
         <p className="mt-1 text-xs text-gray-500">
-          {isMobile ? `Format: DD/MM/YYYY (Age must be between ${minAge} and ${maxAge} years)` : `Age must be between ${minAge} and ${maxAge} years`}
+          Format: DD/MM/YYYY (Age must be between {minAge} and {maxAge} years)
         </p>
       )}
     </div>
