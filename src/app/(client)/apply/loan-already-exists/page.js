@@ -67,7 +67,7 @@ const LoanAlreadyExists = () => {
               </li>
               <li className="flex items-start">
                 <span className="text-red-500 mr-2">•</span>
-                We'll contact you within 24 hours
+                We&#39;ll contact you within 24 hours
               </li>
               <li className="flex items-start">
                 <span className="text-red-500 mr-2">•</span>
