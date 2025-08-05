@@ -436,7 +436,7 @@ const Udyam = () => {
               toast.success("Loan Application added successfully");
               // router.push("/thank-you");
               setTimeout(() => {
-                router.push("/thank-you?type=unsecured-business-loan-lead");
+                router.push("/thank-you?type=unsecured-business-loan");
               }, 2000);
             },
             onFail: (error) => {
