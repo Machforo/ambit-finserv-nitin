@@ -369,7 +369,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
           postQuery({
             url: apiUrls?.loanApplications?.addLoanApplications,
-            postData: { uniqueID, ...formData },
+            postData: { 
+              uniqueID, 
+              ...formData,
+              utm_source: source,
+              utm_medium: medium,
+              utm_campaign: campaign
+            },
             onSuccess: async () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
