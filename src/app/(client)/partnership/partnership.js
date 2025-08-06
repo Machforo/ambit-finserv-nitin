@@ -13,6 +13,7 @@ import bajaj from "@/src/assets/images/bajaj.png";
 import smfg from "@/src/assets/images/smfg.png";
 import insurancepartner from "@/src/assets/images/pnb.gif";
 import Image from "next/image";
+import unity from "@/src/assets/images/unity.png";
 
 const Partnership = () => {
   const [partnerships, setPartnerships] = useState([]);
@@ -91,6 +92,25 @@ const Partnership = () => {
       heading: " ",
       subHeading: "",
       contact: "",
+    },
+    {
+      src: unity,
+      heading: "Unity Small Finance Bank",
+      subHeading: "",
+      description: "",
+      contact: "",
+      web: "",
+      playStore: "",
+      appStore: "",
+      email: "level3escalation@unitybank.co.in",
+      grievance_redressal_officer: "Mahendra Bindra",
+      grievance_redressal_designation: "Principal Nodal Officer (Central)",
+      grievance_redressal_mobile:
+        "+919152366104 (Monday to Friday - 9:30 AM to 6 PM)",
+      grievance_redressal_query: "",
+      grievance_redressal_query_link: "",
+      grievance_redressal_location:
+        "13th Floor, 1302/ B Wing, Rupa Renaissance, D-33 MIDC Rd, TTC Industrial Area, Turbhe, Navi-Mumbai, Maharashtra – 400705",
     },
   ];
 

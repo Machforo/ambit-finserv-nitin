@@ -75,15 +75,15 @@ export default function Home() {
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
     },
-    {
-      image: banner4,
-      alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
-      heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
-      textColor: "black",
-      showOnlyHeading1: true,
-      button: "Read More",
-      module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
-    },
+    // {
+    //   image: banner4,
+    //   alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
+    //   heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
+    //   textColor: "black",
+    //   showOnlyHeading1: true,
+    //   button: "Read More",
+    //   module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
+    // },
   ];
 
   const sliderImagesForMobile = [
@@ -112,15 +112,15 @@ export default function Home() {
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
     },
-    {
-      image: bannerForMobile4,
-      alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
-      heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
-      textColor: "black",
-      showOnlyHeading1: true,
-      button: "Read More",
-      module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
-    },
+    // {
+    //   image: bannerForMobile4,
+    //   alt: "Ambit Finvest Partners with DCB Bank for co-lending to MSMEs.",
+    //   heading1: "Ambit Finvest Partners with DCB <br /> Bank for co-lending to MSMEs ",
+    //   textColor: "black",
+    //   showOnlyHeading1: true,
+    //   button: "Read More",
+    //   module: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/DCB+Bank+x+Ambit+Finvest_final.pdf"
+    // },
   ];
 
   const fetchDashboard = async () => {
