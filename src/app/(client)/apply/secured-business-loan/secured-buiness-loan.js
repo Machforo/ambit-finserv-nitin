@@ -54,11 +54,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
-  const [otpTimer, setOtpTimer] = useState(0);
-  const [canResendOtp, setCanResendOtp] = useState(true);
   const [isOpenModal, setOpenModal] = useState(false);
-  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
-  const [tick, setTick] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const customStyles = {
@@ -79,27 +75,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     },
   };
 
-  const otpModalStyles = {
-    content: {
-      top: "50%",
-      left: "50%",
-      right: "auto",
-      bottom: "auto",
-      marginRight: "-50%",
-      transform: "translate(-50%, -50%)",
-      padding: "20px",
-      width: "400px",
-      height: "auto",
-      zIndex: 60,
-      borderRadius: "10px",
-      border: "none",
-      boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
-    },
-    overlay: {
-      zIndex: 60,
-      backgroundColor: "rgba(0,0,0,0.5)",
-    },
-  };
+
 
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
@@ -314,32 +290,21 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     }
   };
 
-  const handleGetOtp = () => {
-    if (!formData.mobile_number.trim()) {
-      toast.error("Please enter mobile number first");
-      return;
-    }
-    if (!isValidMobile(formData.mobile_number)) {
-      toast.error("Please enter a valid mobile number");
-      return;
-    }
-    if (!canResendOtp) {
-      toast.error("Please wait before requesting another OTP");
-      return;
-    }
-    setIsOtpModalOpen(true);
-  };
-
-  const handleOtpSubmit = () => {
-    if (enteredOtp == otp) {
-      setOtpVerification(true);
-      setTick(true);
-      setIsOtpModalOpen(false);
-      setOtpTimer(0);
-      setCanResendOtp(true);
-      toast.success("OTP Verified Successfully!");
+  const handleOtpChange = (e) => {
+    const value = e.target.value;
+    setEnteredOtp(value);
+    
+    // Auto-verify when 4 digits are entered
+    if (value.length === 4) {
+      if (value == otp) {
+        setOtpVerification(true);
+        toast.success("OTP Verified Successfully!");
+      } else {
+        setOtpVerification(false);
+        toast.error("Invalid OTP. Please try again.");
+      }
     } else {
-      toast.error("Invalid OTP. Please try again.");
+      setOtpVerification(false);
     }
   };
 
@@ -653,7 +618,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   useEffect(() => {
     const sendOtp = async () => {
-      if (isValidMobile(formData.mobile_number) && isOtpModalOpen) {
+      if (isValidMobile(formData.mobile_number) && !otpSent) {
         try {
           postQuery({
             url: apiUrls?.loanApplications?.checkLoanApplications,
@@ -683,16 +648,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               try {
                 const response = await axios.get(url);
                 setOtpSent(true);
-                // Start timer for resend OTP (30 seconds)
-                setOtpTimer(30);
-                setCanResendOtp(false);
               } catch (error) {
                 console.error("Error sending SMS:", error);
               } finally {
                 setOtpSent(true); // Always enable OTP field regardless of SMS API success
-                // Start timer for resend OTP (30 seconds)
-                setOtpTimer(30);
-                setCanResendOtp(false);
                 toast.success("OTP Sent Successfully!", {
                   position: "top-right",
                   autoClose: 3000,
@@ -723,29 +682,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     };
 
     sendOtp();
-  }, [formData.mobile_number, isOtpModalOpen]); // Added isOtpModalOpen to dependency array
-
-  // Timer effect for OTP resend
-  useEffect(() => {
-    let interval;
-    if (otpTimer > 0) {
-      interval = setInterval(() => {
-        setOtpTimer((prev) => {
-          if (prev <= 1) {
-            setCanResendOtp(true);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [otpTimer]);
-
-  // Removed the useEffect that was auto-verifying OTP
-  // OTP verification now only happens when user clicks "Verify OTP" button
+  }, [formData.mobile_number]); // Trigger when mobile number changes
 
   return (
     <>
@@ -856,42 +793,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           />
                         </div>
                         <div className="relative">
-                          <div className="relative">
-                            <SimpleInput
-                              label="Mobile"
-                              type="tel"
-                              name="mobile_number"
-                              placeholder="Mobile Number"
-                              value={formData.mobile_number}
-                              onChange={InputValue}
-                            />
-                            {otpVerification ? (
-                              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
-                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
-                                Verified
-                              </div>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={handleGetOtp}
-                                disabled={otpSent && !otpVerification}
-                                className={`absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-xs px-3 py-1 rounded-md transition-colors duration-200 ${
-                                  otpSent && !otpVerification 
-                                    ? 'bg-gray-400 cursor-not-allowed' 
-                                    : 'bg-red-600 hover:bg-red-700'
-                                }`}
-                              >
-                                {otpSent && !otpVerification 
-                                  ? (otpTimer > 0 ? `Resend (${otpTimer}s)` : 'Resend OTP') 
-                                  : 'Get OTP'
-                                }
-                              </button>
-                            )}
-                          </div>
+                          <SimpleInput
+                            label="Mobile"
+                            type="tel"
+                            name="mobile_number"
+                            placeholder="Mobile Number"
+                            value={formData.mobile_number}
+                            onChange={InputValue}
+                          />
                           {isSubmitClicked && inputError.mobile_number && (
-                            <p className="error absolute text-[9px] text-red-500 mt-3">
+                            <p className="error absolute text-[9px] text-red-500 mt-1">
                               {inputError.mobile_number}
                             </p>
                           )}
@@ -899,6 +810,43 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             (OTP for verification will be sent to this mobile
                             number)
                           </p>
+                        </div>
+
+                        <div className="relative">
+                          <SimpleInput
+                            label="OTP"
+                            type="text"
+                            name="otp"
+                            placeholder={"Enter OTP"}
+                            value={enteredOtp}
+                            onChange={handleOtpChange}
+                            disabled={!otpSent}
+                            maxLength={4}
+                          />
+                          {!otpSent && (
+                            <p className="absolute text-[8px]">
+                            Enter Mobile Number First to Receive OTP
+                            </p>
+                          )}
+                          {otpSent && enteredOtp.length === 4 && (
+                            <>
+                              {otpVerification ? (
+                                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
+                                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                  </svg>
+                                  Verified
+                                </div>
+                              ) : (
+                                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-red-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
+                                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                                  </svg>
+                                  Invalid
+                                </div>
+                              )}
+                            </>
+                          )}
                         </div>
 
                         <div className="relative">
@@ -1454,47 +1402,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         `}
       </Script> */}
 
-      {/* OTP Modal */}
-      <Modal
-        isOpen={isOtpModalOpen}
-        onRequestClose={() => setIsOtpModalOpen(false)}
-        style={otpModalStyles}
-      >
-        <div className="text-center">
-          <h3 className="text-lg font-semibold mb-4">Enter OTP</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            We have sent an OTP to {formData.mobile_number}
-          </p>
-          
-          <div className="mb-4">
-            <input
-              type="text"
-              value={enteredOtp}
-              onChange={(e) => setEnteredOtp(e.target.value)}
-              placeholder="Enter 4-digit OTP"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              maxLength={4}
-            />
-          </div>
-          
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={handleOtpSubmit}
-              className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-md transition-colors duration-200"
-            >
-              Verify OTP
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsOtpModalOpen(false)}
-              className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-2 px-4 rounded-md transition-colors duration-200"
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      </Modal>
+
 
       {/* Terms and Conditions Modal */}
       <Modal
