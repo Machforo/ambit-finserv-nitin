@@ -661,7 +661,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   useEffect(() => {
     const sendOtp = async () => {
-      if (isValidMobile(formData.mobile_number) && !otpSent) {
+      if (isValidMobile(formData.mobile_number) && !otpSent && formData.mobile_number.length === 10) {
         try {
           postQuery({
             url: apiUrls?.loanApplications?.checkLoanApplications,
@@ -859,16 +859,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           <SimpleInput
                             label="OTP"
                             type="text"
-                            name="otp"
+                            name="OTP"
                             placeholder={"Enter OTP"}
                             value={enteredOtp}
                             onChange={handleOtpChange}
-                            disabled={!otpSent}
+                            disabled={!formData.mobile_number || formData.mobile_number.length !== 10}
                             maxLength={4}
                           />
-                          {!otpSent && (
+                          {(!formData.mobile_number || formData.mobile_number.length !== 10) && (
                             <p className="absolute text-[8px]">
-                            Enter Mobile Number First to Receive OTP
+                            Enter 10-digit Mobile Number First to Receive OTP
                             </p>
                           )}
                           {otpSent && enteredOtp.length === 4 && (
