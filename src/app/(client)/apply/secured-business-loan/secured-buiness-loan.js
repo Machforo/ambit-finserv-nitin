@@ -344,6 +344,49 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             onSuccess: async () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
+                // Facebook Conversion API call
+                try {
+                  const eventData = [
+                    {
+                      event_name: "Lead",
+                      event_time: Math.floor(Date.now() / 1000),
+                      user_data: {
+                        em: [formData.email ? formData.email.toLowerCase() : ""],
+                        ph: [formData.mobile_number ? formData.mobile_number : ""],
+                        client_ip_address: "", 
+                        client_user_agent: navigator.userAgent,
+                        fbc: "",
+                        fbp: "" 
+                      },
+                      custom_data: {
+                        currency: "INR",
+                        value: parseFloat(formData.loan_amount) || 0,
+                        content_name: "Secured Business Loan Application",
+                        content_category: "Business Loan",
+                        content_type: "form_submit"
+                      },
+                      event_source_url: window.location.href,
+                      action_source: "website"
+                    }
+                  ];
+
+                  const formDataForFB = new FormData();
+                  formDataForFB.append('data', JSON.stringify(eventData));
+                  formDataForFB.append('access_token', 'EAAM3rU8tSXABPJZBLv0JysPizq53SACzdWQPgtasQkyXENZAEGD9NbUSNXpcCsGAzzJNRyPeKXyp8GV43TsKmJJ9P1K6x0Ax7SlcYeWHHGqH1vxFnNEi8WcGfZCOgLvjW1dxlDekXRCuyGbkPRzA1ixui2lZB8mSsWKl2x1Wspo6gBSfIbIzHybCFj7iep168wZDZD');
+
+                  const fbResponse = await fetch('https://graph.facebook.com/v23.0/500942765698315/events', {
+                    method: 'POST',
+                    body: formDataForFB
+                  });
+
+                  if (fbResponse.ok) {
+                    console.log('Facebook Conversion API call successful');
+                  } else {
+                    console.error('Facebook Conversion API call failed:', await fbResponse.text());
+                  }
+                } catch (error) {
+                  console.error('Error calling Facebook Conversion API:', error);
+                }
               // toast.success("Request submitted successfully!", {
               //   position: "top-right",
               //   autoClose: 3000,
