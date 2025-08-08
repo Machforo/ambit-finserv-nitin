@@ -184,14 +184,14 @@ const EnhancedDatePicker = ({
   };
 
   const getBorderColor = () => {
-    if (error) return 'border-red-500';
+    if (error) return 'border-red-500 border-t-red-500 border-b-red-500 border-l-red-500 border-r-red-500';
     if (isMobile) {
-      if (isValid && inputValue.length === 10) return 'border-green-500';
-      if (isFocused) return 'border-red-500';
+      if (isValid && inputValue.length === 10) return 'border-green-500 border-t-green-500 border-b-green-500 border-l-green-500 border-r-green-500';
+      // Remove the red border on focus - let focus styles handle it
     } else {
-      if (selectedDate) return 'border-green-500';
+      if (selectedDate) return 'border-green-500 border-t-green-500 border-b-green-500 border-l-green-500 border-r-green-500';
     }
-    return 'border-gray-300';
+    return 'border-gray-300 border-t-gray-300 border-b-gray-300 border-l-gray-300 border-r-gray-300';
   };
 
   const getBackgroundColor = () => {
@@ -271,7 +271,7 @@ const EnhancedDatePicker = ({
           onBlur={handleBlur}
           placeholder={placeholder}
           disabled={disabled}
-          className={`w-full px-3 py-[10px] border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200 ${getBorderColor()} ${getBackgroundColor()} ${
+          className={`w-full px-3 py-[10px] border border-t-2 border-b border-l border-r rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:border-t-blue-500 focus:border-b-blue-500 focus:border-l-blue-500 focus:border-r-blue-500 transition-colors duration-200 ${getBorderColor()} ${getBackgroundColor()} ${
             disabled ? 'cursor-not-allowed' : 'cursor-text'
           }`}
         />
