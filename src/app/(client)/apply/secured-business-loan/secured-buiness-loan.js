@@ -45,9 +45,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   }, [prefilledData]);
 
   const searchParams = useSearchParams();
-  const source = searchParams.get("utm_source");
-  const medium = searchParams.get("utm_medium");
-  const campaign = searchParams.get("utm_campaign");
+  const source = searchParams.get("utm_source") || " ";
+  const medium = searchParams.get("utm_medium") || " ";
+  const campaign = searchParams.get("utm_campaign") || " ";
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
   const [otp, setOtp] = useState();
