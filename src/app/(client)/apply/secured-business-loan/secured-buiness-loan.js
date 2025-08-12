@@ -7,7 +7,7 @@ import SelectionInput from "@/src/components/SelectionInput";
 import EnhancedDatePicker from "@/src/components/EnhancedDatePicker/EnhancedDatePicker";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web.jpg";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/new-banner-mobile-view.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/vypar-mobile.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
