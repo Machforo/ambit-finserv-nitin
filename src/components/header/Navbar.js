@@ -193,7 +193,9 @@ const Navbar = () => {
                 </Link>
               </li>
             ))}
-            <li ref={dropdownRef} className="md:my-0 my-7 relative">
+            
+            {/* More dropdown - Desktop only */}
+            <li ref={dropdownRef} className="md:my-0 my-7 relative hidden md:block">
               <div
                 onClick={toggleDropdown}
                 onBlur={() => setShowDropdown(false)}
@@ -223,6 +225,23 @@ const Navbar = () => {
                 </ul>
               )}
             </li>
+
+            {/* More options - Mobile only (visible directly) */}
+            {MoreOptions.map((option, index) => (
+              <li
+                key={`mobile-${index}`}
+                className="md:hidden my-7 font-semibold justify-end text-[1rem] whitespace-nowrap"
+              >
+                <Link
+                  href={option.link}
+                  style={{ fontSize: "90%", marginTop: "30px" }}
+                  className="text-gray-800 hover:text-blue-400  duration-300"
+                  onClick={() => setOpen(false)}
+                >
+                  {option.name}
+                </Link>
+              </li>
+            ))}
           </ul>
           {/* Logo 1 for both desktop and mobile */}
           <Link
