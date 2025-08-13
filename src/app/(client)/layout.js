@@ -42,9 +42,9 @@ const ClientLayout = ({ children }) => {
           <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
           <Script
             src="https://d2m39s2m8ekg0f.cloudfront.net/Simplify360Chat.js"
-            strategy="afterInteractive"
+            strategy="beforeInteractive"
           />
-          <Script id="simplify360-config" strategy="afterInteractive">
+          <Script id="simplify360-config" strategy="beforeInteractive">
         {`
           window.getAppConfiguration = () => ({
             allowMicrophone: false,
