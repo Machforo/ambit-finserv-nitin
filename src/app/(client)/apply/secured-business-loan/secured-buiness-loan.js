@@ -1128,6 +1128,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           
                           <div className="flex justify-center py-4 w-full items-center col-span-1">
                             <button
+                              id="submit-button-secured-business-loan"
                               type="submit"
                               className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
                                 loading
