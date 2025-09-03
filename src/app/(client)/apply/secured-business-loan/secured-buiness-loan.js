@@ -17,6 +17,18 @@ import Script from "next/script";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 
+const trackClarityEvent = (eventName, additionalData = {}) => {
+  if (typeof window !== 'undefined' && window.clarity) {
+    window.clarity("event", eventName);
+    // Add custom tags for better segmentation
+    Object.entries(additionalData).forEach(([key, value]) => {
+      if (value) {
+        window.clarity("set", key, value);
+      }
+    });
+  }
+};
+
 const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [formData, setFormData] = useState({
     first_name: "",
@@ -75,8 +87,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     },
   };
 
-
-
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
 
@@ -119,17 +129,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     }
     if (e.target.name === "loan_amount") {
       // Allow only numbers and decimal point, remove other characters
-      const newValue = e.target.value.replace(/[^\d.]/g, '');
+      const newValue = e.target.value.replace(/[^\d.]/g, "");
       // Ensure only one decimal point
-      const parts = newValue.split('.');
+      const parts = newValue.split(".");
       if (parts.length > 2) {
-        e.target.value = parts[0] + '.' + parts.slice(1).join('');
+        e.target.value = parts[0] + "." + parts.slice(1).join("");
       } else {
         // Check if the amount exceeds 3 crore (30,000,000)
         const numValue = parseFloat(newValue);
         if (!isNaN(numValue) && numValue > 30000000) {
           // Limit to 3 crore
-          e.target.value = '30000000';
+          e.target.value = "30000000";
         } else {
           e.target.value = newValue;
         }
@@ -195,7 +205,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     if (!formData.loan_amount.trim()) {
       errors.loan_amount = "Loan Amount is required";
     } else if (!isValidLoanAmount(formData.loan_amount)) {
-      errors.loan_amount = "Loan amount should be between ₹2,00,000 and ₹3,00,00,000";
+      errors.loan_amount =
+        "Loan amount should be between ₹2,00,000 and ₹3,00,00,000";
     }
     if (!formData.constitution.trim()) {
       errors.constitution = "Constitution is required";
@@ -247,41 +258,45 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   const isValidLoanAmount = (amount) => {
     // Remove any non-digit characters except decimal point
-    const cleanAmount = amount.toString().replace(/[^\d.]/g, '');
+    const cleanAmount = amount.toString().replace(/[^\d.]/g, "");
     const numAmount = parseFloat(cleanAmount);
-    
+
     // Check if it's a valid number
     if (isNaN(numAmount)) {
       return false;
     }
-    
+
     // Check minimum and maximum loan amounts (in rupees)
     const minAmount = 200000; // 2,00,000 rupees (2 lakh)
     const maxAmount = 30000000; // 3,00,00,000 rupees (3 crore)
-    
+
     return numAmount >= minAmount && numAmount <= maxAmount;
   };
   const router = useRouter();
 
   const scrollToFirstError = () => {
     // Find the first field with an error
-    const errorFields = Object.keys(inputError).filter(key => inputError[key]);
+    const errorFields = Object.keys(inputError).filter(
+      (key) => inputError[key]
+    );
     if (errorFields.length > 0) {
       const firstErrorField = errorFields[0];
-      const errorElement = document.querySelector(`[name="${firstErrorField}"]`);
+      const errorElement = document.querySelector(
+        `[name="${firstErrorField}"]`
+      );
       if (errorElement) {
         // Enhanced smooth scrolling with fallback
         try {
-          errorElement.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'center',
-            inline: 'nearest'
+          errorElement.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+            inline: "nearest",
           });
         } catch (error) {
           // Fallback for browsers that don't support smooth scrolling
           errorElement.scrollIntoView();
         }
-        
+
         // Add a small delay before focusing to ensure scroll completes
         setTimeout(() => {
           errorElement.focus();
@@ -293,7 +308,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const handleOtpChange = (e) => {
     const value = e.target.value;
     setEnteredOtp(value);
-    
+
     // Auto-verify when 4 digits are entered
     if (value.length === 4) {
       if (value == otp) {
@@ -311,6 +326,12 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitClicked(true);
+
+    // Track form submission attempt
+    trackClarityEvent("loanFormSubmissionAttempted", {
+      loanType: "secured-business-loan",
+      formStage: "initial-validation",
+    });
 
     // Check if both checkboxes are checked
     if (!agreedTerms || !agreedComms) {
@@ -334,59 +355,83 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
           postQuery({
             url: apiUrls?.loanApplications?.addLoanApplications,
-            postData: { 
-              uniqueID, 
+            postData: {
+              uniqueID,
               ...formData,
               utm_source: source,
               utm_medium: medium,
-              utm_campaign: campaign
+              utm_campaign: campaign,
             },
             onSuccess: async () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
-                // Facebook Conversion API call
-                try {
-                  const eventData = [
-                    {
-                      event_name: "Lead",
-                      event_time: Math.floor(Date.now() / 1000),
-                      user_data: {
-                        em: [formData.email ? formData.email.toLowerCase() : ""],
-                        ph: [formData.mobile_number ? formData.mobile_number : ""],
-                        client_ip_address: "", 
-                        client_user_agent: navigator.userAgent,
-                        fbc: "",
-                        fbp: "" 
-                      },
-                      custom_data: {
-                        currency: "INR",
-                        value: parseFloat(formData.loan_amount) || 0,
-                        content_name: "Secured Business Loan Application",
-                        content_category: "Business Loan",
-                        content_type: "form_submit"
-                      },
-                      event_source_url: window.location.href,
-                      action_source: "website"
-                    }
-                  ];
 
-                  const formDataForFB = new FormData();
-                  formDataForFB.append('data', JSON.stringify(eventData));
-                  formDataForFB.append('access_token', 'EAAM3rU8tSXABPJZBLv0JysPizq53SACzdWQPgtasQkyXENZAEGD9NbUSNXpcCsGAzzJNRyPeKXyp8GV43TsKmJJ9P1K6x0Ax7SlcYeWHHGqH1vxFnNEi8WcGfZCOgLvjW1dxlDekXRCuyGbkPRzA1ixui2lZB8mSsWKl2x1Wspo6gBSfIbIzHybCFj7iep168wZDZD');
+              // Track successful loan application submission
+              trackClarityEvent("loanApplicationSubmitted", {
+                loanType: "secured-business-loan",
+                loanAmount: formData.loan_amount,
+                businessType: formData.constitution,
+                businessAge: formData.number_of_years_in_business,
+                turnover: formData.business_annual_turnover,
+                gstRegistered: formData.is_gst_registered,
+                utmSource: source,
+                utmMedium: medium,
+                utmCampaign: campaign,
+              });
+              // Facebook Conversion API call
+              try {
+                const eventData = [
+                  {
+                    event_name: "Lead",
+                    event_time: Math.floor(Date.now() / 1000),
+                    user_data: {
+                      em: [formData.email ? formData.email.toLowerCase() : ""],
+                      ph: [
+                        formData.mobile_number ? formData.mobile_number : "",
+                      ],
+                      client_ip_address: "",
+                      client_user_agent: navigator.userAgent,
+                      fbc: "",
+                      fbp: "",
+                    },
+                    custom_data: {
+                      currency: "INR",
+                      value: parseFloat(formData.loan_amount) || 0,
+                      content_name: "Secured Business Loan Application",
+                      content_category: "Business Loan",
+                      content_type: "form_submit",
+                    },
+                    event_source_url: window.location.href,
+                    action_source: "website",
+                  },
+                ];
 
-                  const fbResponse = await fetch('https://graph.facebook.com/v23.0/500942765698315/events', {
-                    method: 'POST',
-                    body: formDataForFB
-                  });
+                const formDataForFB = new FormData();
+                formDataForFB.append("data", JSON.stringify(eventData));
+                formDataForFB.append(
+                  "access_token",
+                  "EAAM3rU8tSXABPJZBLv0JysPizq53SACzdWQPgtasQkyXENZAEGD9NbUSNXpcCsGAzzJNRyPeKXyp8GV43TsKmJJ9P1K6x0Ax7SlcYeWHHGqH1vxFnNEi8WcGfZCOgLvjW1dxlDekXRCuyGbkPRzA1ixui2lZB8mSsWKl2x1Wspo6gBSfIbIzHybCFj7iep168wZDZD"
+                );
 
-                  if (fbResponse.ok) {
-                    console.log('Facebook Conversion API call successful');
-                  } else {
-                    console.error('Facebook Conversion API call failed:', await fbResponse.text());
+                const fbResponse = await fetch(
+                  "https://graph.facebook.com/v23.0/500942765698315/events",
+                  {
+                    method: "POST",
+                    body: formDataForFB,
                   }
-                } catch (error) {
-                  console.error('Error calling Facebook Conversion API:', error);
+                );
+
+                if (fbResponse.ok) {
+                  console.log("Facebook Conversion API call successful");
+                } else {
+                  console.error(
+                    "Facebook Conversion API call failed:",
+                    await fbResponse.text()
+                  );
                 }
+              } catch (error) {
+                console.error("Error calling Facebook Conversion API:", error);
+              }
               // toast.success("Request submitted successfully!", {
               //   position: "top-right",
               //   autoClose: 3000,
@@ -661,7 +706,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   useEffect(() => {
     const sendOtp = async () => {
-      if (isValidMobile(formData.mobile_number) && !otpSent && formData.mobile_number.length === 10) {
+      if (
+        isValidMobile(formData.mobile_number) &&
+        !otpSent &&
+        formData.mobile_number.length === 10
+      ) {
         try {
           postQuery({
             url: apiUrls?.loanApplications?.checkLoanApplications,
@@ -730,6 +779,30 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   return (
     <>
       <Script
+        id="clarity-script"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/n0hku8zp6e";
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "n0hku8zp6e");
+            
+            // Initialize Clarity with custom settings
+            window.addEventListener('load', function() {
+              if (typeof window.clarity !== 'undefined') {
+                // Set custom tags for this page
+                window.clarity("set", "pageType", "loan-application");
+                window.clarity("set", "loanType", "secured-business-loan");
+                window.clarity("set", "formType", "business-loan");
+              }
+            });
+          `,
+        }}
+      />
+
+      <Script
         id="hotjar-script"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
@@ -747,35 +820,35 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       />
       <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[65px] showHeader">
         <div className="xl:flex w-screen relative flex-col justify-end items-end">
-        <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
-          <img
-            src={VyaparLoanApply.src}
-            className="h-full object-cover hidden xl:block w-full object-left-bottom"
-          />
-        </div>
-        <div className=" w-full xl:hidden block h-[280px] md:h-[500px] z-0 ">
-          <img
-            src={VyaparLoanApply2.src}
-            className="h-full w-full object-contain object-left xl:hidden block"
-          />
-        </div>
+          <div className="absolute top-0 left-0 w-full hidden xl:block h-full z-0 ">
+            <img
+              src={VyaparLoanApply.src}
+              className="h-full object-cover hidden xl:block w-full object-left-bottom"
+            />
+          </div>
+          <div className=" w-full xl:hidden block h-[280px] md:h-[500px] z-0 ">
+            <img
+              src={VyaparLoanApply2.src}
+              className="h-full w-full object-contain object-left xl:hidden block"
+            />
+          </div>
 
-        <div className="pt-8 md:pt-10 z-10 xl:max-w-[45%] xl:mr-10">
-          <div className="">
-            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
-              <h1 className="uppercase text-md font-semibold text-center my-1">
-                Secured Business Loan (Vyapar Loan)
-              </h1>
-              <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
-                <span className="text-[#000] font-normal">
-                  Loan Application Form
-                </span>
-              </h2>
+          <div className="pt-8 md:pt-10 z-10 xl:max-w-[45%] xl:mr-10">
+            <div className="">
+              <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg my-[20px] bg-white">
+                <h1 className="uppercase text-md font-semibold text-center my-1">
+                  Secured Business Loan (Vyapar Loan)
+                </h1>
+                <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
+                  <span className="text-[#000] font-normal">
+                    Loan Application Form
+                  </span>
+                </h2>
 
-              <div className="">
-                <div className="border border-gray-200 rounded-lg overflow-hidden">
-                  <div className="flex items-center justify-center w-full px-4 py-4">
-                    {/* <div className="flex items-center space-x-2 w-full max-w-[80%]">
+                <div className="">
+                  <div className="border border-gray-200 rounded-lg overflow-hidden">
+                    <div className="flex items-center justify-center w-full px-4 py-4">
+                      {/* <div className="flex items-center space-x-2 w-full max-w-[80%]">
                       <div className="flex items-center space-x-2">
                         <div className="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center font-semibold">
                           1
@@ -796,378 +869,406 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         </span>
                       </div>
                     </div> */}
-                  </div>
-                  <div
-                    className={`transition-all duration-300 ease-in-out 
+                    </div>
+                    <div
+                      className={`transition-all duration-300 ease-in-out 
                  max-h-[2000px] opacity-100
                      overflow-hidden`}
-                  >
-                    <div className="px-6">
-                      <form
-                        className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-5"
-                        onSubmit={handleSubmit}
-                      >
-                        <div className="relative">
-                          <SimpleInput
-                            label="Name"
-                            type="text"
-                            name="first_name"
-                            placeholder="Name"
-                            value={formData.first_name}
-                            onChange={InputValue}
-                            onInput={preventInput}
-                          />
-                          {isSubmitClicked && inputError.first_name && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.first_name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative !w-full">
-                          <EnhancedDatePicker
-                            value={selectedDate}
-                            onChange={handleDateChange}
-                            placeholder="Date of Birth"
-                            error={isSubmitClicked ? inputError.dob : ""}
-                            minAge={21}
-                            maxAge={60}
-                            label=""
-                            forceMobile={true}
-                          />
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="Mobile"
-                            type="tel"
-                            name="mobile_number"
-                            placeholder="Mobile Number"
-                            value={formData.mobile_number}
-                            onChange={InputValue}
-                          />
-                          {isSubmitClicked && inputError.mobile_number && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.mobile_number}
-                            </p>
-                          )}
-                          <p className="absolute text-[8px]">
-                            (OTP for verification will be sent to this mobile
-                            number)
-                          </p>
-                        </div>
-
-                        <div className="relative">
-                          <SimpleInput
-                            label="OTP"
-                            type="text"
-                            name="OTP"
-                            placeholder={"Enter OTP"}
-                            value={enteredOtp}
-                            onChange={handleOtpChange}
-                            disabled={!formData.mobile_number || formData.mobile_number.length !== 10}
-                            maxLength={4}
-                          />
-                          {(!formData.mobile_number || formData.mobile_number.length !== 10) && (
+                    >
+                      <div className="px-6">
+                        <form
+                          className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-5"
+                          onSubmit={handleSubmit}
+                        >
+                          <div className="relative">
+                            <SimpleInput
+                              label="Name"
+                              type="text"
+                              name="first_name"
+                              placeholder="Name"
+                              value={formData.first_name}
+                              onChange={InputValue}
+                              onInput={preventInput}
+                            />
+                            {isSubmitClicked && inputError.first_name && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.first_name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative !w-full">
+                            <EnhancedDatePicker
+                              value={selectedDate}
+                              onChange={handleDateChange}
+                              placeholder="Date of Birth"
+                              error={isSubmitClicked ? inputError.dob : ""}
+                              minAge={21}
+                              maxAge={60}
+                              label=""
+                              forceMobile={true}
+                            />
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="Mobile"
+                              type="tel"
+                              name="mobile_number"
+                              placeholder="Mobile Number"
+                              value={formData.mobile_number}
+                              onChange={InputValue}
+                            />
+                            {isSubmitClicked && inputError.mobile_number && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.mobile_number}
+                              </p>
+                            )}
                             <p className="absolute text-[8px]">
-                            Enter 10-digit Mobile Number First to Receive OTP
+                              (OTP for verification will be sent to this mobile
+                              number)
                             </p>
-                          )}
-                          {otpSent && enteredOtp.length === 4 && (
-                            <>
-                              {otpVerification ? (
-                                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
-                                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                  </svg>
-                                  Verified
-                                </div>
-                              ) : (
-                                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-red-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
-                                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-                                  </svg>
-                                  Invalid
-                                </div>
-                              )}
-                            </>
-                          )}
-                        </div>
+                          </div>
 
-                        <div className="relative">
-                          <SimpleInput
-                            label="Email"
-                            type="email"
-                            name="email"
-                            placeholder="Email"
-                            value={formData.email}
-                            onChange={InputValue}
-                          />
-                          {isSubmitClicked && inputError.email && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.email}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative ">
-                          <SimpleInput
-                            label="Pin Code"
-                            type="tel"
-                            name="pin_code"
-                            placeholder="Pin Code"
-                            value={formData.pin_code}
-                            onChange={InputValue}
-                            onInput={preventInput}
-                          />
-                          {isSubmitClicked && inputError.pin_code && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.pin_code}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="City"
-                            type="text"
-                            name="city_name"
-                            placeholder="City Name"
-                            value={formData.city_name}
-                            onChange={InputValue}
-                            onInput={(e) => {
-                              // Allow only letters and spaces
-                              e.target.value = e.target.value.replace(
-                                /[^a-zA-Z\s]/g,
-                                ""
-                              );
-                            }}
-                          />
-                          {isSubmitClicked && inputError.city_name && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.city_name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="State"
-                            type="text"
-                            options={indianStates}
-                            name="state_name"
-                            placeholder="State Name"
-                            value={formData.state_name}
-                            onChange={InputValue}
-                          />
-                          {isSubmitClicked && inputError.state_name && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.state_name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="Loan Amount"
-                            type="tel"
-                            name="loan_amount"
-                            placeholder="Enter Loan Amount"
-                            value={formData.loan_amount}
-                            onChange={InputValue}
-                            onInput={preventInput}
-                          />
-                          {isSubmitClicked && inputError.loan_amount && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.loan_amount}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="Select Constitution"
-                            type="select"
-                            name="constitution"
-                            options={entityOptions}
-                            placeholder="Select Constitution"
-                            value={formData.constitution} // Pre-filled value
-                            onChange={handleConstitutionChange}
-                          />
-                          {isSubmitClicked && inputError.constitution && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.constitution}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="Proof Of Business Ownership Proof"
-                            type="select"
-                            name="ownership_proof"
-                            options={ownershipOptions}
-                            placeholder="Select Ownership Proof"
-                            value={formData.ownership_proof}
-                            onChange={InputValue}
-                          />
-                          {isSubmitClicked && inputError.ownership_proof && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.ownership_proof}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="No of Years in Business"
-                            type="number"
-                            name="number_of_years_in_business"
-                            options={numbers}
-                            placeholder="No of Years in Business"
-                            value={formData.number_of_years_in_business}
-                            onChange={InputValue}
-                          />
-                          {isSubmitClicked &&
-                            inputError.number_of_years_in_business && (
-                              <p className="error absolute text-[9px] text-red-500 mt-1">
-                                {inputError.number_of_years_in_business}
+                          <div className="relative">
+                            <SimpleInput
+                              label="OTP"
+                              type="text"
+                              name="OTP"
+                              placeholder={"Enter OTP"}
+                              value={enteredOtp}
+                              onChange={handleOtpChange}
+                              disabled={
+                                !formData.mobile_number ||
+                                formData.mobile_number.length !== 10
+                              }
+                              maxLength={4}
+                            />
+                            {(!formData.mobile_number ||
+                              formData.mobile_number.length !== 10) && (
+                              <p className="absolute text-[8px]">
+                                Enter 10-digit Mobile Number First to Receive
+                                OTP
                               </p>
                             )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="Business Annual Turnover"
-                            type="number"
-                            name="business_annual_turnover"
-                            options={turnoverValue}
-                            placeholder="Business Annual Turnover"
-                            value={formData.business_annual_turnover}
-                            onChange={InputValue}
-                          />
-                          {isSubmitClicked &&
-                            inputError.business_annual_turnover && (
+                            {otpSent && enteredOtp.length === 4 && (
+                              <>
+                                {otpVerification ? (
+                                  <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-green-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
+                                    <svg
+                                      className="w-4 h-4"
+                                      fill="currentColor"
+                                      viewBox="0 0 20 20"
+                                    >
+                                      <path
+                                        fillRule="evenodd"
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                        clipRule="evenodd"
+                                      />
+                                    </svg>
+                                    Verified
+                                  </div>
+                                ) : (
+                                  <div className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-red-600 text-white text-xs px-3 py-1 rounded-md flex items-center gap-1">
+                                    <svg
+                                      className="w-4 h-4"
+                                      fill="currentColor"
+                                      viewBox="0 0 20 20"
+                                    >
+                                      <path
+                                        fillRule="evenodd"
+                                        d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                        clipRule="evenodd"
+                                      />
+                                    </svg>
+                                    Invalid
+                                  </div>
+                                )}
+                              </>
+                            )}
+                          </div>
+
+                          <div className="relative">
+                            <SimpleInput
+                              label="Email"
+                              type="email"
+                              name="email"
+                              placeholder="Email"
+                              value={formData.email}
+                              onChange={InputValue}
+                            />
+                            {isSubmitClicked && inputError.email && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
-                                {inputError.business_annual_turnover}
+                                {inputError.email}
                               </p>
                             )}
-                        </div>
-                        <div className="relative col-span-1 md:col-span-2">
-                          <label className="block font-medium text-sm md:mb-2 mb-6 mt-4">
-                            Is Your Business Registered On the GST Portal?
-                          </label>
-                          <div className="flex items-center gap-x-8 border-b pb-2 border-gray-400 mt-4">
-                            {gstPortal.map((option) => (
-                              <label
-                                key={option.value}
-                                className="flex items-center space-x-2"
-                              >
-                                <input
-                                  type="radio"
-                                  name="is_gst_registered"
-                                  value={option.value}
-                                  checked={
-                                    formData.is_gst_registered === option.value
-                                  }
-                                  onChange={(e) => InputValue(e)}
-                                  className="form-radio text-[#2c3e50]"
-                                />
-                                <span>{option.label}</span>
-                              </label>
-                            ))}
+                          </div>
+                          <div className="relative ">
+                            <SimpleInput
+                              label="Pin Code"
+                              type="tel"
+                              name="pin_code"
+                              placeholder="Pin Code"
+                              value={formData.pin_code}
+                              onChange={InputValue}
+                              onInput={preventInput}
+                            />
+                            {isSubmitClicked && inputError.pin_code && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.pin_code}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="City"
+                              type="text"
+                              name="city_name"
+                              placeholder="City Name"
+                              value={formData.city_name}
+                              onChange={InputValue}
+                              onInput={(e) => {
+                                // Allow only letters and spaces
+                                e.target.value = e.target.value.replace(
+                                  /[^a-zA-Z\s]/g,
+                                  ""
+                                );
+                              }}
+                            />
+                            {isSubmitClicked && inputError.city_name && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.city_name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="State"
+                              type="text"
+                              options={indianStates}
+                              name="state_name"
+                              placeholder="State Name"
+                              value={formData.state_name}
+                              onChange={InputValue}
+                            />
+                            {isSubmitClicked && inputError.state_name && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.state_name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="Loan Amount"
+                              type="tel"
+                              name="loan_amount"
+                              placeholder="Enter Loan Amount"
+                              value={formData.loan_amount}
+                              onChange={InputValue}
+                              onInput={preventInput}
+                            />
+                            {isSubmitClicked && inputError.loan_amount && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.loan_amount}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="Select Constitution"
+                              type="select"
+                              name="constitution"
+                              options={entityOptions}
+                              placeholder="Select Constitution"
+                              value={formData.constitution} // Pre-filled value
+                              onChange={handleConstitutionChange}
+                            />
+                            {isSubmitClicked && inputError.constitution && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.constitution}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="Proof Of Business Ownership Proof"
+                              type="select"
+                              name="ownership_proof"
+                              options={ownershipOptions}
+                              placeholder="Select Ownership Proof"
+                              value={formData.ownership_proof}
+                              onChange={InputValue}
+                            />
+                            {isSubmitClicked && inputError.ownership_proof && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.ownership_proof}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="No of Years in Business"
+                              type="number"
+                              name="number_of_years_in_business"
+                              options={numbers}
+                              placeholder="No of Years in Business"
+                              value={formData.number_of_years_in_business}
+                              onChange={InputValue}
+                            />
                             {isSubmitClicked &&
-                              inputError.is_gst_registered && (
-                                <p className="error text-[9px] text-red-500 mt-1">
-                                  {inputError.is_gst_registered}
+                              inputError.number_of_years_in_business && (
+                                <p className="error absolute text-[9px] text-red-500 mt-1">
+                                  {inputError.number_of_years_in_business}
                                 </p>
                               )}
                           </div>
-                          
-                          {/* Agreement Section */}
-                          <div className="relative col-span-1 md:col-span-2">
-                            <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3">
-                              <div className="flex items-start md:items-center cursor-pointer w-full">
-                                <input
-                                  type="checkbox"
-                                  required
-                                  className="w-5 h-5 text-[#f30402] mt-1 cursor-pointer"
-                                  checked={agreedTerms}
-                                  onChange={(e) => setAgreedTerms(e.target.checked)}
-                                  id="terms-checkbox"
-                                />
-                                <label
-                                  htmlFor="terms-checkbox"
-                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none cursor-pointer"
-                                >
-                                  I agree to{" "}
-                                  <span
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setOpenModal(true);
-                                      setAgreedTerms(true);
-                                    }}
-                                    className="text-red-500 cursor-pointer hover:text-red-600 underline"
-                                  >
-                                    Terms and Conditions
-                                  </span>{" "}
-                                  and authorize Ambit Finvest to contact me.
-                                </label>
-                              </div>
-                            </div>
-                            <div className="flex items-start md:items-center">
-                              <div className="flex items-start md:items-center cursor-pointer w-full">
-                                <input
-                                  type="checkbox"
-                                  required
-                                  className="w-5 h-5 text-[#f30402] mt-1 cursor-pointer"
-                                  checked={agreedComms}
-                                  onChange={(e) => setAgreedComms(e.target.checked)}
-                                  id="comms-checkbox"
-                                />
-                                <label
-                                  htmlFor="comms-checkbox"
-                                  className="md:text-[0.65rem] text-base italic text-left ml-2 select-none cursor-pointer"
-                                >
-                                  I agree to receive communications and authorize Ambit Finvest to
-                                  contact me through SMS, Mail and Whatsapp.
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-                          
-                          <div className="flex justify-center py-4 w-full items-center col-span-1">
-                            <button
-                              id="submit-button-secured-business-loan"
-                              type="submit"
-                              className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
-                                loading
-                                  ? "opacity-50 cursor-not-allowed"
-                                  : "hover:bg-[#d40302]"
-                              }`}
-                              disabled={loading}
-                            >
-                              {loading ? (
-                                <div className="flex items-center">
-                                  <svg
-                                    className="animate-spin h-5 w-5 mr-2 text-white"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                  >
-                                    <circle
-                                      className="opacity-25"
-                                      cx="12"
-                                      cy="12"
-                                      r="10"
-                                      stroke="currentColor"
-                                      strokeWidth="4"
-                                    ></circle>
-                                    <path
-                                      className="opacity-75"
-                                      fill="currentColor"
-                                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                                    ></path>
-                                  </svg>
-                                  Submitting...
-                                </div>
-                              ) : (
-                                "Submit"
+                          <div className="relative">
+                            <SelectionInput
+                              label="Business Annual Turnover"
+                              type="number"
+                              name="business_annual_turnover"
+                              options={turnoverValue}
+                              placeholder="Business Annual Turnover"
+                              value={formData.business_annual_turnover}
+                              onChange={InputValue}
+                            />
+                            {isSubmitClicked &&
+                              inputError.business_annual_turnover && (
+                                <p className="error absolute text-[9px] text-red-500 mt-1">
+                                  {inputError.business_annual_turnover}
+                                </p>
                               )}
-                            </button>
                           </div>
-                        </div>
-                      </form>
+                          <div className="relative col-span-1 md:col-span-2">
+                            <label className="block font-medium text-sm md:mb-2 mb-6 mt-4">
+                              Is Your Business Registered On the GST Portal?
+                            </label>
+                            <div className="flex items-center gap-x-8 border-b pb-2 border-gray-400 mt-4">
+                              {gstPortal.map((option) => (
+                                <label
+                                  key={option.value}
+                                  className="flex items-center space-x-2"
+                                >
+                                  <input
+                                    type="radio"
+                                    name="is_gst_registered"
+                                    value={option.value}
+                                    checked={
+                                      formData.is_gst_registered ===
+                                      option.value
+                                    }
+                                    onChange={(e) => InputValue(e)}
+                                    className="form-radio text-[#2c3e50]"
+                                  />
+                                  <span>{option.label}</span>
+                                </label>
+                              ))}
+                              {isSubmitClicked &&
+                                inputError.is_gst_registered && (
+                                  <p className="error text-[9px] text-red-500 mt-1">
+                                    {inputError.is_gst_registered}
+                                  </p>
+                                )}
+                            </div>
+
+                            {/* Agreement Section */}
+                            <div className="relative col-span-1 md:col-span-2">
+                              <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3">
+                                <div className="flex items-start md:items-center cursor-pointer w-full">
+                                  <input
+                                    type="checkbox"
+                                    required
+                                    className="w-5 h-5 text-[#f30402] mt-1 cursor-pointer"
+                                    checked={agreedTerms}
+                                    onChange={(e) =>
+                                      setAgreedTerms(e.target.checked)
+                                    }
+                                    id="terms-checkbox"
+                                  />
+                                  <label
+                                    htmlFor="terms-checkbox"
+                                    className="md:text-[0.65rem] text-base italic text-left ml-2 select-none cursor-pointer"
+                                  >
+                                    I agree to{" "}
+                                    <span
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setOpenModal(true);
+                                        setAgreedTerms(true);
+                                      }}
+                                      className="text-red-500 cursor-pointer hover:text-red-600 underline"
+                                    >
+                                      Terms and Conditions
+                                    </span>{" "}
+                                    and authorize Ambit Finvest to contact me.
+                                  </label>
+                                </div>
+                              </div>
+                              <div className="flex items-start md:items-center">
+                                <div className="flex items-start md:items-center cursor-pointer w-full">
+                                  <input
+                                    type="checkbox"
+                                    required
+                                    className="w-5 h-5 text-[#f30402] mt-1 cursor-pointer"
+                                    checked={agreedComms}
+                                    onChange={(e) =>
+                                      setAgreedComms(e.target.checked)
+                                    }
+                                    id="comms-checkbox"
+                                  />
+                                  <label
+                                    htmlFor="comms-checkbox"
+                                    className="md:text-[0.65rem] text-base italic text-left ml-2 select-none cursor-pointer"
+                                  >
+                                    I agree to receive communications and
+                                    authorize Ambit Finvest to contact me
+                                    through SMS, Mail and Whatsapp.
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="flex justify-center py-4 w-full items-center col-span-1">
+                              <button
+                                id="submit-button-secured-business-loan"
+                                type="submit"
+                                className={`bg-[#f30402] text-white font-bold py-2 px-6 rounded-full transition-colors duration-200 ${
+                                  loading
+                                    ? "opacity-50 cursor-not-allowed"
+                                    : "hover:bg-[#d40302]"
+                                }`}
+                                disabled={loading}
+                              >
+                                {loading ? (
+                                  <div className="flex items-center">
+                                    <svg
+                                      className="animate-spin h-5 w-5 mr-2 text-white"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <circle
+                                        className="opacity-25"
+                                        cx="12"
+                                        cy="12"
+                                        r="10"
+                                        stroke="currentColor"
+                                        strokeWidth="4"
+                                      ></circle>
+                                      <path
+                                        className="opacity-75"
+                                        fill="currentColor"
+                                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                                      ></path>
+                                    </svg>
+                                    Submitting...
+                                  </div>
+                                ) : (
+                                  "Submit"
+                                )}
+                              </button>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1175,10 +1276,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             </div>
           </div>
         </div>
-      </div>
-      <ToastContainer />
+        <ToastContainer />
 
-      {/* Simplify360 Widget Scripts
+        {/* Simplify360 Widget Scripts
       <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
       <Script
         src="https://d2m39s2m8ekg0f.cloudfront.net/Simplify360Chat.js"
@@ -1446,170 +1546,170 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         `}
       </Script> */}
 
-
-
-      {/* Terms and Conditions Modal */}
-      <Modal
-        isOpen={isOpenModal}
-        onRequestClose={() => setOpenModal(false)}
-        style={customStyles}
-      >
-        <button
-          className="absolute top-1 right-0 w-[30px] h-[30px]"
-          style={{ color: "black" }}
-          onClick={() => setOpenModal(false)}
+        {/* Terms and Conditions Modal */}
+        <Modal
+          isOpen={isOpenModal}
+          onRequestClose={() => setOpenModal(false)}
+          style={customStyles}
         >
-          <RxCross2 size={24} />
-        </button>
-        <div className="text-sm flex flex-col space-y-2 p-4">
-          <p>
-            By proceeding, I/We hereby confirm that I/We have read, understood,
-            accept and hereby agree to abide by all terms and conditions
-            including the disclaimer pertaining to the aforementioned loan
-            facility which is available in the website of the Company and I/We
-            hereby voluntarily accord my Aadhaar consent and also hereby
-            authorize the Company and its representatives to contact me/us
-            through phone call, SMS, WhatsApp and/or any other mode (this shall
-            override any registration by myself/us under DNC/NDNC) and also to
-            make any enquires regarding my/our aforementioned application as
-            they may consider necessary at their sole discretion. I/We also
-            authorize the Company to make any enquiry(ies) with NSDL/Credit
-            bureau and/ or any regulatory authority and/ or any such third party
-            regarding my/our PAN, Credit history and/ or for any other
-            verification(s).
-          </p>
-          <p>
-            I/We have no insolvency proceedings initiated against me/any of us,
-            nor have I/We ever been adjudicated as insolvent except for the
-            legal proceedings, the particulars whereof are given herein below.
-          </p>
-          <p>
-            I hereby confirm that I am not a Politically Exposed Person in terms
-            of applicable regulations prescribed by Reserve Bank of India.
-          </p>
-          <p>
-            I/We confirm that no amount of the Credit Facility shall be used for
-            anti-social purposes or for money laundering activities or for any
-            purpose other than the purpose for which the Credit Facility is
-            sanctioned and that the Company has the right to recall the entire
-            amount of the Credit Facility, if the Credit Facility is used for
-            any purpose other than as declared by me/us.
-          </p>
-          <p>
-            I/We hereby provide my consent and authorize the Company and/or its
-            affiliated partners to download my &#39;Know Your Customer&#39;
-            records/information from the Central KYC Registry. I am/We are aware
-            that my/our KYC records/information would be downloaded from the
-            Central KYC Registry, solely for performing customer due diligence
-            on me/us in order to process my/ our loan application. I/We further
-            declare that the data/ information on the Central KYC Registry is
-            updated and has not been subjected to any change, as on the date of
-            making the loan application.
-          </p>
-          <p>
-            I/We hereby also confirm that all the documents submitted and also
-            the information furnished to the Company to process my/our loan
-            application are true, correct and complete and up to date in all
-            respects and I/We have not suppressed and/ or withheld any
-            information provided otherwise whether in writing or orally for the
-            Credit Facility applied for.
-          </p>
-          <p>
-            I/ We declare that I/ We have not made any payment in cash,
-            bearer&#39;s cheques and/ or by any other mode along with or in
-            connection with this Application Form to the person collecting
-            my/our Application Form. I/ We shall not hold the Company&#39;s
-            employees/ representatives/ authorized agents/ service providers
-            liable for any such payment made by me/ us to the person collecting
-            this Application Form.
-          </p>
-          <p>
-            I/We acknowledge that the Company does not in any manner make any
-            representation, promise, statement and/ or endorsement in respect of
-            any other product or services, which may be provided by the Company
-            and I/ we will not be responsible or liable in any manner whatsoever
-            for the same. I/ We understand that the Company is a LENDER,
-            registered with the RBI and would be lending in the required Credit
-            Facility.
-          </p>
-          <p>
-            I/We hereby also confirm that my/ our consent and declarations as
-            provided herein will remain valid and abiding on me/ us even if any
-            of the details mentioned herein above (including my/ our e-mail and/
-            or mobile number) changes, in which case, I/we shall forthwith
-            inform the Company about such change.
-          </p>
-          <p>
-            I/We have no objection to sharing of my name, mobile number, e-mail
-            ID, PAN and /or such other information, with the Company and/ or its
-            group companies and/ or its agents, representatives for providing
-            me/us information on various products, offers and services provided
-            by the Company and/ or its group companies through any mode
-            (including but not limited to telephone calls, SMS/e-mails, letters
-            etc.).
-          </p>
-          <p>
-            I/ We understand that status of this Application Form will be known
-            to me/ us within seven working days, on my e-mail ID and/or mobile
-            number specified in this Application Form, from the date of
-            submission of this Application Form along with all necessary
-            documents desired by the Company duly signed by the applicant/
-            co-applicant(s) and guarantor(s), as the case may be.
-          </p>
-          <p>
-            I/We hereby agree that the rate of interest is in accordance with
-            Interest Rate Policy of the Company.
-          </p>
-        </div>
-      </Modal>
+          <button
+            className="absolute top-1 right-0 w-[30px] h-[30px]"
+            style={{ color: "black" }}
+            onClick={() => setOpenModal(false)}
+          >
+            <RxCross2 size={24} />
+          </button>
+          <div className="text-sm flex flex-col space-y-2 p-4">
+            <p>
+              By proceeding, I/We hereby confirm that I/We have read,
+              understood, accept and hereby agree to abide by all terms and
+              conditions including the disclaimer pertaining to the
+              aforementioned loan facility which is available in the website of
+              the Company and I/We hereby voluntarily accord my Aadhaar consent
+              and also hereby authorize the Company and its representatives to
+              contact me/us through phone call, SMS, WhatsApp and/or any other
+              mode (this shall override any registration by myself/us under
+              DNC/NDNC) and also to make any enquires regarding my/our
+              aforementioned application as they may consider necessary at their
+              sole discretion. I/We also authorize the Company to make any
+              enquiry(ies) with NSDL/Credit bureau and/ or any regulatory
+              authority and/ or any such third party regarding my/our PAN,
+              Credit history and/ or for any other verification(s).
+            </p>
+            <p>
+              I/We have no insolvency proceedings initiated against me/any of
+              us, nor have I/We ever been adjudicated as insolvent except for
+              the legal proceedings, the particulars whereof are given herein
+              below.
+            </p>
+            <p>
+              I hereby confirm that I am not a Politically Exposed Person in
+              terms of applicable regulations prescribed by Reserve Bank of
+              India.
+            </p>
+            <p>
+              I/We confirm that no amount of the Credit Facility shall be used
+              for anti-social purposes or for money laundering activities or for
+              any purpose other than the purpose for which the Credit Facility
+              is sanctioned and that the Company has the right to recall the
+              entire amount of the Credit Facility, if the Credit Facility is
+              used for any purpose other than as declared by me/us.
+            </p>
+            <p>
+              I/We hereby provide my consent and authorize the Company and/or
+              its affiliated partners to download my &#39;Know Your
+              Customer&#39; records/information from the Central KYC Registry. I
+              am/We are aware that my/our KYC records/information would be
+              downloaded from the Central KYC Registry, solely for performing
+              customer due diligence on me/us in order to process my/ our loan
+              application. I/We further declare that the data/ information on
+              the Central KYC Registry is updated and has not been subjected to
+              any change, as on the date of making the loan application.
+            </p>
+            <p>
+              I/We hereby also confirm that all the documents submitted and also
+              the information furnished to the Company to process my/our loan
+              application are true, correct and complete and up to date in all
+              respects and I/We have not suppressed and/ or withheld any
+              information provided otherwise whether in writing or orally for
+              the Credit Facility applied for.
+            </p>
+            <p>
+              I/ We declare that I/ We have not made any payment in cash,
+              bearer&#39;s cheques and/ or by any other mode along with or in
+              connection with this Application Form to the person collecting
+              my/our Application Form. I/ We shall not hold the Company&#39;s
+              employees/ representatives/ authorized agents/ service providers
+              liable for any such payment made by me/ us to the person
+              collecting this Application Form.
+            </p>
+            <p>
+              I/We acknowledge that the Company does not in any manner make any
+              representation, promise, statement and/ or endorsement in respect
+              of any other product or services, which may be provided by the
+              Company and I/ we will not be responsible or liable in any manner
+              whatsoever for the same. I/ We understand that the Company is a
+              LENDER, registered with the RBI and would be lending in the
+              required Credit Facility.
+            </p>
+            <p>
+              I/We hereby also confirm that my/ our consent and declarations as
+              provided herein will remain valid and abiding on me/ us even if
+              any of the details mentioned herein above (including my/ our
+              e-mail and/ or mobile number) changes, in which case, I/we shall
+              forthwith inform the Company about such change.
+            </p>
+            <p>
+              I/We have no objection to sharing of my name, mobile number,
+              e-mail ID, PAN and /or such other information, with the Company
+              and/ or its group companies and/ or its agents, representatives
+              for providing me/us information on various products, offers and
+              services provided by the Company and/ or its group companies
+              through any mode (including but not limited to telephone calls,
+              SMS/e-mails, letters etc.).
+            </p>
+            <p>
+              I/ We understand that status of this Application Form will be
+              known to me/ us within seven working days, on my e-mail ID and/or
+              mobile number specified in this Application Form, from the date of
+              submission of this Application Form along with all necessary
+              documents desired by the Company duly signed by the applicant/
+              co-applicant(s) and guarantor(s), as the case may be.
+            </p>
+            <p>
+              I/We hereby agree that the rate of interest is in accordance with
+              Interest Rate Policy of the Company.
+            </p>
+          </div>
+        </Modal>
 
-      {/* Camera Modal */}
-      {showCamera && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-4 rounded-lg w-[90%] max-w-md">
-            <div className="relative">
-              <video
-                ref={videoRef}
-                autoPlay
-                playsInline
-                className="w-full rounded-lg"
-              />
-              <button
-                onClick={() => {
-                  setShowCamera(false);
-                  if (cameraStream) {
-                    cameraStream.getTracks().forEach((track) => track.stop());
-                  }
-                  setCameraStream(null);
-                }}
-                className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+        {/* Camera Modal */}
+        {showCamera && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white p-4 rounded-lg w-[90%] max-w-md">
+              <div className="relative">
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  className="w-full rounded-lg"
+                />
+                <button
+                  onClick={() => {
+                    setShowCamera(false);
+                    if (cameraStream) {
+                      cameraStream.getTracks().forEach((track) => track.stop());
+                    }
+                    setCameraStream(null);
+                  }}
+                  className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-            <div className="mt-4 flex justify-center">
-              <button
-                onClick={handleCapturePhoto}
-                className="bg-[#f30402] text-white py-2 px-6 rounded-full hover:bg-[#d40302] transition-colors duration-200"
-              >
-                Capture Photo
-              </button>
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div className="mt-4 flex justify-center">
+                <button
+                  onClick={handleCapturePhoto}
+                  className="bg-[#f30402] text-white py-2 px-6 rounded-full hover:bg-[#d40302] transition-colors duration-200"
+                >
+                  Capture Photo
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
     </>
   );
