@@ -17,8 +17,15 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   if (title === "Unsecured Finance: Types, Definition, and How It Works") {
     route = "unsecured-finance-definition-types-benefits";
   }
-  if (title === "Top 10 Proven Tax-Saving Strategies Every Entrepreneur Should Use to Cut Costs") {
+  if (
+    title ===
+    "Top 10 Proven Tax-Saving Strategies Every Entrepreneur Should Use to Cut Costs"
+  ) {
     route = "top-10-tax-saving-tips-for-entrepreneurs";
+  }
+
+  if (title === "A Step-by-Step Guide to Securing Your First Business Loan") {
+    route = "how-to-get-first-business-loan-india-step-by-step-guide";
   }
 
   if (title === "Used Car Loans: Meaning, Eligibility Criteria, and Benefits") {
@@ -91,7 +98,8 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   }
 
   if (
-    title === "CIBIL Score: Importance, Ranges, and 5 Essential Tips to Boost Your Credit"
+    title ===
+    "CIBIL Score: Importance, Ranges, and 5 Essential Tips to Boost Your Credit"
   ) {
     route = "how-to-improve-cibil-score-quickly-2024-tips";
   }

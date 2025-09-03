@@ -72,6 +72,14 @@ export default function BlogPage() {
 
             if (
               item?.title ===
+              "A Step-by-Step Guide to Securing Your First Business Loan"
+            ) {
+              route = "how-to-get-first-business-loan-india-step-by-step-guide";
+            }
+
+
+            if (
+              item?.title ===
               "Unsecured Business Loans in India - A Complete Guide for MSMEs"
             ) {
               route = "unsecured-business-loan-everything-you-need-to-know";
