@@ -237,10 +237,16 @@ export default function BlogDetailPage() {
 
                 <p className="my-4">
                   Are you someone who is looking forward to securing your first
-                  business loan? As per the MSME Pulse Report by SIDBI, August
-                  2023 edition, almost 56% of all commercial loans origination
-                  was done for first-time borrowers. The number goes up further
-                  to 61% for micro-segment.
+                  business loan? As per the MSME Pulse Report by{" "}
+                  <a
+                    href="https://www.sidbi.in/head/uploads/msmepluse_documents/MSME%20Report%208%20X%208_Feb%202024_Revised%2028th%20Feb.pdf"
+                    className="text-[#853047] underline font-bold"
+                  >
+                    SIDBI
+                  </a>
+                  , August 2023 edition, almost 56% of all commercial loans
+                  origination was done for first-time borrowers. The number goes
+                  up further to 61% for micro-segment.
                 </p>
                 <p className="my-4">
                   The statistics is not merely a number but a message that
@@ -349,9 +355,14 @@ export default function BlogDetailPage() {
                   </p>
                   <p className="mb-4">
                     Now, let&apos;s explore each step in detail to understand
-                    the nitty-gritty of the process. so you can choose the right
-                    business loan in India with confidence. and avoid costly
-                    mistakes.
+                    the nitty-gritty of the process. so you can{" "}
+                    <a
+                      href="https://finvest.ambit.co/blog/how-to-choose-the-right-business-loan-in-india"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      choose the right business loan in India
+                    </a>{" "}
+                    with confidence. and avoid costly mistakes.
                   </p>
                 </section>
 
@@ -368,15 +379,26 @@ export default function BlogDetailPage() {
                     Taking a business loan is a crucial step for business
                     growth. If it goes wrong, you might face challenges during
                     the repayment cycle, due to unforeseen complications.
-                    Therefore, it is important to understand your business loan
-                    requirements.
+                    Therefore, it is important to understand your{" "}
+                    <a
+                      href="https://finvest.ambit.co/blog/business-loans-types-eligibility-documents"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      business loan requirements.
+                    </a>
                   </p>
                   <p className="mb-4">
                     Take into account the costs related to inventory, marketing,
                     invoicing, purchasing equipment, and daily operation costs.
-                    Understand the types of business loans to make a better
-                    decision. Broadly, banks and NBFCs in India offer secured
-                    business loans & unsecured business loans.
+                    Understand the{" "}
+                    <a
+                      href="https://finvest.ambit.co/blog/types-of-business-loans-secured-vs-unsecured"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      types of business loans
+                    </a>{" "}
+                    to make a better decision. Broadly, banks and NBFCs in India
+                    offer secured business loans & unsecured business loans.
                   </p>
                   <p className="mb-4">
                     Then there are a few NBFCs that offer business loans for
@@ -426,7 +448,9 @@ export default function BlogDetailPage() {
                     offering. Let&apos;s understand these options in short.
                   </p>
 
-                  <h3 className="text-lg font-semibold mb-2">Banks</h3>
+                  <h3 className="text-lg font-semibold mb-2 underline">
+                    Banks
+                  </h3>
                   <p className="mb-4">
                     These are traditional financial institutes which are chosen
                     and trusted in the financial markets by business owners and
@@ -435,7 +459,7 @@ export default function BlogDetailPage() {
                     is stringent.
                   </p>
 
-                  <h3 className="text-lg font-semibold mb-2">
+                  <h3 className="text-lg font-semibold mb-2 underline">
                     Non-Banking Financial Companies (NBFC)
                   </h3>
                   <p className="mb-4">
@@ -449,15 +473,15 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     <strong>Read Also:</strong>{" "}
                     <a
-                      href="/blog/how-to-do-udyam-registration"
-                      className="text-blue-600 hover:underline"
+                      href="https://finvest.ambit.co/blog/udyam-registration-simple-guide-msmes-india"
+                      className="text-[#853047] underline font-bold"
                     >
                       How to do UDYAM registration? A simple guide for MSMEs in
                       India
                     </a>
                   </p>
 
-                  <h3 className="text-lg font-semibold mb-2">
+                  <h3 className="text-lg font-semibold mb-2 underline">
                     Fintech Leaders
                   </h3>
                   <p className="mb-4">
@@ -467,12 +491,18 @@ export default function BlogDetailPage() {
                     about the policies and the online risks involved.
                   </p>
 
-                  <h3 className="text-lg font-semibold mb-2">
+                  <h3 className="text-lg font-semibold mb-2 underline">
                     Government-Backed Scheme
                   </h3>
                   <p className="mb-4">
-                    Then, there are Government-backed schemes like MUDRA loans.
-                    These loans are great for starting out something big. It
+                    Then, there are Government-backed schemes like{" "}
+                    <a
+                      href="https://www.mudra.org.in/"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      MUDRA loans
+                    </a>
+                    . These loans are great for starting out something big. It
                     offers a collateral-free loan up to ₹10 Lakhs.
                   </p>
 
@@ -498,10 +528,15 @@ export default function BlogDetailPage() {
                   </h2>
                   <p className="mb-4">
                     Once you have chosen the lender, the eligibility criteria is
-                    met, you should check your EMI liability with the help of a
-                    business loan EMI calculator. Almost all lenders have this
-                    tool on their website to help their prospects predict EMI
-                    liability.
+                    met, you should check your EMI liability with the help of a{" "}
+                    <a
+                      href="https://finvest.ambit.co/business-loan-emi-calculator"
+                      className="text-[#853047] underline font-bold"
+                    >
+                      business loan EMI calculator
+                    </a>
+                    . Almost all lenders have this tool on their website to help
+                    their prospects predict EMI liability.
                   </p>
                   <p className="mb-4">
                     Another way to use an EMI calculator is if you are looking
@@ -602,8 +637,8 @@ export default function BlogDetailPage() {
                   <p className="mb-4">
                     <strong>Read Also:</strong>{" "}
                     <a
-                      href="/blog/top-5-reasons-to-get-business-loan-in-india"
-                      className="text-blue-600 hover:underline"
+                      href="https://finvest.ambit.co/blog/top-5-reasons-to-get-business-loan-in-india"
+                      className="text-[#853047] underline font-bold"
                     >
                       What are the top 5 reasons to get a business loan in
                       India?
@@ -640,36 +675,138 @@ export default function BlogDetailPage() {
                     Here is a step-by-step process to apply for an unsecured
                     business loan:
                   </p>
-                  <div className="bg-gray-50 p-6 rounded-lg">
-                    <ul className={style.listDecimal}>
-                      <li>
-                        Visit{" "}
-                        <a
-                          href="https://finvest.ambit.co"
-                          className="text-blue-600 hover:underline"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          https://finvest.ambit.co
-                        </a>
-                      </li>
-                      <li>
-                        Click on the &quot;Apply Now&quot; button at the top
-                      </li>
-                      <li>Select the loan type you are looking for</li>
-                      <li>
-                        Fill in your details like annual turnover, business
-                        type, documents you have, etc.
-                      </li>
-                      <li>
-                        Save our contact centre number, +1409331009 to connect
-                        with our experts
-                      </li>
-                      <li>
-                        Upon approval, the loan amount will be disbursed into
-                        your preferred account
-                      </li>
-                    </ul>
+                  <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-xl border border-blue-200 shadow-lg">
+                    <div className="space-y-6">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className="bg-blue-600 p-2 rounded-lg">
+                          <svg
+                            className="w-6 h-6 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                          </svg>
+                        </div>
+                        <h4 className="text-xl font-bold text-gray-900">
+                          Step-by-Step Application Process
+                        </h4>
+                      </div>
+
+                      <div className="grid gap-4">
+                        <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow">
+                          <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            1
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800">
+                              Visit{" "}
+                              <a
+                                href="https://finvest.ambit.co"
+                                className="text-blue-600 hover:text-blue-800 underline font-semibold transition-colors"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                https://finvest.ambit.co
+                              </a>
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow">
+                          <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            2
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800">
+                              Click on the{" "}
+                              <span className="font-semibold text-blue-600">
+                                &quot;Apply Now&quot;
+                              </span>{" "}
+                              button at the top
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow">
+                          <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            3
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800">
+                              Select the loan type you are looking for
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow">
+                          <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            4
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800">
+                              Fill in your details like annual turnover,
+                              business type, documents you have, etc.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow">
+                          <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            5
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800">
+                              Save our contact centre number,{" "}
+                              <span className="font-semibold text-green-600 bg-green-50 px-2 py-1 rounded">
+                                +1409331009
+                              </span>{" "}
+                              to connect with our experts
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow">
+                          <div className="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            6
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800">
+                              Upon approval, the loan amount will be disbursed
+                              into your preferred account
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center gap-2">
+                          <svg
+                            className="w-5 h-5 text-green-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                            />
+                          </svg>
+                          <p className="text-green-800 font-medium">
+                            <strong>Pro Tip:</strong> Keep all your business
+                            documents ready before starting the application
+                            process for faster approval.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </section>
 
@@ -679,7 +816,7 @@ export default function BlogDetailPage() {
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
                 >
-                  <h2 className="text-xl font-semibold mb-3">
+                  <h2 className="text-xl font-semibold mb-4 mt-8">
                     Frequently Asked Questions
                   </h2>
 
@@ -712,8 +849,14 @@ export default function BlogDetailPage() {
                       <p>
                         You can easily get a startup business loan from
                         Government-backed schemes like MUDRA loan. You can
-                        easily avail collateral-free business loans, up to ₹10
-                        Lakh.
+                        easily avail{" "}
+                        <a
+                          href="https://finvest.ambit.co/unsecured-business-loan"
+                          className="text-[#853047] underline font-bold"
+                        >
+                          collateral-free business loans
+                        </a>
+                        , up to ₹10 Lakh.
                       </p>
                     </div>
 
@@ -723,8 +866,14 @@ export default function BlogDetailPage() {
                       </h3>
                       <p>
                         You can mortgage your personal or commercial assets to
-                        get a secured business loan. This loan also has
-                        relatively lower interest rates.
+                        get a{" "}
+                        <a
+                          href="https://finvest.ambit.co/secured-business-loan"
+                          className="text-[#853047] underline font-bold"
+                        >
+                          secured business loan
+                        </a>
+                        . This loan also has relatively lower interest rates.
                       </p>
                     </div>
 
@@ -748,7 +897,13 @@ export default function BlogDetailPage() {
                         What is the minimum amount of a business loan?
                       </h3>
                       <p>
-                        The minimum amount in case of unsecured business loan
+                        The minimum amount in case of{" "}
+                        <a
+                          href="https://finvest.ambit.co/unsecured-business-loan"
+                          className="text-[#853047] underline font-bold"
+                        >
+                          unsecured business loan
+                        </a>
                         can range from ₹5 Lakhs to ₹50 lakhs. While, secured
                         loans can go up to ₹3 Crore.
                       </p>
