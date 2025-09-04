@@ -902,7 +902,7 @@ export default function BlogDetailPage() {
                           href="https://finvest.ambit.co/unsecured-business-loan"
                           className="text-[#853047] underline font-bold"
                         >
-                          unsecured business loan
+                          unsecured business loan{" "}
                         </a>
                         can range from ₹5 Lakhs to ₹50 lakhs. While, secured
                         loans can go up to ₹3 Crore.
