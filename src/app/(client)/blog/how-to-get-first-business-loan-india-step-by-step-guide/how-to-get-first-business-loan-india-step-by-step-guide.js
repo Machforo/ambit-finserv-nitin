@@ -223,7 +223,7 @@ export default function BlogDetailPage() {
                 </section>
 
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
-                  <IoIosCalendar fill="gray" className="h-5 w-5" /> 15 January
+                  <IoIosCalendar fill="gray" className="h-5 w-5" /> 04 September
                   2025
                 </p>
 
