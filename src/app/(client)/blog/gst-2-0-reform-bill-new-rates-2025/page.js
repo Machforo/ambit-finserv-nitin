@@ -16,7 +16,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "https://ambittestbuckets.s3.ap-south-1.amazonaws.com/images/gst-2-0-reforms-2025.jpg",
+        url: "https://finvest.ambit.co/_next/static/media/gst-2.ffd70c06.jpg",
         width: 1200,
         height: 630,
         alt: "GST 2.0 Reforms 2025 - New Tax Slabs and Rates",
@@ -27,7 +27,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Next Gen GST Reforms 2025: GST 2.0 New Slabs, Rates & Key Updates",
     description: "GST 2.0 brings a simplified two-slab structure with 5% & 18%, plus 40% for sin goods. Check new GST rates, reforms, and impact on cars, bikes & daily essentials.",
-    images: ["https://ambittestbuckets.s3.ap-south-1.amazonaws.com/images/gst-2-0-reforms-2025.jpg"],
+    images: ["https://finvest.ambit.co/_next/static/media/gst-2.ffd70c06.jpg"],
   },
   robots: "index, follow",
 };
