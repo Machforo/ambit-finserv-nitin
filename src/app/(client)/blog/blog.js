@@ -45,7 +45,7 @@ export default function BlogPage() {
       <BackToTop />
       <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
-        {blogs.length > 0 ? (
+        {blogs?.length > 0 ? (
           blogs.map((item, index) => {
             let route = "union-budget-2025-msme-updates-reforms-benefits";
 
@@ -170,6 +170,11 @@ export default function BlogPage() {
               item?.title === "The Significance of GST Registration in India "
             ) {
               route = "gst-registration-process-benefits-india";
+            }
+            if (
+              item?.title === "Next Gen GST Reforms 2025: GST 2.0 New Rates, Slabs & Council Updates"
+            ) {
+              route = "gst-2-0-reform-bill-new-rates-2025";
             }
             if (
               item?.title ===

@@ -1042,114 +1042,78 @@ export default function BlogDetailPage() {
           </div>
 
           {/* Mobile Recent Posts Section */}
-          <div className="lg:hidden mt-8 w-full">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="lg:hidden mt-8 px-4 sm:px-6">
+            <div className="max-w-7xl mx-auto space-y-6">
               {/* Recent Posts */}
-              <div className="w-full">
-                <table className="table-auto border w-full">
-                  <thead className="bg-[#853047] text-white">
-                    <tr>
-                      <th className="text-left text-lg p-2 border-b">
-                        Recent Posts
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {posts?.map((post, index) => (
-                      <React.Fragment key={index}>
-                        <tr className="hover:bg-gray-300">
-                          <td className="p-2">
-                            <div
-                              onClick={() => router.push(post.link)}
-                              className="cursor-pointer text-sm"
-                            >
-                              {post.title}
-                            </div>
-                          </td>
-                        </tr>
-                        {index < posts.length - 1 && (
-                          <tr>
-                            <td>
-                              <div className="h-px bg-gray-300"></div>
-                            </td>
-                          </tr>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div className="bg-red-600 text-white px-4 py-3">
+                  <h3 className="text-lg font-semibold">Recent Posts</h3>
+                </div>
+                <div className="p-4">
+                  {posts?.map((post, index) => (
+                    <div key={index}>
+                      <div
+                        onClick={() => router.push(post.link)}
+                        className="cursor-pointer py-3 px-2 hover:bg-gray-50 rounded transition-colors duration-200"
+                      >
+                        <p className="text-sm sm:text-base text-gray-800 leading-relaxed">
+                          {post.title}
+                        </p>
+                      </div>
+                      {index < posts.length - 1 && (
+                        <div className="h-px bg-gray-200"></div>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* Secured Business Loan */}
-              <div className="w-full">
-                <table className="table-auto border w-full">
-                  <thead className="bg-[#853047] text-white">
-                    <tr>
-                      <th className="text-left text-lg p-2 border-b">
-                        Secured Business Loan
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {posts2?.map((post, index) => (
-                      <React.Fragment key={index}>
-                        <tr className="hover:bg-gray-300">
-                          <td className="p-2">
-                            <div
-                              onClick={() => router.push(post.link)}
-                              className="cursor-pointer text-sm"
-                            >
-                              {post.title}
-                            </div>
-                          </td>
-                        </tr>
-                        {index < posts2.length - 1 && (
-                          <tr>
-                            <td>
-                              <div className="h-px bg-gray-300"></div>
-                            </td>
-                          </tr>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div className="bg-red-600 text-white px-4 py-3">
+                  <h3 className="text-lg font-semibold">Secured Business Loan</h3>
+                </div>
+                <div className="p-4">
+                  {posts2?.map((post, index) => (
+                    <div key={index}>
+                      <div
+                        onClick={() => router.push(post.link)}
+                        className="cursor-pointer py-3 px-2 hover:bg-gray-50 rounded transition-colors duration-200"
+                      >
+                        <p className="text-sm sm:text-base text-gray-800 leading-relaxed">
+                          {post.title}
+                        </p>
+                      </div>
+                      {index < posts2.length - 1 && (
+                        <div className="h-px bg-gray-200"></div>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* Unsecured Business Loan */}
-              <div className="w-full">
-                <table className="table-auto border w-full">
-                  <thead className="bg-[#853047] text-white">
-                    <tr>
-                      <th className="text-left text-lg p-2 border-b">
-                        Unsecured Business Loan
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {posts3?.map((post, index) => (
-                      <React.Fragment key={index}>
-                        <tr className="hover:bg-gray-300">
-                          <td className="p-2">
-                            <div
-                              onClick={() => router.push(post.link)}
-                              className="cursor-pointer text-sm"
-                            >
-                              {post.title}
-                            </div>
-                          </td>
-                        </tr>
-                        {index < posts3.length - 1 && (
-                          <tr>
-                            <td>
-                              <div className="h-px bg-gray-300"></div>
-                            </td>
-                          </tr>
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div className="bg-red-600 text-white px-4 py-3">
+                  <h3 className="text-lg font-semibold">Unsecured Business Loan</h3>
+                </div>
+                <div className="p-4">
+                  {posts3?.map((post, index) => (
+                    <div key={index}>
+                      <div
+                        onClick={() => router.push(post.link)}
+                        className="cursor-pointer py-3 px-2 hover:bg-gray-50 rounded transition-colors duration-200"
+                      >
+                        <p className="text-sm sm:text-base text-gray-800 leading-relaxed">
+                          {post.title}
+                        </p>
+                      </div>
+                      {index < posts3.length - 1 && (
+                        <div className="h-px bg-gray-200"></div>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
