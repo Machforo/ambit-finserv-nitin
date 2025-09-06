@@ -11,6 +11,11 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   if (title === "Union Budget 2025-26: MSMEs Set to Soar") {
     route = "union-budget-2025-msme-updates-reforms-benefits";
   }
+
+  if (title === "GST 2.0 Reforms: Everything You Need to Know") {
+    route = "gst-2-0-reform-bill-new-rates-2025";
+  }
+
   if (title === "8 Essential Types of Business Loans in India") {
     route = "types-of-business-loans-in-india";
   }
