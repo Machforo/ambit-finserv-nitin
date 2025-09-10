@@ -112,7 +112,7 @@ const Contact = ({ redirect = "", currentPage = "" }) => {
       },
     },
     {
-      title: "Grievances Redressal",
+      title: "Customer Grievances",
       content: {
         paragraph: (
           <>
@@ -120,7 +120,6 @@ const Contact = ({ redirect = "", currentPage = "" }) => {
               activeTab={activeTab}
               handleTabChange={handleTabChange}
             />
-            <InvestorsRedressal activeTab={activeTab} />
             <div className="mt-16">
               <div className="max-w-6xl border-b border-black text-lg font-medium">
                 Sachet Portal
@@ -138,14 +137,33 @@ const Contact = ({ redirect = "", currentPage = "" }) => {
           </>
         ),
       },
-      additionalData: "Grievances Redressal free no Additional Data",
+      additionalData: "Customer Grievances Redressal",
       onClick: () => {
         router.push(
-          `/contact-us/grievances-redressal?activeTab=${encodeURIComponent(
-            "Grievances Redressal"
+          `/contact-us/customer-grievances?activeTab=${encodeURIComponent(
+            "Customer Grievances"
           )}`
         );
-        setSelected("Grievances Redressal");
+        setSelected("Customer Grievances");
+      },
+    },
+    {
+      title: "Investor Grievances",
+      content: {
+        paragraph: (
+          <>
+            <InvestorsRedressal activeTab={activeTab} handleTabChange={handleTabChange} />
+          </>
+        ),
+      },
+      additionalData: "Investor Grievances Redressal",
+      onClick: () => {
+        router.push(
+          `/contact-us/investor-grievances?activeTab=${encodeURIComponent(
+            "Investor Grievances"
+          )}`
+        );
+        setSelected("Investor Grievances");
       },
     },
   ];

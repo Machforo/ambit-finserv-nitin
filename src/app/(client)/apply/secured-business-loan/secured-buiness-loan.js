@@ -48,6 +48,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   });
 
   useEffect(() => {
+    // Check if page has been reloaded by looking for URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasReloaded = urlParams.get('reloaded');
+    
+    if (!hasReloaded) {
+      // Add reload parameter and reload the page
+      const newUrl = new URL(window.location);
+      newUrl.searchParams.set('reloaded', 'true');
+      window.location.href = newUrl.toString();
+    }
+  }, []);
+
+  useEffect(() => {
     if (prefilledData) {
       setFormData((prev) => ({
         ...prev,

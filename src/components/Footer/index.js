@@ -214,7 +214,7 @@ export default function Footer() {
         style={{ width: "100vw" }}
       >
         <p className="relative">
-          <b>&copy; Copyright 2024 by AmbitFinvest</b>
+          <b>&copy; Copyright 2025 by AmbitFinvest</b>
           <Link
             className="font-semibold absolute right-28 md:right-32"
             href="/privacy-policy"
