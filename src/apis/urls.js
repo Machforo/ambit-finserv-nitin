@@ -208,6 +208,13 @@ const apiUrls = {
   qrcForm: {
     addQRCForm: "/api/v1/qrForm/create",
     getQRCForm: "/api/v1/qrForm/get",
+  },
+  eligibilityCalculator: {
+    addEligibilityCalculator: "/api/v1/eligibility-calculator/add",
+    updateEligibilityCalculator: "/api/v1/eligibility-calculator/update",
+    checkEligibilityCalculator: "/api/v1/eligibility-calculator/check",
+    getEligibilityCalculatorById: "/api/v1/eligibility-calculator/getById",
+    deleteEligibilityCalculator: "/api/v1/eligibility-calculator/delete",
   }
 };
 
