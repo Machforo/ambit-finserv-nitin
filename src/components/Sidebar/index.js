@@ -31,7 +31,7 @@ import { FaPodcast } from "react-icons/fa";
 import { MdOutlineFactCheck } from "react-icons/md";
 import { GiPiggyBank, GiSwipeCard } from "react-icons/gi";
 import { MdSubscriptions } from "react-icons/md";
-import { CiBoxList } from "react-icons/ci";
+import { CiBitcoin, CiBoxList } from "react-icons/ci";
 import { GiLaurelsTrophy } from "react-icons/gi";
 import { IoDocumentText } from "react-icons/io5";
 import { PiAddressBookFill } from "react-icons/pi";
@@ -517,6 +517,17 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                     <RiLockPasswordFill size={16} />
                     Update Password
                   </Link>
+                  <Link
+                    href="/admin/cibil-score"
+                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                      pathname.includes("calendar") &&
+                      "bg-graydark dark:bg-meta-4"
+                    }`}
+                  >
+                    <CiBitcoin size={16} />
+                    Cibil Score
+                  </Link>
+
                 </li>
               </ul>
               <button
