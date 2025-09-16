@@ -1,0 +1,906 @@
+"use client";
+import apiUrls from "@/src/apis/urls";
+import DeleteConfirmationModal from "@/src/components/deleteConfirmation";
+import { Loading } from "@/src/components/shared/Loading";
+import useDeleteQuery from "@/src/hooks/deleteQuery.hook";
+import useGetQuery from "@/src/hooks/getQuery.hook";
+import { Box, useDisclosure } from "@chakra-ui/react";
+import moment from "moment";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { Search, Filter, Eye, ChevronLeft, ChevronRight, Users, CreditCard, TrendingUp, AlertTriangle, Clock, Calendar, DollarSign, Percent, X, Filter as FilterIcon } from "lucide-react";
+
+const CibilScoreAdmin = () => {
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState([]);
+  const [pagination, setPagination] = useState({
+    current_page: 1,
+    total_pages: 1,
+    total_users: 0,
+    limit: 10,
+    has_next_page: false,
+    has_prev_page: false
+  });
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortBy, setSortBy] = useState("createdAt");
+  const [sortOrder, setSortOrder] = useState(-1);
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState({
+    scoreRange: "",
+    riskIndicators: [],
+    dateRange: "",
+    creditAccounts: "",
+    paymentDelay: "",
+    gstRegistered: "",
+    businessType: "",
+    loanAmount: ""
+  });
+  const { getQuery } = useGetQuery();
+  const { deleteQuery, loading: deleteLoading } = useDeleteQuery();
+  const [toggle, setToggle] = useState(false);
+  const router = useRouter();
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const [deleteId, setDeleteId] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [showUserDetails, setShowUserDetails] = useState(false);
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm();
+
+  const fetchCibilUsers = async (page = 1, search = "", sort = "createdAt", order = -1, filterParams = {}) => {
+    setLoading(true);
+    const params = new URLSearchParams({
+      page: page.toString(),
+      limit: "10",
+      sortBy: sort,
+      sortOrder: order.toString()
+    });
+    
+    if (search) {
+      params.append("search", search);
+    }
+
+    // Add filter parameters
+    Object.entries(filterParams).forEach(([key, value]) => {
+      if (value && value !== "" && (Array.isArray(value) ? value.length > 0 : true)) {
+        if (Array.isArray(value)) {
+          value.forEach(v => params.append(key, v));
+        } else {
+          params.append(key, value);
+        }
+      }
+    });
+
+    await getQuery({
+      url: `${apiUrls.CibilScore.getCibilScore}/get?${params.toString()}`,
+      onSuccess: (result) => {
+        setData(result?.data?.users || []);
+        setPagination(result?.data?.pagination || {
+          current_page: 1,
+          total_pages: 1,
+          total_users: 0,
+          limit: 10,
+          has_next_page: false,
+          has_prev_page: false
+        });
+        setLoading(false);
+      },
+      onFail: (err) => {
+        console.log(err);
+        setLoading(false);
+      },
+    });
+  };
+
+  useEffect(() => {
+    fetchCibilUsers(pagination.current_page, searchTerm, sortBy, sortOrder, filters);
+  }, [toggle, searchTerm, sortBy, sortOrder, filters]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    fetchCibilUsers(1, searchTerm, sortBy, sortOrder, filters);
+  };
+
+  const handlePageChange = (page) => {
+    fetchCibilUsers(page, searchTerm, sortBy, sortOrder, filters);
+  };
+
+  const handleSort = (field) => {
+    const newOrder = sortBy === field ? -sortOrder : -1;
+    setSortBy(field);
+    setSortOrder(newOrder);
+  };
+
+  const handleFilterChange = (key, value) => {
+    setFilters(prev => ({
+      ...prev,
+      [key]: value
+    }));
+  };
+
+  const handleRiskIndicatorChange = (indicator) => {
+    setFilters(prev => ({
+      ...prev,
+      riskIndicators: prev.riskIndicators.includes(indicator)
+        ? prev.riskIndicators.filter(item => item !== indicator)
+        : [...prev.riskIndicators, indicator]
+    }));
+  };
+
+  const clearFilters = () => {
+    setFilters({
+      scoreRange: "",
+      riskIndicators: [],
+      dateRange: "",
+      creditAccounts: "",
+      paymentDelay: "",
+      gstRegistered: "",
+      businessType: "",
+      loanAmount: ""
+    });
+  };
+
+  const getScoreColor = (score) => {
+    if (score >= 750) return "text-green-600 bg-green-100";
+    if (score >= 650) return "text-yellow-600 bg-yellow-100";
+    if (score >= 550) return "text-orange-600 bg-orange-100";
+    return "text-red-600 bg-red-100";
+  };
+
+  const getScoreLabel = (score) => {
+    if (score >= 750) return "Excellent";
+    if (score >= 650) return "Good";
+    if (score >= 550) return "Fair";
+    return "Poor";
+  };
+
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(amount);
+  };
+
+  const onClickDelete = (id) => {
+    // deleteQuery({
+    //   url: apiUrls?.eAuction?.deleteAuction(id),
+    //   onSuccess: () => {
+    //     setToggle(!toggle);
+    //     toast.success("EAuction deleted successfully");
+    //   },
+    //   onError: (error) => {
+    //     console.log(error);
+    //   },
+    // });
+  };
+
+  const getActiveFiltersCount = () => {
+    return Object.values(filters).filter(value => 
+      value && value !== "" && (Array.isArray(value) ? value.length > 0 : true)
+    ).length;
+  };
+
+  if (loading || deleteLoading) {
+    return <Loading />;
+  }
+
+  return (
+    <Box background="white" className="min-h-screen p-6">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">CIBIL Score Management</h1>
+        <p className="text-gray-600">Manage and monitor CIBIL score requests from users</p>
+      </div>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+          <div className="flex items-center">
+            <div className="p-3 bg-blue-100 rounded-full">
+              <Users className="h-6 w-6 text-blue-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Total Users</p>
+              <p className="text-2xl font-bold text-gray-900">{pagination.total_users}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+          <div className="flex items-center">
+            <div className="p-3 bg-green-100 rounded-full">
+              <CreditCard className="h-6 w-6 text-green-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Active Accounts</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data.reduce((sum, user) => sum + (user.credit_accounts_count || 0), 0)}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+          <div className="flex items-center">
+            <div className="p-3 bg-purple-100 rounded-full">
+              <TrendingUp className="h-6 w-6 text-purple-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Avg Score</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data.length > 0 
+                  ? Math.round(data.reduce((sum, user) => sum + (user.cibil_score || 0), 0) / data.length)
+                  : 0
+                }
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+          <div className="flex items-center">
+            <div className="p-3 bg-red-100 rounded-full">
+              <AlertTriangle className="h-6 w-6 text-red-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">NPA Cases</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data.filter(user => user.npa_tagging === 'YES').length}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Search and Filter */}
+      <div className="bg-white rounded-lg shadow-md p-6 mb-6 border border-gray-200">
+        <div className="flex flex-col md:flex-row gap-4 mb-4">
+          <div className="flex-1">
+            <form onSubmit={handleSearch} className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+              <input
+                type="text"
+                placeholder="Search by name, email, or mobile..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+              />
+            </form>
+          </div>
+          
+          <div className="flex gap-2">
+            <select
+              value={sortBy}
+              onChange={(e) => handleSort(e.target.value)}
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+            >
+              <option value="createdAt">Date Created</option>
+              <option value="cibil_score">CIBIL Score</option>
+              <option value="first_name">First Name</option>
+              <option value="email">Email</option>
+            </select>
+            
+            <button
+              onClick={() => setSortOrder(-sortOrder)}
+              className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+            >
+              {sortOrder === 1 ? '↑' : '↓'}
+            </button>
+
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${
+                getActiveFiltersCount() > 0 
+                  ? 'bg-red-500 text-white hover:bg-red-600' 
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              }`}
+            >
+              <FilterIcon className="h-4 w-4" />
+              Filters
+              {getActiveFiltersCount() > 0 && (
+                <span className="bg-white text-red-500 text-xs rounded-full px-2 py-1 font-medium">
+                  {getActiveFiltersCount()}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Advanced Filters */}
+        {showFilters && (
+          <div className="border-t border-gray-200 pt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* CIBIL Score Range */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">CIBIL Score Range</label>
+                <select
+                  value={filters.scoreRange}
+                  onChange={(e) => handleFilterChange('scoreRange', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All Scores</option>
+                  <option value="excellent">Excellent (750+)</option>
+                  <option value="good">Good (650-749)</option>
+                  <option value="fair">Fair (550-649)</option>
+                  <option value="poor">Poor (Below 550)</option>
+                </select>
+      </div>
+
+              {/* Risk Indicators */}
+                <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Risk Indicators</label>
+                <div className="space-y-2">
+                  <label className="flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={filters.riskIndicators.includes('npa')}
+                      onChange={() => handleRiskIndicatorChange('npa')}
+                      className="mr-2 text-red-500 focus:ring-red-500"
+                    />
+                    <span className="text-sm text-gray-600">NPA Cases</span>
+                  </label>
+                  <label className="flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={filters.riskIndicators.includes('sma')}
+                      onChange={() => handleRiskIndicatorChange('sma')}
+                      className="mr-2 text-yellow-500 focus:ring-yellow-500"
+                    />
+                    <span className="text-sm text-gray-600">SMA Cases</span>
+                  </label>
+                  <label className="flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={filters.riskIndicators.includes('write_off')}
+                      onChange={() => handleRiskIndicatorChange('write_off')}
+                      className="mr-2 text-orange-500 focus:ring-orange-500"
+                    />
+                    <span className="text-sm text-gray-600">Write-off Cases</span>
+                  </label>
+                </div>
+              </div>
+              
+              {/* Date Range */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
+                <select
+                  value={filters.dateRange}
+                  onChange={(e) => handleFilterChange('dateRange', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All Time</option>
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month">This Month</option>
+                  <option value="quarter">This Quarter</option>
+                  <option value="year">This Year</option>
+                </select>
+              </div>
+
+              {/* Credit Accounts */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Credit Accounts</label>
+                <select
+                  value={filters.creditAccounts}
+                  onChange={(e) => handleFilterChange('creditAccounts', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All</option>
+                  <option value="0">No Accounts</option>
+                  <option value="1-3">1-3 Accounts</option>
+                  <option value="4-6">4-6 Accounts</option>
+                  <option value="7+">7+ Accounts</option>
+                </select>
+              </div>
+
+              {/* Payment Delay */}
+                <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Payment Delay</label>
+                <select
+                  value={filters.paymentDelay}
+                  onChange={(e) => handleFilterChange('paymentDelay', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All</option>
+                  <option value="0">No Delay</option>
+                  <option value="1-30">1-30 Days</option>
+                  <option value="31-60">31-60 Days</option>
+                  <option value="60+">60+ Days</option>
+                </select>
+                  </div>
+
+              {/* GST Registration */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">GST Registered</label>
+                <select
+                  value={filters.gstRegistered}
+                  onChange={(e) => handleFilterChange('gstRegistered', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+                </div>
+
+              {/* Business Type */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Business Type</label>
+                <select
+                  value={filters.businessType}
+                  onChange={(e) => handleFilterChange('businessType', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All</option>
+                  <option value="proprietorship">Proprietorship</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="private_limited">Private Limited</option>
+                  <option value="public_limited">Public Limited</option>
+                  <option value="llp">LLP</option>
+                </select>
+                </div>
+
+              {/* Loan Amount */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Loan Amount</label>
+                <select
+                  value={filters.loanAmount}
+                  onChange={(e) => handleFilterChange('loanAmount', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                >
+                  <option value="">All Amounts</option>
+                  <option value="0-100000">₹0 - ₹1 Lakh</option>
+                  <option value="100000-500000">₹1 Lakh - ₹5 Lakhs</option>
+                  <option value="500000-1000000">₹5 Lakhs - ₹10 Lakhs</option>
+                  <option value="1000000-5000000">₹10 Lakhs - ₹50 Lakhs</option>
+                  <option value="5000000+">₹50 Lakhs+</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Filter Actions */}
+            <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-200">
+              <div className="text-sm text-gray-600">
+                {getActiveFiltersCount()} active filter{getActiveFiltersCount() !== 1 ? 's' : ''}
+                  </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={clearFilters}
+                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2"
+                >
+                  <X className="h-4 w-4" />
+                  Clear All
+                </button>
+                <button
+                  onClick={() => fetchCibilUsers(1, searchTerm, sortBy, sortOrder, filters)}
+                  className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                >
+                  Apply Filters
+                </button>
+                    </div>
+                  </div>
+          </div>
+        )}
+                </div>
+
+      {/* Table */}
+      <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  User Info
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  CIBIL Score
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Credit Analysis
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Risk Indicators
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Financial Summary
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {data.map((user) => (
+                <tr key={user.id} className="hover:bg-gray-50 transition-colors">
+                  {/* User Info */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div>
+                      <div className="text-sm font-medium text-gray-900">
+                        {user.first_name} {user.last_name}
+                  </div>
+                      <div className="text-sm text-gray-500">{user.email}</div>
+                      <div className="text-sm text-gray-500">{user.mobile_number}</div>
+                      <div className="text-xs text-gray-400 mt-1">
+                        {moment(user.created_at).format('DD MMM YYYY, h:mm A')}
+                    </div>
+                    </div>
+                  </td>
+
+                  {/* CIBIL Score */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-center">
+                      <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getScoreColor(user.cibil_score)}`}>
+                        {user.cibil_score}
+                    </div>
+                      <div className="text-xs text-gray-500 mt-1">
+                        {getScoreLabel(user.cibil_score)}
+                  </div>
+                      <div className="text-xs text-gray-600 mt-1">
+                        Top {user.population_rank}%
+                </div>
+              </div>
+                  </td>
+
+                  {/* Credit Analysis */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Bounces (3M/6M/12M):</span>
+                        <span className="font-medium">
+                          {user.bounces_last_3_months || 0}/{user.bounces_last_6_months || 0}/{user.bounces_last_12_months || 0}
+                        </span>
+                </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Inquiries (1M/3M/6M):</span>
+                        <span className="font-medium">
+                          {user.inquiries_last_1_month || 0}/{user.inquiries_last_3_months || 0}/{user.inquiries_last_6_months || 0}
+                        </span>
+                </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Max Delay:</span>
+                        <span className="font-medium">{user.maximum_delay_emi_payment || 0} days</span>
+                </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Timely Payment:</span>
+                        <span className="font-medium">{(user.timely_emi_payment_percentage)?.toFixed(2) || 100}%</span>
+                </div>
+              </div>
+                  </td>
+
+                  {/* Risk Indicators */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                {user.npa_tagging === 'YES' && (
+                  <span className="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full font-medium">NPA</span>
+                )}
+                {user.sma_tagging === 'YES' && (
+                  <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">SMA</span>
+                )}
+                {user.write_off_tagging_last_12_months === 'YES' && (
+                  <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full font-medium">Write-off</span>
+                )}
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        Credit Accounts: {user.credit_accounts_count || 0}
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        Total Inquiries: {user.inquiries_count || 0}
+                      </div>
+                    </div>
+                  </td>
+
+                  {/* Financial Summary */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">High Credit:</span>
+                        <span className="font-medium">{formatCurrency(user.high_credit_all_loans || 0)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Total Liabilities:</span>
+                        <span className="font-medium">{formatCurrency(user.total_liabilities || 0)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Secured:</span>
+                        <span className="font-medium">{formatCurrency(user.total_secured_loans || 0)}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Unsecured:</span>
+                        <span className="font-medium">{formatCurrency(user.total_unsecured_loans || 0)}</span>
+              </div>
+            </div>
+                  </td>
+
+                  {/* Actions */}
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <button
+                      onClick={() => {
+                        setSelectedUser(user);
+                        setShowUserDetails(true);
+                      }}
+                      className="text-blue-600 hover:text-blue-900 hover:bg-blue-50 p-2 rounded-lg transition-colors"
+                      title="View Details"
+                    >
+                      <Eye className="h-4 w-4" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+              </div>
+
+        {/* Empty State */}
+        {data.length === 0 && !loading && (
+          <div className="text-center py-12">
+            <div className="text-gray-400 mb-4">
+              <Users className="h-12 w-12 mx-auto" />
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No users found</h3>
+            <p className="text-gray-500">Try adjusting your search or filter criteria.</p>
+          </div>
+        )}
+      </div>
+
+      {/* Pagination */}
+      {pagination.total_pages > 1 && (
+        <div className="flex justify-center items-center gap-4 bg-white rounded-lg shadow-md p-6 border border-gray-200 mt-6">
+          <button
+            onClick={() => handlePageChange(pagination.current_page - 1)}
+            disabled={!pagination.has_prev_page}
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </button>
+          
+          <div className="flex items-center gap-2">
+            {Array.from({ length: Math.min(5, pagination.total_pages) }, (_, i) => {
+              const page = i + 1;
+              return (
+                <button
+                  key={page}
+                  onClick={() => handlePageChange(page)}
+                  className={`px-3 py-2 rounded-lg transition-colors ${
+                    page === pagination.current_page
+                      ? 'bg-red-500 text-white'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {page}
+                </button>
+              );
+            })}
+          </div>
+          
+          <button
+            onClick={() => handlePageChange(pagination.current_page + 1)}
+            disabled={!pagination.has_next_page}
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            Next
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      {/* User Details Modal */}
+      {showUserDetails && selectedUser && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-gray-900">Detailed CIBIL Analysis</h2>
+                <button
+                  onClick={() => setShowUserDetails(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            
+            <div className="p-6">
+              {/* Basic Information */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                  <h3 className="text-lg font-semibold mb-4">Basic Information</h3>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-sm text-gray-600">Full Name</p>
+                      <p className="font-medium">{selectedUser.first_name} {selectedUser.last_name}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Email</p>
+                      <p className="font-medium">{selectedUser.email}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Mobile</p>
+                      <p className="font-medium">{selectedUser.mobile_number}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Gender</p>
+                      <p className="font-medium">{selectedUser.gender}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Date of Birth</p>
+                      <p className="font-medium">{moment(selectedUser.dob).format('DD MMM YYYY')}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold mb-4">CIBIL Score Information</h3>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-sm text-gray-600">CIBIL Score</p>
+                      <div className="flex items-center gap-2">
+                        <span className={`text-xl font-bold px-3 py-1 rounded-full ${getScoreColor(selectedUser.cibil_score)}`}>
+                          {selectedUser.cibil_score}
+                        </span>
+                        <span className="text-sm text-gray-600">({getScoreLabel(selectedUser.cibil_score)})</span>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Population Rank</p>
+                      <p className="font-medium">Top {selectedUser.population_rank}%</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Score Model</p>
+                      <p className="font-medium">{selectedUser.score_model || 'CIBILTUSC3'}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Credit Analysis Details */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                {/* Bounces Analysis */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <Clock className="h-4 w-4" />
+                    Bounces Analysis
+                  </h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Last 3 Months:</span>
+                      <span className="font-medium">{selectedUser.bounces_last_3_months || 0}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Last 6 Months:</span>
+                      <span className="font-medium">{selectedUser.bounces_last_6_months || 0}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Last 12 Months:</span>
+                      <span className="font-medium">{selectedUser.bounces_last_12_months || 0}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Inquiries Analysis */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <Calendar className="h-4 w-4" />
+                    Inquiries Analysis
+                  </h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Last 1 Month:</span>
+                      <span className="font-medium">{selectedUser.inquiries_last_1_month || 0}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Last 3 Months:</span>
+                      <span className="font-medium">{selectedUser.inquiries_last_3_months || 0}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Last 6 Months:</span>
+                      <span className="font-medium">{selectedUser.inquiries_last_6_months || 0}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Risk Assessment */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4" />
+                    Risk Assessment
+                  </h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">NPA Tagging:</span>
+                      <span className={`font-medium ${selectedUser.npa_tagging === 'YES' ? 'text-red-600' : 'text-green-600'}`}>
+                        {selectedUser.npa_tagging || 'NO'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">SMA Tagging:</span>
+                      <span className={`font-medium ${selectedUser.sma_tagging === 'YES' ? 'text-yellow-600' : 'text-green-600'}`}>
+                        {selectedUser.sma_tagging || 'NO'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Write-off (12M):</span>
+                      <span className={`font-medium ${selectedUser.write_off_tagging_last_12_months === 'YES' ? 'text-orange-600' : 'text-green-600'}`}>
+                        {selectedUser.write_off_tagging_last_12_months || 'NO'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Credit Amounts */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <DollarSign className="h-4 w-4" />
+                    Credit Amounts
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">High Credit (All Loans):</span>
+                      <span className="font-medium">{formatCurrency(selectedUser.high_credit_all_loans || 0)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Total Liabilities:</span>
+                      <span className="font-medium">{formatCurrency(selectedUser.total_liabilities || 0)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Secured Loans:</span>
+                      <span className="font-medium">{formatCurrency(selectedUser.total_secured_loans || 0)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Unsecured Loans:</span>
+                      <span className="font-medium">{formatCurrency(selectedUser.total_unsecured_loans || 0)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <Percent className="h-4 w-4" />
+                    Payment Analysis
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Max Delay (Days):</span>
+                      <span className="font-medium">{selectedUser.maximum_delay_emi_payment || 0}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Timely Payment %:</span>
+                      <span className="font-medium">{(selectedUser.timely_emi_payment_percentage)?.toFixed(2) || 100}%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Credit Accounts:</span>
+                      <span className="font-medium">{selectedUser.credit_accounts_count || 0}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-gray-600">Total Inquiries:</span>
+                      <span className="font-medium">{selectedUser.inquiries_count || 0}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <DeleteConfirmationModal
+        isOpen={isOpen}
+        onClose={onClose}
+        onConfirm={onClickDelete}
+        id={deleteId}
+      />
+    </Box>
+  );
+};
+
+export default CibilScoreAdmin;
