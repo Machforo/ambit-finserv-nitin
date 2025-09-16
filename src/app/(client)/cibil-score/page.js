@@ -111,7 +111,7 @@ const CibilScore = () => {
       mobile_number: formData.mobileNumber,
       email: formData.email,
       gender: formData.gender,
-      partnerCustomerId,
+      PartnerCustomerId: partnerCustomerId,
     };
 
     try {
@@ -181,7 +181,7 @@ const CibilScore = () => {
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ clientKey, partnerCustomerId: partnerCustomerId }),
+              body: JSON.stringify({ clientKey, PartnerCustomerId: partnerCustomerId }),
             }
           );
 
@@ -444,7 +444,7 @@ const CibilScore = () => {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clientKey, partnerCustomerId }),
+          body: JSON.stringify({ clientKey,PartnerCustomerId: partnerCustomerId }),
         }
       );
 
@@ -499,6 +499,7 @@ const CibilScore = () => {
       answerKey: authData?.answerKey,
       userInputAnswer,
       challengeConfigGUID: authData?.challengeConfigGUID,
+      PartnerCustomerId: partnerCustomerId,
     };
 
     try {
@@ -528,7 +529,7 @@ const CibilScore = () => {
               "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
               {
                 clientKey,
-                partnerCustomerId,
+                PartnerCustomerId: partnerCustomerId,
               }
             );
             console.log(verifyResponse);
@@ -592,7 +593,7 @@ const CibilScore = () => {
                               }
                             }
                             router.push(
-                              `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
+                              `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
                             );
               
             } else {
@@ -645,7 +646,7 @@ const CibilScore = () => {
                 }
               }
               router.push(
-                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
+                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
               );
             }
           } catch (error) {
@@ -682,6 +683,7 @@ const CibilScore = () => {
       answerKey: authData?.answerKey,
       userInputAnswer,
       challengeConfigGUID: authData?.challengeConfigGUID,
+      PartnerCustomerId: partnerCustomerId,
     };
 
     try {
@@ -760,7 +762,7 @@ const CibilScore = () => {
   const AlternateQuestionSubmit = async () => {
     const verifyRequest = {
       clientKey,
-      partnerCustomerId: partnerCustomerId,
+      PartnerCustomerId: partnerCustomerId,
       IVAnswer: selectedQuesAns,
       challengeConfigGUID:
         AlternateQues?.data?.GetAuthenticationQuestionsResponse
@@ -805,7 +807,7 @@ const CibilScore = () => {
               "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
               {
                 clientKey,
-                partnerCustomerId,
+                PartnerCustomerId: partnerCustomerId,
               }
             );
             const ivStatus =
@@ -815,7 +817,7 @@ const CibilScore = () => {
 
             if (ivStatus === "1") {
               router.push(
-                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
+                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
               );
               // setIsErrorOpen(true);
               // setIsError({
@@ -823,7 +825,7 @@ const CibilScore = () => {
               // });
             } else {
               router.push(
-                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
+                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
               );
             }
           } catch (error) {

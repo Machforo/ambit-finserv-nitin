@@ -26,6 +26,7 @@ const CibilScorePage = () => {
   const [targetScore, setTargetScore] = useState(0);
   const [loading, setLoading] = useState(true);
   const [clientKey, setClientKey] = useState("");
+  const [partnerCustomerId, setPartnerCustomerId] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [webToken, setWebToken] = useState("");
@@ -53,7 +54,8 @@ const CibilScorePage = () => {
       try {
         setLoading(true);
         const params = new URLSearchParams(window.location.search);
-        const clientKeyParam = params.get("clientKey");
+        const clientKeyParam = params.get("clientKey"); 
+        const partnerCustomerIds = params.get("PartnerCustomerId");
         const firstName = params.get("first_name");
         const lastName = params.get("last_name");
         if (!clientKeyParam) {
@@ -61,6 +63,7 @@ const CibilScorePage = () => {
           return;
         }
         setClientKey(clientKeyParam);
+        setPartnerCustomerId(partnerCustomerIds);
         setFirstName(firstName);
         setLastName(lastName);
 
@@ -69,7 +72,7 @@ const CibilScorePage = () => {
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ clientKey: clientKeyParam }),
+            body: JSON.stringify({ clientKey: clientKeyParam, PartnerCustomerId: partnerCustomerId }),
           }
         );
 
@@ -146,7 +149,7 @@ const CibilScorePage = () => {
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ clientKey }),
+            body: JSON.stringify({ clientKey, PartnerCustomerId: partnerCustomerId }),
           }
         );
 
