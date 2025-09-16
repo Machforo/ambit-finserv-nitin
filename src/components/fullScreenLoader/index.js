@@ -1,26 +1,32 @@
-"use client"
+"use client";
 import React, { useState, useEffect } from "react";
-import { Spin, Progress } from "antd";
+import { Progress, Spin } from "antd";
+import Lottie from "lottie-react";
+import loadingAnimation from "@/src/components/lotti-animation/lottiAnimation.json";
 
-const FullScreenLoader = ({ loading, text = "Loading..." }) => {
+const FullScreenLoader = ({
+  loading,
+  text = "Loading...",
+  isCibil = false,
+}) => {
   const [percentage, setPercentage] = useState(0);
 
   useEffect(() => {
     let interval;
     if (loading) {
-      setPercentage(0); // Reset percentage when loading starts
+      setPercentage(0);
       interval = setInterval(() => {
         setPercentage((prev) => {
-          const next = prev + 10; // Increment by 10%
+          const next = prev + 10;
           return next > 100 ? 100 : next;
         });
-      }, 300); // Adjust interval duration as needed
+      }, 300);
     } else {
-      clearInterval(interval); // Clear interval when loading stops
-      setPercentage(0); // Reset percentage when loading ends
+      clearInterval(interval);
+      setPercentage(0);
     }
 
-    return () => clearInterval(interval); // Cleanup on unmount or prop change
+    return () => clearInterval(interval);
   }, [loading]);
 
   if (!loading) return null;
@@ -33,7 +39,7 @@ const FullScreenLoader = ({ loading, text = "Loading..." }) => {
         left: 0,
         width: "100%",
         height: "100%",
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        backgroundColor: !isCibil ? "#000000BF" : "#fff",
         zIndex: 1000,
         display: "flex",
         justifyContent: "center",
@@ -41,14 +47,45 @@ const FullScreenLoader = ({ loading, text = "Loading..." }) => {
         flexDirection: "column",
       }}
     >
-      <Spin size="large" style={{ color: "#AA8453" }} />
-      <p style={{ marginTop: 16, fontSize: 18, color: "#fff" }}>{text}</p>
-      <Progress
-        percent={percentage}
-        strokeColor="#AA8453"
-        style={{ marginTop: 16, width: 280,color:"#fff" }}
-        
-      />
+      {!isCibil ? (
+        <Spin size="large" style={{ color: "#AA8453" }} />
+      ) : (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "-20px",
+          }}
+        >
+          <Lottie
+            animationData={loadingAnimation}
+            loop
+            style={{ width: 400, height: 400 }}
+          />
+          <h2
+            style={{
+              fontSize: "1.5rem",
+              fontWeight: 600,
+              color: "#dc2626",
+            }}
+          >
+            {text || "Loading..."}
+          </h2>
+        </div>
+      )}
+
+      {!isCibil ? (
+        <>
+          <p style={{ marginTop: 16, fontSize: 18, color: "#fff" }}>{text}</p>
+          <Progress
+            percent={percentage}
+            strokeColor="#AA8453"
+            style={{ marginTop: 16, width: 280, color: "#fff" }}
+          />
+        </>
+      ) : null}
     </div>
   );
 };

@@ -1,0 +1,321 @@
+/**
+ * Calculate bank-wise breakdowns and credit analysis from CIBIL data
+ * @param {Object} cibilData - Raw CIBIL response data
+ * @returns {Object} - Calculated credit analysis fields
+ */
+export const calculateCibilAnalysis = (cibilData) => {
+  try {
+    // Fix the data structure path - navigate to the correct nested structure
+    const trueLinkCreditReport = cibilData?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport;
+    const borrower = trueLinkCreditReport?.Borrower;
+    const creditScore = borrower?.CreditScore;
+    const tradeLines = trueLinkCreditReport?.TradeLinePartition || [];
+    const inquiries = trueLinkCreditReport?.InquiryPartition || [];
+    const employer = borrower?.Employer;
+    const address = borrower?.BorrowerAddress?.CreditAddress;
+    const birth = borrower?.Birth?.BirthDate;
+    
+    // Extract CIBIL score information
+    const cibilScore = parseInt(creditScore?.riskScore) || 0;
+    const populationRank = parseInt(creditScore?.populationRank) || 0;
+    const scoreModel = creditScore?.CreditScoreModel?.symbol || 'CIBILTUSC3';
+    
+    // Extract employment information
+    const occupation = employer?.OccupationCode?.description || '';
+    const monthlyIncome = parseFloat(employer?.income) || 0;
+    const incomeFrequency = employer?.IncomeFreqIndicator?.description || '';
+    
+    // Extract address information
+    const addressInfo = {
+      street: address?.StreetAddress || '',
+      city: address?.City || '',
+      postal_code: address?.PostalCode || '',
+      region: address?.Region || '',
+    };
+    
+    // Extract asset metadata
+    const assetId = cibilData?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset?.AssetId || '';
+    const referenceKey = creditScore?.Source?.Reference || '';
+    
+    // Calculate bank-wise breakdowns
+    const bankMap = new Map();
+    
+    // Process trade lines to group by bank
+    tradeLines.forEach(tradeLine => {
+      const tradeline = tradeLine.Tradeline;
+      const bankName = tradeline?.creditorName || 'Unknown Bank';
+      const accountType = tradeLine?.accountTypeSymbol;
+      const currentBalance = parseFloat(tradeline?.currentBalance) || 0;
+      const highBalance = parseFloat(tradeline?.highBalance) || 0;
+      
+      if (!bankMap.has(bankName)) {
+        bankMap.set(bankName, {
+          bank_name: bankName,
+          total_liability: 0,
+          secured_loans: 0,
+          unsecured_loans: 0,
+          high_balance: 0,
+          current_balance: 0,
+          inquiries_count: 0,
+          accounts_count: 0,
+          secured_accounts_count: 0,
+          unsecured_accounts_count: 0,
+          credit_card_accounts_count: 0,
+          gold_loan_accounts_count: 0,
+        });
+      }
+      
+      const bankData = bankMap.get(bankName);
+      
+      // Add current balance and high balance for all accounts
+      bankData.current_balance += currentBalance;
+      bankData.high_balance += highBalance;
+      bankData.accounts_count += 1;
+      
+      // Only include non-credit card and non-gold loan accounts in total liability
+      if (accountType !== '10' && accountType !== '05') {
+        bankData.total_liability += currentBalance;
+      }
+      
+      // Classify as secured/unsecured based on account type
+      // Account Type Mapping:
+      // '01': Home Loan (Secured)
+      // '02': Car Loan (Secured) 
+      // '03': Business Loan (Secured)
+      // '04': Education Loan (Secured)
+      // '05': Gold Loan (Excluded from business loans)
+      // '06': Unsecured Loan (Unsecured)
+      // '07': Gold Loan (Excluded from business loans) - TransUnion mapping
+      // '08': Possibly Secured Loan
+      // '10': Credit Card (Excluded from business loans)
+      // '23': Possibly Secured Loan
+      // '24': Possibly Secured Loan
+      
+      console.log(`  Account Type ${accountType} for ${bankName} - Classifying...`);
+      
+      if (accountType === '01' || accountType === '02' || accountType === '03' || accountType === '04' || 
+          accountType === '08' || accountType === '23' || accountType === '24') {
+        // Secured Loans
+        bankData.secured_loans += currentBalance;
+        bankData.secured_accounts_count += 1;
+        console.log(`  ✅ Classified as SECURED loan`);
+      } else if (accountType === '06') { // Unsecured Loan
+        bankData.unsecured_loans += currentBalance;
+        bankData.unsecured_accounts_count += 1;
+        console.log(`  ✅ Classified as UNSECURED loan`);
+      } else if (accountType === '07') { // Gold Loan (07) - TransUnion mapping
+        bankData.gold_loan_accounts_count += 1;
+        console.log(`  ✅ Classified as GOLD LOAN`);
+      } else if (accountType === '10') { // Credit Card
+        bankData.credit_card_accounts_count += 1;
+        console.log(`  ✅ Classified as CREDIT CARD`);
+      } else if (accountType === '05') { // Gold Loan (05) - Alternative mapping
+        bankData.gold_loan_accounts_count += 1;
+        console.log(`  ✅ Classified as GOLD LOAN`);
+      } else {
+        // Unknown account type - treat as other
+        console.log(`  ⚠️ Unknown account type: ${accountType} - treating as other`);
+      }
+      // Note: Personal loans would have a different account type code
+    });
+    
+    // Process inquiries to count by bank
+    inquiries.forEach(inquiry => {
+      const inquiryData = inquiry.Inquiry;
+      const bankName = inquiryData?.subscriberName || 'Unknown Bank';
+      
+      if (!bankMap.has(bankName)) {
+        bankMap.set(bankName, {
+          bank_name: bankName,
+          total_liability: 0,
+          secured_loans: 0,
+          unsecured_loans: 0,
+          high_balance: 0,
+          current_balance: 0,
+          inquiries_count: 0,
+          accounts_count: 0,
+          secured_accounts_count: 0,
+          unsecured_accounts_count: 0,
+          credit_card_accounts_count: 0,
+          gold_loan_accounts_count: 0,
+        });
+      }
+      
+      bankMap.get(bankName).inquiries_count += 1;
+    });
+    
+    const bankWiseLiabilities = Array.from(bankMap.values());
+    
+    // Calculate inquiry counts by time periods
+    const now = new Date();
+    const oneMonthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    const threeMonthsAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+    const sixMonthsAgo = new Date(now.getTime() - 180 * 24 * 60 * 60 * 1000);
+    
+    let inquiriesLast1Month = 0;
+    let inquiriesLast3Months = 0;
+    let inquiriesLast6Months = 0;
+    
+    inquiries.forEach(inquiry => {
+      // Parse inquiry date properly - remove timezone offset for comparison
+      const inquiryDateStr = inquiry.Inquiry.inquiryDate;
+      const inquiryDate = new Date(inquiryDateStr.split('+')[0]); // Remove timezone offset
+      
+      if (inquiryDate >= oneMonthAgo) {
+        inquiriesLast1Month++;
+      }
+      if (inquiryDate >= threeMonthsAgo) {
+        inquiriesLast3Months++;
+      }
+      if (inquiryDate >= sixMonthsAgo) {
+        inquiriesLast6Months++;
+      }
+    });
+    
+    // Calculate credit analysis fields
+    let totalHighCredit = 0;
+    let totalLiabilities = 0;
+    let hasNPA = false;
+    let hasSMA = false;
+    let hasWriteOff = false;
+    let maxDelay = 0;
+    let totalPayments = 0;
+    let timelyPayments = 0;
+    
+    console.log('=== Credit Analysis Debug ===');
+    console.log('Total tradelines:', tradeLines.length);
+    
+    tradeLines.forEach((tradeLine, index) => {
+      const tradeline = tradeLine.Tradeline;
+      const grantedTrade = tradeline?.GrantedTrade;
+      const accountType = tradeLine?.accountTypeSymbol;
+      const currentBalance = parseFloat(tradeline?.currentBalance) || 0;
+      const highBalance = parseFloat(tradeline?.highBalance) || 0;
+      const bankName = tradeline?.creditorName || 'Unknown';
+      
+      console.log(`Tradeline ${index + 1}:`);
+      console.log(`  Bank: ${bankName}`);
+      console.log(`  Account Type: ${accountType}`);
+      console.log(`  Current Balance: ${currentBalance}`);
+      console.log(`  High Balance: ${highBalance}`);
+      console.log(`  Excluded from business loans: ${accountType === '10' || accountType === '05' ? 'YES' : 'NO'}`);
+      
+      // Include both secured and unsecured loans in high credit and liabilities
+      // Include: All loan types except Credit Cards (10) and Gold Loans (05, 07)
+      // This means including: Home (01), Car (02), Business (03), Education (04), Unsecured (06), and other loan types (08, 23, 24)
+      if (accountType !== '10' && accountType !== '05' && accountType !== '07') {
+        // All loans except Credit Cards and Gold Loans
+        totalHighCredit += highBalance;
+        totalLiabilities += currentBalance;
+        console.log(`  ✅ Added to business loans - High: ${highBalance}, Current: ${currentBalance}`);
+      } else {
+        console.log(`  ❌ Excluded from business loans (Credit Card/Gold Loan)`);
+      }
+      
+      // Check for write-offs
+      const writeOffAmount = parseFloat(tradeline?.writtenOffAmtTotal);
+      if (writeOffAmount > 0) {
+        hasWriteOff = true;
+      }
+      
+      // Check payment status for NPA/SMA
+      const payStatusHistory = grantedTrade?.PayStatusHistory;
+      if (payStatusHistory?.MonthlyPayStatus) {
+        const status = parseInt(payStatusHistory.MonthlyPayStatus.status);
+        if (status > 90) hasNPA = true;
+        if (status > 0 && status <= 90) hasSMA = true;
+        if (status > maxDelay) maxDelay = status;
+        
+        totalPayments++;
+        if (status === 0) timelyPayments++;
+      }
+    });
+    
+    console.log(`Final totals:`);
+    console.log(`  Total High Credit (business loans only): ${totalHighCredit}`);
+    console.log(`  Total Liabilities (business loans only): ${totalLiabilities}`);
+    console.log('=== End Debug ===');
+    
+    const timelyPaymentPercentage = totalPayments > 0 ? (timelyPayments / totalPayments) * 100 : 100;
+    
+    return {
+      // CIBIL Score Information
+      cibil_score: cibilScore,
+      population_rank: populationRank,
+      score_model: scoreModel,
+      
+      // Employment Information
+      occupation: occupation,
+      monthly_income: monthlyIncome,
+      income_frequency: incomeFrequency,
+      
+      // Address Information
+      address: addressInfo,
+      
+      // Asset Metadata
+      asset_id: assetId,
+      reference_key: referenceKey,
+      bureau: 'CIBIL',
+      report_date: new Date(),
+      
+      // Bank-wise breakdowns
+      bank_wise_liabilities: bankWiseLiabilities,
+      
+      // Credit analysis fields (excluding credit cards and gold loans)
+      bounces_last_3_months: 0, // Would need payment history analysis
+      bounces_last_6_months: 0,
+      bounces_last_12_months: 0,
+      inquiries_last_1_month: inquiriesLast1Month,
+      inquiries_last_3_months: inquiriesLast3Months,
+      inquiries_last_6_months: inquiriesLast6Months,
+      npa_tagging: hasNPA ? 'YES' : 'NO',
+      sma_tagging: hasSMA ? 'YES' : 'NO',
+      write_off_tagging_last_12_months: hasWriteOff ? 'YES' : 'NO',
+      high_credit_all_loans: totalHighCredit, // Only business loans (excluding credit cards and gold loans)
+      maximum_delay_emi_payment: maxDelay,
+      timely_emi_payment_percentage: timelyPaymentPercentage,
+    };
+  } catch (error) {
+    console.error('Error calculating CIBIL analysis:', error);
+    return {
+      // CIBIL Score Information (defaults)
+      cibil_score: 0,
+      population_rank: 0,
+      score_model: 'CIBILTUSC3',
+      
+      // Employment Information (defaults)
+      occupation: '',
+      monthly_income: 0,
+      income_frequency: '',
+      
+      // Address Information (defaults)
+      address: {
+        street: '',
+        city: '',
+        postal_code: '',
+        region: '',
+      },
+      
+      // Asset Metadata (defaults)
+      asset_id: '',
+      reference_key: '',
+      bureau: 'CIBIL',
+      report_date: new Date(),
+      
+      // Bank-wise breakdowns
+      bank_wise_liabilities: [],
+      bounces_last_3_months: 0,
+      bounces_last_6_months: 0,
+      bounces_last_12_months: 0,
+      inquiries_last_1_month: 0,
+      inquiries_last_3_months: 0,
+      inquiries_last_6_months: 0,
+      npa_tagging: 'NO',
+      sma_tagging: 'NO',
+      write_off_tagging_last_12_months: 'NO',
+      high_credit_all_loans: 0,
+      maximum_delay_emi_payment: 0,
+      timely_emi_payment_percentage: 100,
+    };
+  }
+}; 
