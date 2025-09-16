@@ -355,7 +355,7 @@ function HeroSectionMobile({
             <div className={`${!contact && "hidden"} flex flex-col  `}>
               <div className="flex items-center text-sm ">Customer Service</div>
               <div className="h-[1px] bg-black w-40"></div>
-              <div className="text-sm">+919115998000</div>
+              <div className="text-sm">+919115998000 </div>
             </div>
           </div>
           <div
@@ -371,7 +371,7 @@ function HeroSectionMobile({
       <div className="hidden fixed top-[50%] right-1 z-[2]  items-end gap-y-1 text-black">
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between gap-1">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
-          02263108701
+            02263108701
           </div>
           <div className="border-[1px] border-red-500 bg-white rounded-xl  px-2 py-2 ">
             <IoCallOutline color="red" size={20} />
