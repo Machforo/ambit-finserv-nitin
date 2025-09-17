@@ -100,7 +100,9 @@ const CibilScore = () => {
 
   // Common function to handle successful authentication and get CIBIL data
   const handleSuccessfulAuthentication = async () => {
+
     try {
+      console.log(clientKey, partnerCustomerId, "clientKey, partnerCustomerId");
       const verifyResponse = await axios.post(
         "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
         {

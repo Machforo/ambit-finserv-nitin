@@ -67,8 +67,10 @@ const CibilScorePage = () => {
         setFirstName(firstName);
         setLastName(lastName);
 
+        console.log(clientKeyParam, partnerCustomerIds, "clientKeyParam, partnerCustomerIds");
+
         const response = await fetch(
-          "https://3.7.244.206.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
+          "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -145,7 +147,7 @@ const CibilScorePage = () => {
       try {
         setWebToken("mockWebToken");
         const response = await fetch(
-          "https://3.7.244.206.nip.io/api/v1/cibil-wrapper/getProductWebToken",
+          "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getProductWebToken",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
