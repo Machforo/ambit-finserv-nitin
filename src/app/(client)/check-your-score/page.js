@@ -72,7 +72,7 @@ const CibilScorePage = () => {
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ clientKey: clientKeyParam, PartnerCustomerId: partnerCustomerId }),
+            body: JSON.stringify({ clientKey: clientKeyParam, PartnerCustomerId: partnerCustomerIds }),
           }
         );
 
@@ -130,18 +130,18 @@ const CibilScorePage = () => {
 
         if (fetchedScore) {
           setTargetScore(Number(fetchedScore));
-          await fetchWebToken(clientKeyParam);
+          await fetchWebToken(clientKeyParam, partnerCustomerIds);
           setLoading(false);
         }
 
-        await fetchWebToken(clientKeyParam);
+        await fetchWebToken(clientKeyParam, partnerCustomerIds);
       } catch (error) {
         console.error("Error fetching CIBIL data:", error);
         setLoading(false);
       }
     };
 
-    const fetchWebToken = async (clientKey) => {
+    const fetchWebToken = async (clientKey, partnerCustomerId) => {
       try {
         setWebToken("mockWebToken");
         const response = await fetch(

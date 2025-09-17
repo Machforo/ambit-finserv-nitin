@@ -69,10 +69,11 @@ const CibilScore = () => {
     conditionsAccepted: false,
   });
 
-  useEffect(() => {
-    setClientKey(`MAN-${Math.floor(100000000 + Math.random() * 900000000)}`);
-    setPartnerCustomerId(`CIB-${Math.floor(100000000 + Math.random() * 900000000)}`);
-  }, []);
+  // ClientKey and PartnerCustomerId will be generated dynamically based on user existence
+  // useEffect(() => {
+  //   setClientKey(`MAN-${Math.floor(100000000 + Math.random() * 900000000)}`);
+  //   setPartnerCustomerId(`CIB-${Math.floor(100000000 + Math.random() * 900000000)}`);
+  // }, []);
 
   // Timer for resend OTP functionality
   useEffect(() => {
@@ -101,6 +102,78 @@ const CibilScore = () => {
     e.preventDefault();
     setLoading(true);
 
+    // First, check if user already exists
+    try {
+      const checkUserResponse = await apiClient.post(
+        `${apiUrls.CibilScore.checkExistingUser}`,
+        {
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+          mobile_number: formData.mobileNumber,
+          IdentifierId: formData.idNumber,
+        }
+      );
+
+      if (checkUserResponse.data.success) {
+        if (checkUserResponse.data.userExists) {
+          // User exists, use existing clientKey and PartnerCustomerId
+          const existingUser = checkUserResponse.data.data;
+          setClientKey(existingUser.clientKey);
+          setPartnerCustomerId(existingUser.PartnerCustomerId);
+          
+          // Show success message and redirect to check score page
+          message.success("Welcome back! Redirecting to your CIBIL score...");
+          
+          // Redirect to check score page with existing user data
+          router.push(
+            `/check-your-score?clientKey=${existingUser.clientKey}&first_name=${existingUser.first_name}&last_name=${existingUser.last_name}&PartnerCustomerId=${existingUser.PartnerCustomerId}`
+          );
+          return;
+        } else {
+          // User doesn't exist, proceed with new user flow
+          // Generate new clientKey and PartnerCustomerId for new user
+          const newClientKey = `MAN-${Math.floor(100000000 + Math.random() * 900000000)}`;
+          const newPartnerCustomerId = `CIB-${Math.floor(100000000 + Math.random() * 900000000)}`;
+          
+          setClientKey(newClientKey);
+          setPartnerCustomerId(newPartnerCustomerId);
+          
+          // Add new user to database first
+          const addUserResponse = await apiClient.post(
+            `${apiUrls.CibilScore.addCibilScore}/add`,
+            {
+              first_name: formData.firstName,
+              last_name: formData.lastName,
+              IdentifierName: selectedIdType,
+              IdentifierId: formData.idNumber,
+              dob: formData.dateOfBirth,
+              mobile_number: formData.mobileNumber,
+              email: formData.email,
+              gender: formData.gender,
+              clientKey: newClientKey,
+              PartnerCustomerId: newPartnerCustomerId,
+            }
+          );
+
+          if (!addUserResponse.data.success) {
+            message.error("Failed to create user profile. Please try again.");
+            setLoading(false);
+            return;
+          }
+        }
+      } else {
+        message.error("Failed to check user existence. Please try again.");
+        setLoading(false);
+        return;
+      }
+    } catch (error) {
+      console.error("Error checking user existence:", error);
+      message.error("Failed to check user existence. Please try again.");
+      setLoading(false);
+      return;
+    }
+
+    // Proceed with CIBIL API call using the clientKey and PartnerCustomerId
     const requestData = {
       clientKey,
       first_name: formData.firstName,

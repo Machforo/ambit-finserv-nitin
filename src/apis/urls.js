@@ -215,7 +215,13 @@ const apiUrls = {
     checkEligibilityCalculator: "/api/v1/eligibility-calculator/check",
     getEligibilityCalculatorById: "/api/v1/eligibility-calculator/getById",
     deleteEligibilityCalculator: "/api/v1/eligibility-calculator/delete",
-  }
+  },
+  CibilScore: {
+    addCibilScore: "/api/v1/cibil-score",
+    getCibilScore: "/api/v1/cibil-score",
+    checkExistingUser:"/api/v1/cibil-score/check-existing",
+  },
+
 };
 
 export default apiUrls;
