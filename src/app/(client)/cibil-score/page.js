@@ -25,6 +25,8 @@ const idTypes = [
 const CibilScore = () => {
   const [loading, setLoading] = useState(false);
   const [clientKey, setClientKey] = useState("");
+  const [currentClientKey, setCurrentClientKey] = useState("");
+  const [currentPartnerCustomerId, setCurrentPartnerCustomerId] = useState("");
   const [selectedIdType, setSelectedIdType] = useState("TaxId");
   const [authData, setAuthData] = useState(null);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -96,6 +98,29 @@ const CibilScore = () => {
     });
   };
 
+  // Common function to handle successful authentication and get CIBIL data
+  const handleSuccessfulAuthentication = async () => {
+    try {
+      const verifyResponse = await axios.post(
+        "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
+        {
+          clientKey,
+          PartnerCustomerId: partnerCustomerId,
+        }
+      );
+      
+      console.log(verifyResponse);
+      
+      // CIBIL data retrieved successfully, redirect to results page
+      message.success("CIBIL data retrieved successfully! Redirecting to your score...");
+      router.push(
+        `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
+      );
+    } catch (error) {
+      message.error("Failed to load CIBIL data");
+    }
+  };
+
 
 
   const handleSubmit = async (e) => {
@@ -118,6 +143,10 @@ const CibilScore = () => {
         if (checkUserResponse.data.userExists) {
           // User exists, use existing clientKey and PartnerCustomerId
           const existingUser = checkUserResponse.data.data;
+          setCurrentClientKey(existingUser.clientKey);
+          setCurrentPartnerCustomerId(existingUser.PartnerCustomerId);
+          
+          // Update state for UI
           setClientKey(existingUser.clientKey);
           setPartnerCustomerId(existingUser.PartnerCustomerId);
           
@@ -135,6 +164,9 @@ const CibilScore = () => {
           const newClientKey = `MAN-${Math.floor(100000000 + Math.random() * 900000000)}`;
           const newPartnerCustomerId = `CIB-${Math.floor(100000000 + Math.random() * 900000000)}`;
           
+          // Update state for UI and current keys
+          setCurrentClientKey(newClientKey);
+          setCurrentPartnerCustomerId(newPartnerCustomerId);
           setClientKey(newClientKey);
           setPartnerCustomerId(newPartnerCustomerId);
           
@@ -160,6 +192,148 @@ const CibilScore = () => {
             setLoading(false);
             return;
           }
+
+          // Proceed with CIBIL API call using the new keys immediately
+          const requestData = {
+            clientKey: newClientKey,
+            first_name: formData.firstName,
+            last_name: formData.lastName,
+            IdentifierName: selectedIdType,
+            IdentifierId: formData.idNumber,
+            dob: formData.dateOfBirth,
+            mobile_number: formData.mobileNumber,
+            email: formData.email,
+            gender: formData.gender,
+            PartnerCustomerId: newPartnerCustomerId,
+          };
+
+          try {
+            const response = await fetch(
+              "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/fulFillOffer",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(requestData),
+              }
+            );
+
+            const data = await response.json();
+
+            if (
+              data?.data?.FulfillOfferResponse?.FulfillOfferError?.Failure
+                ?.FailureEnum === "NO_HIT"
+            ) {
+              setIsErrorOpen(true);
+              setIsError({
+                heading: "",
+                ErrorName:
+                  "We are unable to locate your information in CIBIL records. Based on the information you have provided during enrollment, we could not locate your credit data in CIBIL records",
+              });
+              setFormData({
+                gender: "Male",
+                firstName: "",
+                lastName: "",
+                mobileNumber: "",
+                email: "",
+                idNumber: "",
+                dateOfBirth: "",
+                termsAccepted: false,
+                conditionsAccepted: false,
+              });
+            } else if (
+              data?.data?.FulfillOfferResponse?.ResponseStatus === "Failure"
+            ) {
+              return message.error("No Record Found");
+            } else if (
+              data?.data?.FulfillOfferResponse?.FulfillOfferSuccess?.Status ===
+              "Failure"
+            ) {
+              message.error("No Record Found");
+              setFormData({
+                gender: "Male",
+                firstName: "",
+                lastName: "",
+                mobileNumber: "",
+                email: "",
+                idNumber: "",
+                dateOfBirth: "",
+                termsAccepted: false,
+                conditionsAccepted: false,
+              });
+            } else if (
+              data?.data?.FulfillOfferResponse?.ResponseStatus === "Success"
+            ) {
+              const status =
+                data?.data?.FulfillOfferResponse?.FulfillOfferSuccess?.Status;
+
+              const failureStatus = data?.data?.FulfillOfferResponse?.ResponseStatus;
+
+              if (status === "InProgress" || status === "Pending") {
+                const authResponse = await fetch(
+                  "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getAuthenticationQuestions",
+                  {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ clientKey: newClientKey, PartnerCustomerId: newPartnerCustomerId }),
+                  }
+                );
+
+                const authDataResponse = await authResponse.json();
+
+                if (authResponse.ok) {
+                  const responseStatus =
+                    authDataResponse?.data?.GetAuthenticationQuestionsResponse
+                      ?.ResponseStatus;
+
+                  if (responseStatus === "Success") {
+                    const authDetails =
+                      authDataResponse?.data?.GetAuthenticationQuestionsResponse
+                        ?.GetAuthenticationQuestionsSuccess;
+
+                    // Save required values in state
+                    setAuthData({
+                      challengeConfigGUID: authDetails?.ChallengeConfigGUID,
+                      questionKey: authDetails?.question?.Key,
+                      answerKey: authDetails?.question?.AnswerChoice?.AnswerChoiceId,
+                    });
+
+                    if (
+                      authDetails?.question?.FullQuestionText ===
+                      "Enter the alternative mobile number"
+                    ) {
+                      setIsAlternateModalOpen(true);
+                      setHeading(authDetails?.question?.FullQuestionText);
+                    } else if (Array.isArray(authDetails?.question)) {
+                      setIsAlternateModalOpen(false);
+                      setIsAlternateQuesOpen(true);
+                      setAlternateQues(getverifyData);
+                      setQuestion(authDetails?.question);
+                    } else {
+                      setIsModalOpen(true);
+                      setHeading(authDetails?.question?.FullQuestionText);
+                      setResendOtpTimer(30);
+                    }
+                  } else {
+                    message.error(
+                      authDataResponse.message ||
+                        "Failed to get authentication questions"
+                    );
+                  }
+                } else {
+                  message.error("Failed to get authentication questions");
+                }
+              } else if (failureStatus === "Failure") {
+                message.error("Failed to get authentication questions");
+              }
+            } else {
+              message.error("Something went wrong");
+            }
+          } catch (error) {
+            message.error("Failed to connect to server");
+          } finally {
+            setLoading(false);
+          }
+          return;
         }
       } else {
         message.error("Failed to check user existence. Please try again.");
@@ -171,150 +345,6 @@ const CibilScore = () => {
       message.error("Failed to check user existence. Please try again.");
       setLoading(false);
       return;
-    }
-
-    // Proceed with CIBIL API call using the clientKey and PartnerCustomerId
-    const requestData = {
-      clientKey,
-      first_name: formData.firstName,
-      last_name: formData.lastName,
-      IdentifierName: selectedIdType,
-      IdentifierId: formData.idNumber,
-      dob: formData.dateOfBirth,
-      mobile_number: formData.mobileNumber,
-      email: formData.email,
-      gender: formData.gender,
-      PartnerCustomerId: partnerCustomerId,
-    };
-
-    try {
-      const response = await fetch(
-        "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/fulFillOffer",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(requestData),
-        }
-      );
-
-      const data = await response.json();
-
-      if (
-        data?.data?.FulfillOfferResponse?.FulfillOfferError?.Failure
-          ?.FailureEnum === "NO_HIT"
-      ) {
-        setIsErrorOpen(true);
-        setIsError({
-          heading: "",
-          ErrorName:
-            "We are unable to locate your information in CIBIL records. Based on the information you have provided during enrollment, we could not locate your credit data in CIBIL records",
-        });
-        setFormData({
-          gender: "Male",
-          firstName: "",
-          lastName: "",
-          mobileNumber: "",
-          email: "",
-          idNumber: "",
-          dateOfBirth: "",
-          termsAccepted: false,
-          conditionsAccepted: false,
-        });
-      } else if (
-        data?.data?.FulfillOfferResponse?.ResponseStatus === "Failure"
-      ) {
-        return message.error("No Record Found");
-      } else if (
-        data?.data?.FulfillOfferResponse?.FulfillOfferSuccess?.Status ===
-        "Failure"
-      ) {
-        message.error("No Record Found");
-        setFormData({
-          gender: "Male",
-          firstName: "",
-          lastName: "",
-          mobileNumber: "",
-          email: "",
-          idNumber: "",
-          dateOfBirth: "",
-          termsAccepted: false,
-          conditionsAccepted: false,
-        });
-      } else if (
-        data?.data?.FulfillOfferResponse?.ResponseStatus === "Success"
-      ) {
-        const status =
-          data?.data?.FulfillOfferResponse?.FulfillOfferSuccess?.Status;
-
-        const failureStatus = data?.data?.FulfillOfferResponse?.ResponseStatus;
-
-        if (status === "InProgress" || status === "Pending") {
-          const authResponse = await fetch(
-            "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getAuthenticationQuestions",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ clientKey, PartnerCustomerId: partnerCustomerId }),
-            }
-          );
-
-          const authDataResponse = await authResponse.json();
-
-          if (authResponse.ok) {
-            const responseStatus =
-              authDataResponse?.data?.GetAuthenticationQuestionsResponse
-                ?.ResponseStatus;
-
-            if (responseStatus === "Success") {
-              const authDetails =
-                authDataResponse?.data?.GetAuthenticationQuestionsResponse
-                  ?.GetAuthenticationQuestionsSuccess;
-
-              // Save required values in state
-              setAuthData({
-                challengeConfigGUID: authDetails?.ChallengeConfigGUID,
-                questionKey: authDetails?.question?.Key,
-                answerKey: authDetails?.question?.AnswerChoice?.AnswerChoiceId,
-              });
-
-              if (
-                authDetails?.question?.FullQuestionText ===
-                "Enter the alternative mobile number"
-              ) {
-                setIsAlternateModalOpen(true);
-                setHeading(authDetails?.question?.FullQuestionText);
-              } else if (Array.isArray(authDetails?.question)) {
-                setIsAlternateModalOpen(false);
-                setIsAlternateQuesOpen(true);
-                setAlternateQues(getverifyData);
-                setQuestion(authDetails?.question);
-              } else {
-                setIsModalOpen(true);
-                setHeading(authDetails?.question?.FullQuestionText);
-                setResendOtpTimer(30);
-              }
-            } else {
-              message.error(
-                authDataResponse.message ||
-                  "Failed to get authentication questions"
-              );
-            }
-          } else {
-            message.error("Failed to get authentication questions");
-          }
-        } else if (failureStatus === "Failure") {
-          message.error("Failed to get authentication questions");
-        }
-        // else {
-        //   message.success("Report will be shared soon over email");
-        // }
-      } else {
-        message.error("Something went wrong");
-      }
-    } catch (error) {
-      message.error("Failed to connect to server");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -517,7 +547,7 @@ const CibilScore = () => {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ clientKey,PartnerCustomerId: partnerCustomerId }),
+          body: JSON.stringify({ clientKey: currentClientKey, PartnerCustomerId: currentPartnerCustomerId }),
         }
       );
 
@@ -597,134 +627,7 @@ const CibilScore = () => {
         if (ivStatus === "Success") {
           message.success("OTP Verified Successfully!");
           setLoading(false);
-          try {
-            const verifyResponse = await axios.post(
-              "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
-              {
-                clientKey,
-                PartnerCustomerId: partnerCustomerId,
-              }
-            );
-            console.log(verifyResponse);
-            const ivStatus =
-              verifyResponse?.data?.data?.GetCustomerAssetsResponse
-                ?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport
-                ?.Borrower?.CreditScore?.riskScore;
-
-            if (ivStatus === "1") {
-              // setIsErrorOpen(true);
-              // setIsError({
-              //   ErrorName: "You don't have any credit history as of now",
-              // });
-
-                            // Call the CIBIL score add API here
-                            try {
-                              // Calculate credit analysis from CIBIL data
-                              const calculatedData = calculateCibilAnalysis(verifyResponse?.data?.data);
-                              
-                              const requestData = {
-                                // Basic user information
-                                first_name: formData.firstName,
-                                last_name: formData.lastName,
-                                IdentifierName: selectedIdType,
-                                IdentifierId: formData.idNumber,
-                                dob: formData.dateOfBirth,
-                                mobile_number: formData.mobileNumber,
-                                email: formData.email,
-                                gender: formData.gender,
-                                
-                                // Send raw CIBIL data for parsing
-                                cibilData: verifyResponse?.data?.data,
-                                
-                                // Frontend calculated fields
-                                ...calculatedData
-                              };
-                              
-                              const response = await apiClient.post(
-                                `${apiUrls.CibilScore.addCibilScore}/add`,
-                                requestData
-                              );
-                              
-                              if (response.data.success) {
-                                message.success("CIBIL score request submitted successfully!");
-                              } else {
-                                message.error(response.data.message || "Failed to submit CIBIL score request");
-                              }
-                            } catch (error) {
-                              if (error.response) {
-                                const errorMessage =
-                                  error.response.data?.message ||
-                                  error.response.data?.error ||
-                                  "Server error occurred";
-                                message.error(`Error: ${errorMessage}`);
-                              } else if (error.request) {
-                                message.error(
-                                  "Network error. Please check your connection and try again."
-                                );
-                              } else {
-                                message.error("An unexpected error occurred. Please try again.");
-                              }
-                            }
-                            router.push(
-                              `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
-                            );
-              
-            } else {
-              // Call the CIBIL score add API here
-              try {
-                // Calculate credit analysis from CIBIL data
-                const calculatedData = calculateCibilAnalysis(verifyResponse?.data?.data);
-                
-                const requestData = {
-                  // Basic user information
-                  first_name: formData.firstName,
-                  last_name: formData.lastName,
-                  IdentifierName: selectedIdType,
-                  IdentifierId: formData.idNumber,
-                  dob: formData.dateOfBirth,
-                  mobile_number: formData.mobileNumber,
-                  email: formData.email,
-                  gender: formData.gender,
-                  
-                  // Send raw CIBIL data for parsing
-                  cibilData: verifyResponse?.data?.data,
-                  
-                  // Frontend calculated fields
-                  ...calculatedData
-                };
-                
-                const response = await apiClient.post(
-                  `${apiUrls.CibilScore.addCibilScore}/add`,
-                  requestData
-                );
-                
-                if (response.data.success) {
-                  message.success("CIBIL score request submitted successfully!");
-                } else {
-                  message.error(response.data.message || "Failed to submit CIBIL score request");
-                }
-              } catch (error) {
-                if (error.response) {
-                  const errorMessage =
-                    error.response.data?.message ||
-                    error.response.data?.error ||
-                    "Server error occurred";
-                  message.error(`Error: ${errorMessage}`);
-                } else if (error.request) {
-                  message.error(
-                    "Network error. Please check your connection and try again."
-                  );
-                } else {
-                  message.error("An unexpected error occurred. Please try again.");
-                }
-              }
-              router.push(
-                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
-              );
-            }
-          } catch (error) {
-            message.error("failed to load Data");
-          }
+          await handleSuccessfulAuthentication();
         } else {
           message.error("OTP Verification Failed");
         }
@@ -786,7 +689,7 @@ const CibilScore = () => {
               {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ clientKey, partnerCustomerId: partnerCustomerId }),
+                body: JSON.stringify({ clientKey: currentClientKey, partnerCustomerId: currentPartnerCustomerId }),
               }
             );
 
@@ -862,56 +765,10 @@ const CibilScore = () => {
             ?.VerifyAuthenticationAnswersSuccess?.IVStatus;
 
         if (ivStatus === "Success") {
-          // try {
-          // const getverify = await fetch(
-          //   "https://3.7.244.206.nip.io/api/v1/cibil-wrapper/getAuthenticationQuestions",
-          //   {
-          //     method: "POST",
-          //     headers: { "Content-Type": "application/json" },
-          //     body: JSON.stringify({ clientKey, partnerCustomerId }),
-          //   }
-          // );
-
           setIsAlternateModalOpen(false);
           setIsAlternateQuesOpen(false);
           setLoading(false);
-          try {
-            const verifyResponse = await axios.post(
-              "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
-              {
-                clientKey,
-                PartnerCustomerId: partnerCustomerId,
-              }
-            );
-            const ivStatus =
-              verifyResponse?.data?.data?.GetCustomerAssetsResponse
-                ?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport
-                ?.Borrower?.CreditScore?.riskScore;
-
-            if (ivStatus === "1") {
-              router.push(
-                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
-              );
-              // setIsErrorOpen(true);
-              // setIsError({
-              //   ErrorName: "You don't have any credit history as of now",
-              // });
-            } else {
-              router.push(
-                `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
-              );
-            }
-          } catch (error) {
-            message.error("failed to load Data");
-          }
-          // } catch (error) {
-          //   message.error("failed to load Alternate Question");
-          // }
-          // message.success("OTP Verified Successfully!");
-          // setLoading(false);
-          // router.push(
-          //   `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
-          // );
+          await handleSuccessfulAuthentication();
         } else {
           // message.error("OTP Verification Failed");
           setLoading(false);
