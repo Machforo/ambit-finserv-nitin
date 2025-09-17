@@ -665,7 +665,7 @@ const CibilScorePage = () => {
             {/* Score and Category Text BELOW the chart */}
           </div>
           <a
-            href={`https://atlasls-in-live.sd.demo.truelink.com/CreditView/webtokenasset.page?enterprise=AmbitFinvest&pcc=${clientKey}&webtoken=${webToken}`}
+            href={`https://myscore.cibil.com/CreditView/webtokenasset.page?enterprise=AmbitFinvest&pcc=${clientKey}&webtoken=${webToken}`}
             target="_blank"
             rel="noopener noreferrer"
             className={`mb-8 inline-flex items-center justify-center text-white text-lg font-medium px-6 py-2 rounded-md bg-[#fff] border-[#f30402] border-1 shadow-md ${
