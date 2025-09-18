@@ -104,34 +104,35 @@ export default function GSTReformsBlog() {
       id: "0",
       title: "GST 2.0 Reforms: Everything You Need to Know",
     },
-    { id: "1", title: "GST 2.0 Benefits at a Glance" },
-    { id: "2", title: "Understanding the Next Generation GST Reform" },
+    { id: "1", title: "Key Takeaways" },
+    { id: "2", title: "GST 2.0 Benefits at a Glance" },
+    { id: "3", title: "Understanding the Next Generation GST Reform" },
     {
-      id: "3",
+      id: "4",
       title: "Benefits of GST 2.0 Reform",
     },
     {
-      id: "4",
+      id: "5",
       title: "Consumption Boost & Economic Growth",
     },
     {
-      id: "5",
+      id: "6",
       title: "Tax Structure Simplified",
     },
     {
-      id: "6",
+      id: "7",
       title: "Introducing a two-slab structure",
     },
     {
-      id: "7",
+      id: "8",
       title: "Correcting Inverted Duty Structure",
     },
     {
-      id: "8",
+      id: "9",
       title: "Long-Term Potential Impact",
     },
     {
-      id: "9",
+      id: "10",
       title: "Frequently Asked Questions",
     },
   ];
@@ -242,6 +243,43 @@ export default function GSTReformsBlog() {
                   <div className="relative w-full p-4 pb-2">
                     <div className="absolute bottom-0 right-0 w-1/3 h-14 border-r-2 border-b-2 border-r-[#F30402] border-b-[#F30402]"></div>
                     <div className="absolute top-0 left-0 w-1/3 h-14 bg-transparent border-l-2 border-l-[#F30402] border-t-2 border-t-[#F30402]"></div>
+                    <h2 className="text-2xl font-semibold mb-3">Key Takeaways</h2>
+                    <ul className={style.listDisc}>
+                      <li>
+                        <strong>Simplified Tax Structure: </strong>
+                        GST 2.0 introduces a simplified two-slab structure (5% and 18%) replacing the previous four-slab system, making taxation easier to understand and comply with.
+                      </li>
+                      <li>
+                        <strong>Economic Growth Boost: </strong>
+                        The new structure aims to increase consumption among the middle class by reducing tax burden on essential goods and services, stimulating economic growth.
+                      </li>
+                      <li>
+                        <strong>Business-Friendly Reforms: </strong>
+                        Reduced compliance complexity allows businesses to focus more on growth and expansion rather than tax management, improving ease of doing business.
+                      </li>
+                      <li>
+                        <strong>Sin Goods Taxation: </strong>
+                        A new 40% tax slab is introduced for sin goods and luxury items to offset revenue losses while discouraging consumption of harmful products.
+                      </li>
+                      <li>
+                        <strong>Global Competitiveness: </strong>
+                        The simplified structure brings India closer to international best practices, making Indian goods more price-competitive in global markets.
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+                <br />
+
+                <section
+                  id="2"
+                  ref={(el) =>
+                    (sectionRefs.current[sectionRefs.current.length] = el)
+                  }
+                  className="z-10"
+                >
+                  <div className="relative w-full p-4 pb-2">
+                    <div className="absolute bottom-0 right-0 w-1/3 h-14 border-r-2 border-b-2 border-r-[#F30402] border-b-[#F30402]"></div>
+                    <div className="absolute top-0 left-0 w-1/3 h-14 bg-transparent border-l-2 border-l-[#F30402] border-t-2 border-t-[#F30402]"></div>
                     <h2 className="text-2xl font-semibold mb-3">
                       GST 2.0 Benefits at a Glance
                     </h2>
@@ -326,7 +364,7 @@ export default function GSTReformsBlog() {
                 <br />
 
                 <section
-                  id="2"
+                  id="3"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -370,7 +408,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="3"
+                  id="4"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -391,7 +429,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="4"
+                  id="5"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -463,7 +501,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="5"
+                  id="6"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -485,7 +523,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="6"
+                  id="7"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -511,7 +549,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="7"
+                  id="8"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -542,7 +580,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="8"
+                  id="9"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
@@ -630,7 +668,7 @@ export default function GSTReformsBlog() {
                 </section>
 
                 <section
-                  id="9"
+                  id="10"
                   ref={(el) =>
                     (sectionRefs.current[sectionRefs.current.length] = el)
                   }
