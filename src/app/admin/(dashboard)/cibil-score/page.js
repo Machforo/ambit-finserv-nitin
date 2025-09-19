@@ -55,6 +55,8 @@ const CibilScoreAdmin = () => {
 
   const fetchCibilUsers = async (page = 1, search = "", sort = "createdAt", order = -1, filterParams = {}) => {
     setLoading(true);
+    console.log("Fetching CIBIL users with params:", { page, search, sort, order, filterParams });
+    
     const params = new URLSearchParams({
       page: page.toString(),
       limit: "10",
@@ -77,30 +79,55 @@ const CibilScoreAdmin = () => {
       }
     });
 
+    const fullUrl = `${apiUrls.CibilScore.getCibilScore}/get?${params.toString()}`;
+    console.log("Full API URL:", fullUrl);
+    
     await getQuery({
-      url: `${apiUrls.CibilScore.getCibilScore}/get?${params.toString()}`,
+      url: fullUrl,
       onSuccess: (result) => {
-        setData(result?.data?.users || []);
-        setPagination(result?.data?.pagination || {
+        console.log("CIBIL API Response:", result);
+        console.log("Full response structure:", JSON.stringify(result, null, 2));
+        console.log("Users data:", result?.data?.users);
+        console.log("Pagination data:", result?.data?.pagination);
+        
+        // Check if data is directly in result or result.data
+        const usersData = result?.data?.users || result?.users || result?.data || [];
+        const paginationData = result?.data?.pagination || result?.pagination || {
           current_page: 1,
           total_pages: 1,
-          total_users: 0,
+          total_users: usersData.length,
           limit: 10,
           has_next_page: false,
           has_prev_page: false
-        });
+        };
+        
+        console.log("Processed users data:", usersData);
+        console.log("Processed pagination data:", paginationData);
+        
+        setData(Array.isArray(usersData) ? usersData : []);
+        setPagination(paginationData);
         setLoading(false);
       },
       onFail: (err) => {
-        console.log(err);
+        console.error("CIBIL API Error:", err);
         setLoading(false);
       },
     });
   };
 
+  // Initial load
   useEffect(() => {
-    fetchCibilUsers(pagination.current_page, searchTerm, sortBy, sortOrder, filters);
-  }, [toggle, searchTerm, sortBy, sortOrder, filters]);
+    fetchCibilUsers(1, "", "createdAt", -1, {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Re-fetch when search, sort, or filters change
+  useEffect(() => {
+    if (searchTerm || sortBy !== "createdAt" || sortOrder !== -1 || Object.values(filters).some(v => v && v !== "")) {
+      fetchCibilUsers(1, searchTerm, sortBy, sortOrder, filters);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchTerm, sortBy, sortOrder, filters, toggle]);
 
   const handleSearch = (e) => {
     e.preventDefault();

@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Card, Typography } from "antd";
 import { Doughnut } from "react-chartjs-2";
@@ -17,6 +17,7 @@ import { FaRegCreditCard } from "react-icons/fa";
 import { MdAccountBalance } from "react-icons/md";
 import { RiTimerFlashFill } from "react-icons/ri";
 import { AiOutlineCheckCircle } from "react-icons/ai";
+import { calculateCibilAnalysis } from "@/src/utils/cibilCalculations";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -48,6 +49,58 @@ const CibilScorePage = () => {
   const [repaymentHistoryPercentage, setRepaymentHistoryPercentage] =
     useState(100);
   const [tradelineData, setTradelineData] = useState([]);
+  const [userId, setUserId] = useState("");
+
+  // Function to update CIBIL score data via API
+  const updateCibilScoreData = useCallback(async (calculatedData) => {
+    try {
+      const updateData = {
+        id: userId || partnerCustomerId || "USER_ID_HERE",
+        cibil_score: calculatedData.cibil_score,
+        population_rank: calculatedData.population_rank,
+        score_model: calculatedData.score_model,
+        bounces_last_3_months: calculatedData.bounces_last_3_months,
+        bounces_last_6_months: calculatedData.bounces_last_6_months,
+        bounces_last_12_months: calculatedData.bounces_last_12_months,
+        inquiries_last_1_month: calculatedData.inquiries_last_1_month,
+        inquiries_last_3_months: calculatedData.inquiries_last_3_months,
+        inquiries_last_6_months: calculatedData.inquiries_last_6_months,
+        maximum_delay_emi_payment: calculatedData.maximum_delay_emi_payment,
+        timely_emi_payment_percentage: calculatedData.timely_emi_payment_percentage,
+        npa_tagging: calculatedData.npa_tagging,
+        sma_tagging: calculatedData.sma_tagging,
+        write_off_tagging_last_12_months: calculatedData.write_off_tagging_last_12_months,
+        credit_accounts_count: calculatedData.credit_accounts_count || 0,
+        inquiries_count: calculatedData.inquiries_count || 0,
+        high_credit_all_loans: calculatedData.high_credit_all_loans,
+        total_liabilities: calculatedData.total_liabilities || 0,
+        total_secured_loans: calculatedData.total_secured_loans || 0,
+        total_unsecured_loans: calculatedData.total_unsecured_loans || 0
+      };
+
+      console.log("Updating CIBIL score data:", updateData);
+
+      const response = await fetch(
+        "https://dev.3.108.103.172.nip.io/api/cibil-score/update",
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updateData),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+      const result = await response.json();
+      console.log("CIBIL score updated successfully:", result);
+      return result;
+    } catch (error) {
+      console.error("Error updating CIBIL score:", error);
+      throw error;
+    }
+  }, [userId, partnerCustomerId]);
 
   useEffect(() => {
     const fetchCibilData = async () => {
@@ -58,6 +111,8 @@ const CibilScorePage = () => {
         const partnerCustomerIds = params.get("PartnerCustomerId");
         const firstName = params.get("first_name");
         const lastName = params.get("last_name");
+        const userIdParam = params.get("user_id") || params.get("userId");
+        
         if (!clientKeyParam) {
           console.error("clientKey is missing from URL parameters.");
           return;
@@ -66,6 +121,7 @@ const CibilScorePage = () => {
         setPartnerCustomerId(partnerCustomerIds);
         setFirstName(firstName);
         setLastName(lastName);
+        setUserId(userIdParam || partnerCustomerIds || "USER_ID_HERE");
 
         console.log(clientKeyParam, partnerCustomerIds, "clientKeyParam, partnerCustomerIds");
 
@@ -95,30 +151,18 @@ const CibilScorePage = () => {
 
         if (fetchedTrueLinkData) {
           setFetchedData(fetchedTrueLinkData);
+          
+          // Use the cibilCalculations utility to get comprehensive analysis
+          const calculatedData = calculateCibilAnalysis(data?.data);
+          console.log("Calculated CIBIL analysis:", calculatedData);
+          
+          // Update local state with calculated values
+          setActiveAccountsCount(calculatedData.credit_accounts_count || 0);
+          setNumberOfEnquiries(calculatedData.inquiries_count || 0);
+          setRepaymentHistoryPercentage(calculatedData.timely_emi_payment_percentage || 100);
+          
           // Calculate Credit Metrics here after setting fetchedData
           calculateCreditMetrics(fetchedTrueLinkData);
-          
-          // Safely handle TradeLinePartition length
-          try {
-            let tradeLineCount = 0;
-            if (Array.isArray(fetchedTrueLinkData?.TradeLinePartition)) {
-              tradeLineCount = fetchedTrueLinkData.TradeLinePartition.length;
-            } else if (fetchedTrueLinkData?.TradeLinePartition && typeof fetchedTrueLinkData.TradeLinePartition === 'object') {
-              tradeLineCount = 1; // Single object
-            }
-            setActiveAccountsCount(tradeLineCount);
-          } catch (error) {
-            console.error("Error calculating active accounts count:", error);
-            setActiveAccountsCount(3); // Set to 3 as per requirement
-          }
-          
-          setNumberOfEnquiries(2); // Set to 2 as per requirement
-          
-          try {
-            calculateRepaymentHistory(fetchedTrueLinkData); // Calculate repayment history
-          } catch (error) {
-            console.error("Error calculating repayment history:", error);
-          }
           
           try {
             const formattedTradelineData = formatTradelineData(fetchedTrueLinkData);
@@ -127,6 +171,15 @@ const CibilScorePage = () => {
           } catch (error) {
             console.error("Error formatting tradeline data:", error);
             setTradelineData([]); // Set empty array as fallback
+          }
+          
+          // Update CIBIL score data via API
+          try {
+            await updateCibilScoreData(calculatedData);
+            console.log("CIBIL score data updated successfully");
+          } catch (error) {
+            console.error("Failed to update CIBIL score data:", error);
+            // Don't block the UI if API update fails
           }
         }
 
@@ -195,7 +248,7 @@ const CibilScorePage = () => {
     const month = monthNames[today.getMonth()];
     const year = today.getFullYear();
     setCurrentDate(`${day}-${month}-${year}`);
-  }, []);
+  }, [updateCibilScoreData]);
 
   const calculateCreditMetrics = (trueLinkData) => {
     if (!trueLinkData || !trueLinkData.TradeLinePartition) {
@@ -602,7 +655,7 @@ const CibilScorePage = () => {
         {
           title: "Credit Age",
           description: "Above 5 yrs is excellent",
-          value: "5 years, 3 months, and 19 days",
+          value: creditAge || "5 years, 3 months, and 19 days",
           status: "Excellent",
         },
       ],
@@ -619,7 +672,7 @@ const CibilScorePage = () => {
         {
           title: "No. Of Enquiries",
           description: "Avoid multiple enquiries",
-          value: `2`,
+          value: `${numberOfEnquiries}`,
           status: "Average",
         },
       ],
