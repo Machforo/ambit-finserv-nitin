@@ -554,6 +554,7 @@ const CibilScoreAdmin = () => {
                   </div>
                       <div className="text-sm text-gray-500">{user.email}</div>
                       <div className="text-sm text-gray-500">{user.mobile_number}</div>
+                      <div className="text-xs text-gray-500">ID: {user.IdentifierId || 'N/A'}</div>
                       <div className="text-xs text-gray-400 mt-1">
                         {moment(user.created_at).format('DD MMM YYYY, h:mm A')}
                     </div>
@@ -760,6 +761,10 @@ const CibilScoreAdmin = () => {
                     <div>
                       <p className="text-sm text-gray-600">Date of Birth</p>
                       <p className="font-medium">{moment(selectedUser.dob).format('DD MMM YYYY')}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Identifier ID</p>
+                      <p className="font-medium">{selectedUser.IdentifierId || 'N/A'}</p>
                     </div>
                   </div>
                 </div>

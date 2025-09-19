@@ -238,6 +238,21 @@ export const calculateCibilAnalysis = (cibilData) => {
     
     const timelyPaymentPercentage = totalPayments > 0 ? (timelyPayments / totalPayments) * 100 : 100;
     
+    // Calculate totals from bank-wise breakdowns
+    const totalSecuredLoans = bankWiseLiabilities.reduce((sum, bank) => sum + bank.secured_loans, 0);
+    const totalUnsecuredLoans = bankWiseLiabilities.reduce((sum, bank) => sum + bank.unsecured_loans, 0);
+    const totalCreditAccountsCount = bankWiseLiabilities.reduce((sum, bank) => sum + bank.accounts_count, 0);
+    const totalInquiriesCount = bankWiseLiabilities.reduce((sum, bank) => sum + bank.inquiries_count, 0);
+
+    console.log('=== Final Calculation Summary ===');
+    console.log('Total High Credit (business loans):', totalHighCredit);
+    console.log('Total Liabilities (business loans):', totalLiabilities);
+    console.log('Total Secured Loans:', totalSecuredLoans);
+    console.log('Total Unsecured Loans:', totalUnsecuredLoans);
+    console.log('Total Credit Accounts Count:', totalCreditAccountsCount);
+    console.log('Total Inquiries Count:', totalInquiriesCount);
+    console.log('=== End Summary ===');
+
     return {
       // CIBIL Score Information
       cibil_score: cibilScore,
@@ -272,6 +287,11 @@ export const calculateCibilAnalysis = (cibilData) => {
       sma_tagging: hasSMA ? 'YES' : 'NO',
       write_off_tagging_last_12_months: hasWriteOff ? 'YES' : 'NO',
       high_credit_all_loans: totalHighCredit, // Only business loans (excluding credit cards and gold loans)
+      total_liabilities: totalLiabilities, // Total current balance of business loans
+      total_secured_loans: totalSecuredLoans, // Total secured loan amounts
+      total_unsecured_loans: totalUnsecuredLoans, // Total unsecured loan amounts
+      credit_accounts_count: totalCreditAccountsCount, // Total number of credit accounts
+      inquiries_count: totalInquiriesCount, // Total number of inquiries
       maximum_delay_emi_payment: maxDelay,
       timely_emi_payment_percentage: timelyPaymentPercentage,
     };
@@ -314,6 +334,11 @@ export const calculateCibilAnalysis = (cibilData) => {
       sma_tagging: 'NO',
       write_off_tagging_last_12_months: 'NO',
       high_credit_all_loans: 0,
+      total_liabilities: 0,
+      total_secured_loans: 0,
+      total_unsecured_loans: 0,
+      credit_accounts_count: 0,
+      inquiries_count: 0,
       maximum_delay_emi_payment: 0,
       timely_emi_payment_percentage: 100,
     };

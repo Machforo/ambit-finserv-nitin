@@ -51,68 +51,153 @@ const CibilScorePage = () => {
   const [tradelineData, setTradelineData] = useState([]);
   const [userId, setUserId] = useState("");
 
-  // Function to update CIBIL score data via API
-  const updateCibilScoreData = useCallback(async (calculatedData) => {
-    try {
-      const updateData = {
-        id: userId || partnerCustomerId || "USER_ID_HERE",
-        cibil_score: calculatedData.cibil_score,
-        population_rank: calculatedData.population_rank,
-        score_model: calculatedData.score_model,
-        bounces_last_3_months: calculatedData.bounces_last_3_months,
-        bounces_last_6_months: calculatedData.bounces_last_6_months,
-        bounces_last_12_months: calculatedData.bounces_last_12_months,
-        inquiries_last_1_month: calculatedData.inquiries_last_1_month,
-        inquiries_last_3_months: calculatedData.inquiries_last_3_months,
-        inquiries_last_6_months: calculatedData.inquiries_last_6_months,
-        maximum_delay_emi_payment: calculatedData.maximum_delay_emi_payment,
-        timely_emi_payment_percentage: calculatedData.timely_emi_payment_percentage,
-        npa_tagging: calculatedData.npa_tagging,
-        sma_tagging: calculatedData.sma_tagging,
-        write_off_tagging_last_12_months: calculatedData.write_off_tagging_last_12_months,
-        credit_accounts_count: calculatedData.credit_accounts_count || 0,
-        inquiries_count: calculatedData.inquiries_count || 0,
-        high_credit_all_loans: calculatedData.high_credit_all_loans,
-        total_liabilities: calculatedData.total_liabilities || 0,
-        total_secured_loans: calculatedData.total_secured_loans || 0,
-        total_unsecured_loans: calculatedData.total_unsecured_loans || 0
-      };
+  // Function to check existing user and get their _id
+  const checkExistingUser = useCallback(
+    async (firstName, lastName, mobileNumber, identifierId) => {
+      try {
+        console.log("Checking existing user with:", {
+          firstName,
+          lastName,
+          mobileNumber,
+          identifierId,
+        });
 
-      console.log("Updating CIBIL score data:", updateData);
+        const response = await fetch(
+          "https://dev.3.108.103.172.nip.io/api/v1/cibil-score/check-existing",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              first_name: firstName,
+              last_name: lastName,
+              mobile_number: mobileNumber,
+              IdentifierId: identifierId,
+            }),
+          }
+        );
 
-      const response = await fetch(
-        "https://dev.3.108.103.172.nip.io/api/cibil-score/update",
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(updateData),
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
         }
-      );
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
+        const result = await response.json();
+        console.log("Check existing user response:", result);
+        console.log("Response structure analysis:", {
+          hasSuccess: !!result?.success,
+          hasUserExists: !!result?.userExists,
+          hasData: !!result?.data,
+          dataHasId: !!result?.data?._id,
+          dataHasUser: !!result?.data?.user,
+          dataUserHasId: !!result?.data?.user?._id,
+          fullDataStructure: JSON.stringify(result, null, 2),
+        });
+
+        // Return the _id if user exists, otherwise return null
+        // Based on cibil-score page implementation: result.data.success && result.data.userExists
+        if (result?.success && result?.userExists && result?.data?.id) {
+          return result.data.id;
+        } else if (
+          result?.success &&
+          result?.userExists &&
+          result?.data?.user?._id
+        ) {
+          return result.data.id;
+        } else if (result?.data?.id) {
+          return result.data?.id;
+        } else if (result?.id) {
+          return result.id;
+        } else if (result?.id) {
+          return result.id;
+        }
+        return null;
+      } catch (error) {
+        console.error("Error checking existing user:", error);
+        return null;
       }
+    },
+    []
+  );
 
-      const result = await response.json();
-      console.log("CIBIL score updated successfully:", result);
-      return result;
-    } catch (error) {
-      console.error("Error updating CIBIL score:", error);
-      throw error;
-    }
-  }, [userId, partnerCustomerId]);
+  // Function to update CIBIL score data via API
+  const updateCibilScoreData = useCallback(
+    async (calculatedData, userDbId) => {
+      try {
+        const updateData = {
+          id: userDbId || userId || partnerCustomerId || "USER_ID_HERE",
+          cibil_score: calculatedData.cibil_score,
+          population_rank: calculatedData.population_rank,
+          score_model: calculatedData.score_model,
+          bounces_last_3_months: calculatedData.bounces_last_3_months,
+          bounces_last_6_months: calculatedData.bounces_last_6_months,
+          bounces_last_12_months: calculatedData.bounces_last_12_months,
+          inquiries_last_1_month: calculatedData.inquiries_last_1_month,
+          inquiries_last_3_months: calculatedData.inquiries_last_3_months,
+          inquiries_last_6_months: calculatedData.inquiries_last_6_months,
+          maximum_delay_emi_payment: calculatedData.maximum_delay_emi_payment,
+          timely_emi_payment_percentage:
+            calculatedData.timely_emi_payment_percentage,
+          npa_tagging: calculatedData.npa_tagging,
+          sma_tagging: calculatedData.sma_tagging,
+          write_off_tagging_last_12_months:
+            calculatedData.write_off_tagging_last_12_months,
+          credit_accounts_count: calculatedData.credit_accounts_count || 0,
+          inquiries_count: calculatedData.inquiries_count || 0,
+          high_credit_all_loans: calculatedData.high_credit_all_loans,
+          total_liabilities: calculatedData.total_liabilities || 0,
+          total_secured_loans: calculatedData.total_secured_loans || 0,
+          total_unsecured_loans: calculatedData.total_unsecured_loans || 0,
+        };
+
+        console.log(
+          "Updating CIBIL score data with user ID:",
+          userDbId,
+          "Data:",
+          updateData
+        );
+
+        const response = await fetch(
+          "https://dev.3.108.103.172.nip.io/api/v1/cibil-score/update",
+          {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(updateData),
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        console.log("CIBIL score updated successfully:", result);
+        return result;
+      } catch (error) {
+        console.error("Error updating CIBIL score:", error);
+        throw error;
+      }
+    },
+    [userId, partnerCustomerId]
+  );
 
   useEffect(() => {
     const fetchCibilData = async () => {
       try {
         setLoading(true);
         const params = new URLSearchParams(window.location.search);
-        const clientKeyParam = params.get("clientKey"); 
+        const clientKeyParam = params.get("clientKey");
         const partnerCustomerIds = params.get("PartnerCustomerId");
         const firstName = params.get("first_name");
         const lastName = params.get("last_name");
         const userIdParam = params.get("user_id") || params.get("userId");
-        
+        const mobileNumber = params.get("mobile_number");
+        const identifierId = params.get("identifier_id");
+
+        // Store these values for later use in checkExistingUser
+        const userFirstName = firstName || "Unknown";
+        const userLastName = lastName || "Unknown";
+        const userMobileNumber = mobileNumber || "0000000000"; // Use mobile number from URL or default
+        const userIdentifierId = identifierId || "UNKNOWN"; // Use identifier ID from URL or default
+
         if (!clientKeyParam) {
           console.error("clientKey is missing from URL parameters.");
           return;
@@ -123,14 +208,21 @@ const CibilScorePage = () => {
         setLastName(lastName);
         setUserId(userIdParam || partnerCustomerIds || "USER_ID_HERE");
 
-        console.log(clientKeyParam, partnerCustomerIds, "clientKeyParam, partnerCustomerIds");
+        console.log(
+          clientKeyParam,
+          partnerCustomerIds,
+          "clientKeyParam, partnerCustomerIds"
+        );
 
         const response = await fetch(
           "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getCustomerAssets",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ clientKey: clientKeyParam, PartnerCustomerId: partnerCustomerIds }),
+            body: JSON.stringify({
+              clientKey: clientKeyParam,
+              PartnerCustomerId: partnerCustomerIds,
+            }),
           }
         );
 
@@ -151,35 +243,122 @@ const CibilScorePage = () => {
 
         if (fetchedTrueLinkData) {
           setFetchedData(fetchedTrueLinkData);
-          
+
           // Use the cibilCalculations utility to get comprehensive analysis
           const calculatedData = calculateCibilAnalysis(data?.data);
           console.log("Calculated CIBIL analysis:", calculatedData);
-          
+
           // Update local state with calculated values
           setActiveAccountsCount(calculatedData.credit_accounts_count || 0);
           setNumberOfEnquiries(calculatedData.inquiries_count || 0);
-          setRepaymentHistoryPercentage(calculatedData.timely_emi_payment_percentage || 100);
-          
+          setRepaymentHistoryPercentage(
+            calculatedData.timely_emi_payment_percentage || 100
+          );
+
           // Calculate Credit Metrics here after setting fetchedData
           calculateCreditMetrics(fetchedTrueLinkData);
-          
+
           try {
-            const formattedTradelineData = formatTradelineData(fetchedTrueLinkData);
+            const formattedTradelineData =
+              formatTradelineData(fetchedTrueLinkData);
             console.log("Setting tradelineData state:", formattedTradelineData);
             setTradelineData(formattedTradelineData); // Format tradeline data for table
           } catch (error) {
             console.error("Error formatting tradeline data:", error);
             setTradelineData([]); // Set empty array as fallback
           }
-          
-          // Update CIBIL score data via API
+
+          // FORCE UPDATE API TEST - This will always run regardless of user check
+          console.log("=== FORCE UPDATE API TEST ===");
+          console.log("Attempting to force update CIBIL score data...");
+          console.log("Calculated data:", calculatedData);
+          console.log(
+            "Using ID:",
+            userId || partnerCustomerId || "USER_ID_HERE"
+          );
+
           try {
-            await updateCibilScoreData(calculatedData);
-            console.log("CIBIL score data updated successfully");
+            await updateCibilScoreData(
+              calculatedData,
+              userId || partnerCustomerId || "USER_ID_HERE"
+            );
+            console.log("✅ FORCE UPDATE SUCCESSFUL!");
+          } catch (forceError) {
+            console.error("❌ FORCE UPDATE FAILED:", forceError);
+          }
+          console.log("=== END FORCE UPDATE TEST ===");
+
+          // Check for existing user and get their _id before updating
+          try {
+            console.log("Starting check existing user process...");
+            console.log("User details:", {
+              userFirstName,
+              userLastName,
+              userMobileNumber,
+              userIdentifierId,
+            });
+
+            const userDbId = await checkExistingUser(
+              userFirstName,
+              userLastName,
+              userMobileNumber,
+              userIdentifierId
+            );
+            console.log("Retrieved user database ID:", userDbId);
+
+            if (userDbId) {
+              console.log("User exists! Proceeding with CIBIL score update...");
+              console.log("Calculated data to update:", calculatedData);
+
+              // Update CIBIL score data with the retrieved _id
+              await updateCibilScoreData(calculatedData, userDbId);
+              console.log(
+                "CIBIL score data updated successfully with user ID:",
+                userDbId
+              );
+            } else {
+              console.log(
+                "No existing user found, but attempting update anyway with fallback ID..."
+              );
+              console.log(
+                "Using fallback ID:",
+                userId || partnerCustomerId || "USER_ID_HERE"
+              );
+
+              // Try updating with fallback ID even if user not found
+              try {
+                await updateCibilScoreData(
+                  calculatedData,
+                  userId || partnerCustomerId || "USER_ID_HERE"
+                );
+                console.log(
+                  "CIBIL score data updated successfully with fallback ID"
+                );
+              } catch (fallbackError) {
+                console.error("Fallback update also failed:", fallbackError);
+              }
+            }
           } catch (error) {
-            console.error("Failed to update CIBIL score data:", error);
-            // Don't block the UI if API update fails
+            console.error(
+              "Failed to check existing user or update CIBIL score data:",
+              error
+            );
+            console.error("Error details:", error.message, error.stack);
+
+            // Try fallback update even if check fails
+            try {
+              console.log("Attempting fallback update after error...");
+              await updateCibilScoreData(
+                calculatedData,
+                userId || partnerCustomerId || "USER_ID_HERE"
+              );
+              console.log("Fallback update succeeded after error");
+            } catch (fallbackError) {
+              console.error(
+                "Fallback update also failed after error:",
+                fallbackError
+              );
+            }
           }
         }
 
@@ -204,7 +383,10 @@ const CibilScorePage = () => {
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ clientKey, PartnerCustomerId: partnerCustomerId }),
+            body: JSON.stringify({
+              clientKey,
+              PartnerCustomerId: partnerCustomerId,
+            }),
           }
         );
 
@@ -248,7 +430,7 @@ const CibilScorePage = () => {
     const month = monthNames[today.getMonth()];
     const year = today.getFullYear();
     setCurrentDate(`${day}-${month}-${year}`);
-  }, [updateCibilScoreData]);
+  }, [updateCibilScoreData, checkExistingUser, userId, partnerCustomerId]);
 
   const calculateCreditMetrics = (trueLinkData) => {
     if (!trueLinkData || !trueLinkData.TradeLinePartition) {
@@ -263,7 +445,10 @@ const CibilScorePage = () => {
     let tradeLinePartitions = [];
     if (Array.isArray(trueLinkData?.TradeLinePartition)) {
       tradeLinePartitions = trueLinkData.TradeLinePartition;
-    } else if (trueLinkData?.TradeLinePartition && typeof trueLinkData.TradeLinePartition === 'object') {
+    } else if (
+      trueLinkData?.TradeLinePartition &&
+      typeof trueLinkData.TradeLinePartition === "object"
+    ) {
       tradeLinePartitions = [trueLinkData.TradeLinePartition];
     }
 
@@ -278,9 +463,9 @@ const CibilScorePage = () => {
           } else {
             creditLimit = parseFloat(tradeline.highBalance);
           }
-          
+
           const currentBalance = parseFloat(tradeline.currentBalance);
-          
+
           if (!isNaN(creditLimit)) {
             totalCreditLimit += creditLimit;
           }
@@ -323,7 +508,7 @@ const CibilScorePage = () => {
     if (remainingDays > 0 || (ageInYears === 0 && ageInMonths === 0)) {
       displayAge += `${remainingDays}d`;
     }
-    
+
     if (displayAge === "") {
       displayAge = "Less than a day";
     }
@@ -339,50 +524,68 @@ const CibilScorePage = () => {
     let tradeLinePartitions = [];
     if (Array.isArray(trueLinkData?.TradeLinePartition)) {
       tradeLinePartitions = trueLinkData.TradeLinePartition;
-    } else if (trueLinkData?.TradeLinePartition && typeof trueLinkData.TradeLinePartition === 'object') {
+    } else if (
+      trueLinkData?.TradeLinePartition &&
+      typeof trueLinkData.TradeLinePartition === "object"
+    ) {
       tradeLinePartitions = [trueLinkData.TradeLinePartition];
     }
 
     if (tradeLinePartitions.length > 0) {
       tradeLinePartitions.forEach((partition) => {
         const tradeline = partition.Tradeline;
-        
+
         // Only consider OPEN accounts for repayment history
-        const isOpenAccount = tradeline?.currentBalance && parseFloat(tradeline.currentBalance) > 0;
-        
+        const isOpenAccount =
+          tradeline?.currentBalance && parseFloat(tradeline.currentBalance) > 0;
+
         if (isOpenAccount) {
           const payStatusHistory = tradeline?.GrantedTrade?.PayStatusHistory;
           if (payStatusHistory && payStatusHistory.MonthlyPayStatus) {
             if (Array.isArray(payStatusHistory.MonthlyPayStatus)) {
               payStatusHistory?.MonthlyPayStatus?.forEach((monthlyStatus) => {
                 // Exclude XXX (Not Reported) payment status
-                if (monthlyStatus.status !== "XXX" && monthlyStatus.status !== "Not Reported") {
+                if (
+                  monthlyStatus.status !== "XXX" &&
+                  monthlyStatus.status !== "Not Reported"
+                ) {
                   totalPayments++;
                   // Consider on-time payments: 0, 000, STD, SUB, number of days (any number except 0), DBT, SMA, LSS
-                  if (monthlyStatus.status === "0" || 
-                      monthlyStatus.status === "000" || 
-                      monthlyStatus.status === "STD" || 
-                      monthlyStatus.status === "SUB" || 
-                      monthlyStatus.status === "DBT" || 
-                      monthlyStatus.status === "SMA" || 
-                      monthlyStatus.status === "LSS" ||
-                      (monthlyStatus.status && !isNaN(monthlyStatus.status) && parseInt(monthlyStatus.status) > 0)) {
+                  if (
+                    monthlyStatus.status === "0" ||
+                    monthlyStatus.status === "000" ||
+                    monthlyStatus.status === "STD" ||
+                    monthlyStatus.status === "SUB" ||
+                    monthlyStatus.status === "DBT" ||
+                    monthlyStatus.status === "SMA" ||
+                    monthlyStatus.status === "LSS" ||
+                    (monthlyStatus.status &&
+                      !isNaN(monthlyStatus.status) &&
+                      parseInt(monthlyStatus.status) > 0)
+                  ) {
                     onTimePayments++;
                   }
                 }
               });
             } else if (payStatusHistory.MonthlyPayStatus.status) {
               // Handle single object case
-              if (payStatusHistory.MonthlyPayStatus.status !== "XXX" && payStatusHistory.MonthlyPayStatus.status !== "Not Reported") {
+              if (
+                payStatusHistory.MonthlyPayStatus.status !== "XXX" &&
+                payStatusHistory.MonthlyPayStatus.status !== "Not Reported"
+              ) {
                 totalPayments++;
-                if (payStatusHistory.MonthlyPayStatus.status === "0" || 
-                    payStatusHistory.MonthlyPayStatus.status === "000" || 
-                    payStatusHistory.MonthlyPayStatus.status === "STD" || 
-                    payStatusHistory.MonthlyPayStatus.status === "SUB" || 
-                    payStatusHistory.MonthlyPayStatus.status === "DBT" || 
-                    payStatusHistory.MonthlyPayStatus.status === "SMA" || 
-                    payStatusHistory.MonthlyPayStatus.status === "LSS" ||
-                    (payStatusHistory.MonthlyPayStatus.status && !isNaN(payStatusHistory.MonthlyPayStatus.status) && parseInt(payStatusHistory.MonthlyPayStatus.status) > 0)) {
+                if (
+                  payStatusHistory.MonthlyPayStatus.status === "0" ||
+                  payStatusHistory.MonthlyPayStatus.status === "000" ||
+                  payStatusHistory.MonthlyPayStatus.status === "STD" ||
+                  payStatusHistory.MonthlyPayStatus.status === "SUB" ||
+                  payStatusHistory.MonthlyPayStatus.status === "DBT" ||
+                  payStatusHistory.MonthlyPayStatus.status === "SMA" ||
+                  payStatusHistory.MonthlyPayStatus.status === "LSS" ||
+                  (payStatusHistory.MonthlyPayStatus.status &&
+                    !isNaN(payStatusHistory.MonthlyPayStatus.status) &&
+                    parseInt(payStatusHistory.MonthlyPayStatus.status) > 0)
+                ) {
                   onTimePayments++;
                 }
               }
@@ -407,15 +610,24 @@ const CibilScorePage = () => {
     }
 
     console.log("TradeLinePartition found:", trueLinkData.TradeLinePartition);
-    console.log("TradeLinePartition type:", typeof trueLinkData.TradeLinePartition);
-    console.log("Is TradeLinePartition array:", Array.isArray(trueLinkData.TradeLinePartition));
-    
+    console.log(
+      "TradeLinePartition type:",
+      typeof trueLinkData.TradeLinePartition
+    );
+    console.log(
+      "Is TradeLinePartition array:",
+      Array.isArray(trueLinkData.TradeLinePartition)
+    );
+
     // Handle different data structures
     let tradeLinePartitions = [];
-    
+
     if (Array.isArray(trueLinkData.TradeLinePartition)) {
       tradeLinePartitions = trueLinkData.TradeLinePartition;
-    } else if (trueLinkData.TradeLinePartition && typeof trueLinkData.TradeLinePartition === 'object') {
+    } else if (
+      trueLinkData.TradeLinePartition &&
+      typeof trueLinkData.TradeLinePartition === "object"
+    ) {
       // If it's an object, check if it has array-like properties or convert to array
       if (trueLinkData.TradeLinePartition.length !== undefined) {
         tradeLinePartitions = Array.from(trueLinkData.TradeLinePartition);
@@ -424,7 +636,9 @@ const CibilScorePage = () => {
         tradeLinePartitions = [trueLinkData.TradeLinePartition];
       }
     } else {
-      console.log("TradeLinePartition is not an array or object, returning empty array");
+      console.log(
+        "TradeLinePartition is not an array or object, returning empty array"
+      );
       return [];
     }
 
@@ -432,56 +646,71 @@ const CibilScorePage = () => {
     const formattedData = [];
     tradeLinePartitions.forEach((partition, index) => {
       console.log(`Processing partition ${index}:`, partition);
-      
+
       // The Tradeline is directly in the partition
       const tradeline = partition.Tradeline;
       console.log(`Tradeline for partition ${index}:`, tradeline);
-      
+
       if (tradeline) {
         // Get creditor name from tradeline
         const creditorName = tradeline.creditorName || "Unknown Creditor";
-        
+
         // Get high balance from tradeline - ensure it's a number
         const highBalanceRaw = tradeline.highBalance || "0";
         const highBalance = parseFloat(highBalanceRaw);
-        console.log(`High balance raw: ${highBalanceRaw}, parsed: ${highBalance}`);
-        
+        console.log(
+          `High balance raw: ${highBalanceRaw}, parsed: ${highBalance}`
+        );
+
         // Get current balance from tradeline - ensure it's a number
         const currentBalanceRaw = tradeline.currentBalance || "0";
         const currentBalance = parseFloat(currentBalanceRaw);
-        console.log(`Current balance raw: ${currentBalanceRaw}, parsed: ${currentBalance}`);
-        
+        console.log(
+          `Current balance raw: ${currentBalanceRaw}, parsed: ${currentBalance}`
+        );
+
         // Get date opened from tradeline
         const dateOpened = tradeline.dateOpened;
-        const formattedDate = dateOpened ? new Date(dateOpened.replace('+05:30', '')).toLocaleDateString() : "N/A";
-        
+        const formattedDate = dateOpened
+          ? new Date(dateOpened.replace("+05:30", "")).toLocaleDateString()
+          : "N/A";
+
         // Get account number
         const accountNumber = tradeline.accountNumber || "N/A";
-        
+
         // Get credit limit from GrantedTrade if available
         let creditLimit = highBalance;
         if (tradeline.GrantedTrade && tradeline.GrantedTrade.CreditLimit) {
           creditLimit = parseFloat(tradeline.GrantedTrade.CreditLimit);
         }
-        
+
         // Calculate utilization percentage for this account
-        const utilization = creditLimit > 0 ? ((currentBalance / creditLimit) * 100).toFixed(1) : 0;
-        
+        const utilization =
+          creditLimit > 0
+            ? ((currentBalance / creditLimit) * 100).toFixed(1)
+            : 0;
+
         const accountData = {
           creditorName,
           accountNumber,
-          highBalance: highBalance.toLocaleString('en-IN', { style: 'currency', currency: 'INR' }),
-          currentBalance: currentBalance.toLocaleString('en-IN', { style: 'currency', currency: 'INR' }),
+          highBalance: highBalance.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+          }),
+          currentBalance: currentBalance.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+          }),
           utilization: `${utilization}%`,
           dateOpened: formattedDate,
-          status: currentBalance > 0 ? "Active" : "Closed"
+          status: currentBalance > 0 ? "Active" : "Closed",
         };
-        
+
         console.log(`Formatted account data ${index}:`, accountData);
         formattedData.push(accountData);
       }
     });
-    
+
     console.log("Final formatted data:", formattedData);
     return formattedData;
   };
@@ -815,13 +1044,15 @@ const CibilScorePage = () => {
                           className="mr-1"
                         />
                       )}
-                      <Typography.Text className={`text-sm font-medium ${
-                        insight.status === "Excellent" 
-                          ? "text-green-600" 
-                          : insight.status === "Good"
+                      <Typography.Text
+                        className={`text-sm font-medium ${
+                          insight.status === "Excellent"
+                            ? "text-green-600"
+                            : insight.status === "Good"
                             ? "text-blue-600"
                             : "text-yellow-600"
-                      }`}>
+                        }`}
+                      >
                         {insight.status}
                       </Typography.Text>
                       <svg
@@ -837,7 +1068,7 @@ const CibilScorePage = () => {
             ))}
           </div>
         </div>
-        
+
         {/* Tradeline Accounts Table */}
         {tradelineData.length > 0 && (
           <div className="bg-white p-8 rounded-lg shadow-lg w-full mt-6">
@@ -869,10 +1100,10 @@ const CibilScorePage = () => {
                   {tradelineData.map((account, index) => {
                     console.log(account, "account");
                     return (
-                      <tr 
-                        key={index} 
+                      <tr
+                        key={index}
                         className={`border-b border-gray-100 hover:bg-gray-50 transition-colors duration-200 ${
-                          index % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+                          index % 2 === 0 ? "bg-white" : "bg-gray-50"
                         }`}
                       >
                         <td className="py-4 px-6">
@@ -893,11 +1124,15 @@ const CibilScorePage = () => {
                           </span>
                         </td>
                         <td className="py-4 px-6">
-                          <span className={`font-semibold ${
-                            parseFloat(account.currentBalance.replace(/[^\d.-]/g, '')) > 0 
-                              ? 'text-red-600' 
-                              : 'text-green-600'
-                          }`}>
+                          <span
+                            className={`font-semibold ${
+                              parseFloat(
+                                account.currentBalance.replace(/[^\d.-]/g, "")
+                              ) > 0
+                                ? "text-red-600"
+                                : "text-green-600"
+                            }`}
+                          >
                             {account.currentBalance}
                           </span>
                         </td>
@@ -907,14 +1142,20 @@ const CibilScorePage = () => {
                           </span>
                         </td>
                         <td className="py-4 px-6">
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                            account.status === 'Active' 
-                              ? 'bg-green-100 text-green-800' 
-                              : 'bg-green-100 text-green-800'
-                          }`}>
-                            <span className={`w-2 h-2 rounded-full mr-1.5 ${
-                              account.status === 'Active' ? 'bg-green-400' : 'bg-green-400'
-                            }`}></span>
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              account.status === "Active"
+                                ? "bg-green-100 text-green-800"
+                                : "bg-green-100 text-green-800"
+                            }`}
+                          >
+                            <span
+                              className={`w-2 h-2 rounded-full mr-1.5 ${
+                                account.status === "Active"
+                                  ? "bg-green-400"
+                                  : "bg-green-400"
+                              }`}
+                            ></span>
                             Active
                           </span>
                         </td>
@@ -927,8 +1168,16 @@ const CibilScorePage = () => {
             <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
               <div className="flex items-start">
                 <div className="flex-shrink-0">
-                  <svg className="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                  <svg
+                    className="h-5 w-5 text-blue-400"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                      clipRule="evenodd"
+                    />
                   </svg>
                 </div>
                 <div className="ml-3">
@@ -936,10 +1185,22 @@ const CibilScorePage = () => {
                     Credit Card Utilization Tips
                   </h3>
                   <div className="mt-2 text-sm text-blue-700">
-                    <p>• Keep your credit card utilization below 30% for optimal credit scores</p>
-                    <p>• Higher utilization (above 70%) can negatively impact your credit score</p>
-                    <p>• Consider paying down balances before the statement closing date</p>
-                    <p>• Utilization is calculated as: (Current Balance ÷ Credit Limit) × 100</p>
+                    <p>
+                      • Keep your credit card utilization below 30% for optimal
+                      credit scores
+                    </p>
+                    <p>
+                      • Higher utilization (above 70%) can negatively impact
+                      your credit score
+                    </p>
+                    <p>
+                      • Consider paying down balances before the statement
+                      closing date
+                    </p>
+                    <p>
+                      • Utilization is calculated as: (Current Balance ÷ Credit
+                      Limit) × 100
+                    </p>
                   </div>
                 </div>
               </div>

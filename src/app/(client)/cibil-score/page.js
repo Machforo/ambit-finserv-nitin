@@ -116,7 +116,7 @@ const CibilScore = () => {
       // CIBIL data retrieved successfully, redirect to results page
       message.success("CIBIL data retrieved successfully! Redirecting to your score...");
       router.push(
-        `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}`
+        `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}&PartnerCustomerId=${partnerCustomerId}&mobile_number=${formData.mobileNumber}&identifier_id=${formData.idNumber}`
       );
     } catch (error) {
       message.error("Failed to load CIBIL data");
@@ -157,7 +157,7 @@ const CibilScore = () => {
           
           // Redirect to check score page with existing user data
           router.push(
-            `/check-your-score?clientKey=${existingUser.clientKey}&first_name=${existingUser.first_name}&last_name=${existingUser.last_name}&PartnerCustomerId=${existingUser.PartnerCustomerId}`
+            `/check-your-score?clientKey=${existingUser.clientKey}&first_name=${existingUser.first_name}&last_name=${existingUser.last_name}&PartnerCustomerId=${existingUser.PartnerCustomerId}&mobile_number=${formData.mobileNumber}&identifier_id=${formData.idNumber}`
           );
           return;
         } else {
