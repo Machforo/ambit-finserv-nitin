@@ -55,6 +55,7 @@ export const calculateCibilAnalysis = (cibilData) => {
           secured_loans: 0,
           unsecured_loans: 0,
           high_balance: 0,
+          high_credit: 0, // High credit for business loans only
           current_balance: 0,
           inquiries_count: 0,
           accounts_count: 0,
@@ -72,9 +73,10 @@ export const calculateCibilAnalysis = (cibilData) => {
       bankData.high_balance += highBalance;
       bankData.accounts_count += 1;
       
-      // Only include non-credit card and non-gold loan accounts in total liability
-      if (accountType !== '10' && accountType !== '05') {
+      // Only include non-credit card and non-gold loan accounts in total liability and high credit
+      if (accountType !== '10' && accountType !== '05' && accountType !== '07') {
         bankData.total_liability += currentBalance;
+        bankData.high_credit += highBalance; // Add high balance for business loans
       }
       
       // Classify as secured/unsecured based on account type
@@ -92,26 +94,27 @@ export const calculateCibilAnalysis = (cibilData) => {
       // '24': Possibly Secured Loan
       
       console.log(`  Account Type ${accountType} for ${bankName} - Classifying...`);
+      console.log(`  Current Balance: ${currentBalance}, High Balance: ${highBalance}`);
       
       if (accountType === '01' || accountType === '02' || accountType === '03' || accountType === '04' || 
           accountType === '08' || accountType === '23' || accountType === '24') {
         // Secured Loans
         bankData.secured_loans += currentBalance;
         bankData.secured_accounts_count += 1;
-        console.log(`  ✅ Classified as SECURED loan`);
+        console.log(`  ✅ Classified as SECURED loan - Added ${currentBalance} to secured loans`);
       } else if (accountType === '06') { // Unsecured Loan
         bankData.unsecured_loans += currentBalance;
         bankData.unsecured_accounts_count += 1;
-        console.log(`  ✅ Classified as UNSECURED loan`);
+        console.log(`  ✅ Classified as UNSECURED loan - Added ${currentBalance} to unsecured loans`);
       } else if (accountType === '07') { // Gold Loan (07) - TransUnion mapping
         bankData.gold_loan_accounts_count += 1;
-        console.log(`  ✅ Classified as GOLD LOAN`);
+        console.log(`  ✅ Classified as GOLD LOAN - Excluded from business loans`);
       } else if (accountType === '10') { // Credit Card
         bankData.credit_card_accounts_count += 1;
-        console.log(`  ✅ Classified as CREDIT CARD`);
+        console.log(`  ✅ Classified as CREDIT CARD - Excluded from business loans`);
       } else if (accountType === '05') { // Gold Loan (05) - Alternative mapping
         bankData.gold_loan_accounts_count += 1;
-        console.log(`  ✅ Classified as GOLD LOAN`);
+        console.log(`  ✅ Classified as GOLD LOAN - Excluded from business loans`);
       } else {
         // Unknown account type - treat as other
         console.log(`  ⚠️ Unknown account type: ${accountType} - treating as other`);
@@ -131,6 +134,7 @@ export const calculateCibilAnalysis = (cibilData) => {
           secured_loans: 0,
           unsecured_loans: 0,
           high_balance: 0,
+          high_credit: 0, // High credit for business loans only
           current_balance: 0,
           inquiries_count: 0,
           accounts_count: 0,
@@ -243,10 +247,14 @@ export const calculateCibilAnalysis = (cibilData) => {
     const totalUnsecuredLoans = bankWiseLiabilities.reduce((sum, bank) => sum + bank.unsecured_loans, 0);
     const totalCreditAccountsCount = bankWiseLiabilities.reduce((sum, bank) => sum + bank.accounts_count, 0);
     const totalInquiriesCount = bankWiseLiabilities.reduce((sum, bank) => sum + bank.inquiries_count, 0);
+    const totalHighCreditFromBanks = bankWiseLiabilities.reduce((sum, bank) => sum + bank.high_credit, 0);
+    const totalLiabilitiesFromBanks = bankWiseLiabilities.reduce((sum, bank) => sum + bank.total_liability, 0);
 
     console.log('=== Final Calculation Summary ===');
-    console.log('Total High Credit (business loans):', totalHighCredit);
-    console.log('Total Liabilities (business loans):', totalLiabilities);
+    console.log('Total High Credit (credit analysis):', totalHighCredit);
+    console.log('Total Liabilities (credit analysis):', totalLiabilities);
+    console.log('Total High Credit (bank-wise):', totalHighCreditFromBanks);
+    console.log('Total Liabilities (bank-wise):', totalLiabilitiesFromBanks);
     console.log('Total Secured Loans:', totalSecuredLoans);
     console.log('Total Unsecured Loans:', totalUnsecuredLoans);
     console.log('Total Credit Accounts Count:', totalCreditAccountsCount);
@@ -286,8 +294,8 @@ export const calculateCibilAnalysis = (cibilData) => {
       npa_tagging: hasNPA ? 'YES' : 'NO',
       sma_tagging: hasSMA ? 'YES' : 'NO',
       write_off_tagging_last_12_months: hasWriteOff ? 'YES' : 'NO',
-      high_credit_all_loans: totalHighCredit, // Only business loans (excluding credit cards and gold loans)
-      total_liabilities: totalLiabilities, // Total current balance of business loans
+      high_credit_all_loans: totalHighCreditFromBanks, // Only business loans (excluding credit cards and gold loans)
+      total_liabilities: totalLiabilitiesFromBanks, // Total current balance of business loans
       total_secured_loans: totalSecuredLoans, // Total secured loan amounts
       total_unsecured_loans: totalUnsecuredLoans, // Total unsecured loan amounts
       credit_accounts_count: totalCreditAccountsCount, // Total number of credit accounts
