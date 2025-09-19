@@ -241,8 +241,6 @@ export default function GSTReformsBlog() {
                   className="z-10"
                 >
                   <div className="relative w-full p-4 pb-2">
-                    <div className="absolute bottom-0 right-0 w-1/3 h-14 border-r-2 border-b-2 border-r-[#F30402] border-b-[#F30402]"></div>
-                    <div className="absolute top-0 left-0 w-1/3 h-14 bg-transparent border-l-2 border-l-[#F30402] border-t-2 border-t-[#F30402]"></div>
                     <h2 className="text-2xl font-semibold mb-3">Key Takeaways</h2>
                     <ul className={style.listDisc}>
                       <li>
