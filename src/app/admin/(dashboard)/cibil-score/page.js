@@ -133,7 +133,7 @@ const CibilScoreAdmin = () => {
       }
     });
 
-    const fullUrl = `${apiUrls.CibilScore.getCibilScore}?${params.toString()}`;
+    const fullUrl = `${apiUrls.CibilScore.getCibilScore}/get?${params.toString()}`;
     console.log("Full API URL:", fullUrl);
     console.log("Filter parameters being sent:", filterParams);
 
