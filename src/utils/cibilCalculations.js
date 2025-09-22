@@ -6,14 +6,60 @@
 export const calculateCibilAnalysis = (cibilData) => {
   try {
     // Fix the data structure path - navigate to the correct nested structure
-    const trueLinkCreditReport = cibilData?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport;
+    console.log('=== CIBIL Data Structure Analysis ===');
+    console.log('Full cibilData structure:', JSON.stringify(cibilData, null, 2));
+    
+    // Try multiple possible data structure paths
+    let trueLinkCreditReport = cibilData?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport;
+    
+    // Fallback: try alternative paths
+    if (!trueLinkCreditReport) {
+      console.log('Primary path failed, trying alternative paths...');
+      trueLinkCreditReport = cibilData?.data?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport ||
+                            cibilData?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.TrueLinkCreditReport ||
+                            cibilData?.TrueLinkCreditReport ||
+                            cibilData?.data?.TrueLinkCreditReport;
+    }
+    
+    console.log('TrueLinkCreditReport:', trueLinkCreditReport);
+    
     const borrower = trueLinkCreditReport?.Borrower;
+    console.log('Borrower:', borrower);
+    
     const creditScore = borrower?.CreditScore;
-    const tradeLines = trueLinkCreditReport?.TradeLinePartition || [];
-    const inquiries = trueLinkCreditReport?.InquiryPartition || [];
+    console.log('CreditScore:', creditScore);
+    
+    // Try multiple paths for trade lines
+    let tradeLines = trueLinkCreditReport?.TradeLinePartition || [];
+    if (!Array.isArray(tradeLines) || tradeLines.length === 0) {
+      console.log('Primary trade lines path failed, trying alternatives...');
+      tradeLines = trueLinkCreditReport?.TradeLinePartition?.TradeLinePartition || 
+                  trueLinkCreditReport?.tradeLinePartition ||
+                  trueLinkCreditReport?.trade_lines ||
+                  [];
+    }
+    
+    console.log('TradeLines:', tradeLines);
+    console.log('TradeLines length:', tradeLines.length);
+    
+    // Try multiple paths for inquiries
+    let inquiries = trueLinkCreditReport?.InquiryPartition || [];
+    if (!Array.isArray(inquiries) || inquiries.length === 0) {
+      console.log('Primary inquiries path failed, trying alternatives...');
+      inquiries = trueLinkCreditReport?.InquiryPartition?.InquiryPartition || 
+                 trueLinkCreditReport?.inquiryPartition ||
+                 trueLinkCreditReport?.inquiries ||
+                 [];
+    }
+    
+    console.log('Inquiries:', inquiries);
+    console.log('Inquiries length:', inquiries.length);
+    
     const employer = borrower?.Employer;
     const address = borrower?.BorrowerAddress?.CreditAddress;
     const birth = borrower?.Birth?.BirthDate;
+    
+    console.log('=== End Data Structure Analysis ===');
     
     // Extract CIBIL score information
     const cibilScore = parseInt(creditScore?.riskScore) || 0;
@@ -41,12 +87,32 @@ export const calculateCibilAnalysis = (cibilData) => {
     const bankMap = new Map();
     
     // Process trade lines to group by bank
-    tradeLines.forEach(tradeLine => {
-      const tradeline = tradeLine.Tradeline;
-      const bankName = tradeline?.creditorName || 'Unknown Bank';
-      const accountType = tradeLine?.accountTypeSymbol;
-      const currentBalance = parseFloat(tradeline?.currentBalance) || 0;
-      const highBalance = parseFloat(tradeline?.highBalance) || 0;
+    if (!Array.isArray(tradeLines) || tradeLines.length === 0) {
+      console.log('No trade lines found or trade lines is not an array');
+      console.log('TradeLines value:', tradeLines);
+      console.log('TradeLines type:', typeof tradeLines);
+    } else {
+      console.log(`Processing ${tradeLines.length} trade lines`);
+    }
+    
+    tradeLines.forEach((tradeLine, index) => {
+      console.log(`Processing tradeLine ${index + 1}:`, tradeLine);
+      
+      // Handle different data structures - try multiple possible paths
+      let tradeline = tradeLine.Tradeline || tradeLine.tradeline || tradeLine;
+      let bankName = tradeline?.creditorName || tradeline?.creditor_name || 'Unknown Bank';
+      let accountType = tradeLine?.accountTypeSymbol || tradeLine?.account_type_symbol || tradeline?.accountTypeSymbol || tradeline?.account_type_symbol;
+      let currentBalance = parseFloat(tradeline?.currentBalance || tradeline?.current_balance || 0) || 0;
+      let highBalance = parseFloat(tradeline?.highBalance || tradeline?.high_balance || 0) || 0;
+      
+      console.log(`TradeLine ${index + 1} extracted data:`, {
+        bankName,
+        accountType,
+        currentBalance,
+        highBalance,
+        tradelineKeys: Object.keys(tradeline || {}),
+        tradeLineKeys: Object.keys(tradeLine || {})
+      });
       
       if (!bankMap.has(bankName)) {
         bankMap.set(bankName, {
@@ -74,7 +140,23 @@ export const calculateCibilAnalysis = (cibilData) => {
       bankData.accounts_count += 1;
       
       // Only include non-credit card and non-gold loan accounts in total liability and high credit
-      if (accountType !== '10' && accountType !== '05' && accountType !== '07') {
+      // Special case: Account type 05 from small finance banks might be business loans
+      let shouldIncludeInBankData = false;
+      
+      if (accountType !== '10' && accountType !== '07') {
+        if (accountType === '05') {
+          // Check if this might be a business loan disguised as gold loan
+          if (bankName.toLowerCase().includes('small') || bankName.toLowerCase().includes('finance') || 
+              bankName.toLowerCase().includes('business') || bankName.toLowerCase().includes('loan')) {
+            shouldIncludeInBankData = true;
+          }
+        } else {
+          // All other loan types except Credit Cards and Gold Loans
+          shouldIncludeInBankData = true;
+        }
+      }
+      
+      if (shouldIncludeInBankData) {
         bankData.total_liability += currentBalance;
         bankData.high_credit += highBalance; // Add high balance for business loans
       }
@@ -113,8 +195,18 @@ export const calculateCibilAnalysis = (cibilData) => {
         bankData.credit_card_accounts_count += 1;
         console.log(`  ✅ Classified as CREDIT CARD - Excluded from business loans`);
       } else if (accountType === '05') { // Gold Loan (05) - Alternative mapping
-        bankData.gold_loan_accounts_count += 1;
-        console.log(`  ✅ Classified as GOLD LOAN - Excluded from business loans`);
+        // Check if this might be a business loan disguised as gold loan
+        // NESMALLFIN is a small finance bank that might give business loans
+        if (bankName.toLowerCase().includes('small') || bankName.toLowerCase().includes('finance') || 
+            bankName.toLowerCase().includes('business') || bankName.toLowerCase().includes('loan')) {
+          // Treat as unsecured business loan
+          bankData.unsecured_loans += currentBalance;
+          bankData.unsecured_accounts_count += 1;
+          console.log(`  ✅ Classified as UNSECURED BUSINESS LOAN (Small Finance Bank) - Added ${currentBalance} to unsecured loans`);
+        } else {
+          bankData.gold_loan_accounts_count += 1;
+          console.log(`  ✅ Classified as GOLD LOAN - Excluded from business loans`);
+        }
       } else {
         // Unknown account type - treat as other
         console.log(`  ⚠️ Unknown account type: ${accountType} - treating as other`);
@@ -123,9 +215,26 @@ export const calculateCibilAnalysis = (cibilData) => {
     });
     
     // Process inquiries to count by bank
-    inquiries.forEach(inquiry => {
-      const inquiryData = inquiry.Inquiry;
-      const bankName = inquiryData?.subscriberName || 'Unknown Bank';
+    if (!Array.isArray(inquiries) || inquiries.length === 0) {
+      console.log('No inquiries found or inquiries is not an array');
+      console.log('Inquiries value:', inquiries);
+      console.log('Inquiries type:', typeof inquiries);
+    } else {
+      console.log(`Processing ${inquiries.length} inquiries`);
+    }
+    
+    inquiries.forEach((inquiry, index) => {
+      console.log(`Processing inquiry ${index + 1}:`, inquiry);
+      
+      // Handle different data structures for inquiries
+      let inquiryData = inquiry.Inquiry || inquiry.inquiry || inquiry;
+      let bankName = inquiryData?.subscriberName || inquiryData?.subscriber_name || 'Unknown Bank';
+      
+      console.log(`Inquiry ${index + 1} data:`, {
+        bankName,
+        inquiryKeys: Object.keys(inquiryData || {}),
+        inquiryKeys: Object.keys(inquiry || {})
+      });
       
       if (!bankMap.has(bankName)) {
         bankMap.set(bankName, {
@@ -161,8 +270,15 @@ export const calculateCibilAnalysis = (cibilData) => {
     let inquiriesLast6Months = 0;
     
     inquiries.forEach(inquiry => {
-      // Parse inquiry date properly - remove timezone offset for comparison
-      const inquiryDateStr = inquiry.Inquiry.inquiryDate;
+      // Parse inquiry date properly - handle different data structures
+      let inquiryData = inquiry.Inquiry || inquiry.inquiry || inquiry;
+      let inquiryDateStr = inquiryData?.inquiryDate || inquiryData?.inquiry_date;
+      
+      if (!inquiryDateStr) {
+        console.log('No inquiry date found for inquiry:', inquiry);
+        return;
+      }
+      
       const inquiryDate = new Date(inquiryDateStr.split('+')[0]); // Remove timezone offset
       
       if (inquiryDate >= oneMonthAgo) {
@@ -190,12 +306,13 @@ export const calculateCibilAnalysis = (cibilData) => {
     console.log('Total tradelines:', tradeLines.length);
     
     tradeLines.forEach((tradeLine, index) => {
-      const tradeline = tradeLine.Tradeline;
-      const grantedTrade = tradeline?.GrantedTrade;
-      const accountType = tradeLine?.accountTypeSymbol;
-      const currentBalance = parseFloat(tradeline?.currentBalance) || 0;
-      const highBalance = parseFloat(tradeline?.highBalance) || 0;
-      const bankName = tradeline?.creditorName || 'Unknown';
+      // Handle different data structures
+      let tradeline = tradeLine.Tradeline || tradeLine.tradeline || tradeLine;
+      let grantedTrade = tradeline?.GrantedTrade || tradeline?.granted_trade;
+      let accountType = tradeLine?.accountTypeSymbol || tradeLine?.account_type_symbol || tradeline?.accountTypeSymbol || tradeline?.account_type_symbol;
+      let currentBalance = parseFloat(tradeline?.currentBalance || tradeline?.current_balance || 0) || 0;
+      let highBalance = parseFloat(tradeline?.highBalance || tradeline?.high_balance || 0) || 0;
+      let bankName = tradeline?.creditorName || tradeline?.creditor_name || 'Unknown';
       
       console.log(`Tradeline ${index + 1}:`);
       console.log(`  Bank: ${bankName}`);
@@ -206,26 +323,44 @@ export const calculateCibilAnalysis = (cibilData) => {
       
       // Include both secured and unsecured loans in high credit and liabilities
       // Include: All loan types except Credit Cards (10) and Gold Loans (05, 07)
-      // This means including: Home (01), Car (02), Business (03), Education (04), Unsecured (06), and other loan types (08, 23, 24)
-      if (accountType !== '10' && accountType !== '05' && accountType !== '07') {
-        // All loans except Credit Cards and Gold Loans
-        totalHighCredit += highBalance;
-        totalLiabilities += currentBalance;
-        console.log(`  ✅ Added to business loans - High: ${highBalance}, Current: ${currentBalance}`);
+      // Special case: Account type 05 from small finance banks might be business loans
+      let shouldInclude = false;
+      
+      if (accountType !== '10' && accountType !== '07') {
+        if (accountType === '05') {
+          // Check if this might be a business loan disguised as gold loan
+          if (bankName.toLowerCase().includes('small') || bankName.toLowerCase().includes('finance') || 
+              bankName.toLowerCase().includes('business') || bankName.toLowerCase().includes('loan')) {
+            shouldInclude = true;
+            console.log(`  ✅ Added to business loans (Small Finance Bank) - High: ${highBalance}, Current: ${currentBalance}`);
+          } else {
+            console.log(`  ❌ Excluded from business loans (Gold Loan)`);
+          }
+        } else {
+          // All other loan types except Credit Cards and Gold Loans
+          shouldInclude = true;
+          console.log(`  ✅ Added to business loans - High: ${highBalance}, Current: ${currentBalance}`);
+        }
       } else {
         console.log(`  ❌ Excluded from business loans (Credit Card/Gold Loan)`);
       }
       
+      if (shouldInclude) {
+        totalHighCredit += highBalance;
+        totalLiabilities += currentBalance;
+      }
+      
       // Check for write-offs
-      const writeOffAmount = parseFloat(tradeline?.writtenOffAmtTotal);
+      const writeOffAmount = parseFloat(tradeline?.writtenOffAmtTotal || tradeline?.written_off_amt_total || 0);
       if (writeOffAmount > 0) {
         hasWriteOff = true;
       }
       
       // Check payment status for NPA/SMA
-      const payStatusHistory = grantedTrade?.PayStatusHistory;
-      if (payStatusHistory?.MonthlyPayStatus) {
-        const status = parseInt(payStatusHistory.MonthlyPayStatus.status);
+      const payStatusHistory = grantedTrade?.PayStatusHistory || grantedTrade?.pay_status_history;
+      if (payStatusHistory?.MonthlyPayStatus || payStatusHistory?.monthly_pay_status) {
+        const monthlyPayStatus = payStatusHistory.MonthlyPayStatus || payStatusHistory.monthly_pay_status;
+        const status = parseInt(monthlyPayStatus?.status || monthlyPayStatus?.status_code || 0);
         if (status > 90) hasNPA = true;
         if (status > 0 && status <= 90) hasSMA = true;
         if (status > maxDelay) maxDelay = status;

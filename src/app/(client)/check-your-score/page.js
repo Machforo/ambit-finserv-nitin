@@ -18,6 +18,7 @@ import { MdAccountBalance } from "react-icons/md";
 import { RiTimerFlashFill } from "react-icons/ri";
 import { AiOutlineCheckCircle } from "react-icons/ai";
 import { calculateCibilAnalysis } from "@/src/utils/cibilCalculations";
+import { debugCibilData } from "./debug-cibil";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -231,6 +232,12 @@ const CibilScorePage = () => {
         }
 
         const data = await response.json();
+        
+        // Debug the data structure
+        console.log('=== DEBUGGING CIBIL DATA STRUCTURE ===');
+        debugCibilData(data?.data);
+        console.log('=== END DEBUG ===');
+        
         const fetchedScore =
           data?.data?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset
             ?.TrueLinkCreditReport?.Borrower?.CreditScore?.riskScore;
