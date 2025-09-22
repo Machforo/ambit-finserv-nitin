@@ -8,7 +8,6 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 import Image from "next/image";
 import CibilBanner from "../../../../public/cibil-score-banner.png";
 import CibilMobileView from "../../../assets/images/cibil-mobile.JPG";
-import NewsLetter from "@/src/components/newsLetter";
 import FullScreenLoader from "@/src/components/fullScreenLoader";
 import { DownloadOutlined } from "@ant-design/icons";
 import CreditScoreGauge from "./CreditScore";
@@ -1215,7 +1214,6 @@ const CibilScorePage = () => {
           </div>
         )}
       </div>
-      <NewsLetter />
     </div>
   );
 };

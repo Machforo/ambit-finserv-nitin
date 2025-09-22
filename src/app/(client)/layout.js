@@ -10,8 +10,10 @@ import { usePathname } from "next/navigation";
 const ClientLayout = ({ children }) => {
   const pathname = usePathname();
   
-  // Check if we're on the secured business loan page
+  // Check if we're on pages that should hide the footer
   const isSecuredBusinessLoanPage = pathname === "/apply/secured-business-loan";
+  const isCibilScorePage = pathname === "/check-your-score" || pathname === "/cibil-score";
+  const shouldHideFooter = isSecuredBusinessLoanPage || isCibilScorePage;
   
   useEffect(() => {
     const handleWheel = (e) => {
@@ -34,10 +36,10 @@ const ClientLayout = ({ children }) => {
     <>
       <Navbar />
       {children}
-      {!isSecuredBusinessLoanPage && <Footer />}
+      {!shouldHideFooter && <Footer />}
       
-      {/* Simplify360 Widget Scripts - Only show when not on secured business loan page */}
-      {!isSecuredBusinessLoanPage && (
+      {/* Simplify360 Widget Scripts - Only show when not on pages that should hide footer */}
+      {!shouldHideFooter && (
         <>
           <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
           <Script

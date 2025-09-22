@@ -61,6 +61,7 @@ const CibilScoreAdmin = () => {
   const [deleteId, setDeleteId] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserDetails, setShowUserDetails] = useState(false);
+  const [downloadingReport, setDownloadingReport] = useState(false);
 
   const {
     register,
@@ -140,15 +141,6 @@ const CibilScoreAdmin = () => {
     await getQuery({
       url: fullUrl,
       onSuccess: (result) => {
-        console.log("CIBIL API Response:", result);
-        console.log(
-          "Full response structure:",
-          JSON.stringify(result, null, 2)
-        );
-        console.log("Users data:", result?.data?.users);
-        console.log("Pagination data:", result?.data?.pagination);
-
-        // Check if data is directly in result or result.data
         const usersData =
           result?.data?.users || result?.users || result?.data || [];
         const paginationData = result?.data?.pagination ||
@@ -299,6 +291,55 @@ const CibilScoreAdmin = () => {
     return activeFilters.length;
   };
 
+  // Function to fetch web token and download CIBIL report
+  const downloadCibilReport = async (user) => {
+    try {
+      setDownloadingReport(true);
+      console.log("Downloading CIBIL report for user:", user);
+
+      // First, get the web token
+      const response = await fetch(
+        "https://dev.3.108.103.172.nip.io/api/v1/cibil-wrapper/getProductWebToken",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            clientKey: user.clientKey || "DEFAULT_CLIENT_KEY", // You may need to store this in user data
+            PartnerCustomerId: user.PartnerCustomerId || user.id,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log("Web token response:", data);
+
+      const webToken = data?.data?.GetProductWebTokenResponse?.GetProductWebTokenSuccess?.WebToken;
+      
+      if (!webToken) {
+        throw new Error("Web token not found in response");
+      }
+
+      // Generate the CIBIL report URL
+      const reportUrl = `https://myscore.cibil.com/CreditView/webtokenasset.page?enterprise=AmbitFinvest&pcc=${user.clientKey || "DEFAULT_CLIENT_KEY"}&webtoken=${webToken}`;
+      
+      console.log("Generated report URL:", reportUrl);
+
+      // Open the report in a new tab
+      window.open(reportUrl, '_blank', 'noopener,noreferrer');
+      
+      console.log("CIBIL report opened successfully");
+    } catch (error) {
+      console.error("Error downloading CIBIL report:", error);
+      alert("Error downloading CIBIL report. Please try again.");
+    } finally {
+      setDownloadingReport(false);
+    }
+  };
+
   // Excel download functionality
   const downloadExcel = () => {
     try {
@@ -310,6 +351,7 @@ const CibilScoreAdmin = () => {
         "Email",
         "Mobile Number",
         "Identifier ID",
+        "Identifier Name",
         "Gender",
         "Date of Birth",
         "Created At",
@@ -347,6 +389,7 @@ const CibilScoreAdmin = () => {
             `"${user.email || ""}"`,
             `"${user.mobile_number || ""}"`,
             `"${user.IdentifierId || ""}"`,
+            `"${user.IdentifierName || ""}"`,
             `"${user.gender || ""}"`,
             `"${user.dob ? moment(user.dob).format("DD/MM/YYYY") : ""}"`,
             `"${
@@ -780,19 +823,11 @@ const CibilScoreAdmin = () => {
 
       {/* Table */}
       <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
-        {/* Table Header with Download Button */}
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+        {/* Table Header */}
+        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
           <h3 className="text-lg font-semibold text-gray-900">
             CIBIL Score Data
           </h3>
-          <button
-            onClick={downloadExcel}
-            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center gap-2 text-sm"
-            title="Download all data as Excel"
-          >
-            <Download className="h-4 w-4" />
-            Download Excel
-          </button>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
@@ -836,6 +871,9 @@ const CibilScoreAdmin = () => {
                       </div>
                       <div className="text-xs text-gray-500">
                         ID: {user.IdentifierId || "N/A"}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        Name: {user.IdentifierName || "N/A"}
                       </div>
                       <div className="text-xs text-gray-400 mt-1">
                         {moment(user.created_at).format("DD MMM YYYY, h:mm A")}
@@ -965,16 +1003,26 @@ const CibilScoreAdmin = () => {
 
                   {/* Actions */}
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <button
-                      onClick={() => {
-                        setSelectedUser(user);
-                        setShowUserDetails(true);
-                      }}
-                      className="text-blue-600 hover:text-blue-900 hover:bg-blue-50 p-2 rounded-lg transition-colors"
-                      title="View Details"
-                    >
-                      <Eye className="h-4 w-4" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          setSelectedUser(user);
+                          setShowUserDetails(true);
+                        }}
+                        className="text-blue-600 hover:text-blue-900 hover:bg-blue-50 p-2 rounded-lg transition-colors"
+                        title="View Details"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={() => downloadCibilReport(user)}
+                        disabled={downloadingReport}
+                        className="text-green-600 hover:text-green-900 hover:bg-green-50 p-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        title="Download CIBIL Report"
+                      >
+                        <Download className="h-4 w-4" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -1052,12 +1100,23 @@ const CibilScoreAdmin = () => {
                 <h2 className="text-2xl font-bold text-gray-900">
                   Detailed CIBIL Analysis
                 </h2>
-                <button
-                  onClick={() => setShowUserDetails(false)}
-                  className="text-gray-400 hover:text-gray-600"
-                >
-                  ✕
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => downloadCibilReport(selectedUser)}
+                    disabled={downloadingReport}
+                    className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    title="Download CIBIL Report"
+                  >
+                    <Download className="h-4 w-4" />
+                    {downloadingReport ? "Downloading..." : "Download Report"}
+                  </button>
+                  <button
+                    onClick={() => setShowUserDetails(false)}
+                    className="text-gray-400 hover:text-gray-600"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1099,6 +1158,12 @@ const CibilScoreAdmin = () => {
                       <p className="text-sm text-gray-600">Identifier ID</p>
                       <p className="font-medium">
                         {selectedUser.IdentifierId || "N/A"}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Identifier Name</p>
+                      <p className="font-medium">
+                        {selectedUser.IdentifierName || "N/A"}
                       </p>
                     </div>
                   </div>
