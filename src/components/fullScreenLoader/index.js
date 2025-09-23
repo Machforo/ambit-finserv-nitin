@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Progress, Spin } from "antd";
 import Lottie from "lottie-react";
-import loadingAnimation from "@/src/components/lotti-animation/newLottie.json";
+import loadingAnimation from "@/src/components/lotti-animation/lottiAnimation.json";
 
 const FullScreenLoader = ({
   loading,

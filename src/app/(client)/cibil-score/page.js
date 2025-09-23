@@ -13,6 +13,7 @@ import axios from "axios";
 import apiUrls from "@/src/apis/urls";
 import apiClient from "@/src/apis/apiClient";
 import { calculateCibilAnalysis } from "@/src/utils/cibilCalculations";
+import EnhancedDatePicker from "@/src/components/EnhancedDatePicker/EnhancedDatePicker";
 
 const idTypes = [
   { value: "TaxId", label: "Income Tax ID Number (PAN)" },
@@ -58,6 +59,7 @@ const CibilScore = () => {
   const [resendOtpLoading, setResendOtpLoading] = useState(false);
   const [resendOtpTimer, setResendOtpTimer] = useState(0);
   const [partnerCustomerId, setPartnerCustomerId] = useState("");
+  const [selectedDate, setSelectedDate] = useState();
   const router = useRouter();
   const [formData, setFormData] = useState({
     gender: "Male",
@@ -106,6 +108,11 @@ const CibilScore = () => {
       ...formData,
       [name]: type === "checkbox" ? checked : value,
     });
+  };
+
+  const handleDateChange = (event) => {
+    setFormData({ ...formData, dateOfBirth: event.target.value });
+    setSelectedDate(event.target.value);
   };
 
   // Common function to handle successful authentication and get CIBIL data
@@ -989,13 +996,15 @@ const CibilScore = () => {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-black text-[16px]">Date of Birth</label>
-                <input
-                  type="date"
-                  name="dateOfBirth"
-                  value={formData.dateOfBirth}
-                  className="w-full border border-[#00000080] p-4 rounded focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                  onChange={handleChange}
+                <EnhancedDatePicker
+                  value={selectedDate}
+                  onChange={handleDateChange}
+                  placeholder="Date of Birth"
+                  error=""
+                  minAge={21}
+                  maxAge={60}
+                  label="Date of Birth"
+                  forceMobile={true}
                 />
               </div>
             </div>
