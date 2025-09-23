@@ -6,12 +6,14 @@ import commaNumber from "comma-number";
 import VyaparEligibility from "./VyaparEligibility";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import { RiArrowDropDownLine } from "react-icons/ri";
+import { useRouter } from "next/navigation";
 const EligibilityCalculator = ({
   selectedItem,
   eligibilityHeading,
-  description ="Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you’re eligible for, allowing you to plan more effectively and compare loan options with ease.",
+  description ="Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you're eligible for, allowing you to plan more effectively and compare loan options with ease.",
   eligibilitySubHeading
 }) => {
+  const router = useRouter();
   const [isOpenDropDown, setIsOpenDropDown] = useState(false);
   const [isOpenDropDown2, setIsOpenDropDown2] = useState(false);
   const [value, setValue] = useState(60);
@@ -347,6 +349,7 @@ const EligibilityCalculator = ({
               </div>
               <button
                 type="button"
+                onClick={() => router.push('/apply/unsecured-business-loan')}
                 className="text-[22px] font-bold text-center bg-[#f30402] text-white px-8 py-1 mb-6 mt-2 rounded-md shadow-md"
               >
                 {data.button.applyNow}
@@ -525,6 +528,7 @@ const EligibilityCalculator = ({
               </div>
               <button
                 type="button"
+                onClick={() => router.push('/apply/unsecured-business-loan')}
                 className="text-[22px] font-bold text-center bg-[#f30402] text-white px-8 py-1 mb-6 mt-2 rounded-md shadow-md"
               >
                 {data.button.applyNow}

@@ -4,8 +4,10 @@ import data from "./data.json";
 import { format, parse, differenceInYears } from "date-fns";
 import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import { RiArrowDropDownLine } from "react-icons/ri";
+import { useRouter } from "next/navigation";
 
 export default function VyaparEligibility() {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     dob: "",
     businessVintage: "",
@@ -327,6 +329,7 @@ export default function VyaparEligibility() {
         </div>
         <button
           type="button"
+          onClick={() => router.push('/apply/secured-business-loan')}
           className="text-[22px] font-bold text-center bg-[#f30402] text-white px-8 py-1 mb-6 mt-2 rounded-md shadow-md"
         >
           {data.button.applyNow}
