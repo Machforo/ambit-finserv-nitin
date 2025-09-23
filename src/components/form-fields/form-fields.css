@@ -1,0 +1,151 @@
+/* Form Fields Global Styles */
+.form-field-container {
+  margin-bottom: 12px;
+}
+
+/* Ensure proper label positioning */
+.MuiInputLabel-root {
+  background-color: white;
+  padding: 0 4px;
+  z-index: 1;
+}
+
+/* Prevent label and placeholder overlap */
+.MuiOutlinedInput-root .MuiInputLabel-root {
+  transform: translate(14px, 16px) scale(1);
+}
+
+.MuiOutlinedInput-root .MuiInputLabel-root.Mui-focused,
+.MuiOutlinedInput-root .MuiInputLabel-root.MuiFormLabel-filled {
+  transform: translate(14px, -9px) scale(0.75);
+}
+
+/* Ensure proper input padding with more space */
+.MuiOutlinedInput-input {
+  padding: 16px 16px !important;
+  min-height: 56px !important;
+  line-height: 1.5 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Select field specific styling */
+.MuiSelect-select {
+  padding: 16px 16px !important;
+  min-height: 56px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  width: 100% !important;
+  line-height: 1.5 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Ensure select fields have proper width */
+.MuiFormControl-root {
+  width: 100% !important;
+  min-width: 200px !important;
+}
+
+/* Select field container width */
+.MuiSelect-root {
+  width: 100% !important;
+  min-width: 200px !important;
+}
+
+/* Date input specific styling */
+input[type="date"] {
+  padding: 16px 16px !important;
+  min-height: 56px !important;
+}
+
+/* Placeholder text styling */
+.MuiInputBase-input::placeholder {
+  color: #999999 !important;
+  opacity: 1 !important;
+}
+
+/* Error state styling */
+.MuiFormHelperText-root.Mui-error {
+  color: #d32f2f !important;
+  margin-left: 4px !important;
+}
+
+/* Focus state styling - Red borders only */
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #f30402 !important;
+  border-width: 2px !important;
+}
+
+/* Hover state styling - Red borders on hover */
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #f30402 !important;
+  border-width: 1px !important;
+}
+
+/* Menu item styling */
+.MuiMenuItem-root {
+  font-size: 14px !important;
+  padding: 12px 16px !important;
+}
+
+/* Disabled state styling */
+.MuiInputBase-root.Mui-disabled {
+  background-color: #f5f5f5 !important;
+  color: #666666 !important;
+}
+
+/* Ensure proper spacing for form field containers */
+.form-field-container {
+  margin-bottom: 16px !important;
+}
+
+/* Fix for label positioning to prevent cutoff */
+.MuiFormControl-root {
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+/* Dropdown menu styling */
+.MuiPopover-root .MuiPaper-root {
+  min-width: 300px !important;
+  max-width: 400px !important;
+}
+
+.MuiMenu-root .MuiPaper-root {
+  min-width: 300px !important;
+  max-width: 400px !important;
+}
+
+/* Ensure dropdown options are fully visible */
+.MuiMenuItem-root {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  line-height: 1.4 !important;
+  padding: 12px 16px !important;
+}
+
+/* Additional fixes for text visibility in input fields */
+.MuiInputBase-root {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 56px !important;
+}
+
+.MuiInputBase-input {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 56px !important;
+  padding: 16px 16px !important;
+  line-height: 1.5 !important;
+}
+
+/* Ensure text is centered vertically in all input types */
+input, select, textarea {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 56px !important;
+  padding: 16px 16px !important;
+  line-height: 1.5 !important;
+}

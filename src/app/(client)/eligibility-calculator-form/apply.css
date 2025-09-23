@@ -1,0 +1,348 @@
+.apply-container {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: center;
+  /* height: 100%; */
+}
+
+.form-container {
+  width: 95%; /* Adjusted width to a percentage for responsiveness */
+  max-width: 800px; /* Added max-width for larger screens */
+  padding: 10px 25px 10px 25px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 20px 0 20px 20px; /* Added margin for spacing */
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap; /* Allow items to wrap to the next line */
+  justify-content: space-between;
+  width: 100%;
+}
+
+.flex-item {
+  width: 48%;
+}
+
+.error {
+  color: #f30402;
+}
+
+/* Error field highlight animation */
+.error-highlight {
+  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: 0 0 0 2px #ef4444 !important;
+}
+
+/* Smooth scroll behavior for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+.submit {
+  background-color: #f30402;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 5px;
+  display: block;
+  width: 40%;
+  padding: 10px;
+  transition: background-color 0.3s ease;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.submit:hover {
+  background-color: #b40303;
+}
+
+
+@media only screen and (max-width: 600px){
+  .flex-container{
+    flex-direction: column;
+
+  }
+  .flex-item{
+    width: 100%;
+  }
+}
+/* Form field hover styles - Red borders for all input types */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  transition: border-color 0.2s ease;
+  width: 100% !important;
+  min-width: 200px !important;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+input[type="number"]:hover,
+input[type="date"]:hover,
+select:hover,
+textarea:hover {
+  border-color: #f30402 !important;
+}
+
+/* Ensure form fields have adequate width */
+.form-field-container {
+  width: 100% !important;
+  min-width: 200px !important;
+}
+
+/* Form grid layout improvements */
+#secured-loan-form {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+/* Mobile-first grid layout - Force single column on mobile */
+@media (max-width: 1023px) {
+  #secured-loan-form {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  
+  #secured-loan-form > div {
+    width: 100% !important;
+    margin-bottom: 8px !important;
+    grid-column: 1 !important;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 639px) {
+  #secured-loan-form {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  
+  #secured-loan-form > div {
+    width: 100% !important;
+    margin-bottom: 6px !important;
+  }
+}
+
+#secured-loan-form > div {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* Full-width fields that span both columns */
+#secured-loan-form > div.col-span-1.md\\:col-span-2 {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+/* Override grid constraints for dropdown fields */
+#secured-loan-form .relative {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Ensure Material-UI components use full width */
+#secured-loan-form .MuiFormControl-root {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#secured-loan-form .MuiOutlinedInput-root {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Specific fix for select fields */
+#secured-loan-form .MuiSelect-root {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#secured-loan-form .MuiSelect-select {
+  width: 100% !important;
+  min-width: 0 !important;
+  text-overflow: ellipsis !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+/* Grid column width fixes */
+#secured-loan-form {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+
+#secured-loan-form > div {
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+/* Ensure DOB field height matches other inputs */
+.react-datepicker-wrapper {
+  height: 100%;
+  min-height: 56px;
+}
+
+.react-datepicker__input-container {
+  height: 100%;
+  min-height: 56px;
+}
+
+.react-datepicker__input-container input {
+  height: 100%;
+  min-height: 56px;
+  padding: 16px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+.react-datepicker__input-container input:hover {
+  border-color: #f30402 !important;
+}
+
+.react-datepicker__input-container input:focus {
+  border-color: #f30402 !important;
+  border-width: 2px;
+  outline: none;
+}
+
+/* Remove calendar icon from all date inputs */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  WebkitAppearance: none !important;
+}
+
+input[type="date"]::-webkit-inner-spin-button {
+  display: none !important;
+  WebkitAppearance: none !important;
+}
+
+input[type="date"]::-webkit-clear-button {
+  display: none !important;
+  WebkitAppearance: none !important;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  padding: 0 !important;
+}
+
+/* Firefox */
+input[type="date"]::-moz-calendar-picker-indicator {
+  display: none !important;
+}
+
+/* Edge */
+input[type="date"]::-ms-clear {
+  display: none !important;
+}
+
+input[type="date"]::-ms-expand {
+  display: none !important;
+}
+
+/* Prominent GST Radio Button Styles */
+.gst-radio-container {
+  border: 2px solid #f30402;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.gst-radio-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-right: 1px solid #f30402;
+}
+
+.gst-radio-option:last-child {
+  border-right: none;
+}
+
+.gst-radio-option:hover {
+  background-color: #fef2f2;
+}
+
+.gst-radio-input {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  accent-color: #f30402;
+}
+
+.gst-radio-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Mobile sticky submit button */
+.mobile-sticky-submit {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  padding: 16px;
+  z-index: 40;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Bottom padding for mobile to account for sticky button */
+.mobile-bottom-padding {
+  height: 80px;
+}
+
+@media (min-width: 768px) {
+  .mobile-sticky-submit,
+  .mobile-bottom-padding {
+    display: none;
+  }
+}
+
+/* Override Tailwind CSS grid classes for mobile */
+@media (max-width: 1023px) {
+  .md\\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .md\\:gap-2 {
+    gap: 16px !important;
+  }
+}
+
+/* Force single column on all mobile devices */
+@media (max-width: 1023px) {
+  #secured-loan-form {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+  }
+  
+  #secured-loan-form > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+}

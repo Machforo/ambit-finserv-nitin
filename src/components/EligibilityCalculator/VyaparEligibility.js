@@ -98,8 +98,17 @@ export default function VyaparEligibility() {
     const eligibleEMIIncomeBased =
       (annualTurnover * profitMargin * FOIR) / 12 -
       existingmonthlyEMIObligations;
+
+    // Check if eligibleEMIIncomeBased is less than 0, set eligibility to 0
+    if (eligibleEMIIncomeBased <= 0) {
+      setEligibilityIncome(0);
+      setEligibilityProperty(0);
+      setFinalEligibility(0);
+      return;
+    }
+
     // Reverse calculate the Principal amount from Eligible EMI for 180 months and 12% interest
-    const monthlyInterestRate12 = 0.12 / 12; // 12% annual interest rate
+    const monthlyInterestRate12 = 0.18 / 12; // 18% annual interest rate
     const numberOfMonths180 = 180; // 180 months
 
     const principalIncomeBased =

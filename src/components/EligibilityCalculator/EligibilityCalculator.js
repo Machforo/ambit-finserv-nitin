@@ -143,7 +143,13 @@ const EligibilityCalculator = ({
     const eligibleEMIIncomeBased =
       (annualTurnover * profitMargin * FOIR) / 12 - existingEmiObligations;
 
-    const monthlyInterestRate = 0.18 / 12;
+    // Check if eligibleEMIIncomeBased is less than 0, set eligibility to 0
+    if (eligibleEMIIncomeBased <= 0) {
+      setEligibility(0);
+      return;
+    }
+
+    const monthlyInterestRate = 0.18 / 12; // 18% annual interest rate
     const numberOfMonths = 36;
 
     const principalIncomeBased =

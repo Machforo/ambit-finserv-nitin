@@ -13,8 +13,9 @@ const ClientLayout = ({ children }) => {
   // Check if we're on pages that should hide the footer and Simplify360 bot
   const isSecuredBusinessLoanPage = pathname === "/apply/secured-business-loan";
   const isCibilScorePage = pathname === "/check-your-score" || pathname === "/cibil-score";
-  const shouldHideFooter = isSecuredBusinessLoanPage || isCibilScorePage;
-  const shouldHideSimplify360 = isSecuredBusinessLoanPage || isCibilScorePage;
+  const isEligibilityCalculatorPage = pathname === "/eligibility-calculator-form";
+  const shouldHideFooter = isSecuredBusinessLoanPage || isCibilScorePage || isEligibilityCalculatorPage;
+  const shouldHideSimplify360 = isSecuredBusinessLoanPage || isCibilScorePage || isEligibilityCalculatorPage;
   
   useEffect(() => {
     const handleWheel = (e) => {
