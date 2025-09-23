@@ -71,6 +71,16 @@ const CibilScore = () => {
     conditionsAccepted: false,
   });
 
+  // Screen reload functionality when component mounts (only once)
+  useEffect(() => {
+    // Check if this is the first visit to prevent infinite reload loop
+    const hasReloaded = sessionStorage.getItem('cibil-score-reloaded');
+    if (!hasReloaded) {
+      sessionStorage.setItem('cibil-score-reloaded', 'true');
+      window.location.reload();
+    }
+  }, []);
+
   // ClientKey and PartnerCustomerId will be generated dynamically based on user existence
   // useEffect(() => {
   //   setClientKey(`MAN-${Math.floor(100000000 + Math.random() * 900000000)}`);

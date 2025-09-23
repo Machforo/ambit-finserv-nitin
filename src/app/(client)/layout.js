@@ -10,10 +10,11 @@ import { usePathname } from "next/navigation";
 const ClientLayout = ({ children }) => {
   const pathname = usePathname();
   
-  // Check if we're on pages that should hide the footer
+  // Check if we're on pages that should hide the footer and Simplify360 bot
   const isSecuredBusinessLoanPage = pathname === "/apply/secured-business-loan";
   const isCibilScorePage = pathname === "/check-your-score" || pathname === "/cibil-score";
   const shouldHideFooter = isSecuredBusinessLoanPage || isCibilScorePage;
+  const shouldHideSimplify360 = isSecuredBusinessLoanPage || isCibilScorePage;
   
   useEffect(() => {
     const handleWheel = (e) => {
@@ -38,8 +39,8 @@ const ClientLayout = ({ children }) => {
       {children}
       {!shouldHideFooter && <Footer />}
       
-      {/* Simplify360 Widget Scripts - Only show when not on pages that should hide footer */}
-      {!shouldHideFooter && (
+      {/* Simplify360 Widget Scripts - Only show when not on pages that should hide Simplify360 */}
+      {!shouldHideSimplify360 && (
         <>
           <link rel="stylesheet" href="https://d2m39s2m8ekg0f.cloudfront.net/simplify360Style.css" />
           <Script
