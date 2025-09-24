@@ -124,6 +124,8 @@ const Navbar = () => {
     // { name: "Top-Up Loan", link: "/topup-loan" },
     { name: "Awards", link: "/awards" },
     { name: "FAQs", link: "/FAQ" },
+    { name: "Free Cibil Score", link: "/cibil-score" },
+    { name: "1 Min Eligibility Test", link: "/eligibility-calculator-form" },
     // { name: "Pay EMI using QR", link: "/payment-via-emi" },
   ];
 
