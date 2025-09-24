@@ -211,6 +211,7 @@ const apiUrls = {
   },
   eligibilityCalculator: {
     addEligibilityCalculator: "/api/v1/eligibility-calculator/add",
+    getEligibilityCalculator: "/api/v1/eligibility-calculator/get",
     updateEligibilityCalculator: "/api/v1/eligibility-calculator/update",
     checkEligibilityCalculator: "/api/v1/eligibility-calculator/check",
     getEligibilityCalculatorById: "/api/v1/eligibility-calculator/getById",

@@ -35,6 +35,7 @@ import { CiBitcoin, CiBoxList } from "react-icons/ci";
 import { GiLaurelsTrophy } from "react-icons/gi";
 import { IoDocumentText } from "react-icons/io5";
 import { PiAddressBookFill } from "react-icons/pi";
+import { MdCalculate } from "react-icons/md";
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [RegulatoryOpen, setRegulatoryOpen] = useState(false);
@@ -526,6 +527,16 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                   >
                     <CiBitcoin size={16} />
                     Cibil Score
+                  </Link>
+                  <Link
+                    href="/admin/eligibility-calculator"
+                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                      pathname.includes("calendar") &&
+                      "bg-graydark dark:bg-meta-4"
+                    }`}
+                  >
+                    <MdCalculate size={16} />
+                    Eligibility Calculator
                   </Link>
 
                 </li>
