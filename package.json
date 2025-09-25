@@ -5,7 +5,7 @@
   "proxy": "https://nupaybiz.com",
   "scripts": {
     "dev": "next dev",
-    "build": "NODE_OPTIONS='--max-old-space-size=6144 --max-semi-space-size=256 --optimize-for-size' next build",
+    "build": "NODE_OPTIONS='--max-old-space-size=6144 --max-semi-space-size=256 --gc-interval=100' next build",
     "start": "next start",
     "lint": "next lint"
   },
