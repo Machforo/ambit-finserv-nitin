@@ -1,8 +1,8 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import CibilBanner from "/cibil-score-banner.png";
-import CibilLogo from "/cibil-logo.png";
+import CibilBanner from "../../../../public/cibil-score-banner.png";
+import CibilLogo from "../../../../public/cibil-logo.png";
 import CibilMobileView from "../../../assets/images/cibil-mobile.JPG";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
