@@ -5,8 +5,13 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
+  // Exclude large directories from build
+  exclude: ['public/business-cards/**/*'],
   images: {
     domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com","s3.ap-south-1.amazonaws.com","ambittestbuckets.s3.ap-south-1.amazonaws.com"],
+    formats: ['image/webp', 'image/avif'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   webpack: (config) => {
     config.resolve.alias.canvas = false;
@@ -25,21 +30,6 @@ const nextConfig = {
         },
       },
     };
-
-    // Exclude large files from build
-    config.module.rules.push({
-      test: /\.(png|jpe?g|gif|svg)$/i,
-      exclude: /public\/business-cards/,
-      use: [
-        {
-          loader: 'file-loader',
-          options: {
-            publicPath: '/_next/static/images/',
-            outputPath: 'static/images/',
-          },
-        },
-      ],
-    });
 
     return config;
   },

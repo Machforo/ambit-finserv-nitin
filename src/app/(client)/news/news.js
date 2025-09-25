@@ -4,7 +4,7 @@ import BackToTop from "@/src/components/BackToTop";
 import ChatWithUs from "@/src/components/ChatWithUs";
 import HeroSection from "@/src/components/heroSection";
 import banner from "@/src/assets/images/news11.png";
-import NewsBanner2 from "@/public/banners/news2.png"
+import NewsBanner2 from "/banners/news2.png"
 import LoanSection from "@/src/components/loanComponentCategory";
 import NewsLetter from "@/src/components/newsLetter";
 import useGetQuery from "@/src/hooks/getQuery.hook";
