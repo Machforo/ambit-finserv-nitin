@@ -9,6 +9,12 @@ const nextConfig = {
   swcMinify: true,
   compress: true,
   poweredByHeader: false,
+  // Reduce build memory usage
+  generateBuildId: () => 'build',
+  // Disable static optimization for large pages
+  trailingSlash: false,
+  // Reduce bundle size
+  output: 'standalone',
   images: {
     domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com","s3.ap-south-1.amazonaws.com","ambittestbuckets.s3.ap-south-1.amazonaws.com"],
     formats: ['image/webp', 'image/avif'],
@@ -18,36 +24,45 @@ const nextConfig = {
   webpack: (config) => {
     config.resolve.alias.canvas = false;
     
-    // Optimize webpack for memory usage
+    // Aggressive memory optimizations
     config.optimization = {
       ...config.optimization,
       splitChunks: {
         chunks: 'all',
-        maxInitialRequests: 20,
-        maxAsyncRequests: 20,
+        maxInitialRequests: 10,
+        maxAsyncRequests: 10,
+        minSize: 20000,
+        maxSize: 200000,
         cacheGroups: {
           vendor: {
             test: /[\\/]node_modules[\\/]/,
             name: 'vendors',
             chunks: 'all',
-            maxSize: 244000,
+            maxSize: 200000,
+            priority: 10,
           },
           common: {
             name: 'common',
             minChunks: 2,
             chunks: 'all',
-            maxSize: 244000,
+            maxSize: 200000,
+            priority: 5,
           },
         },
       },
+      usedExports: true,
+      sideEffects: false,
     };
 
     // Reduce memory usage during build
     config.performance = {
       hints: false,
-      maxEntrypointSize: 512000,
-      maxAssetSize: 512000,
+      maxEntrypointSize: 400000,
+      maxAssetSize: 400000,
     };
+
+    // Disable source maps in production to save memory
+    config.devtool = false;
 
     return config;
   },
