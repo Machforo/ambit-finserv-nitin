@@ -725,51 +725,75 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         formData.mobile_number.length === 10
       ) {
         try {
-          postQuery({
-            url: apiUrls?.loanApplications?.checkLoanApplications,
-            postData: { mobile_number: formData.mobile_number },
-            onSuccess: (response) => {
-              const expirationDate = new Date(
-                Date.now() + 365 * 24 * 60 * 60 * 1000
-              ).toUTCString();
-              document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
-              toast.success("Loan application already exists");
-              // Immediate redirect without delay
-              // try {
-              //   router.push("/apply/loan-already-exists");
-              //   console.log("Redirecting to loan-already-exists page");
-              // } catch (error) {
-              //   console.error("Error redirecting:", error);
-              // }
-            },
-            onFail: async (error) => {
-              console.log(error, "seterrorlog");
 
-              const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-              setOtp(generatedOtp);
+          const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+          setOtp(generatedOtp);
 
-              const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+          const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
 
-              try {
-                const response = await axios.get(url);
-                setOtpSent(true);
-              } catch (error) {
-                console.error("Error sending SMS:", error);
-              } finally {
-                setOtpSent(true); // Always enable OTP field regardless of SMS API success
-                toast.success("OTP Sent Successfully!", {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                });
-              }
-            },
-          });
+          try {
+            const response = await axios.get(url);
+            setOtpSent(true);
+          } catch (error) {
+            console.error("Error sending SMS:", error);
+          } finally {
+            setOtpSent(true); // Always enable OTP field regardless of SMS API success
+            toast.success("OTP Sent Successfully!", {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
+            });
+          }
+
+
+
+
+
+
+
+          // postQuery({
+          //   url: apiUrls?.loanApplications?.checkLoanApplications,
+          //   postData: { mobile_number: formData.mobile_number },
+          //   onSuccess: (response) => {
+          //     const expirationDate = new Date(
+          //       Date.now() + 365 * 24 * 60 * 60 * 1000
+          //     ).toUTCString();
+          //     document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
+          //     toast.success("Loan application already exists");
+          //   },
+          //   onFail: async (error) => {
+          //     console.log(error, "seterrorlog");
+
+          //     const generatedOtp = Math.floor(1000 + Math.random() * 9000);
+          //     setOtp(generatedOtp);
+
+          //     const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+
+          //     try {
+          //       const response = await axios.get(url);
+          //       setOtpSent(true);
+          //     } catch (error) {
+          //       console.error("Error sending SMS:", error);
+          //     } finally {
+          //       setOtpSent(true); 
+          //       toast.success("OTP Sent Successfully!", {
+          //         position: "top-right",
+          //         autoClose: 3000,
+          //         hideProgressBar: false,
+          //         closeOnClick: true,
+          //         pauseOnHover: true,
+          //         draggable: true,
+          //         progress: undefined,
+          //         style: { marginTop: "60px" },
+          //       });
+          //     }
+          //   },
+          // });
         } catch (error) {
           console.error("Error sending OTP:", error);
           toast.error("Error sending OTP. Please try again.", {
