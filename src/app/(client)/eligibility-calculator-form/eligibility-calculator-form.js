@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import MaterialInput from "@/src/components/form-fields/MaterialInput";
@@ -42,6 +42,30 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     city: "",
     state: "",
     loan_type: "secured business loan",
+  });
+
+  // State to collect all calculator data
+  const [calculatorData, setCalculatorData] = useState({
+    // Common fields for both loan types
+    dob: "",
+    businessVintage: 0,
+    annualTurnover: 0,
+    natureOfBusiness: "",
+    avgMonthlyBankBalance: 0,
+    existingEmiObligations: 0,
+    existingmonthlyEMIObligations: 0, // For VyaparEligibility component
+    
+    // Fields specific to secured loans (VyaparEligibility)
+    propertyType: "",
+    propertyValue: 0,
+    
+    // Calculated eligibility results
+    eligibilityAmount: 0,
+    eligibilityType: "", // "income-based" or "property-based"
+    
+    // Additional metadata
+    calculationTimestamp: null,
+    userAge: null,
   });
 
   useEffect(() => {
@@ -197,6 +221,231 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     setFormData({ ...formData, dob: event.target.value });
     setSelectedDate(event.target.value);
   };
+
+  // Function to handle calculator data updates
+  const handleCalculatorDataUpdate = useCallback((data) => {
+    // Only log if there are meaningful changes (not empty values)
+    const hasMeaningfulData = Object.values(data).some(value => 
+      value !== "" && value !== 0 && value !== null && value !== undefined
+    );
+    
+    if (hasMeaningfulData) {
+      console.log("Calculator data update received:", data);
+    }
+    
+    setCalculatorData(prev => {
+      const newData = {
+        ...prev,
+        ...data,
+        calculationTimestamp: new Date().toISOString(),
+      };
+      
+      if (hasMeaningfulData) {
+        console.log("Updated calculator data:", newData);
+      }
+      
+      return newData;
+    });
+    
+    // Track calculator data updates
+    trackClarityEvent("calculatorDataUpdated", {
+      loanType: formData.loan_type,
+      hasPropertyData: !!data.propertyType,
+      annualTurnover: data.annualTurnover,
+      eligibilityAmount: data.eligibilityAmount
+    });
+  }, [formData.loan_type]);
+
+  // Function to handle eligibility calculation results
+  const handleEligibilityResult = useCallback((result) => {
+    setCalculatorData(prev => ({
+      ...prev,
+      eligibilityAmount: result.amount,
+      eligibilityType: result.type,
+      calculationTimestamp: new Date().toISOString(),
+    }));
+    
+    // Track eligibility calculation
+    trackClarityEvent("eligibilityCalculated", {
+      loanType: formData.loan_type,
+      eligibilityAmount: result.amount,
+      eligibilityType: result.type
+    });
+  }, [formData.loan_type]);
+
+  // Function to submit all data when user clicks "Check Eligibility"
+  const handleEligibilitySubmission = async (latestCalculatorData = null) => {
+    try {
+      setLoading(true);
+      
+      // Get stored form data
+      const storedFormData = JSON.parse(localStorage.getItem('eligibilityFormData') || '{}');
+      console.log("Stored form data:", storedFormData);
+      console.log("Current calculator data:", calculatorData);
+      console.log("Latest calculator data from component:", latestCalculatorData);
+      console.log("EMI Obligations - existingEmiObligations:", latestCalculatorData?.existingEmiObligations);
+      console.log("EMI Obligations - existingmonthlyEMIObligations:", latestCalculatorData?.existingmonthlyEMIObligations);
+      
+      // Use latest data if provided, otherwise use state
+      const finalCalculatorData = latestCalculatorData || calculatorData;
+      
+      // Combine all data
+      const submissionData = {
+        // Basic user information from first form
+        ...storedFormData,
+        
+        // Calculator data - Business Information
+        businessVintage: finalCalculatorData.businessVintage,
+        annualTurnover: finalCalculatorData.annualTurnover,
+        natureOfBusiness: finalCalculatorData.natureOfBusiness,
+        avgMonthlyBankBalance: finalCalculatorData.avgMonthlyBankBalance,
+        existingEmiObligations: finalCalculatorData.existingEmiObligations || finalCalculatorData.existingmonthlyEMIObligations,
+        
+        // Calculator data - Property Information (for secured loans)
+        propertyType: finalCalculatorData.propertyType,
+        propertyValue: finalCalculatorData.propertyValue,
+        
+        // Calculator data - Eligibility Results
+        eligibilityAmount: finalCalculatorData.eligibilityAmount,
+        eligibilityType: finalCalculatorData.eligibilityType,
+        
+        // Calculator data - Metadata
+        calculationTimestamp: finalCalculatorData.calculationTimestamp,
+        userAge: finalCalculatorData.userAge,
+        
+        // Additional metadata
+        eligibilitySubmissionTimestamp: new Date().toISOString(),
+      };
+
+      // Submit to API
+      postQuery({
+        url: apiUrls?.eligibilityCalculator?.addEligibilityCalculator,
+        postData: submissionData,
+        onSuccess: async () => {
+          localStorage.setItem("thankyou", "form");
+          toast.success("Eligibility check completed successfully");
+          
+          // Track successful eligibility check submission
+          trackClarityEvent("eligibilityCheckSubmitted", {
+            loanType: storedFormData.loan_type,
+            utmSource: storedFormData.utm_source,
+            utmMedium: storedFormData.utm_medium,
+            utmCampaign: storedFormData.utm_campaign,
+            eligibilityAmount: calculatorData.eligibilityAmount
+          });
+          
+          // Upgrade session for recording priority
+          if (typeof window !== 'undefined' && window.clarity) {
+            window.clarity("upgrade", "eligibility check submitted");
+          }
+
+          // Marketing Cloud API integration
+          try {
+            console.log("Starting Marketing Cloud API integration...");
+            const marketingCloudResponse = await sendToMarketingCloud(storedFormData);
+            if (marketingCloudResponse && marketingCloudResponse.success) {
+              console.log("Data sent to Marketing Cloud successfully:", marketingCloudResponse);
+            } else {
+              console.error("Failed to send data to Marketing Cloud");
+            }
+          } catch (error) {
+            console.error("Error in Marketing Cloud integration:", error);
+          }
+
+          // Facebook Conversion API call
+          try {
+            const eventData = [
+              {
+                event_name: "Lead",
+                event_time: Math.floor(Date.now() / 1000),
+                user_data: {
+                  em: [""],
+                  ph: [storedFormData.phone_number ? storedFormData.phone_number : ""],
+                  client_ip_address: "",
+                  client_user_agent: navigator.userAgent,
+                  fbc: "",
+                  fbp: "",
+                },
+                custom_data: {
+                  currency: "INR",
+                  value: calculatorData.eligibilityAmount || 0,
+                  content_name: "Eligibility Calculator Form",
+                  content_category: "Eligibility Check",
+                  content_type: "form_submit",
+                },
+                event_source_url: window.location.href,
+                action_source: "website",
+              },
+            ];
+
+            const formDataForFB = new FormData();
+            formDataForFB.append("data", JSON.stringify(eventData));
+            formDataForFB.append(
+              "access_token",
+              "EAAM3rU8tSXABPJZBLv0JysPizq53SACzdWQPgtasQkyXENZAEGD9NbUSNXpcCsGAzzJNRyPeKXyp8GV43TsKmJJ9P1K6x0Ax7SlcYeWHHGqH1vxFnNEi8WcGfZCOgLvjW1dxlDekXRCuyGbkPRzA1ixui2lZB8mSsWKl2x1Wspo6gBSfIbIzHybCFj7iep168wZDZD"
+            );
+
+            const fbResponse = await fetch(
+              "https://graph.facebook.com/v23.0/500942765698315/events",
+              {
+                method: "POST",
+                body: formDataForFB,
+              }
+            );
+
+            if (fbResponse.ok) {
+              console.log("Facebook Conversion API call successful");
+            } else {
+              console.error("Facebook Conversion API call failed:", await fbResponse.text());
+            }
+          } catch (error) {
+            console.error("Error calling Facebook Conversion API:", error);
+          }
+
+          // WhatsApp message
+          try {
+            const response = await axios.post(
+              "/api/unified/v2/send",
+              {
+                mobile_number: storedFormData.phone_number,
+              },
+              {
+                headers: {
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+
+            if (!response?.data?.success) {
+              console.error("Failed to send WhatsApp message:", response?.data?.error || response.statusText);
+            }
+          } catch (error) {
+            console.error("Error sending WhatsApp message:", error);
+          }
+
+          // Clear stored data
+          localStorage.removeItem('eligibilityFormData');
+          
+        },
+        onFail: (error) => {
+          console.log(error, "seterrorlog");
+          
+          if (error?.response?.data?.message?.includes("already exists") || 
+              error?.response?.data?.message?.includes("duplicate")) {
+            toast.error("Eligibility check already exists for this mobile number");
+          } else {
+            toast.error("Failed to submit eligibility check. Please try again.");
+          }
+        },
+      });
+      
+    } catch (error) {
+      console.error("Error in eligibility submission:", error);
+      toast.error("An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
   const validate = () => {
     const errors = {};
 
@@ -348,224 +597,53 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     }
 
     if (validate()) {
+      console.log("Validation passed, otpVerification:", otpVerification);
       if (otpVerification) {
+        console.log("OTP verification passed, calling verify()");
         if (verify()) {
-          setSubmitting(true); // Set submitting to true when submission starts
-          const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
-
+          console.log("Verify passed, setting currentStep to 2");
+          // Just proceed to calculator without API call
+          setCurrentStep(2);
+          
+          // Track form completion
+          trackClarityEvent("eligibilityFormCompleted", {
+            loanType: formData.loan_type,
+            utmSource: source,
+            utmMedium: medium,
+            utmCampaign: campaign
+          });
+          
           // Set cookie manually (expires in 1 year)
+          const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
           const expirationDate = new Date(
             Date.now() + 365 * 24 * 60 * 60 * 1000
           ).toUTCString();
           document.cookie = `uniqueID=${uniqueID}; expires=${expirationDate}; path=/`;
-
-          postQuery({
-            url: apiUrls?.eligibilityCalculator?.addEligibilityCalculator,
-            postData: {
-              name: formData.name,
-              dob: formData.dob,
-              phone_number: formData.phone_number,
-              otp: enteredOtp,
-              city: formData.city,
-              state: formData.state,
-              loan_type: formData.loan_type,
-              utm_source: source,
-              utm_medium: medium,
-              utm_campaign: campaign,
-            },
-            onSuccess: async () => {
-              localStorage.setItem("thankyou", "form");
-              toast.success("Eligibility check completed successfully");
-              
-              // Track successful eligibility check submission
-              trackClarityEvent("eligibilityCheckSubmitted", {
-                loanType: formData.loan_type,
-                utmSource: source,
-                utmMedium: medium,
-                utmCampaign: campaign
-              });
-              
-              // Upgrade session for recording priority
-              if (typeof window !== 'undefined' && window.clarity) {
-                window.clarity("upgrade", "eligibility check submitted");
-              }
-
-              // Marketing Cloud API integration
-              try {
-                console.log("Starting Marketing Cloud API integration...");
-
-                // Send data to Marketing Cloud via our API route
-                const marketingCloudResponse = await sendToMarketingCloud(
-                  formData
-                );
-                if (marketingCloudResponse && marketingCloudResponse.success) {
-                  console.log(
-                    "Data sent to Marketing Cloud successfully:",
-                    marketingCloudResponse
-                  );
-                  // toast.success("Data synced with Marketing Cloud");
-                } else {
-                  console.error("Failed to send data to Marketing Cloud");
-                  // toast.error("Failed to sync with Marketing Cloud");
-                }
-              } catch (error) {
-                console.error("Error in Marketing Cloud integration:", error);
-                toast.error("Marketing Cloud integration failed");
-              }
-
-              // Facebook Conversion API call
-              try {
-                const eventData = [
-                  {
-                    event_name: "Lead",
-                    event_time: Math.floor(Date.now() / 1000),
-                    user_data: {
-                      em: [""], // No email field in simplified form
-                      ph: [
-                        formData.phone_number ? formData.phone_number : "",
-                      ],
-                      client_ip_address: "",
-                      client_user_agent: navigator.userAgent,
-                      fbc: "",
-                      fbp: "",
-                    },
-                    custom_data: {
-                      currency: "INR",
-                      value: 0,
-                      content_name: "Eligibility Calculator Form",
-                      content_category: "Eligibility Check",
-                      content_type: "form_submit",
-                    },
-                    event_source_url: window.location.href,
-                    action_source: "website",
-                  },
-                ];
-
-                const formDataForFB = new FormData();
-                formDataForFB.append("data", JSON.stringify(eventData));
-                formDataForFB.append(
-                  "access_token",
-                  "EAAM3rU8tSXABPJZBLv0JysPizq53SACzdWQPgtasQkyXENZAEGD9NbUSNXpcCsGAzzJNRyPeKXyp8GV43TsKmJJ9P1K6x0Ax7SlcYeWHHGqH1vxFnNEi8WcGfZCOgLvjW1dxlDekXRCuyGbkPRzA1ixui2lZB8mSsWKl2x1Wspo6gBSfIbIzHybCFj7iep168wZDZD"
-                );
-
-                const fbResponse = await fetch(
-                  "https://graph.facebook.com/v23.0/500942765698315/events",
-                  {
-                    method: "POST",
-                    body: formDataForFB,
-                  }
-                );
-
-                if (fbResponse.ok) {
-                  console.log("Facebook Conversion API call successful");
-                } else {
-                  console.error(
-                    "Facebook Conversion API call failed:",
-                    await fbResponse.text()
-                  );
-                }
-              } catch (error) {
-                console.error("Error calling Facebook Conversion API:", error);
-              }
-              // toast.success("Request submitted successfully!", {
-              //   position: "top-right",
-              //   autoClose: 3000,
-              //   hideProgressBar: false,
-              //   closeOnClick: true,
-              //   pauseOnHover: true,
-              //   draggable: true,
-              //   progress: undefined,
-              //   style: { marginTop: "60px" },
-              // });
-
-              // Make the API call to send the WhatsApp message
-              try {
-                const response = await axios.post(
-                  "/api/unified/v2/send",
-                  {
-                    mobile_number: formData.phone_number,
-                  },
-                  {
-                    headers: {
-                      "Content-Type": "application/json",
-                    },
-                  }
-                );
-
-                if (response?.data?.success) {
-                  // WhatsApp message sent successfully
-                  // toast.success("WhatsApp message sent successfully!", { ... });
-                } else {
-                  console.error(
-                    "Failed to send WhatsApp message:",
-                    response?.data?.error || response.statusText
-                  );
-                  toast.error("Failed to send WhatsApp message.", {
-                    position: "top-right",
-                    autoClose: 3000,
-                    hideProgressBar: false,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    style: { marginTop: "60px" },
-                  });
-                }
-              } catch (error) {
-                console.error("Error sending WhatsApp message:", error);
-                // toast.error(
-                //   "Error sending WhatsApp message. Please try again.",
-                //   {
-                //     position: "top-right",
-                //     autoClose: 3000,
-                //     hideProgressBar: false,
-                //     closeOnClick: true,
-                //     pauseOnHover: true,
-                //     draggable: true,
-                //     progress: undefined,
-                //     style: { marginTop: "60px" },
-                //   }
-                // );
-              }
-
-              // Store form data for eligibility results
-              sessionStorage.setItem('eligibilityFormData', JSON.stringify(formData));
-              // Move to step 2 (calculator)
-              setCurrentStep(2);
-              // router.push(
-              //   `/apply/secured-business-loan/document-upload?constitution=${formData.constitution}&ownershipProof=${formData.ownership_proof}`
-              // );
-            },
-            onFail: (error) => {
-              console.log(error, "seterrorlog");
-              
-              // Check if it's a duplicate entry error
-              if (error?.response?.data?.message?.includes("already exists") || 
-                  error?.response?.data?.message?.includes("duplicate")) {
-                toast.error("Eligibility check already exists for this mobile number", {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                });
-              } else {
-                toast.error("Failed to submit eligibility check. Please try again.", {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
-                });
-              }
-            },
-          });
+          
+          // Store form data for later submission
+          localStorage.setItem('eligibilityFormData', JSON.stringify({
+            // Basic user information
+            name: formData.name,
+            dob: formData.dob,
+            phone_number: formData.phone_number,
+            otp: enteredOtp,
+            city: formData.city,
+            state: formData.state,
+            loan_type: formData.loan_type,
+            
+            // UTM tracking data
+            utm_source: source,
+            utm_medium: medium,
+            utm_campaign: campaign,
+            
+            // Additional metadata
+            formSubmissionTimestamp: new Date().toISOString(),
+            sessionId: uniqueID,
+          }));
+          
+          toast.success("Proceeding to eligibility calculator...");
+          setSubmitting(false); // Reset submitting state
+          return;
         }
       }
       if (!otpVerification) {
@@ -1111,6 +1189,11 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                         : " "
                     }
                     eligibilitySubHeading=""
+                    onDataUpdate={handleCalculatorDataUpdate}
+                    onEligibilityResult={handleEligibilityResult}
+                    prefilledDob={formData.dob}
+                    onEligibilitySubmission={handleEligibilitySubmission}
+                    loading={loading}
                   />
                 </div>
 

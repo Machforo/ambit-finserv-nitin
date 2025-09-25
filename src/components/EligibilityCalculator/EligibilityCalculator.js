@@ -11,7 +11,12 @@ const EligibilityCalculator = ({
   selectedItem,
   eligibilityHeading,
   description ="Ambit Finvest offers you the maximum business loan against your property. Simply enter your details, and our secured business loan eligibility calculator will quickly estimate the loan amount you're eligible for, allowing you to plan more effectively and compare loan options with ease.",
-  eligibilitySubHeading
+  eligibilitySubHeading,
+  onDataUpdate,
+  onEligibilityResult,
+  prefilledDob,
+  onEligibilitySubmission,
+  loading
 }) => {
   const router = useRouter();
   const [isOpenDropDown, setIsOpenDropDown] = useState(false);
@@ -69,7 +74,7 @@ const EligibilityCalculator = ({
     setIsOpenDropDown2(!isOpenDropDown2);
   };
   const [formData, setFormData] = useState({
-    dob: "",
+    dob: prefilledDob || "",
     businessVintage: 0,
     annualTurnover: 0,
     natureOfBusiness: "",
@@ -83,6 +88,16 @@ const EligibilityCalculator = ({
   useEffect(() => {
     setErrors((prev) => ({ ...prev, dob: "" }));
   }, [formData.dob]);
+
+  // Update DOB when prefilledDob changes
+  useEffect(() => {
+    if (prefilledDob) {
+      setFormData(prev => ({
+        ...prev,
+        dob: prefilledDob
+      }));
+    }
+  }, [prefilledDob]);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -90,6 +105,23 @@ const EligibilityCalculator = ({
       [name]: value,
     });
   };
+
+  // Update parent component when form data changes
+  useEffect(() => {
+    if (onDataUpdate) {
+      onDataUpdate(formData);
+    }
+  }, [formData]); // Removed onDataUpdate from dependencies to prevent infinite loop
+
+  // Update parent component when eligibility is calculated
+  useEffect(() => {
+    if (onEligibilityResult && eligibility > 0) {
+      onEligibilityResult({
+        amount: eligibility,
+        type: "income-based"
+      });
+    }
+  }, [eligibility]); // Removed onEligibilityResult from dependencies to prevent infinite loop
   console.log(errors, "errors");
 
   const validateForm = () => {
@@ -209,16 +241,21 @@ const EligibilityCalculator = ({
                   Date of Birth (DD/MM/YYYY):
                   <span style={{ color: "red" }}>*</span>
                   <input
-                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-gray-100 cursor-not-allowed"
                     type="date"
                     name="dob"
                     value={formData.dob}
                     onChange={handleChange}
+                    readOnly
+                    disabled
                   />
                 </label>
                 {errors.dob && (
                   <p className="text-red-500 text-xs italic">{errors.dob}</p>
                 )}
+                <p className="text-xs text-gray-500 mt-1">
+                  Date of birth is automatically filled from your profile
+                </p>
               </div>
 
               <div className="mb-4">
@@ -327,10 +364,20 @@ const EligibilityCalculator = ({
               </div>
 
               <button
-                className="bg-[#f30402] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                type="submit"
+                className="bg-[#f30402] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50 disabled:cursor-not-allowed"
+                type="button"
+                onClick={() => {
+                  if (validateForm()) {
+                    calculateEligibility();
+                    console.log("EligibilityCalculator - Sending form data:", formData);
+                    if (onEligibilitySubmission) {
+                      onEligibilitySubmission(formData);
+                    }
+                  }
+                }}
+                disabled={loading}
               >
-                Calculate Eligibility
+                {loading ? "Submitting..." : "Check Eligibility"}
               </button>
             </form>
             <div className="border-r-2 border-black border-dashed h-[auto] w-[10px]"></div>
@@ -357,7 +404,13 @@ const EligibilityCalculator = ({
             </div>
           </div>
         ) : selectedItem === "Vyapar Loan" ? (
-          <VyaparEligibility />
+          <VyaparEligibility 
+            onDataUpdate={onDataUpdate}
+            onEligibilityResult={onEligibilityResult}
+            prefilledDob={prefilledDob}
+            onEligibilitySubmission={onEligibilitySubmission}
+            loading={loading}
+          />
         ) : (
           <div className="flex justify-between flex-col lg:flex-row">
             <div

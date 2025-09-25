@@ -62,6 +62,7 @@ const CibilScoreAdmin = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserDetails, setShowUserDetails] = useState(false);
   const [downloadingReport, setDownloadingReport] = useState(false);
+  const [activeTab, setActiveTab] = useState("high-risk");
 
   const {
     register,
@@ -258,6 +259,13 @@ const CibilScoreAdmin = () => {
     return "Poor";
   };
 
+  const getScoreCategory = (score) => {
+    if (score >= 750) return "Excellent";
+    if (score >= 650) return "Good";
+    if (score >= 550) return "Fair";
+    return "Poor";
+  };
+
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -340,111 +348,176 @@ const CibilScoreAdmin = () => {
     }
   };
 
-  // Excel download functionality
+  // Helper function to create CSV content
+  const createCSVContent = (userData) => {
+    const headers = [
+      "ID",
+      "First Name",
+      "Last Name",
+      "Email",
+      "Mobile Number",
+      "Identifier ID",
+      "Identifier Name",
+      "Gender",
+      "Date of Birth",
+      "Created At",
+      "CIBIL Score",
+      "Population Rank",
+      "Score Model",
+      "Bounces Last 3 Months",
+      "Bounces Last 6 Months",
+      "Bounces Last 12 Months",
+      "Inquiries Last 1 Month",
+      "Inquiries Last 3 Months",
+      "Inquiries Last 6 Months",
+      "Maximum Delay EMI Payment",
+      "Timely EMI Payment Percentage",
+      "NPA Tagging",
+      "SMA Tagging",
+      "Write Off Tagging Last 12 Months",
+      "High Credit All Loans",
+      "Total Liabilities",
+      "Total Secured Loans",
+      "Total Unsecured Loans",
+      "Credit Accounts Count",
+      "Inquiries Count",
+      "Bureau",
+      "Report Date",
+    ];
+
+    return [
+      headers.join(","),
+      ...userData.map((user) =>
+        [
+          user.id || "",
+          `"${user.first_name || ""}"`,
+          `"${user.last_name || ""}"`,
+          `"${user.email || ""}"`,
+          `"${user.mobile_number || ""}"`,
+          `"${user.IdentifierId || ""}"`,
+          `"${user.IdentifierName || ""}"`,
+          `"${user.gender || ""}"`,
+          `"${user.dob ? moment(user.dob).format("DD/MM/YYYY") : ""}"`,
+          `"${
+            user.created_at
+              ? moment(user.created_at).format("DD/MM/YYYY HH:mm:ss")
+              : ""
+          }"`,
+          user.cibil_score || 0,
+          user.population_rank || 0,
+          `"${user.score_model || ""}"`,
+          user.bounces_last_3_months || 0,
+          user.bounces_last_6_months || 0,
+          user.bounces_last_12_months || 0,
+          user.inquiries_last_1_month || 0,
+          user.inquiries_last_3_months || 0,
+          user.inquiries_last_6_months || 0,
+          user.maximum_delay_emi_payment || 0,
+          user.timely_emi_payment_percentage || 100,
+          `"${user.npa_tagging || "NO"}"`,
+          `"${user.sma_tagging || "NO"}"`,
+          `"${user.write_off_tagging_last_12_months || "NO"}"`,
+          user.high_credit_all_loans || 0,
+          user.total_liabilities || 0,
+          user.total_secured_loans || 0,
+          user.total_unsecured_loans || 0,
+          user.credit_accounts_count || 0,
+          user.inquiries_count || 0,
+          `"${user.bureau || "CIBIL"}"`,
+          `"${
+            user.report_date
+              ? moment(user.report_date).format("DD/MM/YYYY HH:mm:ss")
+              : ""
+          }"`,
+        ].join(",")
+      ),
+    ].join("\n");
+  };
+
+  // Helper function to download CSV file
+  const downloadCSV = (csvContent, filename) => {
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    link.setAttribute("href", url);
+    link.setAttribute("download", filename);
+    link.style.visibility = "hidden";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  // Download users with risk score > 0
+  const downloadHighRiskUsers = () => {
+    try {
+      const highRiskUsers = data.filter(user => {
+        const riskScore = user.cibil_score || 0;
+        return riskScore > 0;
+      });
+
+      if (highRiskUsers.length === 0) {
+        alert("No users found with risk score greater than 0.");
+        return;
+      }
+
+      const csvContent = createCSVContent(highRiskUsers);
+      const hasActiveFilters = getActiveFiltersCount() > 0;
+      const hasSearch = searchTerm.trim() !== "";
+      const filename = `cibil_high_risk_users_${moment().format(
+        "YYYY-MM-DD_HH-mm-ss"
+      )}${hasActiveFilters || hasSearch ? "_filtered" : ""}.csv`;
+
+      downloadCSV(csvContent, filename);
+
+      console.log(`Downloaded ${highRiskUsers.length} high risk users`);
+      alert(`Downloaded ${highRiskUsers.length} high risk users (score > 0)`);
+    } catch (error) {
+      console.error("Error downloading high risk users:", error);
+      alert("Error downloading high risk users file. Please try again.");
+    }
+  };
+
+  // Download users with risk score <= 0 or no score
+  const downloadLowRiskUsers = () => {
+    try {
+      const lowRiskUsers = data.filter(user => {
+        const riskScore = user.cibil_score || 0;
+        return riskScore <= 0;
+      });
+
+      if (lowRiskUsers.length === 0) {
+        alert("No users found with risk score less than or equal to 0.");
+        return;
+      }
+
+      const csvContent = createCSVContent(lowRiskUsers);
+      const hasActiveFilters = getActiveFiltersCount() > 0;
+      const hasSearch = searchTerm.trim() !== "";
+      const filename = `cibil_low_risk_users_${moment().format(
+        "YYYY-MM-DD_HH-mm-ss"
+      )}${hasActiveFilters || hasSearch ? "_filtered" : ""}.csv`;
+
+      downloadCSV(csvContent, filename);
+
+      console.log(`Downloaded ${lowRiskUsers.length} low risk users`);
+      alert(`Downloaded ${lowRiskUsers.length} low risk users (score <= 0)`);
+    } catch (error) {
+      console.error("Error downloading low risk users:", error);
+      alert("Error downloading low risk users file. Please try again.");
+    }
+  };
+
+  // Original download all functionality
   const downloadExcel = () => {
     try {
-      // Create CSV content
-      const headers = [
-        "ID",
-        "First Name",
-        "Last Name",
-        "Email",
-        "Mobile Number",
-        "Identifier ID",
-        "Identifier Name",
-        "Gender",
-        "Date of Birth",
-        "Created At",
-        "CIBIL Score",
-        "Population Rank",
-        "Score Model",
-        "Bounces Last 3 Months",
-        "Bounces Last 6 Months",
-        "Bounces Last 12 Months",
-        "Inquiries Last 1 Month",
-        "Inquiries Last 3 Months",
-        "Inquiries Last 6 Months",
-        "Maximum Delay EMI Payment",
-        "Timely EMI Payment Percentage",
-        "NPA Tagging",
-        "SMA Tagging",
-        "Write Off Tagging Last 12 Months",
-        "High Credit All Loans",
-        "Total Liabilities",
-        "Total Secured Loans",
-        "Total Unsecured Loans",
-        "Credit Accounts Count",
-        "Inquiries Count",
-        "Bureau",
-        "Report Date",
-      ];
-
-      const csvContent = [
-        headers.join(","),
-        ...data.map((user) =>
-          [
-            user.id || "",
-            `"${user.first_name || ""}"`,
-            `"${user.last_name || ""}"`,
-            `"${user.email || ""}"`,
-            `"${user.mobile_number || ""}"`,
-            `"${user.IdentifierId || ""}"`,
-            `"${user.IdentifierName || ""}"`,
-            `"${user.gender || ""}"`,
-            `"${user.dob ? moment(user.dob).format("DD/MM/YYYY") : ""}"`,
-            `"${
-              user.created_at
-                ? moment(user.created_at).format("DD/MM/YYYY HH:mm:ss")
-                : ""
-            }"`,
-            user.cibil_score || 0,
-            user.population_rank || 0,
-            `"${user.score_model || ""}"`,
-            user.bounces_last_3_months || 0,
-            user.bounces_last_6_months || 0,
-            user.bounces_last_12_months || 0,
-            user.inquiries_last_1_month || 0,
-            user.inquiries_last_3_months || 0,
-            user.inquiries_last_6_months || 0,
-            user.maximum_delay_emi_payment || 0,
-            user.timely_emi_payment_percentage || 100,
-            `"${user.npa_tagging || "NO"}"`,
-            `"${user.sma_tagging || "NO"}"`,
-            `"${user.write_off_tagging_last_12_months || "NO"}"`,
-            user.high_credit_all_loans || 0,
-            user.total_liabilities || 0,
-            user.total_secured_loans || 0,
-            user.total_unsecured_loans || 0,
-            user.credit_accounts_count || 0,
-            user.inquiries_count || 0,
-            `"${user.bureau || "CIBIL"}"`,
-            `"${
-              user.report_date
-                ? moment(user.report_date).format("DD/MM/YYYY HH:mm:ss")
-                : ""
-            }"`,
-          ].join(",")
-        ),
-      ].join("\n");
-
-      // Create and download file
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      const url = URL.createObjectURL(blob);
-      link.setAttribute("href", url);
-
-      // Generate filename with filter info if any filters are active
+      const csvContent = createCSVContent(data);
       const hasActiveFilters = getActiveFiltersCount() > 0;
       const hasSearch = searchTerm.trim() !== "";
       const filename = `cibil_score_data_${moment().format(
         "YYYY-MM-DD_HH-mm-ss"
       )}${hasActiveFilters || hasSearch ? "_filtered" : ""}.csv`;
 
-      link.setAttribute("download", filename);
-      link.style.visibility = "hidden";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      downloadCSV(csvContent, filename);
 
       console.log("Excel download initiated successfully");
       console.log(
@@ -475,7 +548,7 @@ const CibilScoreAdmin = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-6 mb-8">
         <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
           <div className="flex items-center">
             <div className="p-3 bg-blue-100 rounded-full">
@@ -543,6 +616,36 @@ const CibilScoreAdmin = () => {
             </div>
           </div>
         </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+          <div className="flex items-center">
+            <div className="p-3 bg-green-100 rounded-full">
+              <TrendingUp className="h-6 w-6 text-green-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">CIBIL Score Available</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data.filter(user => (user.cibil_score || 0) > 0).length}
+              </p>
+              <p className="text-xs text-gray-500">Score &gt; 0</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+          <div className="flex items-center">
+            <div className="p-3 bg-red-100 rounded-full">
+              <AlertTriangle className="h-6 w-6 text-red-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">CIBIL Score Unavailable</p>
+              <p className="text-2xl font-bold text-gray-900">
+                {data.filter(user => (user.cibil_score || 0) <= 0).length}
+              </p>
+              <p className="text-xs text-gray-500">Score &le; 0</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Search and Filter */}
@@ -561,14 +664,32 @@ const CibilScoreAdmin = () => {
             </form>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
             <button
               onClick={downloadExcel}
               className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center gap-2"
-              title="Download Excel"
+              title="Download All Users"
             >
               <Download className="h-4 w-4" />
-              Download Excel
+              Download All
+            </button>
+            
+            <button
+              onClick={downloadHighRiskUsers}
+              className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center gap-2"
+              title="Download CIBIL Score Available Users (Score > 0)"
+            >
+              <Download className="h-4 w-4" />
+              CIBIL Score Available
+            </button>
+            
+            <button
+              onClick={downloadLowRiskUsers}
+              className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2"
+              title="Download CIBIL Score Unavailable Users (Score ≤ 0)"
+            >
+              <Download className="h-4 w-4" />
+              CIBIL Score Unavailable
             </button>
 
             <select
@@ -821,14 +942,51 @@ const CibilScoreAdmin = () => {
         )}
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
-        {/* Table Header */}
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">
-            CIBIL Score Data
-          </h3>
+      {/* Tabbed Interface */}
+      <div className="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden mb-6">
+        {/* Tab Navigation */}
+        <div className="border-b border-gray-200">
+          <nav className="flex space-x-8 px-6" aria-label="Tabs">
+            <button
+              onClick={() => setActiveTab("high-risk")}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+                activeTab === "high-risk"
+                  ? "border-green-500 text-green-600"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4" />
+                Cibil Score Available
+                <span className="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs">
+                  {data.filter(user => (user.cibil_score || 0) > 0).length}
+                </span>
+              </div>
+            </button>
+            <button
+              onClick={() => setActiveTab("low-risk")}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+                activeTab === "low-risk"
+                  ? "border-red-500 text-red-600"
+                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4" />
+                Cibil Score Unavailable
+                <span className="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs">
+                  {data.filter(user => (user.cibil_score || 0) <= 0).length}
+                </span>
+              </div>
+            </button>
+          </nav>
         </div>
+
+        {/* Tab Content */}
+        <div className="overflow-x-auto">
+          {/* High Risk Users Table */}
+          {activeTab === "high-risk" && (
+            <div>
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
@@ -854,7 +1012,7 @@ const CibilScoreAdmin = () => {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-              {data.map((user) => (
+              {data.filter(user => (user.cibil_score || 0) > 0).map((user) => (
                 <tr
                   key={user.id}
                   className="hover:bg-gray-50 transition-colors"
@@ -1030,20 +1188,194 @@ const CibilScoreAdmin = () => {
           </table>
         </div>
 
-        {/* Empty State */}
-        {data.length === 0 && !loading && (
-          <div className="text-center py-12">
-            <div className="text-gray-400 mb-4">
-              <Users className="h-12 w-12 mx-auto" />
+              {/* Empty State for Cibil Score Available */}
+              {data.filter(user => (user.cibil_score || 0) > 0).length === 0 && !loading && (
+                <div className="text-center py-12">
+                  <div className="text-gray-400 mb-4">
+                    <TrendingUp className="h-12 w-12 mx-auto" />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">
+                    No users with CIBIL score available
+                  </h3>
+                  <p className="text-gray-500">
+                    No users with CIBIL score greater than 0.
+                  </p>
+                </div>
+              )}
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">
-              No users found
-            </h3>
-            <p className="text-gray-500">
-              Try adjusting your search or filter criteria.
-            </p>
-          </div>
-        )}
+          )}
+
+          {/* Low Risk Users Table */}
+          {activeTab === "low-risk" && (
+            <div>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  User Info
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  CIBIL Score
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Credit Analysis
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Risk Indicators
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Financial Summary
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {data.filter(user => (user.cibil_score || 0) <= 0).map((user) => (
+                <tr
+                  key={user.id}
+                  className="hover:bg-gray-50 transition-colors"
+                >
+                  {/* User Info */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div>
+                      <div className="text-sm font-medium text-gray-900">
+                        {user.first_name} {user.last_name}
+                      </div>
+                      <div className="text-sm text-gray-500">{user.email}</div>
+                      <div className="text-sm text-gray-500">
+                        {user.mobile_number}
+                      </div>
+                    </div>
+                  </td>
+
+                  {/* CIBIL Score */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex items-center">
+                      <div className="flex-shrink-0">
+                        <div
+                          className={`w-3 h-3 rounded-full ${
+                            getScoreColor(user.cibil_score || 0)
+                          }`}
+                        ></div>
+                      </div>
+                      <div className="ml-3">
+                        <div className="text-sm font-medium text-gray-900">
+                          {user.cibil_score || 0}
+                        </div>
+                        <div className="text-sm text-gray-500">
+                          {getScoreCategory(user.cibil_score || 0)}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+
+                  {/* Credit Analysis */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm text-gray-900">
+                      {user.credit_accounts_count || 0} accounts
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      {user.inquiries_count || 0} inquiries
+                    </div>
+                  </td>
+
+                  {/* Risk Indicators */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex flex-col space-y-1">
+                      {user.npa_tagging === "YES" && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                          NPA
+                        </span>
+                      )}
+                      {user.sma_tagging === "YES" && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                          SMA
+                        </span>
+                      )}
+                      {user.write_off_tagging_last_12_months === "YES" && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                          Write Off
+                        </span>
+                      )}
+                      {user.npa_tagging !== "YES" &&
+                        user.sma_tagging !== "YES" &&
+                        user.write_off_tagging_last_12_months !== "YES" && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                            Clean
+                          </span>
+                        )}
+                    </div>
+                  </td>
+
+                  {/* Financial Summary */}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm text-gray-900">
+                      ₹{(user.total_liabilities || 0).toLocaleString()}
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      {user.timely_emi_payment_percentage || 100}% timely
+                    </div>
+                  </td>
+
+                  {/* Actions */}
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => {
+                          setSelectedUser(user);
+                          setShowUserDetails(true);
+                        }}
+                        className="text-blue-600 hover:text-blue-900 transition-colors"
+                        title="View Details"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          setDeleteId(user.id);
+                          onOpen();
+                        }}
+                        className="text-red-600 hover:text-red-900 transition-colors"
+                        title="Delete User"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                      <button
+                        onClick={() => downloadCibilReport(user)}
+                        disabled={downloadingReport}
+                        className="text-green-600 hover:text-green-900 transition-colors disabled:opacity-50"
+                        title="Download CIBIL Report"
+                      >
+                        <Download className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+              {/* Empty State for Cibil Score Unavailable */}
+              {data.filter(user => (user.cibil_score || 0) <= 0).length === 0 && !loading && (
+                <div className="text-center py-12">
+                  <div className="text-gray-400 mb-4">
+                    <AlertTriangle className="h-12 w-12 mx-auto" />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">
+                    No users with CIBIL score unavailable
+                  </h3>
+                  <p className="text-gray-500">
+                    No users with CIBIL score less than or equal to 0.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Pagination */}

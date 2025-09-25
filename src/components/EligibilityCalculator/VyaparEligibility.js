@@ -6,10 +6,10 @@ import { numberToIndianFormat } from "@/src/utils/commaFormate";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { useRouter } from "next/navigation";
 
-export default function VyaparEligibility() {
+export default function VyaparEligibility({ onDataUpdate, onEligibilityResult, prefilledDob, onEligibilitySubmission, loading }) {
   const router = useRouter();
   const [formData, setFormData] = useState({
-    dob: "",
+    dob: prefilledDob || "",
     businessVintage: "",
     annualTurnover: 0,
     natureOfBusiness: "",
@@ -32,6 +32,33 @@ export default function VyaparEligibility() {
       [name]: value,
     });
   };
+
+  // Update parent component when form data changes
+  useEffect(() => {
+    if (onDataUpdate) {
+      onDataUpdate(formData);
+    }
+  }, [formData]); // Removed onDataUpdate from dependencies to prevent infinite loop
+
+  // Update DOB when prefilledDob changes
+  useEffect(() => {
+    if (prefilledDob) {
+      setFormData(prev => ({
+        ...prev,
+        dob: prefilledDob
+      }));
+    }
+  }, [prefilledDob]);
+
+  // Update parent component when eligibility is calculated
+  useEffect(() => {
+    if (onEligibilityResult && finalEligibility > 0) {
+      onEligibilityResult({
+        amount: finalEligibility,
+        type: eligibilityIncome > eligibilityProperty ? "income-based" : "property-based"
+      });
+    }
+  }, [finalEligibility, eligibilityIncome, eligibilityProperty]); // Removed onEligibilityResult from dependencies to prevent infinite loop
 
   const validateForm = () => {
     const newErrors = {};
@@ -167,16 +194,21 @@ export default function VyaparEligibility() {
           <label className="block text-gray-700 text-sm font-bold mb-2">
             Date of Birth:<span style={{ color: "red" }}>*</span>
             <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-gray-100 cursor-not-allowed"
               type="date"
               name="dob"
               value={formData.dob}
               onChange={handleChange}
+              readOnly
+              disabled
             />
           </label>
           {errors.dob && (
             <p className="text-red-500 text-xs italic">{errors.dob}</p>
           )}
+          <p className="text-xs text-gray-500 mt-1">
+            Date of birth is automatically filled from your profile
+          </p>
         </div>
 
         <div className="mb-4">
@@ -310,10 +342,20 @@ export default function VyaparEligibility() {
         </div>
 
         <button
-          className="bg-[#f30402]  text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-          type="submit"
+          className="bg-[#f30402] text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50 disabled:cursor-not-allowed"
+          type="button"
+          onClick={() => {
+            if (validateForm()) {
+              calculateEligibility();
+              console.log("VyaparEligibility - Sending form data:", formData);
+              if (onEligibilitySubmission) {
+                onEligibilitySubmission(formData);
+              }
+            }
+          }}
+          disabled={loading}
         >
-          Calculate Eligibility
+          {loading ? "Submitting..." : "Check Eligibility"}
         </button>
       </form>
       <div className="border-r-2 border-black border-dashed h-[auto] w-[10px]"></div>

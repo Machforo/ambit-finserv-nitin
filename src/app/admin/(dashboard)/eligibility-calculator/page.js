@@ -82,14 +82,78 @@ const EligibilityCalculator = () => {
       Header: "State",
       accessor: "state",
     },
+    {
+      Header: "Loan Type",
+      accessor: "loan_type",
+    },
+    {
+      Header: "OTP",
+      accessor: "otp",
+    },
+    {
+      Header: "Business Vintage",
+      accessor: "businessVintage",
+      render: (value) => {
+        return <p>{value?.businessVintage ? `${value.businessVintage} years` : "-"}</p>;
+      },
+    },
+    {
+      Header: "Annual Turnover",
+      accessor: "annualTurnover",
+      render: (value) => {
+        return <p>{value?.annualTurnover ? `₹${value.annualTurnover.toLocaleString()}` : "-"}</p>;
+      },
+    },
+    {
+      Header: "Nature of Business",
+      accessor: "natureOfBusiness",
+      render: (value) => {
+        return <p>{value?.natureOfBusiness || "-"}</p>;
+      },
+    },
     // {
-    //   Header: "Loan Type",
-    //   accessor: "loan_type",
+    //   Header: "Avg Monthly Bank Balance",
+    //   accessor: "avgMonthlyBankBalance",
+    //   render: (value) => {
+    //     return <p>{value?.avgMonthlyBankBalance ? `₹${value.avgMonthlyBankBalance.toLocaleString()}` : "-"}</p>;
+    //   },
     // },
-    // {
-    //   Header: "OTP",
-    //   accessor: "otp",
-    // },
+    {
+      Header: "Existing EMI Obligations",
+      accessor: "existingEmiObligations",
+      render: (value) => {
+        const emiValue = value?.existingEmiObligations || value?.existingmonthlyEMIObligations;
+        return <p>{emiValue ? `₹${emiValue.toLocaleString()}` : "-"}</p>;
+      },
+    },
+    {
+      Header: "Property Type",
+      accessor: "propertyType",
+      render: (value) => {
+        return <p>{value?.propertyType || "-"}</p>;
+      },
+    },
+    {
+      Header: "Property Value",
+      accessor: "propertyValue",
+      render: (value) => {
+        return <p>{value?.propertyValue ? `₹${value.propertyValue.toLocaleString()}` : "-"}</p>;
+      },
+    },
+    {
+      Header: "Eligibility Amount",
+      accessor: "eligibilityAmount",
+      render: (value) => {
+        return <p>{value?.eligibilityAmount ? `₹${value.eligibilityAmount.toLocaleString()}` : "-"}</p>;
+      },
+    },
+    {
+      Header: "Eligibility Type",
+      accessor: "eligibilityType",
+      render: (value) => {
+        return <p>{value?.eligibilityType || "-"}</p>;
+      },
+    },
     {
       Header: "Date",
       accessor: "updatedAt",
@@ -136,12 +200,21 @@ const EligibilityCalculator = () => {
       onSuccess: (result) => {
         const dataForExcel = result.data.map((item) => ({
           Name: item.name,
-          "Date of Birth": item.dob,
+          "Date of Birth": moment(item.dob).format("DD MMM YYYY"),
           "Phone Number": item.phone_number,
           City: item.city,
           State: item.state,
           "Loan Type": item.loan_type,
           OTP: item.otp,
+          "Business Vintage": item.businessVintage ? `${item.businessVintage} years` : "-",
+          "Annual Turnover": item.annualTurnover ? `₹${item.annualTurnover.toLocaleString()}` : "-",
+          "Nature of Business": item.natureOfBusiness || "-",
+          // "Avg Monthly Bank Balance": item.avgMonthlyBankBalance ? `₹${item.avgMonthlyBankBalance.toLocaleString()}` : "-",
+          "Existing EMI Obligations": (item.existingEmiObligations || item.existingmonthlyEMIObligations) ? `₹${(item.existingEmiObligations || item.existingmonthlyEMIObligations).toLocaleString()}` : "-",
+          "Property Type": item.propertyType || "-",
+          "Property Value": item.propertyValue ? `₹${item.propertyValue.toLocaleString()}` : "-",
+          "Eligibility Amount": item.eligibilityAmount ? `₹${item.eligibilityAmount.toLocaleString()}` : "-",
+          "Eligibility Type": item.eligibilityType || "-",
           Date: moment(item.updatedAt).format("DD MMM YYYY"),
           Time: moment(item.updatedAt).format("h:mm A"),
           "UTM Campaign": item.utm_campaign,
@@ -166,6 +239,15 @@ const EligibilityCalculator = () => {
               { label: "State", value: "State" },
               { label: "Loan Type", value: "Loan Type" },
               { label: "OTP", value: "OTP" },
+              { label: "Business Vintage", value: "Business Vintage" },
+              { label: "Annual Turnover", value: "Annual Turnover" },
+              { label: "Nature of Business", value: "Nature of Business" },
+              // { label: "Avg Monthly Bank Balance", value: "Avg Monthly Bank Balance" },
+              { label: "Existing EMI Obligations", value: "Existing EMI Obligations" },
+              { label: "Property Type", value: "Property Type" },
+              { label: "Property Value", value: "Property Value" },
+              { label: "Eligibility Amount", value: "Eligibility Amount" },
+              { label: "Eligibility Type", value: "Eligibility Type" },
               { label: "Date", value: "Date" },
               { label: "Time", value: "Time" },
               { label: "UTM Campaign", value: "UTM Campaign" },
