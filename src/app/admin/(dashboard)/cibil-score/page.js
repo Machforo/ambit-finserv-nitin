@@ -1009,6 +1009,12 @@ const CibilScoreAdmin = () => {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Date
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Time
+                </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -1182,6 +1188,12 @@ const CibilScoreAdmin = () => {
                       </button>
                     </div>
                   </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {moment(user.created_at).format("DD MMM YYYY")}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {moment(user.created_at).format("h:mm A")}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -1229,6 +1241,12 @@ const CibilScoreAdmin = () => {
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Date
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Time
                 </th>
               </tr>
             </thead>
@@ -1352,6 +1370,12 @@ const CibilScoreAdmin = () => {
                         <Download className="h-4 w-4" />
                       </button>
                     </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {moment(user.created_at).format("DD MMM YYYY")}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {moment(user.created_at).format("h:mm A")}
                   </td>
                 </tr>
               ))}

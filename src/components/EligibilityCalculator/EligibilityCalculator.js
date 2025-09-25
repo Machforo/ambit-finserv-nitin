@@ -368,10 +368,74 @@ const EligibilityCalculator = ({
                 type="button"
                 onClick={() => {
                   if (validateForm()) {
+                    // Calculate eligibility directly to get immediate result
+                    const {
+                      annualTurnover,
+                      natureOfBusiness,
+                      existingEmiObligations,
+                      avgMonthlyBankBalance,
+                    } = formData;
+
+                    const businessProfitMargins = {
+                      servicing: 0.15,
+                      manufacturing: 0.1,
+                      retailing: 0.08,
+                      trading: 0.05,
+                    };
+                    const profitMargin = businessProfitMargins[natureOfBusiness.toLowerCase()];
+                    const FOIR = 0.8;
+
+                    const eligibleEMIIncomeBased =
+                      (annualTurnover * profitMargin * FOIR) / 12 - existingEmiObligations;
+
+                    let calculatedEligibilityAmount = 0;
+
+                    // Check if eligibleEMIIncomeBased is less than 0, set eligibility to 0
+                    if (eligibleEMIIncomeBased > 0) {
+                      const monthlyInterestRate = 0.18 / 12; // 18% annual interest rate
+                      const numberOfMonths = 36;
+
+                      const principalIncomeBased =
+                        (eligibleEMIIncomeBased *
+                          ((1 + monthlyInterestRate) ** numberOfMonths - 1)) /
+                        (monthlyInterestRate * (1 + monthlyInterestRate) ** numberOfMonths);
+
+                      // Banking based eligibility
+                      let loanAmount = 0;
+                      if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 1.5) {
+                        loanAmount = eligibleEMIIncomeBased / 1.5;
+                      } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2) {
+                        loanAmount = eligibleEMIIncomeBased / 2;
+                      } else if (eligibleEMIIncomeBased <= avgMonthlyBankBalance * 2.5) {
+                        loanAmount = eligibleEMIIncomeBased / 2.5;
+                      } else {
+                        loanAmount = eligibleEMIIncomeBased / 3;
+                      }
+
+                      const principalBankingBased =
+                        (loanAmount * ((1 + monthlyInterestRate) ** numberOfMonths - 1)) /
+                        (monthlyInterestRate * (1 + monthlyInterestRate) ** numberOfMonths);
+                      
+                      calculatedEligibilityAmount = Math.max(principalIncomeBased, principalBankingBased);
+                      calculatedEligibilityAmount = isNaN(calculatedEligibilityAmount) ? 0 : calculatedEligibilityAmount;
+                    }
+
+                    // Also call the original function to update the UI
                     calculateEligibility();
+
                     console.log("EligibilityCalculator - Sending form data:", formData);
+                    console.log("EligibilityCalculator - Calculated eligibility amount:", calculatedEligibilityAmount);
+
                     if (onEligibilitySubmission) {
-                      onEligibilitySubmission(formData);
+                      // Include the calculated eligibility amount in the submission data
+                      const submissionData = {
+                        ...formData,
+                        eligibilityAmount: calculatedEligibilityAmount,
+                        eligibilityType: "income-based",
+                        calculationTimestamp: new Date().toISOString(),
+                        userAge: age
+                      };
+                      onEligibilitySubmission(submissionData);
                     }
                   }
                 }}

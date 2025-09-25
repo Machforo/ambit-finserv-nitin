@@ -346,10 +346,112 @@ export default function VyaparEligibility({ onDataUpdate, onEligibilityResult, p
           type="button"
           onClick={() => {
             if (validateForm()) {
+              // Calculate eligibility directly to get immediate result
+              const {
+                annualTurnover,
+                natureOfBusiness,
+                propertyValue,
+                existingmonthlyEMIObligations,
+                propertyType,
+              } = formData;
+
+              // Use the correct field name for calculation
+              const existingEmiObligations = existingmonthlyEMIObligations;
+
+              console.log("VyaparEligibility - Calculation inputs:", {
+                annualTurnover,
+                natureOfBusiness,
+                existingmonthlyEMIObligations,
+                existingEmiObligations,
+                propertyValue,
+                propertyType
+              });
+
+              const businessProfitMargins = {
+                servicing: 0.15,
+                manufacturing: 0.1,
+                retailing: 0.08,
+                trading: 0.05,
+              };
+
+              const profitMargin =
+                businessProfitMargins[natureOfBusiness.toLowerCase()] || 0;
+              const FOIR = 0.7;
+
+              console.log("VyaparEligibility - Calculation parameters:", {
+                profitMargin,
+                FOIR,
+                monthlyIncome: (annualTurnover * profitMargin * FOIR) / 12,
+                existingEmiObligations
+              });
+
+              // Calculate Income based eligibility
+              const eligibleEMIIncomeBased =
+                (annualTurnover * profitMargin * FOIR) / 12 -
+                existingEmiObligations;
+
+              console.log("VyaparEligibility - Eligible EMI Income Based:", eligibleEMIIncomeBased);
+
+              let calculatedEligibilityAmount = 0;
+              let calculatedEligibilityType = "income-based";
+
+              // Check if eligibleEMIIncomeBased is less than 0, set eligibility to 0
+              if (eligibleEMIIncomeBased > 0) {
+                // Reverse calculate the Principal amount from Eligible EMI for 180 months and 12% interest
+                const monthlyInterestRate12 = 0.18 / 12; // 18% annual interest rate
+                const numberOfMonths180 = 180; // 180 months
+
+                const principalIncomeBased =
+                  (eligibleEMIIncomeBased *
+                    (Math.pow(1 + monthlyInterestRate12, numberOfMonths180) - 1)) /
+                  (monthlyInterestRate12 *
+                    Math.pow(1 + monthlyInterestRate12, numberOfMonths180));
+
+                // Calculate the loan eligibility based on property valuation
+                let LTV = 0;
+                switch (propertyType) {
+                  case "residential":
+                    LTV = 0.7; // Residential - 70%
+                    break;
+                  case "commercial":
+                    LTV = 0.65; // Commercial - 65%
+                    break;
+                  case "industrial":
+                    LTV = 0.6; // Industrial - 60%
+                    break;
+                  default:
+                    LTV = 0.7; // Default to residential LTV
+                }
+
+                const propertyEligibility = LTV * propertyValue;
+
+                // Final eligibility is the minimum of income-based and property-based eligibility
+                calculatedEligibilityAmount = Math.min(
+                  principalIncomeBased,
+                  propertyEligibility
+                );
+
+                calculatedEligibilityType = principalIncomeBased > propertyEligibility ? "property-based" : "income-based";
+              }
+
+              // Also call the original function to update the UI
               calculateEligibility();
+
               console.log("VyaparEligibility - Sending form data:", formData);
+              console.log("VyaparEligibility - Calculated eligibility amount:", calculatedEligibilityAmount);
+              console.log("VyaparEligibility - Calculated eligibility type:", calculatedEligibilityType);
+
               if (onEligibilitySubmission) {
-                onEligibilitySubmission(formData);
+                // Include the calculated eligibility amount in the submission data
+                const submissionData = {
+                  ...formData,
+                  existingEmiObligations: existingEmiObligations, // Use consistent field name
+                  eligibilityAmount: calculatedEligibilityAmount,
+                  eligibilityType: calculatedEligibilityType,
+                  calculationTimestamp: new Date().toISOString(),
+                  userAge: age
+                };
+                onEligibilitySubmission(submissionData);
               }
             }
           }}
