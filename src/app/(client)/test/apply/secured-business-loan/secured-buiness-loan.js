@@ -750,12 +750,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             });
           }
 
-
-
-
-
-
-
           // postQuery({
           //   url: apiUrls?.loanApplications?.checkLoanApplications,
           //   postData: { mobile_number: formData.mobile_number },
