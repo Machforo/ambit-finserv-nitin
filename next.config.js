@@ -5,8 +5,10 @@ const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
   },
-  // Exclude large directories from build
-  exclude: ['public/business-cards/**/*'],
+  // Disable memory-intensive features during build
+  swcMinify: true,
+  compress: true,
+  poweredByHeader: false,
   images: {
     domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com","s3.ap-south-1.amazonaws.com","ambittestbuckets.s3.ap-south-1.amazonaws.com"],
     formats: ['image/webp', 'image/avif'],
@@ -21,14 +23,30 @@ const nextConfig = {
       ...config.optimization,
       splitChunks: {
         chunks: 'all',
+        maxInitialRequests: 20,
+        maxAsyncRequests: 20,
         cacheGroups: {
           vendor: {
             test: /[\\/]node_modules[\\/]/,
             name: 'vendors',
             chunks: 'all',
+            maxSize: 244000,
+          },
+          common: {
+            name: 'common',
+            minChunks: 2,
+            chunks: 'all',
+            maxSize: 244000,
           },
         },
       },
+    };
+
+    // Reduce memory usage during build
+    config.performance = {
+      hints: false,
+      maxEntrypointSize: 512000,
+      maxAssetSize: 512000,
     };
 
     return config;
