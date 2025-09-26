@@ -15,8 +15,6 @@ const nextConfig = {
   generateBuildId: () => 'build',
   // Disable static optimization for large pages
   trailingSlash: false,
-  // Reduce bundle size
-  output: 'standalone',
   images: {
     domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com","s3.ap-south-1.amazonaws.com","ambittestbuckets.s3.ap-south-1.amazonaws.com"],
     formats: ['image/webp', 'image/avif'],
