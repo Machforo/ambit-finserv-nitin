@@ -8,7 +8,7 @@ frontend:
     build:
       commands:
         - echo "Building the app..."
-        - export NODE_OPTIONS="--max-old-space-size=6144 --max-semi-space-size=256 --gc-interval=100"
+        - export NODE_OPTIONS="--max-old-space-size=8192 --max-semi-space-size=512"
         - yarn build
   artifacts:
     baseDirectory: .next
