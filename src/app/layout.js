@@ -1,6 +1,5 @@
 import "./globals.css";
 import { Jost } from "next/font/google";
-import Head from "next/head";
 import Script from "next/script";
 
 const jost = Jost({
@@ -34,10 +33,6 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <Head>
-        <title>{metadata.title}</title>
-        <meta name="description" content={metadata.description} />
-      </Head>
       <body className={jost.className}>
         {children}
 
