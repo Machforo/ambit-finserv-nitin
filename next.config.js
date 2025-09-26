@@ -4,6 +4,8 @@ const { createProxyMiddleware } = require("http-proxy-middleware");
 const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
+    workerThreads: false,
+    cpus: 1,
   },
   // Disable memory-intensive features during build
   swcMinify: true,
