@@ -67,6 +67,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         ...prefilledData, // Merge prefilled data into the formData state
       }));
     }
+    
+    // Track page load and form initialization
+    if (typeof window !== 'undefined' && window.clarity) {
+      trackClarityEvent("loanFormPageLoaded", {
+        loanType: "secured-business-loan",
+        hasPrefilledData: !!prefilledData
+      });
+    }
   }, [prefilledData]);
 
   const searchParams = useSearchParams();
@@ -81,6 +89,53 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [enteredOtp, setEnteredOtp] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  // Function to send data to Marketing Cloud via our API route
+  const sendToMarketingCloud = async (formData) => {
+    try {
+      // Split first_name into firstName and lastName for Marketing Cloud API
+      const nameParts = formData.first_name.trim().split(' ');
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ') || '';
+      
+      // Add +91 prefix to mobile number for Marketing Cloud API
+      const formattedMobile = `+91${formData.mobile_number}`;
+      
+      const response = await fetch("/api/marketing-cloud", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          formData: {
+            ...formData,
+            firstName,
+            lastName,
+            mobile_number: formattedMobile,
+            otp: enteredOtp,
+            agreedTerms,
+            eligibility: "No", // Default eligibility as requested
+            utm_source: source,
+            utm_medium: medium,
+            utm_campaign: campaign,
+          },
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Marketing Cloud API Response:", data);
+        return data;
+      } else {
+        const errorData = await response.json();
+        console.error("Marketing Cloud API Error:", errorData);
+        return null;
+      }
+    } catch (error) {
+      console.error("Error sending data to Marketing Cloud:", error);
+      return null;
+    }
+  };
 
   const customStyles = {
     content: {
@@ -129,6 +184,20 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   const InputValue = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    
+    // Track form field interactions
+    if (e.target.name === 'first_name' && e.target.value.length > 0) {
+      trackClarityEvent("formFieldFilled", { fieldName: "name", loanType: "secured-business-loan" });
+    }
+    if (e.target.name === 'mobile_number' && e.target.value.length === 10) {
+      trackClarityEvent("mobileNumberEntered", { loanType: "secured-business-loan" });
+    }
+    if (e.target.name === 'loan_amount' && e.target.value.length > 0) {
+      trackClarityEvent("loanAmountEntered", { 
+        loanType: "secured-business-loan",
+        loanAmount: e.target.value 
+      });
+    }
   };
 
   const preventInput = (e) => {
@@ -327,9 +396,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       if (value == otp) {
         setOtpVerification(true);
         toast.success("OTP Verified Successfully!");
+        // Track successful OTP verification
+        trackClarityEvent("otpVerified", { 
+          loanType: "secured-business-loan",
+          verificationMethod: "sms"
+        });
       } else {
         setOtpVerification(false);
         toast.error("Invalid OTP. Please try again.");
+        // Track failed OTP verification
+        trackClarityEvent("otpVerificationFailed", { 
+          loanType: "secured-business-loan",
+          verificationMethod: "sms"
+        });
       }
     } else {
       setOtpVerification(false);
@@ -351,6 +430,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       toast.error(
         "Please agree to the Terms and Conditions and Communications."
       );
+      // Track validation failure
+      trackClarityEvent("formValidationFailed", {
+        loanType: "secured-business-loan",
+        failureReason: "terms-not-agreed"
+      });
       return;
     }
 
@@ -391,6 +475,35 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 utmMedium: medium,
                 utmCampaign: campaign,
               });
+              
+              // Upgrade session for recording priority
+              if (typeof window !== 'undefined' && window.clarity) {
+                window.clarity("upgrade", "loan application submitted");
+              }
+
+              // Marketing Cloud API integration
+              try {
+                console.log("Starting Marketing Cloud API integration...");
+
+                // Send data to Marketing Cloud via our API route
+                const marketingCloudResponse = await sendToMarketingCloud(
+                  formData
+                );
+                if (marketingCloudResponse && marketingCloudResponse.success) {
+                  console.log(
+                    "Data sent to Marketing Cloud successfully:",
+                    marketingCloudResponse
+                  );
+                  // toast.success("Data synced with Marketing Cloud");
+                } else {
+                  console.error("Failed to send data to Marketing Cloud");
+                  toast.error("Failed to sync with Marketing Cloud");
+                }
+              } catch (error) {
+                console.error("Error in Marketing Cloud integration:", error);
+                toast.error("Marketing Cloud integration failed");
+              }
+
               // Facebook Conversion API call
               try {
                 const eventData = [
@@ -547,6 +660,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       setTimeout(() => {
         scrollToFirstError();
       }, 100);
+      
+      // Track form validation failure
+      trackClarityEvent("formValidationFailed", {
+        loanType: "secured-business-loan",
+        failureReason: "field-validation",
+        errorFields: Object.keys(inputError).filter(key => inputError[key])
+      });
     }
     setSubmitting(false); // Reset submitting to false after submission
   };
@@ -1206,6 +1326,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                                         e.stopPropagation();
                                         setOpenModal(true);
                                         setAgreedTerms(true);
+                                        
+                                        // Track terms and conditions view
+                                        trackClarityEvent("termsAndConditionsViewed", {
+                                          loanType: "secured-business-loan"
+                                        });
                                       }}
                                       className="text-red-500 cursor-pointer hover:text-red-600 underline"
                                     >

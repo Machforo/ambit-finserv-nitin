@@ -13,6 +13,7 @@ import Modal from "react-modal";
 import { useRouter, useSearchParams } from "next/navigation";
 import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
 import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
+import Script from "next/script";
 
 const Vyapar = ({ setNextClicked }) => {
   const [formData, setFormData] = useState({
@@ -94,6 +95,32 @@ const Vyapar = ({ setNextClicked }) => {
       ...prev,
       [name]: value,
     }));
+
+    // Meta Pixel tracking for form interactions
+    if (typeof window !== "undefined" && window.fbq) {
+      if (name === "first_name" && value.length > 0) {
+        window.fbq("trackCustom", "FormFieldFilled", {
+          field_name: "name",
+          loan_type: "secured-business-loan",
+        });
+      }
+      if (name === "mobile_number" && value.length === 10) {
+        window.fbq("trackCustom", "MobileNumberEntered", {
+          loan_type: "secured-business-loan",
+        });
+      }
+      if (name === "loan_amount" && value.length > 0) {
+        window.fbq("trackCustom", "LoanAmountEntered", {
+          loan_type: "secured-business-loan",
+          loan_amount: value,
+        });
+      }
+      if (name === "email" && value.length > 0) {
+        window.fbq("trackCustom", "EmailEntered", {
+          loan_type: "secured-business-loan",
+        });
+      }
+    }
 
     // Real-time validation for all fields
     if (value && value.trim() !== "") {
@@ -310,32 +337,32 @@ const Vyapar = ({ setNextClicked }) => {
   const scrollToFirstError = (errors) => {
     // Define the order of fields as they appear in the form
     const fieldOrder = [
-      'first_name',
-      'dob', 
-      'mobile_number',
-      'otp',
-      'email',
-      'pin_code',
-      'city_name',
-      'state_name',
-      'loan_amount',
-      'constitution',
-      'ownership_proof',
-      'number_of_years_in_business',
-      'business_annual_turnover',
-      'is_gst_registered'
+      "first_name",
+      "dob",
+      "mobile_number",
+      "otp",
+      "email",
+      "pin_code",
+      "city_name",
+      "state_name",
+      "loan_amount",
+      "constitution",
+      "ownership_proof",
+      "number_of_years_in_business",
+      "business_annual_turnover",
+      "is_gst_registered",
     ];
 
     // Find the first field with an error
-    const firstErrorField = fieldOrder.find(field => errors[field]);
+    const firstErrorField = fieldOrder.find((field) => errors[field]);
 
     if (firstErrorField) {
       // Create a selector based on the field name
       let selector;
-      if (firstErrorField === 'is_gst_registered') {
+      if (firstErrorField === "is_gst_registered") {
         // For radio buttons, scroll to the label
         selector = 'input[name="is_gst_registered"]';
-      } else if (firstErrorField === 'otp') {
+      } else if (firstErrorField === "otp") {
         // For OTP field
         selector = 'input[name="OTP"]';
       } else {
@@ -346,12 +373,12 @@ const Vyapar = ({ setNextClicked }) => {
       const element = document.querySelector(selector);
       if (element) {
         // Scroll to the element with some offset for better visibility
-        element.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'center',
-          inline: 'nearest'
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+          inline: "nearest",
         });
-        
+
         // Optional: Focus the element after scrolling
         setTimeout(() => {
           element.focus();
@@ -394,6 +421,14 @@ const Vyapar = ({ setNextClicked }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(formData, "formdata");
+
+    // Meta Pixel tracking for form submission attempt
+    if (typeof window !== "undefined" && window.fbq) {
+      window.fbq("trackCustom", "FormSubmissionAttempted", {
+        loan_type: "secured-business-loan",
+        form_stage: "initial-validation",
+      });
+    }
 
     if (validate()) {
       if (otpVerification) {
@@ -449,17 +484,29 @@ const Vyapar = ({ setNextClicked }) => {
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
-              // toast.success("Requst submitted successfully!", {
-              //   position: "top-right",
-              //   autoClose: 3000,
-              //   hideProgressBar: false,
-              //   closeOnClick: true,
-              //   pauseOnHover: true,
-              //   draggable: true,
-              //   progress: undefined,
-              //   style: { marginTop: "60px" },
-              // });
-              // router.push("/affiliate-marketing/document-upload");
+
+              // Meta Pixel Lead Event
+              if (typeof window !== "undefined" && window.fbq) {
+                window.fbq("track", "Lead", {
+                  content_name: "Secured Business Loan Application",
+                  content_category: "Business Loan",
+                  value: parseFloat(formData.loan_amount) || 0,
+                  currency: "INR",
+                });
+
+                // Track custom event for form completion
+                window.fbq("trackCustom", "LoanApplicationSubmitted", {
+                  loan_type: "secured-business-loan",
+                  loan_amount: formData.loan_amount,
+                  business_type: formData.constitution,
+                  business_age: formData.number_of_years_in_business,
+                  turnover: formData.business_annual_turnover,
+                  gst_registered: formData.is_gst_registered,
+                  utm_source: source,
+                  utm_medium: medium,
+                  utm_campaign: campaign,
+                });
+              }
 
               setTimeout(() => {
                 router.push(
@@ -491,16 +538,24 @@ const Vyapar = ({ setNextClicked }) => {
         // Scroll to OTP field when verification is required
         const otpElement = document.querySelector('input[name="OTP"]');
         if (otpElement) {
-          otpElement.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'center',
-            inline: 'nearest'
+          otpElement.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+            inline: "nearest",
           });
           setTimeout(() => {
             otpElement.focus();
           }, 500);
         }
-        
+
+        // Meta Pixel tracking for OTP verification failure
+        if (typeof window !== "undefined" && window.fbq) {
+          window.fbq("trackCustom", "OTPVerificationRequired", {
+            loan_type: "secured-business-loan",
+            failure_reason: "otp-not-verified",
+          });
+        }
+
         toast.error("OTP Verification is Required", {
           position: "top-right",
           autoClose: 3000,
@@ -510,6 +565,17 @@ const Vyapar = ({ setNextClicked }) => {
           draggable: true,
           progress: undefined,
           style: { marginTop: "60px" },
+        });
+      }
+    } else {
+      // Meta Pixel tracking for form validation failure
+      if (typeof window !== "undefined" && window.fbq) {
+        window.fbq("trackCustom", "FormValidationFailed", {
+          loan_type: "secured-business-loan",
+          failure_reason: "field-validation",
+          error_fields: Object.keys(inputError).filter(
+            (key) => inputError[key]
+          ),
         });
       }
     }
@@ -746,12 +812,20 @@ const Vyapar = ({ setNextClicked }) => {
     if (enteredOtp == otp) {
       setOtpVerification(true);
       setTick(true);
-      
+
       // Clear OTP error when verification is successful
       setInputError((prev) => ({
         ...prev,
         otp: "",
       }));
+
+      // Meta Pixel tracking for OTP verification
+      if (typeof window !== "undefined" && window.fbq) {
+        window.fbq("trackCustom", "OTPVerified", {
+          loan_type: "secured-business-loan",
+          verification_method: "sms",
+        });
+      }
 
       toast.success("OTP Verified Successfully!", {
         position: "top-right",
@@ -769,370 +843,406 @@ const Vyapar = ({ setNextClicked }) => {
   }, [enteredOtp]);
 
   return (
-    <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[60px] showHeader">
-      <div className="lg:flex w-screen relative flex-col justify-end items-end">
-        <div className="absolute top-0 left-0 w-full hidden lg:block h-full z-0 ">
-          <BusinessLoanBanner />
-        </div>
-        <div className="w-full lg:hidden block h-[350px] md:h-[500px] z-0 ">
-          <SecureBusinessLoanBannerMob />
-        </div>
+    <>
+      {/* Meta Pixel Code */}
+      <Script
+        id="meta-pixel-script"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1698139994217849');
+            fbq('track', 'PageView');
+          `,
+        }}
+      />
 
-        <div className="pt-8 md:pt-10 z-10 lg:px-6 xl:px-10 w-full lg:max-w-[48%]">
-          <div className="py-[16px]">
-            <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg mb-5 bg-white">
-              <h1 className="uppercase text-md font-semibold text-center pt-1">
-                Business Loan (Vyapar Loan)
-              </h1>
-              <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
-                <span className="text-[#000] font-normal">
-                  Loan Application Form
-                </span>
-              </h2>
+      {/* Meta Pixel Noscript */}
+      <noscript>
+        <img
+          height="1"
+          width="1"
+          style={{ display: "none" }}
+          src="https://www.facebook.com/tr?id=1698139994217849&ev=PageView&noscript=1"
+          alt=""
+        />
+      </noscript>
 
-              <div className="">
-                <div className="border border-gray-200 rounded-lg overflow-hidden">
-                  <div className="flex items-center justify-center w-full px-4 py-4">
-                    <div className="flex items-center space-x-2 w-full max-w-[80%]">
-                      {/* Step 1 - Active */}
-                      <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center font-semibold">
-                          1
+      <div className="pt-[65px] md:pt-[75px] lg:pt-[85px] xl:pt-[60px] showHeader">
+        <div className="lg:flex w-screen relative flex-col justify-end items-end">
+          <div className="absolute top-0 left-0 w-full hidden lg:block h-full z-0 ">
+            <BusinessLoanBanner />
+          </div>
+          <div className="w-full lg:hidden block h-[350px] md:h-[500px] z-0 ">
+            <SecureBusinessLoanBannerMob />
+          </div>
+
+          <div className="pt-8 md:pt-10 z-10 lg:px-6 xl:px-10 w-full lg:max-w-[48%]">
+            <div className="py-[16px]">
+              <div className="w-[100%] py-[10px] px-[25px] rounded-[20px] border-solid border-[#ccc] shadow-lg mb-5 bg-white">
+                <h1 className="uppercase text-md font-semibold text-center pt-1">
+                  Business Loan (Vyapar Loan)
+                </h1>
+                <h2 className="uppercase text-sm font-normal text-[#000] mb-2 whitespace-nowrap text-center">
+                  <span className="text-[#000] font-normal">
+                    Loan Application Form
+                  </span>
+                </h2>
+
+                <div className="">
+                  <div className="border border-gray-200 rounded-lg overflow-hidden">
+                    <div className="flex items-center justify-center w-full px-4 py-4">
+                      <div className="flex items-center space-x-2 w-full max-w-[80%]">
+                        {/* Step 1 - Active */}
+                        <div className="flex items-center space-x-2">
+                          <div className="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center font-semibold">
+                            1
+                          </div>
+                          <span className="text-red-500 font-medium whitespace-nowrap">
+                            Personal Information
+                          </span>
                         </div>
-                        <span className="text-red-500 font-medium whitespace-nowrap">
-                          Personal Information
-                        </span>
-                      </div>
 
-                      {/* Line */}
-                      <div className="flex w-full h-0.5 bg-red-300"></div>
+                        {/* Line */}
+                        <div className="flex w-full h-0.5 bg-red-300"></div>
 
-                      {/* Step 2 - Inactive */}
-                      <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center font-semibold">
-                          2
+                        {/* Step 2 - Inactive */}
+                        <div className="flex items-center space-x-2">
+                          <div className="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center font-semibold">
+                            2
+                          </div>
+                          <span className="text-gray-700 font-medium whitespace-nowrap">
+                            Upload Document
+                          </span>
                         </div>
-                        <span className="text-gray-700 font-medium whitespace-nowrap">
-                          Upload Document
-                        </span>
                       </div>
                     </div>
-                  </div>
-                  <div
-                    className={`transition-all duration-300 ease-in-out 
+                    <div
+                      className={`transition-all duration-300 ease-in-out 
                  max-h-[2000px] opacity-100
                      overflow-hidden`}
-                  >
-                    <div className="px-4">
-                      <form
-                        className="grid grid-cols-1 md:grid-cols-2 gap-3"
-                        onSubmit={handleSubmit}
-                      >
-                        <div className="relative">
-                          <SimpleInput
-                            label="Name"
-                            type="text"
-                            name="first_name"
-                            placeholder="Name"
-                            value={formData.first_name}
-                            onChange={InputValue}
-                            onInput={preventInput}
-                          />
-                          {inputError.first_name && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.first_name}
+                    >
+                      <div className="px-4">
+                        <form
+                          className="grid grid-cols-1 md:grid-cols-2 gap-3"
+                          onSubmit={handleSubmit}
+                        >
+                          <div className="relative">
+                            <SimpleInput
+                              label="Name"
+                              type="text"
+                              name="first_name"
+                              placeholder="Name"
+                              value={formData.first_name}
+                              onChange={InputValue}
+                              onInput={preventInput}
+                            />
+                            {inputError.first_name && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.first_name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label=""
+                              type="date"
+                              name="dob"
+                              placeholder="DD/MM/YYYY"
+                              value={selectedDate}
+                              onChange={handleDateChange}
+                              placeholderStyle="text-gray-500"
+                            />
+                            {inputError.dob && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.dob}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="Mobile"
+                              type="number"
+                              name="mobile_number"
+                              placeholder="Mobile Number"
+                              value={formData.mobile_number}
+                              onChange={InputValue}
+                              disabled={otpVerification}
+                            />
+                            {inputError.mobile_number && (
+                              <p className="error absolute text-[9px] text-red-500 mt-3">
+                                {inputError.mobile_number}
+                              </p>
+                            )}
+                            <p className="absolute text-[8px]">
+                              {otpVerification
+                                ? "(Mobile number verified)"
+                                : "(OTP for verification will be sent to this mobile number)"}
                             </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label=""
-                            type="date"
-                            name="dob"
-                            placeholder="DD/MM/YYYY"
-                            value={selectedDate}
-                            onChange={handleDateChange}
-                            placeholderStyle="text-gray-500"
-                          />
-                          { inputError.dob && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.dob}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="Mobile"
-                            type="number"
-                            name="mobile_number"
-                            placeholder="Mobile Number"
-                            value={formData.mobile_number}
-                            onChange={InputValue}
-                            disabled={otpVerification}
-                          />
-                          {inputError.mobile_number && (
-                            <p className="error absolute text-[9px] text-red-500 mt-3">
-                              {inputError.mobile_number}
-                            </p>
-                          )}
-                          <p className="absolute text-[8px]">
-                            {otpVerification 
-                              ? "(Mobile number verified)" 
-                              : "(OTP for verification will be sent to this mobile number)"
-                            }
-                          </p>
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="One Time Password"
-                            type="number"
-                            name="OTP"
-                            placeholder="OTP"
-                            value={enteredOtp}
-                            onChange={(e) => {
-                              setEnteredOtp(e.target.value);
-                              // Clear OTP error when user starts typing
-                              if (e.target.value && e.target.value.trim() !== "") {
-                                setInputError((prev) => ({
-                                  ...prev,
-                                  otp: "",
-                                }));
-                              }
-                            }}
-                            tick={tick}
-                          />
-                          {inputError.otp && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.otp}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="Email"
-                            type="email"
-                            name="email"
-                            placeholder="Email"
-                            value={formData.email}
-                            onChange={InputValue}
-                          />
-                          {inputError.email && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.email}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative ">
-                          <SimpleInput
-                            label="Pin Code"
-                            type="number"
-                            name="pin_code"
-                            placeholder="Pin Code"
-                            value={formData.pin_code}
-                            onChange={InputValue}
-                            onInput={preventInput}
-                          />
-                          {inputError.pin_code && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.pin_code}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="City"
-                            type="text"
-                            name="city_name"
-                            placeholder="City Name"
-                            value={formData.city_name}
-                            onChange={InputValue}
-                            onInput={(e) => {
-                              // Allow only letters and spaces
-                              e.target.value = e.target.value.replace(
-                                /[^a-zA-Z\s]/g,
-                                ""
-                              );
-                            }}
-                          />
-                          {inputError.city_name && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.city_name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="State"
-                            type="text"
-                            options={indianStates}
-                            name="state_name"
-                            placeholder="State Name"
-                            value={formData.state_name}
-                            onChange={InputValue}
-                          />
-                          {inputError.state_name && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.state_name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SimpleInput
-                            label="Loan Amount"
-                            type="number"
-                            name="loan_amount"
-                            placeholder="Enter Loan Amount"
-                            value={formData.loan_amount}
-                            onChange={InputValue}
-                          />
-                          {inputError.loan_amount && (
-                            <p className="error absolute text-[9px] text-red-500 -mt-1">
-                              {inputError.loan_amount}
-                            </p>
-                          )}
-                        </div>
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="One Time Password"
+                              type="number"
+                              name="OTP"
+                              placeholder="OTP"
+                              value={enteredOtp}
+                              onChange={(e) => {
+                                setEnteredOtp(e.target.value);
+                                // Clear OTP error when user starts typing
+                                if (
+                                  e.target.value &&
+                                  e.target.value.trim() !== ""
+                                ) {
+                                  setInputError((prev) => ({
+                                    ...prev,
+                                    otp: "",
+                                  }));
+                                }
+                              }}
+                              tick={tick}
+                            />
+                            {inputError.otp && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.otp}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="Email"
+                              type="email"
+                              name="email"
+                              placeholder="Email"
+                              value={formData.email}
+                              onChange={InputValue}
+                            />
+                            {inputError.email && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.email}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative ">
+                            <SimpleInput
+                              label="Pin Code"
+                              type="number"
+                              name="pin_code"
+                              placeholder="Pin Code"
+                              value={formData.pin_code}
+                              onChange={InputValue}
+                              onInput={preventInput}
+                            />
+                            {inputError.pin_code && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.pin_code}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="City"
+                              type="text"
+                              name="city_name"
+                              placeholder="City Name"
+                              value={formData.city_name}
+                              onChange={InputValue}
+                              onInput={(e) => {
+                                // Allow only letters and spaces
+                                e.target.value = e.target.value.replace(
+                                  /[^a-zA-Z\s]/g,
+                                  ""
+                                );
+                              }}
+                            />
+                            {inputError.city_name && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.city_name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="State"
+                              type="text"
+                              options={indianStates}
+                              name="state_name"
+                              placeholder="State Name"
+                              value={formData.state_name}
+                              onChange={InputValue}
+                            />
+                            {inputError.state_name && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.state_name}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SimpleInput
+                              label="Loan Amount"
+                              type="number"
+                              name="loan_amount"
+                              placeholder="Enter Loan Amount"
+                              value={formData.loan_amount}
+                              onChange={InputValue}
+                            />
+                            {inputError.loan_amount && (
+                              <p className="error absolute text-[9px] text-red-500 -mt-1">
+                                {inputError.loan_amount}
+                              </p>
+                            )}
+                          </div>
 
-                        <div className="relative">
-                          <SelectionInput
-                            label="Select Constitution"
-                            type="select"
-                            name="constitution"
-                            options={entityOptions}
-                            placeholder="Select Constitution"
-                            value={formData.constitution}
-                            onChange={handleConstitutionChange}
-                          />
-                          {inputError.constitution && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.constitution}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="Proof Of Business Ownership Proof"
-                            type="select"
-                            name="ownership_proof"
-                            options={ownershipOptions}
-                            placeholder="Select Ownership Proof"
-                            value={formData.ownership_proof}
-                            onChange={InputValue}
-                          />
-                          {inputError.ownership_proof && (
-                            <p className="error absolute text-[9px] text-red-500 mt-1">
-                              {inputError.ownership_proof}
-                            </p>
-                          )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="No of Years in Business"
-                            type="number"
-                            name="number_of_years_in_business"
-                            options={numbers}
-                            placeholder="No of Years in Business"
-                            value={formData.number_of_years_in_business}
-                            onChange={InputValue}
-                          />
-                          {inputError.number_of_years_in_business && (
+                          <div className="relative">
+                            <SelectionInput
+                              label="Select Constitution"
+                              type="select"
+                              name="constitution"
+                              options={entityOptions}
+                              placeholder="Select Constitution"
+                              value={formData.constitution}
+                              onChange={handleConstitutionChange}
+                            />
+                            {inputError.constitution && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.constitution}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="Proof Of Business Ownership Proof"
+                              type="select"
+                              name="ownership_proof"
+                              options={ownershipOptions}
+                              placeholder="Select Ownership Proof"
+                              value={formData.ownership_proof}
+                              onChange={InputValue}
+                            />
+                            {inputError.ownership_proof && (
+                              <p className="error absolute text-[9px] text-red-500 mt-1">
+                                {inputError.ownership_proof}
+                              </p>
+                            )}
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="No of Years in Business"
+                              type="number"
+                              name="number_of_years_in_business"
+                              options={numbers}
+                              placeholder="No of Years in Business"
+                              value={formData.number_of_years_in_business}
+                              onChange={InputValue}
+                            />
+                            {inputError.number_of_years_in_business && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
                                 {inputError.number_of_years_in_business}
                               </p>
                             )}
-                        </div>
-                        <div className="relative">
-                          <SelectionInput
-                            label="Business Annual Turnover"
-                            type="number"
-                            name="business_annual_turnover"
-                            options={turnoverValue}
-                            placeholder="Business Annual Turnover"
-                            value={formData.business_annual_turnover}
-                            onChange={InputValue}
-                          />
-                          {inputError.business_annual_turnover && (
+                          </div>
+                          <div className="relative">
+                            <SelectionInput
+                              label="Business Annual Turnover"
+                              type="number"
+                              name="business_annual_turnover"
+                              options={turnoverValue}
+                              placeholder="Business Annual Turnover"
+                              value={formData.business_annual_turnover}
+                              onChange={InputValue}
+                            />
+                            {inputError.business_annual_turnover && (
                               <p className="error absolute text-[9px] text-red-500 mt-1">
                                 {inputError.business_annual_turnover}
                               </p>
                             )}
-                        </div>
-                        <div className="relative col-span-1 md:col-span-2">
-                          <label className="block font-medium tracking-wide text-sm md:mb-2 mb-6">
-                            Is Your Business Registered On the GST Portal?
-                          </label>
-                          <div className="flex items-center gap-x-3 border-b pb-2 border-gray-400 mt-2">
-                            {gstPortal.map((option) => (
-                              <label
-                                key={option.value}
-                                className="flex items-center space-x-2"
-                              >
-                                <input
-                                  type="radio"
-                                  name="is_gst_registered"
-                                  value={option.value}
-                                  checked={
-                                    formData.is_gst_registered === option.value
-                                  }
-                                  onChange={(e) => InputValue(e)}
-                                  className="form-radio text-[#2c3e50]"
-                                />
-                                <span>{option.label}</span>
-                              </label>
-                            ))}
-                            {inputError.is_gst_registered && (
+                          </div>
+                          <div className="relative col-span-1 md:col-span-2">
+                            <label className="block font-medium tracking-wide text-sm md:mb-2 mb-6">
+                              Is Your Business Registered On the GST Portal?
+                            </label>
+                            <div className="flex items-center gap-x-3 border-b pb-2 border-gray-400 mt-2">
+                              {gstPortal.map((option) => (
+                                <label
+                                  key={option.value}
+                                  className="flex items-center space-x-2"
+                                >
+                                  <input
+                                    type="radio"
+                                    name="is_gst_registered"
+                                    value={option.value}
+                                    checked={
+                                      formData.is_gst_registered ===
+                                      option.value
+                                    }
+                                    onChange={(e) => InputValue(e)}
+                                    className="form-radio text-[#2c3e50]"
+                                  />
+                                  <span>{option.label}</span>
+                                </label>
+                              ))}
+                              {inputError.is_gst_registered && (
                                 <p className="error text-[9px] text-red-500 mt-1">
                                   {inputError.is_gst_registered}
                                 </p>
                               )}
-                          </div>
-                          <div className="flex justify-center py-4 w-full items-center col-span-1">
-                            {/* <button
+                            </div>
+                            <div className="flex justify-center py-4 w-full items-center col-span-1">
+                              {/* <button
                               type="submit"
                               className="bg-[#f30402] text-white font-bold py-3 px-8 rounded-full hover:bg-[#d40302] transition-colors duration-200 text-lg"
                             >
                               Next
                             </button> */}
 
-                            <button
-                              type="submit"
-                              className={`bg-[#f30402] text-white font-bold py-2 px-10 rounded-full transition-colors duration-200 ${
-                                loading
-                                  ? "opacity-50 cursor-not-allowed"
-                                  : "hover:bg-[#d40302]"
-                              }`}
-                              disabled={loading}
-                            >
-                              {loading ? (
-                                <div className="flex items-center">
-                                  <svg
-                                    className="animate-spin h-5 w-5 mr-2 text-white"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                  >
-                                    <circle
-                                      className="opacity-25"
-                                      cx="12"
-                                      cy="12"
-                                      r="10"
-                                      stroke="currentColor"
-                                      strokeWidth="4"
-                                    ></circle>
-                                    <path
-                                      className="opacity-75"
-                                      fill="currentColor"
-                                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                                    ></path>
-                                  </svg>
-                                  Next...
-                                </div>
-                              ) : (
-                                "Next"
-                              )}
-                            </button>
+                              <button
+                                type="submit"
+                                className={`bg-[#f30402] text-white font-bold py-2 px-10 rounded-full transition-colors duration-200 ${
+                                  loading
+                                    ? "opacity-50 cursor-not-allowed"
+                                    : "hover:bg-[#d40302]"
+                                }`}
+                                disabled={loading}
+                              >
+                                {loading ? (
+                                  <div className="flex items-center">
+                                    <svg
+                                      className="animate-spin h-5 w-5 mr-2 text-white"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <circle
+                                        className="opacity-25"
+                                        cx="12"
+                                        cy="12"
+                                        r="10"
+                                        stroke="currentColor"
+                                        strokeWidth="4"
+                                      ></circle>
+                                      <path
+                                        className="opacity-75"
+                                        fill="currentColor"
+                                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                                      ></path>
+                                    </svg>
+                                    Next...
+                                  </div>
+                                ) : (
+                                  "Next"
+                                )}
+                              </button>
+                            </div>
                           </div>
-                        </div>
-                      </form>
+                        </form>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1140,58 +1250,58 @@ const Vyapar = ({ setNextClicked }) => {
             </div>
           </div>
         </div>
-      </div>
-      <WhyChooseUs />
-      <ToastContainer />
+        <WhyChooseUs />
+        <ToastContainer />
 
-      {/* Camera Modal */}
-      {showCamera && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-4 rounded-lg w-[90%] max-w-md">
-            <div className="relative">
-              <video
-                ref={videoRef}
-                autoPlay
-                playsInline
-                className="w-full rounded-lg"
-              />
-              <button
-                onClick={() => {
-                  setShowCamera(false);
-                  if (cameraStream) {
-                    cameraStream.getTracks().forEach((track) => track.stop());
-                  }
-                  setCameraStream(null);
-                }}
-                className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+        {/* Camera Modal */}
+        {showCamera && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-white p-4 rounded-lg w-[90%] max-w-md">
+              <div className="relative">
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  className="w-full rounded-lg"
+                />
+                <button
+                  onClick={() => {
+                    setShowCamera(false);
+                    if (cameraStream) {
+                      cameraStream.getTracks().forEach((track) => track.stop());
+                    }
+                    setCameraStream(null);
+                  }}
+                  className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-            <div className="mt-4 flex justify-center">
-              <button
-                onClick={handleCapturePhoto}
-                className="bg-[#f30402] text-white py-2 px-6 rounded-full hover:bg-[#d40302] transition-colors duration-200"
-              >
-                Capture Photo
-              </button>
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div className="mt-4 flex justify-center">
+                <button
+                  onClick={handleCapturePhoto}
+                  className="bg-[#f30402] text-white py-2 px-6 rounded-full hover:bg-[#d40302] transition-colors duration-200"
+                >
+                  Capture Photo
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </>
   );
 };
 
