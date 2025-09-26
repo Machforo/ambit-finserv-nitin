@@ -24,7 +24,7 @@ const nextConfig = {
   webpack: (config) => {
     config.resolve.alias.canvas = false;
     
-    // Aggressive memory optimizations
+    // Simplified memory optimizations
     config.optimization = {
       ...config.optimization,
       splitChunks: {
@@ -50,8 +50,6 @@ const nextConfig = {
           },
         },
       },
-      usedExports: true,
-      sideEffects: false,
     };
 
     // Reduce memory usage during build
@@ -60,9 +58,6 @@ const nextConfig = {
       maxEntrypointSize: 400000,
       maxAssetSize: 400000,
     };
-
-    // Disable source maps in production to save memory
-    config.devtool = false;
 
     return config;
   },

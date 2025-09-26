@@ -416,6 +416,17 @@ const Vyapar = ({ setNextClicked }) => {
     const pinRegex = /^[0-9]{6}$/;
     return pinRegex.test(pin_code);
   };
+
+  const handleCapturePhoto = () => {
+    // Placeholder function for camera capture
+    console.log("Capture photo functionality");
+    setShowCamera(false);
+    if (cameraStream) {
+      cameraStream.getTracks().forEach((track) => track.stop());
+    }
+    setCameraStream(null);
+  };
+
   const router = useRouter();
 
   const handleSubmit = (e) => {
