@@ -90,52 +90,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [isOpenModal, setOpenModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Function to send data to Marketing Cloud via our API route
-  const sendToMarketingCloud = async (formData) => {
-    try {
-      // Split first_name into firstName and lastName for Marketing Cloud API
-      const nameParts = formData.first_name.trim().split(' ');
-      const firstName = nameParts[0] || '';
-      const lastName = nameParts.slice(1).join(' ') || '';
-      
-      // Add +91 prefix to mobile number for Marketing Cloud API
-      const formattedMobile = `+91${formData.mobile_number}`;
-      
-      const response = await fetch("/api/marketing-cloud", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          formData: {
-            ...formData,
-            firstName,
-            lastName,
-            mobile_number: formattedMobile,
-            otp: enteredOtp,
-            agreedTerms,
-            eligibility: "No", // Default eligibility as requested
-            utm_source: source,
-            utm_medium: medium,
-            utm_campaign: campaign,
-          },
-        }),
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        console.log("Marketing Cloud API Response:", data);
-        return data;
-      } else {
-        const errorData = await response.json();
-        console.error("Marketing Cloud API Error:", errorData);
-        return null;
-      }
-    } catch (error) {
-      console.error("Error sending data to Marketing Cloud:", error);
-      return null;
-    }
-  };
 
   const customStyles = {
     content: {
@@ -479,29 +433,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               // Upgrade session for recording priority
               if (typeof window !== 'undefined' && window.clarity) {
                 window.clarity("upgrade", "loan application submitted");
-              }
-
-              // Marketing Cloud API integration
-              try {
-                console.log("Starting Marketing Cloud API integration...");
-
-                // Send data to Marketing Cloud via our API route
-                const marketingCloudResponse = await sendToMarketingCloud(
-                  formData
-                );
-                if (marketingCloudResponse && marketingCloudResponse.success) {
-                  console.log(
-                    "Data sent to Marketing Cloud successfully:",
-                    marketingCloudResponse
-                  );
-                  // toast.success("Data synced with Marketing Cloud");
-                } else {
-                  console.error("Failed to send data to Marketing Cloud");
-                  toast.error("Failed to sync with Marketing Cloud");
-                }
-              } catch (error) {
-                console.error("Error in Marketing Cloud integration:", error);
-                toast.error("Marketing Cloud integration failed");
               }
 
               // Facebook Conversion API call
