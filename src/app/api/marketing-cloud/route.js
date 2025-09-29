@@ -122,7 +122,7 @@ export async function POST(request) {
           "FirstName": finalFirstName,
           "LastName": finalLastName,
           "Date_of_Birth": dob ? new Date(dob).toISOString() : new Date().toISOString(),
-          "Mobile_Number": mobile_number.replace('+91', ''), // Remove +91 prefix for Marketing Cloud
+          "Mobile_Number": mobile_number, // Keep +91 prefix for Marketing Cloud
           "OTP": otp || "",
           "Email": email,
           "Pincode": pin_code || "",
