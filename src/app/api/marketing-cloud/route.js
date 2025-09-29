@@ -5,6 +5,11 @@ export async function POST(request) {
     const body = await request.json();
     const { formData } = body;
 
+    console.log('=== MARKETING CLOUD API REQUEST ===');
+    console.log('Request body:', JSON.stringify(body, null, 2));
+    console.log('Form data:', JSON.stringify(formData, null, 2));
+    console.log('=== END REQUEST DATA ===');
+
     if (!formData) {
       return NextResponse.json(
         { success: false, error: 'Form data is required' },
@@ -16,6 +21,7 @@ export async function POST(request) {
     const {
       firstName,
       lastName,
+      first_name,
       email,
       mobile_number,
       loan_amount,
@@ -36,10 +42,31 @@ export async function POST(request) {
       ...otherFields
     } = formData;
 
+    // Handle name splitting - use firstName/lastName if available, otherwise split first_name
+    let finalFirstName, finalLastName;
+    if (firstName && lastName) {
+      finalFirstName = firstName;
+      finalLastName = lastName;
+    } else if (first_name) {
+      const nameParts = first_name.trim().split(' ');
+      finalFirstName = nameParts[0] || '';
+      finalLastName = nameParts.slice(1).join(' ') || '';
+    } else {
+      finalFirstName = '';
+      finalLastName = '';
+    }
+
     // Validate required fields
-    if (!firstName || !lastName || !email || !mobile_number) {
+    if (!finalFirstName || !email || !mobile_number) {
+      console.error('Missing required fields:', {
+        firstName: finalFirstName,
+        lastName: finalLastName,
+        email: email,
+        mobile_number: mobile_number,
+        originalData: formData
+      });
       return NextResponse.json(
-        { success: false, error: 'Missing required fields' },
+        { success: false, error: 'Missing required fields: firstName, email, mobile_number' },
         { status: 400 }
       );
     }
@@ -92,8 +119,8 @@ export async function POST(request) {
           "Lead_ID": leadId
         },
         "values": {
-          "FirstName": firstName,
-          "LastName": lastName,
+          "FirstName": finalFirstName,
+          "LastName": finalLastName,
           "Date_of_Birth": dob ? new Date(dob).toISOString() : new Date().toISOString(),
           "Mobile_Number": mobile_number.replace('+91', ''), // Remove +91 prefix for Marketing Cloud
           "OTP": otp || "",
