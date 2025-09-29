@@ -23,11 +23,16 @@ export async function POST(request) {
       number_of_years_in_business,
       business_annual_turnover,
       is_gst_registered,
-      eligibility = "No",
+      eligibility = "No", // Default eligibility as requested
       utm_source,
       utm_medium,
       utm_campaign,
       otp,
+      dob,
+      pin_code,
+      city_name,
+      state_name,
+      ownership_proof,
       ...otherFields
     } = formData;
 
@@ -41,92 +46,124 @@ export async function POST(request) {
 
     // Marketing Cloud API configuration
     const MARKETING_CLOUD_CONFIG = {
-      // These should be environment variables in production
-      clientId: process.env.MARKETING_CLOUD_CLIENT_ID || 'your_client_id',
-      clientSecret: process.env.MARKETING_CLOUD_CLIENT_SECRET || 'your_client_secret',
-      authUrl: process.env.MARKETING_CLOUD_AUTH_URL || 'https://auth.exacttargetapis.com/v1/requestToken',
-      apiUrl: process.env.MARKETING_CLOUD_API_URL || 'https://www.exacttargetapis.com/messaging/v1/messageDefinitionSends/key:your_key/send',
-      listId: process.env.MARKETING_CLOUD_LIST_ID || 'your_list_id',
+      clientId: "kgu1aolnkua7bc8owxjsfm3q",
+      clientSecret: "BWxwXblOXFxNnInQbxxuOsph",
+      accountId: "542000870",
+      authUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.auth.marketingcloudapis.com/v2/token",
+      dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Sakshi_Testing_DE/rowset",
     };
 
-    // Prepare Marketing Cloud payload
-    const marketingCloudPayload = {
-      To: {
-        Address: email,
-        SubscriberKey: email,
-        ContactAttributes: {
-          SubscriberAttributes: {
-            FirstName: firstName,
-            LastName: lastName,
-            Phone: mobile_number,
-            LoanAmount: loan_amount || '',
-            Constitution: constitution || '',
-            YearsInBusiness: number_of_years_in_business || '',
-            AnnualTurnover: business_annual_turnover || '',
-            GSTRegistered: is_gst_registered || '',
-            Eligibility: eligibility,
-            UTMSource: utm_source || '',
-            UTMMedium: utm_medium || '',
-            UTMCampaign: utm_campaign || '',
-            OTP: otp || '',
-            FormType: 'Secured Business Loan',
-            SubmissionDate: new Date().toISOString(),
-            ...otherFields
-          }
-        }
-      },
-      From: {
-        Address: process.env.MARKETING_CLOUD_FROM_EMAIL || 'noreply@ambit.co',
-        Name: 'Ambit Finvest'
-      },
-      Subject: 'Thank you for your loan application - Ambit Finvest'
-    };
+    console.log('Starting Marketing Cloud authentication...');
 
-    // For now, we'll simulate the API call since we don't have the actual credentials
-    // In production, you would make the actual Marketing Cloud API call here
-    
-    console.log('Marketing Cloud API Payload:', JSON.stringify(marketingCloudPayload, null, 2));
-    
-    // Simulate API response
-    const simulatedResponse = {
-      success: true,
-      message: 'Data sent to Marketing Cloud successfully',
-      subscriberKey: email,
-      timestamp: new Date().toISOString()
-    };
-
-    // In production, replace this with actual Marketing Cloud API call:
-    /*
+    // Step 1: Get access token
     const authResponse = await fetch(MARKETING_CLOUD_CONFIG.authUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        clientId: MARKETING_CLOUD_CONFIG.clientId,
-        clientSecret: MARKETING_CLOUD_CONFIG.clientSecret,
+        grant_type: "client_credentials",
+        client_id: MARKETING_CLOUD_CONFIG.clientId,
+        client_secret: MARKETING_CLOUD_CONFIG.clientSecret,
+        account_id: MARKETING_CLOUD_CONFIG.accountId,
       }),
     });
 
-    const authData = await authResponse.json();
-    
-    if (!authData.accessToken) {
-      throw new Error('Failed to authenticate with Marketing Cloud');
+    if (!authResponse.ok) {
+      const errorText = await authResponse.text();
+      console.error('Marketing Cloud authentication failed:', errorText);
+      throw new Error(`Authentication failed: ${authResponse.status} - ${errorText}`);
     }
 
-    const apiResponse = await fetch(MARKETING_CLOUD_CONFIG.apiUrl, {
+    const authData = await authResponse.json();
+    console.log('Marketing Cloud authentication successful');
+
+    if (!authData.access_token) {
+      throw new Error('No access token received from Marketing Cloud');
+    }
+
+    // Step 2: Generate unique Lead_ID
+    const leadId = Math.floor(100000 + Math.random() * 900000).toString();
+    
+    // Step 3: Prepare data extension payload
+    const dataExtensionPayload = [
+      {
+        "keys": {
+          "Lead_ID": leadId
+        },
+        "values": {
+          "FirstName": firstName,
+          "LastName": lastName,
+          "Date_of_Birth": dob ? new Date(dob).toISOString() : new Date().toISOString(),
+          "Mobile_Number": mobile_number.replace('+91', ''), // Remove +91 prefix for Marketing Cloud
+          "OTP": otp || "",
+          "Email": email,
+          "Pincode": pin_code || "",
+          "City_Name": city_name || "",
+          "State_Name": state_name || "",
+          "Loan_Amount": loan_amount || "",
+          "Constitution": constitution || "",
+          "Ownership_Proof": ownership_proof || "",
+          "Number_of_Years_in_Business": number_of_years_in_business || "",
+          "Annual_Business_Turnover": business_annual_turnover || "",
+          "Business_Registered_On_the_GST_Portal": is_gst_registered || "",
+          "Pool_Tagging": "Birthday",
+          "Contactability": "Contactable",
+          "Consent_Cibil_Comm_Check": "Yes",
+          "UTM_Source": utm_source || "",
+          "UTM_Medium": utm_medium || "",
+          "UTM_Campaign": utm_campaign || "",
+          "Time": new Date().toTimeString().split(' ')[0],
+          "Date": new Date().toISOString(),
+          "Existing_Client": "No",
+          "DNC_Registered": "No",
+          "All_Docs_Collected": "No",
+          "Stop_Nurture_Pool_Sequence": "No",
+          "Lead_Stage": "Nurture Pool",
+          "Product": "Secured Business Loan",
+          "Urgency": "Hot",
+          "Last_Communication_Date": new Date().toISOString(),
+          "Next_Communication_Date": new Date(Date.now() + 9 * 24 * 60 * 60 * 1000).toISOString(), // 9 days from now
+          "Last_Communication_Channel": "Email",
+          "Communication_Sequence": "Nurture Pool",
+          "Lead_Tagging": "Credit Reject",
+          "Local": "IN",
+          "Token_ID": Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15),
+          "Eligibility": eligibility // This will be "No" as requested
+        }
+      }
+    ];
+
+    console.log('Marketing Cloud Data Extension Payload:', JSON.stringify(dataExtensionPayload, null, 2));
+
+    // Step 4: Send data to Marketing Cloud Data Extension
+    const apiResponse = await fetch(MARKETING_CLOUD_CONFIG.dataExtensionUrl, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${authData.accessToken}`,
+        'Authorization': `Bearer ${authData.access_token}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(marketingCloudPayload),
+      body: JSON.stringify(dataExtensionPayload),
     });
 
-    const apiData = await apiResponse.json();
-    */
+    console.log('Marketing Cloud API response status:', apiResponse.status);
 
-    return NextResponse.json(simulatedResponse);
+    if (!apiResponse.ok) {
+      const errorText = await apiResponse.text();
+      console.error('Marketing Cloud API error:', errorText);
+      throw new Error(`Marketing Cloud API failed: ${apiResponse.status} - ${errorText}`);
+    }
+
+    const apiData = await apiResponse.json();
+    console.log('Marketing Cloud API success response:', apiData);
+
+    return NextResponse.json({
+      success: true,
+      message: 'Data sent to Marketing Cloud successfully',
+      leadId: leadId,
+      timestamp: new Date().toISOString(),
+      marketingCloudResponse: apiData
+    });
 
   } catch (error) {
     console.error('Marketing Cloud API Error:', error);
