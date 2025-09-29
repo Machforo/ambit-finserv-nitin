@@ -93,6 +93,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   // Function to send data to Marketing Cloud via our API route
   const sendToMarketingCloud = async (formData) => {
     try {
+      console.log("Starting Marketing Cloud API call...");
+      console.log("Form data received:", formData);
+      
       // Split first_name into firstName and lastName for Marketing Cloud API
       const nameParts = formData.first_name.trim().split(' ');
       const firstName = nameParts[0] || '';
@@ -101,30 +104,49 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       // Add +91 prefix to mobile number for Marketing Cloud API
       const formattedMobile = `+91${formData.mobile_number}`;
       
+      const payload = {
+        formData: {
+          ...formData,
+          firstName,
+          lastName,
+          mobile_number: formattedMobile,
+          otp: enteredOtp,
+          eligibility: "No", // Default eligibility as requested
+          utm_source: source,
+          utm_medium: medium,
+          utm_campaign: campaign,
+        },
+      };
+      
+      console.log("Marketing Cloud payload:", payload);
+      
       const response = await fetch("/api/marketing-cloud", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          formData: {
-            ...formData,
-            firstName,
-            lastName,
-            mobile_number: formattedMobile,
-            otp: enteredOtp,
-            eligibility: "No", // Default eligibility as requested
-            utm_source: source,
-            utm_medium: medium,
-            utm_campaign: campaign,
-          },
-        }),
+        body: JSON.stringify(payload),
       });
 
+      console.log("Marketing Cloud API response status:", response.status);
+      console.log("Marketing Cloud API response headers:", response.headers);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Marketing Cloud API error response:", errorText);
+        throw new Error(`HTTP ${response.status}: ${errorText}`);
+      }
+
       const result = await response.json();
+      console.log("Marketing Cloud API success response:", result);
       return result;
     } catch (error) {
       console.error("Error sending data to Marketing Cloud:", error);
+      console.error("Error details:", {
+        message: error.message,
+        stack: error.stack,
+        name: error.name
+      });
       return { success: false, error: error.message };
     }
   };
@@ -486,17 +508,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                     "Data sent to Marketing Cloud successfully:",
                     marketingCloudResponse
                   );
-                  // toast.success("Data synced with Marketing Cloud");
+                  toast.success("Data synced with Marketing Cloud");
                 } else {
                   console.error(
                     "Marketing Cloud API failed:",
                     marketingCloudResponse?.error || "Unknown error"
                   );
-                  // toast.error("Failed to sync with Marketing Cloud");
+                  toast.error(`Failed to sync with Marketing Cloud: ${marketingCloudResponse?.error || "Unknown error"}`);
                 }
               } catch (error) {
                 console.error("Error in Marketing Cloud integration:", error);
-                // toast.error("Error syncing with Marketing Cloud");
+                toast.error(`Error syncing with Marketing Cloud: ${error.message}`);
               }
               // Facebook Conversion API call
               try {
