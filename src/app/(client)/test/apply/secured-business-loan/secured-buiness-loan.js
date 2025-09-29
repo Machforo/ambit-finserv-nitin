@@ -645,16 +645,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               console.log(error, "seterrorlog");
               // router.push("/apply/loan-already-exists");
 
-              toast.error("Loan application already exists", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
+              // toast.error("Loan application already exists", {
+              //   position: "top-right",
+              //   autoClose: 3000,
+              //   hideProgressBar: false,
+              //   closeOnClick: true,
+              //   pauseOnHover: true,
+              //   draggable: true,
+              //   progress: undefined,
+              //   style: { marginTop: "60px" },
+              // });
             },
           });
         }
