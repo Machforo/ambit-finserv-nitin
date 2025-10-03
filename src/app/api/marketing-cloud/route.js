@@ -29,7 +29,7 @@ export async function POST(request) {
       number_of_years_in_business,
       business_annual_turnover,
       is_gst_registered,
-      eligibility = "No", // Default eligibility as requested
+      eligibility = "Pending", // Default eligibility as requested
       utm_source,
       utm_medium,
       utm_campaign,
@@ -134,7 +134,7 @@ export async function POST(request) {
           "Number_of_Years_in_Business": number_of_years_in_business || "",
           "Annual_Business_Turnover": business_annual_turnover || "",
           "Business_Registered_On_the_GST_Portal": is_gst_registered || "",
-          "Pool_Tagging": "Birthday",
+          "Pool_Tagging": "Secured Business Loan",
           "Contactability": "Contactable",
           "Consent_Cibil_Comm_Check": "Yes",
           "UTM_Source": utm_source || "",
@@ -146,6 +146,7 @@ export async function POST(request) {
           "DNC_Registered": "No",
           "All_Docs_Collected": "No",
           "Stop_Nurture_Pool_Sequence": "No",
+          "Eligibility_Date": new Date().toISOString(),
           "Lead_Stage": "Nurture Pool",
           "Product": "Secured Business Loan",
           "Urgency": "Hot",
