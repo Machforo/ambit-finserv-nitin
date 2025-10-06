@@ -134,7 +134,7 @@ export async function POST(request) {
           "Number_of_Years_in_Business": number_of_years_in_business || "",
           "Annual_Business_Turnover": business_annual_turnover || "",
           "Business_Registered_On_the_GST_Portal": is_gst_registered || "",
-          "Pool_Tagging": "Secured Business Loan",
+          "Pool_Tagging": "Business Loan",
           "Contactability": "Contactable",
           "Consent_Cibil_Comm_Check": "Yes",
           "UTM_Source": utm_source || "",
@@ -146,7 +146,7 @@ export async function POST(request) {
           "DNC_Registered": "No",
           "All_Docs_Collected": "No",
           "Stop_Nurture_Pool_Sequence": "No",
-          "Eligibility_Date": new Date().toISOString(),
+          "Eligibility_Date": new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 days from now
           "Lead_Stage": "Nurture Pool",
           "Product": "Secured Business Loan",
           "Urgency": "Hot",
@@ -157,7 +157,7 @@ export async function POST(request) {
           "Lead_Tagging": "Credit Reject",
           "Local": "IN",
           "Token_ID": Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15),
-          "Eligibility": eligibility // This will be "No" as requested
+          "Eligibility": "Pending" // This will be "No" as requested
         }
       }
     ];
