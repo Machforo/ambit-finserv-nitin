@@ -196,6 +196,7 @@ const CreditScoreGauge = ({getScore}) => {
               </>
             )}
 
+            {/* Pulsing Circle Indicator */}
             <circle
               cx={indicatorX}
               cy={indicatorY}
@@ -204,19 +205,6 @@ const CreditScoreGauge = ({getScore}) => {
               stroke="#d1d5db"
               strokeWidth="2"
               className="pulse"
-            />
-
-            <polygon
-              points={`${indicatorX - 6},${indicatorY - 9} ${indicatorX - 6},${
-                indicatorY - 20
-              } ${indicatorX - 17},${indicatorY - 10}`}
-              fill="#374151"
-              transform={`rotate(${
-                90 - (angle * 230) / Math.PI
-              }, ${indicatorX}, ${indicatorY})`}
-              style={{
-                transition: "transform 0.1s ease",
-              }}
             />
 
             {/* Min and Max Score */}
