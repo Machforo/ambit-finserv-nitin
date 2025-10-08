@@ -30,6 +30,7 @@ export async function POST(request) {
       business_annual_turnover,
       is_gst_registered,
       eligibility = "Pending", // Default eligibility as requested
+      All_Docs_Collected, // Extract All_Docs_Collected field
       utm_source,
       utm_medium,
       utm_campaign,
@@ -112,6 +113,9 @@ export async function POST(request) {
     // Step 2: Generate unique Lead_ID
     const leadId = Math.floor(100000 + Math.random() * 900000).toString();
     
+    // Log All_Docs_Collected value for debugging
+    console.log('All_Docs_Collected value from formData:', All_Docs_Collected);
+    
     // Step 3: Prepare data extension payload
     const dataExtensionPayload = [
       {
@@ -144,7 +148,7 @@ export async function POST(request) {
           "Date": new Date().toISOString(),
           "Existing_Client": "No",
           "DNC_Registered": "No",
-          "All_Docs_Collected": "No",
+          "All_Docs_Collected": All_Docs_Collected || "No", // Use passed value or default to "No"
           "Stop_Nurture_Pool_Sequence": "No",
           "Eligibility_Date": new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 days from now
           "Lead_Stage": "Nurture Pool",
