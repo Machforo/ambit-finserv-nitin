@@ -306,7 +306,7 @@ export default function LeaderShip() {
     },
     {
       name: "Prateek Garg",
-      post: "Head - B2B Business",
+      post: "Chief Business Officer - Alternate Channel",
       src: eleven,
       description: [
         "Mr. Prateek Garg heads the Unsecured-Prime Business, along with Banking Correspondent/Co-lending Partnerships and the Digital Lending Business at Ambit Finvest.",
@@ -318,7 +318,7 @@ export default function LeaderShip() {
 
     {
       name: "Subramaniam Iyer",
-      post: "Head of Vehicle Finance",
+      post: "Chief Business Officer - Vehicle Finance",
       src: seventeen,
       description: [
         "Mr. Subramaniam Iyer heads the Vehicle Finance business at Ambit Finvest.",
@@ -329,7 +329,7 @@ export default function LeaderShip() {
     },
     {
       name: "Vikram Manwani",
-      post: "Head of Institutional Lending",
+      post: "Chief Business Officer - Institutional Business",
       src: twentyTwo,
       description: [
         "Mr. Vikram Manwani heads the Institutional Lending business at Ambit Finvest.",
@@ -340,7 +340,7 @@ export default function LeaderShip() {
     },
     {
       name: "Amit Shukla",
-      post: "CTO",
+      post: "Chief Technology Officer",
       src: four,
       description: [
         "Mr. Amit Shukla is the Chief Technology Officer (CTO) at Ambit Finvest.",
@@ -349,7 +349,7 @@ export default function LeaderShip() {
     },
     {
       name: "Dwijal Dave",
-      post: "National Head - Collections",
+      post: "Chief Collection Officer",
       src: five,
       description: [
         "Mr. Dwijal Dave heads the Collections function at Ambit Finvest.",
@@ -395,7 +395,7 @@ export default function LeaderShip() {
     // },
     {
       name: "Premankur Jana",
-      post: "Chief Analytics Officer & Chief Marketing Officer",
+      post: "Chief Analytics Officer and Chief Marketing Officer",
       src: twelve,
       description: [
         "Mr. Premankur Jana heads the Business Intelligence Unit and the Marketing function at Ambit Finvest.",
@@ -417,7 +417,7 @@ export default function LeaderShip() {
     },
     {
       name: "Meenal Talesara",
-      post: "Head - Secretarial & Compliance",
+      post: "Chief Compliance Officer",
       src: nine,
       description: [
         "Ms. Meenal Talesara heads the Secretarial and Compliance function at Ambit Finvest.",
@@ -437,7 +437,7 @@ export default function LeaderShip() {
     },
 
     {
-      name: "Abhijeet Singh",
+      name: "Abhijeet Kumar Singh",
       post: "Head - Alliances",
       src: one,
       description: [
