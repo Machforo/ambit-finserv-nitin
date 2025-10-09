@@ -90,6 +90,66 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [isOpenModal, setOpenModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  // Function to send data to Marketing Cloud via our API route
+  const sendToMarketingCloud = async (formData) => {
+    try {
+      console.log("Starting Marketing Cloud API call...");
+      console.log("Form data received:", formData);
+      
+      // Split first_name into firstName and lastName for Marketing Cloud API
+      const nameParts = formData.first_name.trim().split(' ');
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ') || '';
+      
+      // Add +91 prefix to mobile number for Marketing Cloud API
+      const formattedMobile = `+91${formData.mobile_number}`;
+      
+      const payload = {
+        formData: {
+          ...formData,
+          firstName,
+          lastName,
+          mobile_number: formattedMobile,
+          otp: enteredOtp,
+          eligibility: "No", // Default eligibility as requested
+          utm_source: source,
+          utm_medium: medium,
+          utm_campaign: campaign,
+        },
+      };
+      
+      console.log("Marketing Cloud payload:", payload);
+      
+      const response = await fetch("/api/marketing-cloud", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      console.log("Marketing Cloud API response status:", response.status);
+      console.log("Marketing Cloud API response headers:", response.headers);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Marketing Cloud API error response:", errorText);
+        throw new Error(`HTTP ${response.status}: ${errorText}`);
+      }
+
+      const result = await response.json();
+      console.log("Marketing Cloud API success response:", result);
+      return result;
+    } catch (error) {
+      console.error("Error sending data to Marketing Cloud:", error);
+      console.error("Error details:", {
+        message: error.message,
+        stack: error.stack,
+        name: error.name
+      });
+      return { success: false, error: error.message };
+    }
+  };
 
   const customStyles = {
     content: {
@@ -353,7 +413,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         // Track successful OTP verification
         trackClarityEvent("otpVerified", { 
           loanType: "secured-business-loan",
-          verificationMethod: "sms"
+          mobileNumber: formData.mobile_number 
         });
       } else {
         setOtpVerification(false);
@@ -361,7 +421,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         // Track failed OTP verification
         trackClarityEvent("otpVerificationFailed", { 
           loanType: "secured-business-loan",
-          verificationMethod: "sms"
+          mobileNumber: formData.mobile_number 
         });
       }
     } else {
@@ -429,12 +489,37 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 utmMedium: medium,
                 utmCampaign: campaign,
               });
-              
+
               // Upgrade session for recording priority
               if (typeof window !== 'undefined' && window.clarity) {
                 window.clarity("upgrade", "loan application submitted");
               }
 
+              // Marketing Cloud API integration
+              try {
+                console.log("Starting Marketing Cloud API integration...");
+
+                // Send data to Marketing Cloud via our API route
+                const marketingCloudResponse = await sendToMarketingCloud(
+                  formData
+                );
+                if (marketingCloudResponse && marketingCloudResponse.success) {
+                  console.log(
+                    "Data sent to Marketing Cloud successfully:",
+                    marketingCloudResponse
+                  );
+                  toast.success("Data synced with Marketing Cloud");
+                } else {
+                  console.error(
+                    "Marketing Cloud API failed:",
+                    marketingCloudResponse?.error || "Unknown error"
+                  );
+                  toast.error(`Failed to sync with Marketing Cloud: ${marketingCloudResponse?.error || "Unknown error"}`);
+                }
+              } catch (error) {
+                console.error("Error in Marketing Cloud integration:", error);
+                toast.error(`Error syncing with Marketing Cloud: ${error.message}`);
+              }
               // Facebook Conversion API call
               try {
                 const eventData = [
@@ -560,16 +645,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               console.log(error, "seterrorlog");
               // router.push("/apply/loan-already-exists");
 
-              toast.error("Loan application already exists", {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
-                style: { marginTop: "60px" },
-              });
+              // toast.error("Loan application already exists", {
+              //   position: "top-right",
+              //   autoClose: 3000,
+              //   hideProgressBar: false,
+              //   closeOnClick: true,
+              //   pauseOnHover: true,
+              //   draggable: true,
+              //   progress: undefined,
+              //   style: { marginTop: "60px" },
+              // });
             },
           });
         }
@@ -1257,8 +1342,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                                         e.stopPropagation();
                                         setOpenModal(true);
                                         setAgreedTerms(true);
-                                        
-                                        // Track terms and conditions view
+                                        // Track terms and conditions click
                                         trackClarityEvent("termsAndConditionsViewed", {
                                           loanType: "secured-business-loan"
                                         });

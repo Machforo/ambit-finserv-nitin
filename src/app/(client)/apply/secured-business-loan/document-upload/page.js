@@ -172,6 +172,7 @@ const DocumentUploadForm = () => {
   const [cameraStream, setCameraStream] = useState(null);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [uploadedDocuments, setUploadedDocuments] = useState({});
+  const [userData, setUserData] = useState(null); // Store user's original form data
   const videoRef = useRef(null);
   // Add state for checkboxes
   const [agreedTerms, setAgreedTerms] = useState(false);
@@ -251,13 +252,75 @@ const DocumentUploadForm = () => {
     },
   };
 
+  // Function to send data to Marketing Cloud for document upload completion
+  const sendToMarketingCloudForDocs = async (userData) => {
+    try {
+      console.log("Starting Marketing Cloud API call for document upload...");
+      console.log("User data received:", userData);
+      
+      // Split first_name into firstName and lastName for Marketing Cloud API
+      const nameParts = userData.first_name.trim().split(' ');
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ') || '';
+      
+      // Add +91 prefix to mobile number for Marketing Cloud API
+      const formattedMobile = `+91${userData.mobile_number}`;
+      
+      const payload = {
+        formData: {
+          ...userData,
+          firstName,
+          lastName,
+          mobile_number: formattedMobile,
+          otp: userData.otp || "",
+          eligibility: "No", // Keep default eligibility
+          All_Docs_Collected: "Yes", // Update this field to Yes
+          utm_source: source,
+          utm_medium: medium,
+          utm_campaign: campaign,
+        },
+      };
+      
+      console.log("Marketing Cloud payload for docs:", payload);
+      
+      const response = await fetch("/api/marketing-cloud", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      console.log("Marketing Cloud API response status:", response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Marketing Cloud API error response:", errorText);
+        throw new Error(`HTTP ${response.status}: ${errorText}`);
+      }
+
+      const result = await response.json();
+      console.log("Marketing Cloud API success response for docs:", result);
+      return result;
+    } catch (error) {
+      console.error("Error sending data to Marketing Cloud for docs:", error);
+      console.error("Error details:", {
+        message: error.message,
+        stack: error.stack,
+        name: error.name
+      });
+      return { success: false, error: error.message };
+    }
+  };
+
   useEffect(() => {
-    // Fetch already uploaded documents
+    // Fetch already uploaded documents and user data
     if (uniqueID) {
       getQuery({
         url: `${apiUrls?.loanApplications.getLoanApplicationByID}?uniqueId=${uniqueID}`,
         onSuccess: (response) => {
           setUploadedDocuments(response || {});
+          setUserData(response || {}); // Store user data for Marketing Cloud API
         },
         onFail: (error) => {
           console.error("Failed to fetch uploaded documents:", error);
@@ -368,9 +431,30 @@ const DocumentUploadForm = () => {
               utm_medium: medium,
               utm_campaign: campaign,
             },
-            onSuccess: () => {
+            onSuccess: async () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
+
+              // Marketing Cloud API integration for document upload completion
+              if (userData) {
+                try {
+                  console.log("Starting Marketing Cloud API integration for document upload...");
+
+                  // Send data to Marketing Cloud with All_Docs_Collected = "Yes"
+                  const marketingCloudResponse = await sendToMarketingCloudForDocs(userData);
+                  if (marketingCloudResponse && marketingCloudResponse.success) {
+                    console.log("Data sent to Marketing Cloud successfully for document upload:", marketingCloudResponse);
+                    toast.success("Document upload status synced with Marketing Cloud");
+                  } else {
+                    console.error("Marketing Cloud API failed for document upload:", marketingCloudResponse?.error || "Unknown error");
+                    toast.error(`Failed to sync document status with Marketing Cloud: ${marketingCloudResponse?.error || "Unknown error"}`);
+                  }
+                } catch (error) {
+                  console.error("Error in Marketing Cloud integration for document upload:", error);
+                  toast.error(`Error syncing document status with Marketing Cloud: ${error.message}`);
+                }
+              }
+
               // document.cookie =
               //   "uniqueID=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
               // router.push("/thank-you");
