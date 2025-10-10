@@ -18,6 +18,8 @@ import { RiTimerFlashFill } from "react-icons/ri";
 import { AiOutlineCheckCircle } from "react-icons/ai";
 import { calculateCibilAnalysis } from "@/src/utils/cibilCalculations";
 import { debugCibilData } from "./debug-cibil";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -33,6 +35,7 @@ const CibilScorePage = () => {
   const [webToken, setWebToken] = useState("");
   const chartRef = useRef(null);
   const chartContainerRef = useRef(null);
+  const errorToastShown = useRef(false); // Track if error toast has been shown
   const [currentDate, setCurrentDate] = useState("");
   const [fetchedData, setFetchedData] = useState(null);
   const [chartDimensions, setChartDimensions] = useState({
@@ -237,6 +240,34 @@ const CibilScorePage = () => {
         debugCibilData(data?.data);
         console.log('=== END DEBUG ===');
         
+        // Check for failure response
+        const responseStatus = data?.data?.GetCustomerAssetsResponse?.ResponseStatus;
+        console.log('Response Status:', responseStatus);
+        
+        if (responseStatus === "Failure") {
+          console.error('CIBIL API returned failure status');
+          setLoading(false);
+          
+          // Show toast only once using ref
+          if (!errorToastShown.current) {
+            toast.error('Record could not be found for this user', {
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+            });
+            errorToastShown.current = true;
+            
+            // Redirect to cibil-score page after showing toast
+            setTimeout(() => {
+              router.push('/cibil-score');
+            }, 3000);
+          }
+          return;
+        }
+        
         const fetchedScore =
           data?.data?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset
             ?.TrueLinkCreditReport?.Borrower?.CreditScore?.riskScore;
@@ -436,7 +467,7 @@ const CibilScorePage = () => {
     const month = monthNames[today.getMonth()];
     const year = today.getFullYear();
     setCurrentDate(`${day}-${month}-${year}`);
-  }, [updateCibilScoreData, checkExistingUser, userId, partnerCustomerId]);
+  }, [updateCibilScoreData, checkExistingUser, userId, partnerCustomerId, router]);
 
   const calculateCreditMetrics = (trueLinkData) => {
     if (!trueLinkData || !trueLinkData.TradeLinePartition) {
@@ -1214,6 +1245,7 @@ const CibilScorePage = () => {
           </div>
         )}
       </div>
+      <ToastContainer />
     </div>
   );
 };
