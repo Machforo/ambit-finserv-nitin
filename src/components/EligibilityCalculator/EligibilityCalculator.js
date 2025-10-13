@@ -215,8 +215,8 @@ const EligibilityCalculator = ({
     calculateEligibility();
   };
   return (
-    <div className=" mt-0 mb-16 mx-auto w-9/12 shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)]">
-      <div className=" border-2 border-solid rounded-2xl mt-5 border-slate-200 p-5 ">
+    <div className=" mt-0 mb-16 mx-auto w-full max-w-7xl shadow-lg rounded-3xl shadow-[rgba(0,0,0,0.3)] px-4">
+      <div className=" border-2 border-solid rounded-2xl mt-5 border-slate-200 p-5 md:p-8 ">
         <h2 className=" font-bold text-3xl lg:text-4xl mb-5 text-gray-800">
           {/* {data.header.title} */}
           {eligibilityHeading}
@@ -445,7 +445,7 @@ const EligibilityCalculator = ({
               </button>
             </form>
             <div className="border-r-2 border-black border-dashed h-[auto] w-[10px]"></div>
-            <div className="mb-2 w-[100%] lg:w-[49%] flex flex-col gap-4 justify-center items-center">
+            <div className="mb-2 w-[100%] lg:w-[49%] flex flex-col gap-4 justify-center items-center mt-8 lg:mt-0">
               <div className="bg-[#efefef] max-w-max py-4 px-6 rounded-lg ">
                 <p className="text-xl text-center">
                   {data.eligibleAmount.title}
@@ -631,7 +631,7 @@ const EligibilityCalculator = ({
               </div>
             </div>
             <div className="border-r-2 border-black border-dashed h-[auto] w-[10px]"></div>
-            <div className="mb-2 w-[100%] lg:w-[49%] flex flex-col gap-4 justify-center items-center">
+            <div className="mb-2 w-[100%] lg:w-[49%] flex flex-col gap-4 justify-center items-center mt-8 lg:mt-0">
               <div className="bg-[#efefef] max-w-max py-4 px-6 rounded-lg ">
                 <p className="text-xl text-center">
                   {data.eligibleAmount.title}

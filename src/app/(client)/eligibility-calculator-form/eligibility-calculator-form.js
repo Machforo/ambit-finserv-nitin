@@ -1173,7 +1173,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                   <p className="text-gray-600">Calculate your loan eligibility based on your financial profile</p>
                 </div>
 
-                <div className="max-w-4xl mx-auto">
+                <div className="w-full mx-auto">
                   <EligibilityCalculator
                     selectedItem={
                       formData.loan_type === "secured business loan" ? "Vyapar Loan" : 
