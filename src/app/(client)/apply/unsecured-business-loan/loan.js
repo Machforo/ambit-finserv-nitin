@@ -428,9 +428,15 @@ const Udyam = () => {
     if (validate()) {
       if (otpVerification) {
         if (verify()) {
+          // Generate lead_id (6-digit random number)
+          const leadId = Math.floor(100000 + Math.random() * 900000).toString();
+          
           postQuery({
             url: apiUrls?.loanApplications?.addLoanApplications,
-            postData: formData,
+            postData: {
+              ...formData,
+              lead_id: leadId, // Include lead_id in database
+            },
             onSuccess: () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
