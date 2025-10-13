@@ -69,8 +69,8 @@ const CibilScore = () => {
     email: "",
     idNumber: "",
     dateOfBirth: "",
-    termsAccepted: false,
-    conditionsAccepted: false,
+    termsAccepted: true,
+    conditionsAccepted: true,
   });
 
   // Screen reload functionality when component mounts (only once)
@@ -256,8 +256,8 @@ const CibilScore = () => {
                 email: "",
                 idNumber: "",
                 dateOfBirth: "",
-                termsAccepted: false,
-                conditionsAccepted: false,
+                termsAccepted: true,
+                conditionsAccepted: true,
               });
             } else if (
               data?.data?.FulfillOfferResponse?.ResponseStatus === "Failure"
@@ -276,8 +276,8 @@ const CibilScore = () => {
                 email: "",
                 idNumber: "",
                 dateOfBirth: "",
-                termsAccepted: false,
-                conditionsAccepted: false,
+                termsAccepted: true,
+                conditionsAccepted: true,
               });
             } else if (
               data?.data?.FulfillOfferResponse?.ResponseStatus === "Success"

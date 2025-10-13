@@ -1194,6 +1194,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                     prefilledDob={formData.dob}
                     onEligibilitySubmission={handleEligibilitySubmission}
                     loading={loading}
+                    hideApplyNowButton={true}
                   />
                 </div>
 

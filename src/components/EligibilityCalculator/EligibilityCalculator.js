@@ -16,7 +16,8 @@ const EligibilityCalculator = ({
   onEligibilityResult,
   prefilledDob,
   onEligibilitySubmission,
-  loading
+  loading,
+  hideApplyNowButton=false
 }) => {
   const router = useRouter();
   const [isOpenDropDown, setIsOpenDropDown] = useState(false);
@@ -643,13 +644,15 @@ const EligibilityCalculator = ({
                   ₹ {Math.floor(10000 + Math.random() * 90000)}
                 </p>
               </div>
+              {hideApplyNowButton && (
               <button
                 type="button"
                 onClick={() => router.push('/apply/unsecured-business-loan')}
                 className="text-[22px] font-bold text-center bg-[#f30402] text-white px-8 py-1 mb-6 mt-2 rounded-md shadow-md"
-              >
-                {data.button.applyNow}
-              </button>
+                >
+                  {data.button.applyNow}
+                </button>
+              )}
             </div>
           </div>
         )}
