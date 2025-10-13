@@ -1,7 +1,7 @@
 "use client";
 import apiUrls from "@/src/apis/urls";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loading } from "@/src/components/shared/Loading";
 import MyTable from "@/src/components/table";
 import { Box, Input, Flex, Select, IconButton, Text } from "@chakra-ui/react";
@@ -28,21 +28,29 @@ const LoanApplications = () => {
 
 
 
-  const fetchedLoanApplications = async () => {
+  // Fetch applications function (used by both button and effect)
+  const lastUrlRef = useRef("");
+
+  const fetchLoanApplications = useCallback(async () => {
     setLoading(true);
     const queryParams = new URLSearchParams();
-    queryParams.delete("page")
-    queryParams.delete("limit")
+    queryParams.delete("page");
+    queryParams.delete("limit");
 
     if (fromDate) queryParams.append("fromDate", fromDate);
     if (toDate) queryParams.append("toDate", toDate);
     if (loanType) queryParams.append("loan_type", loanType);
 
-    let url = `${
-      apiUrls?.loanApplications?.getLoanApplications
-    }?${queryParams.toString()}`;
-    if(pageLimit) url += `&limit=${pageLimit}`;
-    if(currentPage) url += `&page=${currentPage}`;
+    let url = `${apiUrls?.loanApplications?.getLoanApplications}?${queryParams.toString()}`;
+    if (pageLimit) url += `&limit=${pageLimit}`;
+    if (currentPage) url += `&page=${currentPage}`;
+
+    // Prevent duplicate fetches if URL hasn't changed
+    if (lastUrlRef.current === url) {
+      setLoading(false);
+      return;
+    }
+    lastUrlRef.current = url;
 
     await getQuery({
       url: url,
@@ -50,24 +58,33 @@ const LoanApplications = () => {
         setData(result?.data);
         setTotalPages(result?.pagination.totalPages);
         setLoading(false);
-        setTotalEntries(result?.pagination?.totalEntries)
+        setTotalEntries(result?.pagination?.totalEntries);
       },
       onFail: (err) => {
         console.log(err);
         setLoading(false);
       },
     });
-  };
+    // getQuery is stable enough for our usage; exclude from deps to prevent loops
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPage, pageLimit, fromDate, toDate, loanType]);
+
+  // Trigger fetch when filters/pagination change
+  useEffect(() => {
+    fetchLoanApplications();
+  }, [currentPage, pageLimit, fromDate, toDate, loanType, fetchLoanApplications]);
 
 
 
  
   
-  useEffect(() => {
-    fetchedLoanApplications();
-  }, [currentPage, pageLimit]);
+  
 
   const columns = [
+    {
+      Header: "Lead ID",
+      accessor: "lead_id",
+    },
     {
       Header: "Loan Type",
       accessor: "loan_type",
@@ -218,6 +235,7 @@ const LoanApplications = () => {
       url: url,
       onSuccess: (result) => {
         const dataForExcel = result.data.map((item) => ({
+          "Lead ID": item.lead_id,
           "Loan Type": item.loan_type,
           "First Name": item.first_name,
           "Last Name": item.last_name,
@@ -259,6 +277,7 @@ const LoanApplications = () => {
           {
             sheet: "LoanApplications",
             columns: [
+              { label: "Lead ID", value: "Lead ID" },
               { label: "Loan Type", value: "Loan Type" },
               { label: "First Name", value: "First Name" },
               { label: "Last Name", value: "Last Name" },
@@ -359,7 +378,7 @@ const LoanApplications = () => {
         <Button
           title="Apply Filters"
           classNames="!bg-[#2c3e50]"
-          onClick={fetchedLoanApplications}
+          onClick={fetchLoanApplications}
         />
         <Button
           title="Download Excel"

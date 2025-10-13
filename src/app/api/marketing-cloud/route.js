@@ -31,6 +31,7 @@ export async function POST(request) {
       is_gst_registered,
       eligibility = "Pending", // Default eligibility as requested
       All_Docs_Collected, // Extract All_Docs_Collected field
+      lead_id, // Extract lead_id from frontend
       utm_source,
       utm_medium,
       utm_campaign,
@@ -110,8 +111,11 @@ export async function POST(request) {
       throw new Error('No access token received from Marketing Cloud');
     }
 
-    // Step 2: Generate unique Lead_ID
-    const leadId = Math.floor(100000 + Math.random() * 900000).toString();
+    // Step 2: Use lead_id from frontend or generate a new one if not provided
+    const leadId = lead_id || Math.floor(100000 + Math.random() * 900000).toString();
+    
+    console.log('Lead_ID being used:', leadId);
+    console.log('Lead_ID source:', lead_id ? 'from frontend' : 'generated');
     
     // Log All_Docs_Collected value for debugging
     console.log('All_Docs_Collected value from formData:', All_Docs_Collected);

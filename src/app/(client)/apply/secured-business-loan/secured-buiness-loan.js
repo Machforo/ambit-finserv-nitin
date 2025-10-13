@@ -91,10 +91,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const [submitting, setSubmitting] = useState(false);
 
   // Function to send data to Marketing Cloud via our API route
-  const sendToMarketingCloud = async (formData) => {
+  const sendToMarketingCloud = async (formData, leadId) => {
     try {
       console.log("Starting Marketing Cloud API call...");
       console.log("Form data received:", formData);
+      console.log("Lead ID:", leadId);
       
       // Split first_name into firstName and lastName for Marketing Cloud API
       const nameParts = formData.first_name.trim().split(' ');
@@ -112,6 +113,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           mobile_number: formattedMobile,
           otp: enteredOtp,
           eligibility: "No", // Default eligibility as requested
+          lead_id: leadId, // Include the lead_id
           utm_source: source,
           utm_medium: medium,
           utm_campaign: campaign,
@@ -457,6 +459,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         if (verify()) {
           setSubmitting(true); // Set submitting to true when submission starts
           const uniqueID = Math.floor(1000 + Math.random() * 9000).toString();
+          
+          // Generate lead_id (6-digit random number)
+          const leadId = Math.floor(100000 + Math.random() * 900000).toString();
 
           // Set cookie manually (expires in 1 year)
           const expirationDate = new Date(
@@ -468,6 +473,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             url: apiUrls?.loanApplications?.addLoanApplications,
             postData: {
               uniqueID,
+              lead_id: leadId, // Include lead_id in database
               ...formData,
               utm_source: source,
               utm_medium: medium,
@@ -485,6 +491,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 businessAge: formData.number_of_years_in_business,
                 turnover: formData.business_annual_turnover,
                 gstRegistered: formData.is_gst_registered,
+                leadId: leadId,
                 utmSource: source,
                 utmMedium: medium,
                 utmCampaign: campaign,
@@ -499,9 +506,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               try {
                 console.log("Starting Marketing Cloud API integration...");
 
-                // Send data to Marketing Cloud via our API route
+                // Send data to Marketing Cloud via our API route with lead_id
                 const marketingCloudResponse = await sendToMarketingCloud(
-                  formData
+                  formData,
+                  leadId
                 );
                 if (marketingCloudResponse && marketingCloudResponse.success) {
                   console.log(
