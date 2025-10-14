@@ -144,7 +144,7 @@ const EligibilityCalculator = () => {
       Header: "Eligibility Amount",
       accessor: "eligibilityAmount",
       render: (value) => {
-        return <p>{value?.eligibilityAmount ? `₹${value.eligibilityAmount.toLocaleString()}` : "-"}</p>;
+        return <p>{value?.eligibilityAmount ? `₹${value.eligibilityAmount.toLocaleString()}` : "0"}</p>;
       },
     },
     {
