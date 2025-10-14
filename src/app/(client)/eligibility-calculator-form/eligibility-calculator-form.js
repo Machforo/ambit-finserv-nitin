@@ -428,20 +428,18 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
           
         },
         onFail: (error) => {
-          console.log(error, "seterrorlog");
-          
           if (error?.response?.data?.message?.includes("already exists") || 
               error?.response?.data?.message?.includes("duplicate")) {
             toast.error("Eligibility check already exists for this mobile number");
           } else {
-            toast.error("Failed to submit eligibility check. Please try again.");
+            toast.error("You have already submitted the eligibility check.");
           }
         },
       });
       
     } catch (error) {
       console.error("Error in eligibility submission:", error);
-      toast.error("An error occurred. Please try again.");
+      toast.error("You have already submitted the eligibility check.");
     } finally {
       setLoading(false);
     }
