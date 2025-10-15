@@ -2,8 +2,8 @@ import React from 'react'
 import Udyam from "./udyam"
 
 export const metadata = {
-  title: "MSME Udyam Registration Online 2024: Benefits & Proces",
-  description: "Learn the Udyam registration process for MSMEs in India. Get your Udyam Registration Certificate easily with our step-by-step guide. No fees, no renewal needed!",
+  title: "UDYAM Registration 2025: Complete Guide for MSMEs in India",
+  description: "Complete guide to UDYAM registration for MSMEs in India. Learn about the free online registration process, revised classification limits, benefits, and step-by-step procedure. Updated for 2025.",
   alternates: {
     canonical: "https://finvest.ambit.co/blog/udyam-registration-simple-guide-msmes-india",
   },
