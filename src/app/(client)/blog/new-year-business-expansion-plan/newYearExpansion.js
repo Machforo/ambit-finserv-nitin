@@ -13,6 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
+import image from "../../../../assets/images/NutanVarsh.svg";
 
 export default function NewYearExpansionBlogPage() {
   const router = useRouter();
@@ -224,7 +225,11 @@ export default function NewYearExpansionBlogPage() {
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> January 1,
                   2025
                 </p>
-
+                <img
+                  src={image.src}
+                  className="border rounded-md object-cover w-full h-96"
+                  alt="New Year Business Expansion Planning"
+                />
                 <SocialMediaIcons />
 
                 <p className="mb-4">

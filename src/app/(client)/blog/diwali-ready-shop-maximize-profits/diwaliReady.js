@@ -13,6 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
+import image from "../../../../assets/images/Diwali.svg";
 
 export default function DiwaliReadyBlogPage() {
   const router = useRouter();
@@ -224,7 +225,11 @@ export default function DiwaliReadyBlogPage() {
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> October 15, 2025
                 </p>
-                
+                <img
+                  src={image.src}
+                  className="border rounded-md object-cover w-full h-96"
+                  alt="Diwali Shop Preparation Guide"
+                />
                 <SocialMediaIcons />
                 
                 <p className="mb-4">
