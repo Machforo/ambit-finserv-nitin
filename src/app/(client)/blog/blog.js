@@ -51,7 +51,7 @@ export default function BlogPage() {
 
             if (
               item?.title ===
-              "  Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"
+              "Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"
             ) {
               route = "new-year-business-expansion-plan";
             }

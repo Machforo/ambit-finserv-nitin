@@ -10,7 +10,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
 
   if (
     title ===
-    "  Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"
+    "Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"
   ) {
     route = "new-year-business-expansion-plan";
   }
