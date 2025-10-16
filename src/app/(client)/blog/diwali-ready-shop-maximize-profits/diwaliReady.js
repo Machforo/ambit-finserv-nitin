@@ -13,7 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
-import image from "../../../../assets/images/Diwali.svg";
+import image from "../../../../assets/images/diwali.png";
 
 export default function DiwaliReadyBlogPage() {
   const router = useRouter();
@@ -219,7 +219,7 @@ export default function DiwaliReadyBlogPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  5 Steps to Get Your Shop &quot;Diwali Ready&quot; &
+                  5 Steps to Get Your Shop Diwali Ready &
                   Maximise Your Profits
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">

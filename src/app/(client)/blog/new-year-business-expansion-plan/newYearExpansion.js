@@ -13,7 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
-import image from "../../../../assets/images/NutanVarsh.svg";
+import image from "../../../../assets/images/nutanvarsh.png";
 
 export default function NewYearExpansionBlogPage() {
   const router = useRouter();
@@ -218,8 +218,7 @@ export default function NewYearExpansionBlogPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  Nutan Varsh, Vistrit Vyapar (New Year, Expanded Business):
-                  3 Steps to Plan Your Business Growth
+                  Nutan Varsh, Vistrit Vyapar (New Year, Expanded Business): 3 Steps to Plan Your Business Growth
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> January 1,

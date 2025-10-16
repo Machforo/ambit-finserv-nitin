@@ -13,7 +13,7 @@ import Topics from "@/src/components/blogAllTopic";
 import Link from "next/link";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
-import image from "../../../../assets/images/LoanEligibility.svg";
+import image from "../../../../assets/images/LoanEligibility.png";
 
 export default function BusinessLoanEligibilityBlogPage() {
   const router = useRouter();

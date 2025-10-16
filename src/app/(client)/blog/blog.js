@@ -49,27 +49,59 @@ export default function BlogPage() {
           blogs.map((item, index) => {
             let route = "union-budget-2025-msme-updates-reforms-benefits";
 
-            if (item?.title === "Why choose NBFCs for Unsecured Business Loans in India?") {
+            if (
+              item?.title ===
+              "  Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"
+            ) {
+              route = "new-year-business-expansion-plan";
+            }
+
+            if (
+              item?.title ===
+              "5 Steps to Get Your Shop Diwali Ready & Maximise Your Profits"
+            ) {
+              route = "diwali-ready-shop-maximize-profits";
+            }
+
+            if (
+              item?.title ===
+              "Understanding Your Business Loan Eligibility: A Simple Guide for Shopkeepers"
+            ) {
+              route = "business-loan-eligibility-guide-shopkeepers";
+            }
+
+            if (
+              item?.title ===
+              "Why choose NBFCs for Unsecured Business Loans in India?"
+            ) {
               route = "nbfc-vs-bank-unsecured-business-loan";
             }
 
-            if (item?.title === "GST 2.0 Reforms: Everything You Need to Know") {
+            if (
+              item?.title === "GST 2.0 Reforms: Everything You Need to Know"
+            ) {
               route = "gst-2-0-reform-bill-new-rates-2025";
             }
-
 
             if (item?.title === "Union Budget 2025-26: MSMEs Set to Soar") {
               route = "union-budget-2025-msme-updates-reforms-benefits";
             }
-            if (item?.title === "8 Essential Types of Business Loans in India") {
+            if (
+              item?.title === "8 Essential Types of Business Loans in India"
+            ) {
               route = "types-of-business-loans-in-india";
             }
-            if (item?.title === "Top 10 Proven Tax-Saving Strategies Every Entrepreneur Should Use to Cut Costs") {
+            if (
+              item?.title ===
+              "Top 10 Proven Tax-Saving Strategies Every Entrepreneur Should Use to Cut Costs"
+            ) {
               route = "top-10-tax-saving-tips-for-entrepreneurs";
             }
 
-
-            if (item?.title === "Unsecured Finance: Types, Definition, and How It Works") {
+            if (
+              item?.title ===
+              "Unsecured Finance: Types, Definition, and How It Works"
+            ) {
               route = "unsecured-finance-definition-types-benefits";
             }
             if (
@@ -85,7 +117,6 @@ export default function BlogPage() {
             ) {
               route = "how-to-get-first-business-loan-india-step-by-step-guide";
             }
-
 
             if (
               item?.title ===
@@ -181,7 +212,8 @@ export default function BlogPage() {
               route = "gst-registration-process-benefits-india";
             }
             if (
-              item?.title === "Next Gen GST Reforms 2025: GST 2.0 New Rates, Slabs & Council Updates"
+              item?.title ===
+              "Next Gen GST Reforms 2025: GST 2.0 New Rates, Slabs & Council Updates"
             ) {
               route = "gst-2-0-reform-bill-new-rates-2025";
             }

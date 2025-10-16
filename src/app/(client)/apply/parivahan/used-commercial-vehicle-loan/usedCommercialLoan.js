@@ -1,5 +1,5 @@
 "use client";
-import ParivahanLoanApply from "@/src/assets/images/loanpage.png";
+import ParivahanLoanApply from "@/src/assets/images/wew.png";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import SimpleInput from "@/src/components/simpleInput";
@@ -459,68 +459,20 @@ const UsedCommercialVehicle = () => {
   }, [enteredOtp]);
   return (
     <div className="pt-[65px]">
-      <div className=" md:flex w-screen  relative">
-        <div className="  md:w-[50%] py-4    ">
-          {/* <h1 className="text-white font-semibold text-[14px]  ml-16 md:text-[28px]">
-          Easy and simple way to apply
-          <br /> for a Used Car Loan online.
-        </h1>
-
-        <div className="flex lg:flex-row flex-col gap-4 mt-10 ml-16">
-          <div className="flex items-center gap-2">
-            <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-              <Image
-                alt="Logo"
-                src={First}
-                height={28}
-                width={28}
-                className="object-cover"
-              />
-            </div>
-            <span className="font-medium text-md text-white">Quick</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="border w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-              <Image
-                alt="Logo"
-                src={second}
-                height={28}
-                width={28}
-                className="object-cover "
-              />
-            </div>
-            <span className="text-white font-medium text-md">
-              Minimal Paperwork
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="border  w-10 h-10 sm:w-[42px] sm:h-[42px] rounded-full hover:scale-105 hover:bg-[#722e3e] hover:border-[#FFD700] cursor-pointer flex justify-center items-center">
-              <Image
-                alt="Logo"
-                src={third}
-                height={45}
-                width={45}
-                className="object-cover"
-              />
-            </div>
-            <span className="font-medium text-md text-white">
-              Affordable Interest Rate
-            </span>
-          </div>
+      <div className="w-screen relative">
+        {/* Banner Image - 100% width background with increased height */}
+        <div className="absolute inset-0 w-full h-[140vh] z-0">
+          <Image 
+            src={ParivahanLoanApply} 
+            className="w-full h-full object-cover" 
+            alt="Used Commercial Vehicle Loan Banner"
+            priority
+          />
         </div>
-
-        <Image
-          src="/used-car.png"
-          className=" object-contain  w-[100%] md:h-[640px] md:mt-10"
-          alt=""
-          width={500}
-          height={500}
-          priority
-        /> */}
-          <Image src={ParivahanLoanApply} className=" h-full object-cover" />
-        </div>
-        <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
-          <div className="apply-container ">
+        
+        {/* Form Section - Overlay on top of image with reduced width */}
+        <div className="relative z-10 flex justify-end items-start h-[140vh] pt-20 pr-4 md:pr-10">
+          <div className="apply-container w-full max-w-xl">
             <div className="form-container bg-white">
               {page == 1 && (
                 <>
@@ -893,10 +845,9 @@ const UsedCommercialVehicle = () => {
             </div>
           </div>
         </div>
-        {/* <Footer /> */}
       </div>
 
-      <WhyChooseUs />
+       {/* <WhyChooseUs /> */}
       <Modal
         isOpen={isOpenModal}
         onRequestClose={() => setOpenModal(false)}
