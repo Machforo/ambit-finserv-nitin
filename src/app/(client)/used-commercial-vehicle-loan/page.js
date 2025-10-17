@@ -1,6 +1,11 @@
 import React from "react";
 import banner from "@/src/assets/images/u.png";
+import diwaliBannerDesktop1 from "@/src/assets/images/diwali/2.png";
+import diwaliBannerDesktop2 from "@/src/assets/images/diwali/1.png";
+import diwaliBannerMobile1 from "@/src/assets/images/diwali/8.png";
+import diwaliBannerMobile2 from "@/src/assets/images/diwali/7.png";
 import HeroSection from "@/src/components/heroSection";
+import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 import BackToTop from "@/src/components/BackToTop";
 import ParivahanLoanComponent from "@/src/components/parivahanLoanComponent";
 import Script from "next/script";
@@ -28,6 +33,48 @@ export const metadata = {
 
 export default function ParivahanLoan() {
   const sliderImages = [
+    {
+      image: diwaliBannerDesktop1,
+      alt: "Diwali Special Used Commercial Vehicle Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/parivahan/used-commercial-vehicle-loan",
+    },
+    {
+      image: diwaliBannerDesktop2,
+      alt: "Diwali Special Used Car Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/parivahan/used-car-loan",
+    },
+    {
+      image: banner,
+      alt: "User-focused commercial vehicle loan services.",
+      heading1: "Your Vehicle, Your Success, ",
+      heading2: "Our Support!",
+      title: "User-Centric Commercial Vehicle Loan Solutions"
+    },
+  ];
+
+  const sliderImagesForMobile = [
+    {
+      image: diwaliBannerMobile1,
+      alt: "Diwali Special Used Commercial Vehicle Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/parivahan/used-commercial-vehicle-loan",
+    },
+    {
+      image: diwaliBannerMobile2,
+      alt: "Diwali Special Used Car Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/parivahan/used-car-loan",
+    },
     {
       image: banner,
       alt: "User-focused commercial vehicle loan services.",
@@ -173,11 +220,20 @@ export default function ParivahanLoan() {
       />
 
       <BackToTop />
-      <HeroSection
-        visible={true}
-        sliderImages={sliderImages}
-        parivahan={true}
-      />
+      <div className="show-web-only">
+        <HeroSection
+          visible={true}
+          sliderImages={sliderImages}
+          parivahan={true}
+        />
+      </div>
+      <div className="show-mobile-only">
+        <HeroSectionForMobile
+          visible={true}
+          sliderImages={sliderImagesForMobile}
+          parivahan={true}
+        />
+      </div>
       <ParivahanLoanComponent />
     </>
   );

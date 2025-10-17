@@ -1,6 +1,9 @@
 import React from "react";
 import banner from "@/src/assets/images/par.png";
+import diwaliBannerDesktop from "@/src/assets/images/diwali/4.png";
+import diwaliBannerMobile from "@/src/assets/images/diwali/10.png";
 import HeroSection from "@/src/components/heroSection";
+import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 import VyaparLoanComponentCard from "@/src/components/vyaparLoanComponentCard";
 import BackToTop from "@/src/components/BackToTop";
 import Script from "next/script";
@@ -27,6 +30,35 @@ export const metadata = {
 
 const LoanPage = () => {
   const sliderImages = [
+    {
+      image: diwaliBannerDesktop,
+      alt: "Diwali Special Secured Business Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/secured-business-loan",
+    },
+    {
+      image: banner,
+      alt: "Flexible secured commercial loan rates",
+      title: "Discover flexible secured commercial loan rates",
+      heading1: "Fuel Your Business Growth",
+      heading2: "with Our Secured Business Loan",
+      text1: "Quick",
+      text2: "Affordable",
+      text3: "Collateral-Based Loan",
+    },
+  ];
+
+  const sliderImagesForMobile = [
+    {
+      image: diwaliBannerMobile,
+      alt: "Diwali Special Secured Business Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/secured-business-loan",
+    },
     {
       image: banner,
       alt: "Flexible secured commercial loan rates",
@@ -204,10 +236,18 @@ const LoanPage = () => {
       />
 
       <BackToTop />
-      <HeroSection
-        sliderImages={sliderImages}
-        link="/apply/secured-business-loan"
-      />
+      <div className="show-web-only">
+        <HeroSection
+          sliderImages={sliderImages}
+          link="/apply/secured-business-loan"
+        />
+      </div>
+      <div className="show-mobile-only">
+        <HeroSectionForMobile
+          sliderImages={sliderImagesForMobile}
+          link="/apply/secured-business-loan"
+        />
+      </div>
       <VyaparLoanComponentCard />
     </>
   );

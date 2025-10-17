@@ -1,6 +1,9 @@
 import React from "react";
 import banner from "@/src/assets/images/p.png";
+import diwaliBannerDesktop from "@/src/assets/images/diwali/3.png";
+import diwaliBannerMobile from "@/src/assets/images/diwali/9.png";
 import HeroSection from "@/src/components/heroSection";
+import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 import BackToTop from "@/src/components/BackToTop";
 import LoanCompontCard from "@/src/components/loanComponentCard";
 import Script from "next/script";
@@ -27,6 +30,34 @@ export const metadata = {
 
 const Loan = () => {
   const sliderImages = [
+    {
+      image: diwaliBannerDesktop,
+      alt: "Diwali Special Unsecured Business Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/unsecured-business-loan",
+    },
+    {
+      image: banner,
+      alt: "Smiling female small business owner in a shop, representing unsecured business loans in India, business loan without collateral (Udyam Loan) by Ambit Finvest",
+      heading1: "Business Growth Made Easy with",
+      heading2: "Our Unsecured Business Loan",
+      text1: "Quick",
+      text2: "Affordable",
+      text3: "No Collateral Required",
+    },
+  ];
+
+  const sliderImagesForMobile = [
+    {
+      image: diwaliBannerMobile,
+      alt: "Diwali Special Unsecured Business Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply/unsecured-business-loan",
+    },
     {
       image: banner,
       alt: "Smiling female small business owner in a shop, representing unsecured business loans in India, business loan without collateral (Udyam Loan) by Ambit Finvest",
@@ -232,7 +263,18 @@ const Loan = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
 
-      <HeroSection sliderImages={sliderImages} link="/apply/unsecured-business-loan"/>
+      <div className="show-web-only">
+        <HeroSection
+          sliderImages={sliderImages}
+          link="/apply/unsecured-business-loan"
+        />
+      </div>
+      <div className="show-mobile-only">
+        <HeroSectionForMobile
+          sliderImages={sliderImagesForMobile}
+          link="/apply/unsecured-business-loan"
+        />
+      </div>
       <LoanCompontCard />
       <BackToTop />
     </>
