@@ -99,12 +99,12 @@ function HeroSection({
         {sliderImages?.map((item, index) => (
           <SwiperSlide key={index}>
             <div
-              // onClick={onClickSubmit}
+              onClick={() => item?.link && onClickSubmit(item)}
               className={`pt-20 sm:pb-10 pb-4  ${
                 visible && "h-48 md:h-96"
               }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
                 !visible && "md:h-96 h-48"
-              }`}
+              } ${item?.link ? 'cursor-pointer' : ''}`}
             >
               <div className="absolute top-0 left-0 w-full">
                 <img

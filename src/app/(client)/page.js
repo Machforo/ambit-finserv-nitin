@@ -23,12 +23,16 @@ import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import HeroSectionForMobile from "@/src/components/heroSectionMobile";
+import { useRouter } from "next/navigation";
 import bannerAdvisory from "../../assets/images/finvest-advisory.jpg";
 import bannerAdvisoryMobile from "../../assets/images/finvest-mobile.jpg";
+import diwaliBannerDesktop from "../../assets/images/diwali/5.png";
+import diwaliBannerMobile from "../../assets/images/diwali/11.png";
 
 export default function Home() {
   const { getQuery, loading } = useGetQuery();
   const [data, setData] = useState(null);
+  const router = useRouter();
   useEffect(() => {
     console.log(data?.[0]?.statistics, "dshboard");
   }, [data]);
@@ -57,6 +61,14 @@ export default function Home() {
     //   heading2: "",
     //   showKeys: false,
     // },
+    {
+      image: diwaliBannerDesktop,
+      alt: "Diwali Special Business Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply",
+    },
     {
       image: banner1,
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
@@ -93,6 +105,14 @@ export default function Home() {
     //   heading2: "",
     //   showKeys: false,
     // },
+    {
+      image: diwaliBannerMobile,
+      alt: "Diwali Special Business Loan Offers - Click to Apply",
+      heading1: "",
+      heading2: "",
+      showKeys: false,
+      link: "/apply",
+    },
     {
       image: bannerForMobile1,
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
@@ -138,6 +158,10 @@ export default function Home() {
   useEffect(() => {
     fetchDashboard();
   }, []);
+
+  const handleBannerClick = () => {
+    router.push('/apply');
+  };
 
   return (
     <main className="relative">
