@@ -97,18 +97,18 @@ function HeroSectionMobile({
             <div
               onClick={() => item?.link && onClickSubmit(item)}
               className={`pt-16 sm:pb-10 pb-4  ${
-                visible && (index === 0 ? "min-h-[450px] max-h-[650px] md:h-96" : "h-[38rem] md:h-96")
+                visible && (index === 0 ? "h-[360px] md:h-96" : "h-[38rem] md:h-96")
               }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && (index === 0 ? "md:h-96 min-h-[450px] max-h-[650px]" : "md:h-96 h-[38rem]")
+                !visible && (index === 0 ? "md:h-96 h-[360px]" : "md:h-96 h-[38rem]")
               } ${item?.link ? 'cursor-pointer' : ''}`}
             >
               <div className="absolute top-0 left-0 w-full">
                 <img
                   className={` w-full ${
-                    item.showOnlyHeading1 ? 'object-contain object-left' : (index === 0 ? 'object-contain' : 'object-cover')
+                    item.showOnlyHeading1 ? 'object-contain object-left' : 'object-cover'
                   }  ${
-                    !visible && (index === 0 ? "md:h-96 min-h-[450px] max-h-[650px]" : "md:h-96 h-[38rem]")
-                  } ${visible && (index === 0 ? "min-h-[450px] max-h-[650px] md:h-96" : "h-[38rem] md:h-96")} `}
+                    !visible && (index === 0 ? "md:h-96 h-[360px]" : "md:h-96 h-[38rem]")
+                  } ${visible && (index === 0 ? "h-[360px] md:h-96" : "h-[38rem] md:h-96")} `}
                   src={item?.image?.src}
                   alt="image"
                 />
