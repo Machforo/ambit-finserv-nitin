@@ -1,88 +1,26 @@
+"use client";
 import React from "react";
 import banner from "@/src/assets/images/u.png";
 import diwaliBannerDesktop1 from "@/src/assets/images/diwali/2.png";
 import diwaliBannerDesktop2 from "@/src/assets/images/diwali/1.png";
 import diwaliBannerMobile1 from "@/src/assets/images/diwali/8.png";
 import diwaliBannerMobile2 from "@/src/assets/images/diwali/7.png";
-import HeroSection from "@/src/components/heroSection";
-import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 import BackToTop from "@/src/components/BackToTop";
 import ParivahanLoanComponent from "@/src/components/parivahanLoanComponent";
 import Script from "next/script";
-
-export const metadata = {
-  title: "Used Commercial Vehicle Loan Up to ₹3 Crores | Ambit Finvest",
-  description:
-    "Apply for a used commercial vehicle loan up to ₹3 Crores with Ambit Finvest. Enjoy low interest rates, quick approval, flexible terms, and minimal documentation.",
-  keywords:
-    "Commercial Vehicle Loans, Commercial Vehicle Financing, Commercial Vehicle Loan Rates, Used Commercial Vehicle Loans, Commercial Vehicle Loan Application, Low Interest Commercial Vehicle Loans, Financing for Commercial Vehicles, Best Commercial Vehicle Loans, Commercial Auto Loans, Flexible Commercial Vehicle Loans, Quick Commercial Vehicle Loans, Commercial Truck Loans, second hand commercial vehicle finance",
-    alternates: {
-      canonical: "https://finvest.ambit.co/used-commercial-vehicle-loan",
-    },
-    openGraph: {
-      title: "Second Hand Commercial Vehicle Finance - Ambit Finvest",
-      description:
-        "Get the best deals on second hand commercial vehicle finance. Easy application process and competitive interest rates tailored to your needs.",
-      keywords:
-        "second hand commercial vehicle loan, second hand commercial vehicle finance",
-      url: "https://finvest.ambit.co/used-commercial-vehicle-loan",
-      siteName: "Ambit Finvest",
-    },
-  
-};
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function ParivahanLoan() {
-  const sliderImages = [
-    {
-      image: diwaliBannerDesktop1,
-      alt: "Diwali Special Used Commercial Vehicle Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/parivahan/used-commercial-vehicle-loan",
-    },
-    {
-      image: diwaliBannerDesktop2,
-      alt: "Diwali Special Used Car Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/parivahan/used-car-loan",
-    },
-    {
-      image: banner,
-      alt: "User-focused commercial vehicle loan services.",
-      heading1: "Your Vehicle, Your Success, ",
-      heading2: "Our Support!",
-      title: "User-Centric Commercial Vehicle Loan Solutions"
-    },
-  ];
+  const router = useRouter();
 
-  const sliderImagesForMobile = [
-    {
-      image: diwaliBannerMobile1,
-      alt: "Diwali Special Used Commercial Vehicle Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/parivahan/used-commercial-vehicle-loan",
-    },
-    {
-      image: diwaliBannerMobile2,
-      alt: "Diwali Special Used Car Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/parivahan/used-car-loan",
-    },
-    {
-      image: banner,
-      alt: "User-focused commercial vehicle loan services.",
-      heading1: "Your Vehicle, Your Success, ",
-      heading2: "Our Support!",
-      title: "User-Centric Commercial Vehicle Loan Solutions"
-    },
-  ];
+  const handleBannerClick1 = () => {
+    router.push("/apply/parivahan/used-commercial-vehicle-loan");
+  };
+
+  const handleBannerClick2 = () => {
+    router.push("/apply/parivahan/used-car-loan");
+  };
 
   const productSchema = {
     "@context": "https://schema.org/",
@@ -220,20 +158,69 @@ export default function ParivahanLoan() {
       />
 
       <BackToTop />
-      <div className="show-web-only">
-        <HeroSection
-          visible={true}
-          sliderImages={sliderImages}
-          parivahan={true}
+      
+      {/* Desktop Banner 1 */}
+      <div 
+        className="w-full" 
+        style={{
+          margin: 0, 
+          padding: 0, 
+          lineHeight: 0, 
+          paddingTop: '7rem',
+          display: 'none'
+        }}
+        ref={(el) => {
+          if (el) {
+            const mediaQuery = window.matchMedia('(min-width: 768px)');
+            const updateDisplay = () => {
+              el.style.display = mediaQuery.matches ? 'block' : 'none';
+            };
+            mediaQuery.addListener(updateDisplay);
+            updateDisplay();
+          }
+        }}
+      >
+        <Image
+          src={diwaliBannerDesktop1}
+          alt="Diwali Banner"
+          className="w-full h-auto cursor-pointer"
+          onClick={handleBannerClick1}
+          priority
+          style={{margin: 0, padding: 0, display: 'block'}}
         />
       </div>
-      <div className="show-mobile-only">
-        <HeroSectionForMobile
-          visible={true}
-          sliderImages={sliderImagesForMobile}
-          parivahan={true}
+      
+      {/* Mobile Banner 1 */}
+      <div 
+        className="w-full" 
+        style={{
+          margin: 0, 
+          padding: 0, 
+          lineHeight: 0, 
+          paddingTop: '10rem',
+          display: 'block'
+        }}
+        ref={(el) => {
+          if (el) {
+            const mediaQuery = window.matchMedia('(min-width: 768px)');
+            const updateDisplay = () => {
+              el.style.display = mediaQuery.matches ? 'none' : 'block';
+            };
+            mediaQuery.addListener(updateDisplay);
+            updateDisplay();
+          }
+        }}
+      >
+        <Image
+          src={diwaliBannerMobile1}
+          alt="Diwali Banner Mobile"
+          className="w-full h-auto cursor-pointer"
+          onClick={handleBannerClick1}
+          priority
+          style={{margin: 0, padding: 0, display: 'block'}}
         />
       </div>
+      
       <ParivahanLoanComponent />
     </>
   );

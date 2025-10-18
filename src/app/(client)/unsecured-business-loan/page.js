@@ -1,73 +1,20 @@
+"use client";
 import React from "react";
 import banner from "@/src/assets/images/p.png";
 import diwaliBannerDesktop from "@/src/assets/images/diwali/3.png";
 import diwaliBannerMobile from "@/src/assets/images/diwali/9.png";
-import HeroSection from "@/src/components/heroSection";
-import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 import BackToTop from "@/src/components/BackToTop";
 import LoanCompontCard from "@/src/components/loanComponentCard";
 import Script from "next/script";
-
-export const metadata = {
-  title: "Unsecured Business Loans up to ₹50 Lakhs | Apply Now",
-  description:
-    "Get unsecured business loans up to ₹50 Lakhs with no collateral. Enjoy attractive interest rates, quick processing, and minimal documentation. Apply today!",
-  keywords:
-    "udyam loan apply online, udyam loans, unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
-  alternates: {
-    canonical: "https://finvest.ambit.co/unsecured-business-loan", 
-  },
-  openGraph: {
-    title: "Apply Udyam Loan Online | Unsecured Loans up to ₹50 Lakh",
-    description:
-      "Apply for an Udyam loan online through Ambit Finvest. Get unsecured business loans up to ₹50 lakh with minimal documentation and quick processing.",
-    keywords:
-      "udyam loan apply online, udyam loans, unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
-    url: "https://finvest.ambit.co/unsecured-business-loan",
-    siteName: "Ambit Finvest",
-  },
-};
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const Loan = () => {
-  const sliderImages = [
-    {
-      image: diwaliBannerDesktop,
-      alt: "Diwali Special Unsecured Business Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/unsecured-business-loan",
-    },
-    {
-      image: banner,
-      alt: "Smiling female small business owner in a shop, representing unsecured business loans in India, business loan without collateral (Udyam Loan) by Ambit Finvest",
-      heading1: "Business Growth Made Easy with",
-      heading2: "Our Unsecured Business Loan",
-      text1: "Quick",
-      text2: "Affordable",
-      text3: "No Collateral Required",
-    },
-  ];
+  const router = useRouter();
 
-  const sliderImagesForMobile = [
-    {
-      image: diwaliBannerMobile,
-      alt: "Diwali Special Unsecured Business Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/unsecured-business-loan",
-    },
-    {
-      image: banner,
-      alt: "Smiling female small business owner in a shop, representing unsecured business loans in India, business loan without collateral (Udyam Loan) by Ambit Finvest",
-      heading1: "Business Growth Made Easy with",
-      heading2: "Our Unsecured Business Loan",
-      text1: "Quick",
-      text2: "Affordable",
-      text3: "No Collateral Required",
-    },
-  ];
+  const handleBannerClick = () => {
+    router.push("/apply/unsecured-business-loan");
+  };
 
   const productSchema = {
     "@context": "https://schema.org/",
@@ -263,20 +210,71 @@ const Loan = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
       />
 
-      <div className="show-web-only">
-        <HeroSection
-          sliderImages={sliderImages}
-          link="/apply/unsecured-business-loan"
-        />
-      </div>
-      <div className="show-mobile-only">
-        <HeroSectionForMobile
-          sliderImages={sliderImagesForMobile}
-          link="/apply/unsecured-business-loan"
-        />
-      </div>
-      <LoanCompontCard />
       <BackToTop />
+      
+      {/* Desktop Banner */}
+      <div 
+        className="w-full" 
+        style={{
+          margin: 0, 
+          padding: 0, 
+          lineHeight: 0, 
+          paddingTop: '7rem',
+          display: 'none'
+        }}
+        ref={(el) => {
+          if (el) {
+            const mediaQuery = window.matchMedia('(min-width: 768px)');
+            const updateDisplay = () => {
+              el.style.display = mediaQuery.matches ? 'block' : 'none';
+            };
+            mediaQuery.addListener(updateDisplay);
+            updateDisplay();
+          }
+        }}
+      >
+        <Image
+          src={diwaliBannerDesktop}
+          alt="Diwali Banner"
+          className="w-full h-auto cursor-pointer"
+          onClick={handleBannerClick}
+          priority
+          style={{margin: 0, padding: 0, display: 'block'}}
+        />
+      </div>
+      
+      {/* Mobile Banner */}
+      <div 
+        className="w-full" 
+        style={{
+          margin: 0, 
+          padding: 0, 
+          lineHeight: 0, 
+          paddingTop: '10rem',
+          display: 'block'
+        }}
+        ref={(el) => {
+          if (el) {
+            const mediaQuery = window.matchMedia('(min-width: 768px)');
+            const updateDisplay = () => {
+              el.style.display = mediaQuery.matches ? 'none' : 'block';
+            };
+            mediaQuery.addListener(updateDisplay);
+            updateDisplay();
+          }
+        }}
+      >
+        <Image
+          src={diwaliBannerMobile}
+          alt="Diwali Banner Mobile"
+          className="w-full h-auto cursor-pointer"
+          onClick={handleBannerClick}
+          priority
+          style={{margin: 0, padding: 0, display: 'block'}}
+        />
+      </div>
+      
+      <LoanCompontCard />
     </>
   );
 };

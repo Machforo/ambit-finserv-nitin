@@ -1,75 +1,20 @@
+"use client";
 import React from "react";
 import banner from "@/src/assets/images/par.png";
 import diwaliBannerDesktop from "@/src/assets/images/diwali/4.png";
 import diwaliBannerMobile from "@/src/assets/images/diwali/10.png";
-import HeroSection from "@/src/components/heroSection";
-import HeroSectionForMobile from "@/src/components/heroSectionMobile";
 import VyaparLoanComponentCard from "@/src/components/vyaparLoanComponentCard";
 import BackToTop from "@/src/components/BackToTop";
 import Script from "next/script";
-
-export const metadata = {
-  title: "Secured Business Loan Up To 3 Crore | Apply Online",
-  description:
-    "Secure your business’s future with loans up to ₹3 Crores from Ambit Finvest. Enjoy quick processing, maximum loan against property, and flexible repayment up to 15 years.",
-  keywords:
-    "secured business loans, secured business loans in India, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans",
-  alternates: {
-    canonical: "https://finvest.ambit.co/secured-business-loan",
-  },
-  openGraph: {
-    title: "Secured Business Loan Up To 3 Crore | Apply Online",
-    description:
-      "Secure your business’s future with loans up to ₹3 Crores from Ambit Finvest. Enjoy quick processing, maximum loan against property, and flexible repayment up to 15 years.",
-    keywords:
-      "secured business loans, secured business loans in India, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans",
-    url: "https://finvest.ambit.co/secured-business-loan",
-    siteName: "Ambit Finvest",
-  },
-};
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const LoanPage = () => {
-  const sliderImages = [
-    {
-      image: diwaliBannerDesktop,
-      alt: "Diwali Special Secured Business Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/secured-business-loan",
-    },
-    {
-      image: banner,
-      alt: "Flexible secured commercial loan rates",
-      title: "Discover flexible secured commercial loan rates",
-      heading1: "Fuel Your Business Growth",
-      heading2: "with Our Secured Business Loan",
-      text1: "Quick",
-      text2: "Affordable",
-      text3: "Collateral-Based Loan",
-    },
-  ];
+  const router = useRouter();
 
-  const sliderImagesForMobile = [
-    {
-      image: diwaliBannerMobile,
-      alt: "Diwali Special Secured Business Loan Offers - Click to Apply",
-      heading1: "",
-      heading2: "",
-      showKeys: false,
-      link: "/apply/secured-business-loan",
-    },
-    {
-      image: banner,
-      alt: "Flexible secured commercial loan rates",
-      title: "Discover flexible secured commercial loan rates",
-      heading1: "Fuel Your Business Growth",
-      heading2: "with Our Secured Business Loan",
-      text1: "Quick",
-      text2: "Affordable",
-      text3: "Collateral-Based Loan",
-    },
-  ];
+  const handleBannerClick = () => {
+    router.push("/apply/secured-business-loan");
+  };
 
   const productSchema = {
     "@context": "https://schema.org/",
@@ -236,18 +181,69 @@ const LoanPage = () => {
       />
 
       <BackToTop />
-      <div className="show-web-only">
-        <HeroSection
-          sliderImages={sliderImages}
-          link="/apply/secured-business-loan"
+      
+      {/* Desktop Banner */}
+      <div 
+        className="w-full" 
+        style={{
+          margin: 0, 
+          padding: 0, 
+          lineHeight: 0, 
+          paddingTop: '7rem',
+          display: 'none'
+        }}
+        ref={(el) => {
+          if (el) {
+            const mediaQuery = window.matchMedia('(min-width: 768px)');
+            const updateDisplay = () => {
+              el.style.display = mediaQuery.matches ? 'block' : 'none';
+            };
+            mediaQuery.addListener(updateDisplay);
+            updateDisplay();
+          }
+        }}
+      >
+        <Image
+          src={diwaliBannerDesktop}
+          alt="Diwali Banner"
+          className="w-full h-auto cursor-pointer"
+          onClick={handleBannerClick}
+          priority
+          style={{margin: 0, padding: 0, display: 'block'}}
         />
       </div>
-      <div className="show-mobile-only">
-        <HeroSectionForMobile
-          sliderImages={sliderImagesForMobile}
-          link="/apply/secured-business-loan"
+      
+      {/* Mobile Banner */}
+      <div 
+        className="w-full" 
+        style={{
+          margin: 0, 
+          padding: 0, 
+          lineHeight: 0, 
+          paddingTop: '10rem',
+          display: 'block'
+        }}
+        ref={(el) => {
+          if (el) {
+            const mediaQuery = window.matchMedia('(min-width: 768px)');
+            const updateDisplay = () => {
+              el.style.display = mediaQuery.matches ? 'none' : 'block';
+            };
+            mediaQuery.addListener(updateDisplay);
+            updateDisplay();
+          }
+        }}
+      >
+        <Image
+          src={diwaliBannerMobile}
+          alt="Diwali Banner Mobile"
+          className="w-full h-auto cursor-pointer"
+          onClick={handleBannerClick}
+          priority
+          style={{margin: 0, padding: 0, display: 'block'}}
         />
       </div>
+      
       <VyaparLoanComponentCard />
     </>
   );
