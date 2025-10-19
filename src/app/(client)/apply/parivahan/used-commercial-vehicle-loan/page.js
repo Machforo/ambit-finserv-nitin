@@ -1,12 +1,8 @@
 import UsedCommercialLoan from './usedCommercialLoan';
 
 export const metadata = {
-  title: "Easy Application for Used Commercial Vehicle Loan",
-  description: "Apply for a used commercial vehicle loan through Ambit Finvest. Easy online form, fast processing, and secure application. Get started today!",
-  alternates: {
-    canonical: "https://finvest.ambit.co/apply/parivahan/used-commercial-vehicle-loan",
-  },
-
+  title: "Apply for Used Commercial Vehicle Loan Online | Ambit Finvest",
+  description: "Fast approval for used commercial vehicle loans with minimal documentation. Get up to ₹35 Lakhs with Ambit Finvest. Apply now!",
 };
 
 export default function UsedCommercialLoans() {

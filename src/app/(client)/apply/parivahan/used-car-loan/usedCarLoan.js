@@ -6,14 +6,14 @@ import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import SelectionInput from "@/src/components/SelectionInput";
-import ParivahanLoanApply from "@/src/assets/images/ParivahanLoanApply.jpg";
+import ParivahanLoanApplyDesktop from "@/src/assets/images/landingpagebanners/8.png";
+import ParivahanLoanApplyMobile from "@/src/assets/images/landingpagebanners/4.png";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import apiUrls from "@/src/apis/urls";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
 
 const UsedCarLoan = () => {
   const router = useRouter();
@@ -130,120 +130,7 @@ const UsedCarLoan = () => {
   });
 
   const InputValue = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-
-    // Real-time validation for all fields
-    if (value && value.trim() !== "") {
-      // Clear error for the current field
-      setInputError((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-
-      // Additional validation for specific fields
-      if (name === "email" && !isValidEmail(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          Email: "Invalid Email",
-        }));
-      } else if (name === "mobile_number" && !isValidMobile(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          Mobile: "Invalid Mobile Number",
-        }));
-      } else if (name === "pin_code" && !isValidPin(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          pin_code: "Invalid pin code",
-        }));
-      } else if (name === "city_name" && value.trim().length < 2) {
-        setInputError((prev) => ({
-          ...prev,
-          city: "Complete City Name is required",
-        }));
-      } else if (name === "first_name" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          firstName: "First Name is required",
-        }));
-      } else if (name === "last_name" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          lastName: "Last Name is required",
-        }));
-      } else if (name === "pan_number" && !validatePanCard(value)) {
-        setInputError((prev) => ({
-          ...prev,
-          pan: "Enter valid pan number",
-        }));
-      } else if (name === "aadhar_number" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          aadhar: "Aadhar Number is required",
-        }));
-      } else if (name === "dl_number" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          driving: "Driving License Number is required",
-        }));
-      } else if (name === "state_name" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          state: "State is required",
-        }));
-      } else if (name === "loan_amount" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          loanAmount: "Loan Amount is required",
-        }));
-      } else if (name === "loan_duration" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          loanDuration: "Loan Duration is required",
-        }));
-      } else if (name === "income" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          income: "Income is required",
-        }));
-      } else if (name === "resident_ownership" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          residentOwnership: "Resident Ownership is required",
-        }));
-      } else if (name === "customer_profile" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          profile: "Customer Profile is required",
-        }));
-      } else if (name === "business_name" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          businessName: "Business Name is required",
-        }));
-      } else if (name === "business_pincode" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          businessPincode: "Business Pincode is required",
-        }));
-      } else if (name === "last_twelve_month_sales" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          sales: "Last Twelve Month Sales is required",
-        }));
-      } else if (name === "constitution" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          constitution: "Constitution is required",
-        }));
-      } else if (name === "number_of_years_in_business" && !value.trim()) {
-        setInputError((prev) => ({
-          ...prev,
-          YearsInBusiness: "Years in Business is required",
-        }));
-      }
-    }
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
   const preventInput = (e) => {
     if (
@@ -260,39 +147,9 @@ const UsedCarLoan = () => {
     }
   };
   const handleDateChange = (event) => {
-    const dobValue = event.target.value;
-    setFormData({ ...formData, dob: dobValue });
-    setSelectedDate(dobValue);
-
-    // Clear DOB error and validate age in real-time
-    if (dobValue) {
-      const dob = new Date(dobValue);
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const monthDiff = today.getMonth() - dob.getMonth();
-      const dayDiff = today.getDate() - dob.getDate();
-
-      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-        age--;
-      }
-
-      if (age < 18 || age > 60) {
-        setInputError((prev) => ({
-          ...prev,
-          dob: "Age should be between 18 and 60",
-        }));
-      } else {
-        setInputError((prev) => ({
-          ...prev,
-          dob: "",
-        }));
-      }
-    } else {
-      setInputError((prev) => ({
-        ...prev,
-        dob: "",
-      }));
-    }
+    setFormData({ ...formData, dob: event.target.value });
+    setSelectedDate(event.target.value);
+    // You can perform any additional actions here based on the updated date
   };
   const validate = () => {
     const errors = {};
@@ -409,7 +266,7 @@ const UsedCarLoan = () => {
 
               // toast.success("Loan Application added successfully");
               toast.success(
-                "Thank you for submitting your details! Our representative will reach out shortly from 1409331009. Kindly save this number to recognize the call.",
+                "Thank you for submitting your details. Our sales representative will get in touch with you soon.",
                 {
                   position: "top-right",
                   autoClose: 3000,
@@ -421,9 +278,7 @@ const UsedCarLoan = () => {
                   style: { marginTop: "60px" },
                 }
               );
-              setTimeout(() => {
-                router.push("/thank-you?type=used-car-loan-lead");
-              }, 2000);
+              router.push("/thank-you");
             },
             onFail: () => {
               toast.error(
@@ -610,13 +465,20 @@ const UsedCarLoan = () => {
   };
   return (
     <div className="pt-[65px]">
-      <div className=" md:flex w-screen  relative">
-        <div className="  md:w-[50%] py-4    ">
-          <Image src={ParivahanLoanApply} className=" h-full object-cover" />
+      {/* Mobile Layout */}
+      <div className="block md:hidden">
+        {/* Mobile Banner - Top */}
+        <div className="w-full relative pt-12">
+          <img 
+            src={ParivahanLoanApplyMobile.src} 
+            className="w-full h-auto object-contain" 
+            alt="Parivahan Loan Banner Mobile"
+          />
         </div>
-        <div className="md:w-[47%] md:pt-20 mr-10 md:mr-0">
-          <div className="apply-container ">
-            <div className="form-container bg-white">
+        
+        {/* Mobile Form - In Between */}
+        <div className="px-4 py-6">
+          <div className="form-container">
               {page == 1 && (
                 <>
                   <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -639,9 +501,7 @@ const UsedCarLoan = () => {
                           onChange={InputValue}
                           onInput={preventInput}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.firstName}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.firstName}</p>
                       </div>
                       <div className="relative">
                         <SimpleInput
@@ -652,14 +512,13 @@ const UsedCarLoan = () => {
                           value={formData.email}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.Email}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.Email}</p>
                       </div>
+
                     </div>
 
                     <div className="flex-item">
-                      <div className="relative mb-7">
+                    <div className="relative mb-7">
                         <SimpleInput
                           label="Last Name"
                           type="text"
@@ -669,9 +528,7 @@ const UsedCarLoan = () => {
                           onChange={InputValue}
                           onInput={preventInput}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.lastName}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.lastName}</p>
                       </div>
 
                       <div className="relative">
@@ -683,9 +540,7 @@ const UsedCarLoan = () => {
                           value={selectedDate}
                           onChange={handleDateChange}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.dob}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.dob}</p>
                       </div>
                     </div>
 
@@ -699,9 +554,7 @@ const UsedCarLoan = () => {
                           value={formData.mobile_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.Mobile}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.Mobile}</p>
                       </div>
                       <div className="relative">
                         <SimpleInput
@@ -712,14 +565,13 @@ const UsedCarLoan = () => {
                           value={formData.pan_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.pan}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.pan}</p>
                       </div>
+
                     </div>
 
                     <div className="flex-item">
-                      <div className="relative mb-7">
+                    <div className="relative mb-7">
                         <SimpleInput
                           label="One Time Password"
                           type="number"
@@ -740,9 +592,7 @@ const UsedCarLoan = () => {
                           value={formData.aadhar_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.aadhar}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.aadhar}</p>
                       </div>
                     </div>
 
@@ -757,9 +607,7 @@ const UsedCarLoan = () => {
                           onChange={InputValue}
                           onInput={preventInput}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.pin_code}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.pin_code}</p>
                       </div>
                       <div className="relative">
                         <SimpleInput
@@ -770,9 +618,7 @@ const UsedCarLoan = () => {
                           value={formData.dl_number}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.driving}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.driving}</p>
                       </div>
                     </div>
 
@@ -786,9 +632,7 @@ const UsedCarLoan = () => {
                           value={formData.city_name}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.city}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.city}</p>
                       </div>
                       <div className="relative">
                         <SelectionInput
@@ -800,9 +644,7 @@ const UsedCarLoan = () => {
                           value={formData.state_name}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.state}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.state}</p>
                       </div>
                     </div>
 
@@ -861,9 +703,7 @@ const UsedCarLoan = () => {
                           value={formData.customer_profile}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.profile}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.profile}</p>
                       </div>
                     </div>
 
@@ -878,9 +718,7 @@ const UsedCarLoan = () => {
                           value={formData.income}
                           onChange={InputValue}
                         />
-                        <p className="error absolute text-[10px]">
-                          {inputError.income}
-                        </p>
+                        <p className="error absolute text-[10px]">{inputError.income}</p>
                       </div>
                     </div>
                   </form>
@@ -906,9 +744,7 @@ const UsedCarLoan = () => {
                         value={formData.business_name}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">
-                        {inputError.businessName}
-                      </p>
+                      <p className="error text-[10px]">{inputError.businessName}</p>
 
                       <SimpleInput
                         label="Last 12 months sales"
@@ -930,9 +766,7 @@ const UsedCarLoan = () => {
                         value={formData.business_pincode}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">
-                        {inputError.businessPincode}
-                      </p>
+                      <p className="error text-[10px]">{inputError.businessPincode}</p>
 
                       <SelectionInput
                         label="Select constitution"
@@ -943,9 +777,7 @@ const UsedCarLoan = () => {
                         value={formData.constitution}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">
-                        {inputError.constitution}
-                      </p>
+                      <p className="error text-[10px]">{inputError.constitution}</p>
                     </div>
                     <div className="flex-item">
                       <SelectionInput
@@ -957,9 +789,7 @@ const UsedCarLoan = () => {
                         value={formData.number_of_years_in_business}
                         onChange={InputValue}
                       />
-                      <p className="error text-[10px]">
-                        {inputError.YearsInBusiness}
-                      </p>
+                      <p className="error text-[10px]">{inputError.YearsInBusiness}</p>
                     </div>
                   </form>
                 </>
@@ -986,7 +816,7 @@ const UsedCarLoan = () => {
 
                     <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                       I agree to receive communications and authorize Ambit
-                      Finvest to contact me through RCS, SMS, Mail and Whatsapp.
+                      Finvest to contact me through SMS, Mail and Whatsapp.
                     </h1>
                   </div>
                 </>
@@ -1006,10 +836,360 @@ const UsedCarLoan = () => {
             </div>
           </div>
         </div>
-        {/* <Footer /> */}
-      </div>
+        
+        {/* Desktop Layout */}
+        <div className="hidden md:block">
+          {/* Full width banner */}
+          <div className="w-full relative pt-12 min-h-[600px]">
+            <img 
+              src={ParivahanLoanApplyDesktop.src} 
+              className="w-full h-auto object-contain" 
+              alt="Parivahan Loan Banner Desktop"
+            />
+            {/* Form positioned on top of banner - right side */}
+            <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-16">
+              <div className="form-container">
+                {page == 1 && (
+                  <>
+                    <h1 className="uppercase text-md font-semibold text-center my-1">
+                      Parivahan Loans (Used Car Loan)
+                    </h1>
+                    <h2 className="uppercase text-sm font-normal text-[#000] mb-2  whitespace-nowrap text-center">
+                      <span className="text-[#000] font-normal">
+                        Loan Application Form - Personal <br /> Information (1/2)
+                      </span>
+                    </h2>
+                    <form className="flex-container">
+                      <div className="flex-item">
+                        <div className="relative mb-7">
+                          <SimpleInput
+                            label="First Name"
+                            type="text"
+                            name="first_name"
+                            placeholder="First Name*"
+                            value={formData.first_name}
+                            onChange={InputValue}
+                            onInput={preventInput}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.firstName}</p>
+                        </div>
+                        <div className="relative">
+                          <SimpleInput
+                            label="Email"
+                            type="email"
+                            name="email"
+                            placeholder="Email*"
+                            value={formData.email}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.Email}</p>
+                        </div>
+                      </div>
 
-      <WhyChooseUs />
+                      <div className="flex-item">
+                        <div className="relative mb-7">
+                          <SimpleInput
+                            label="Last Name"
+                            type="text"
+                            name="last_name"
+                            placeholder="Last Name*"
+                            value={formData.last_name}
+                            onChange={InputValue}
+                            onInput={preventInput}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.lastName}</p>
+                        </div>
+                        <div className="relative">
+                          <SimpleInput
+                            label="Date Of Birth"
+                            type="date"
+                            name="dob"
+                            placeholder="DD/MM/YYYY"
+                            value={selectedDate}
+                            onChange={handleDateChange}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.dob}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex-item">
+                        <div className="relative mb-7 mt-4">
+                          <SimpleInput
+                            label="Mobile"
+                            type="number"
+                            name="mobile_number"
+                            placeholder="Mobile Number*"
+                            value={formData.mobile_number}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.Mobile}</p>
+                        </div>
+                        <div className="relative">
+                          <SimpleInput
+                            label="Personal PAN"
+                            type="password"
+                            name="pan_number"
+                            placeholder="PAN number*"
+                            value={formData.pan_number}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.pan}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex-item">
+                        <div className="relative mb-7 mt-4">
+                          <SimpleInput
+                            label="One Time Password"
+                            type="number"
+                            name="OTP"
+                            placeholder="OTP*"
+                            value={enteredOtp}
+                            onChange={(e) => setEnteredOtp(e.target.value)}
+                          />
+                          <p className="error absolute text-[10px]"></p>
+                        </div>
+                        <div className="relative">
+                          <SimpleInput
+                            label="Aadhar Number"
+                            type="password"
+                            name="aadhar_number"
+                            placeholder="Aadhar Number*"
+                            value={formData.aadhar_number}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.aadhar}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex-item">
+                        <div className="relative mb-7 mt-4">
+                          <SimpleInput
+                            label="Pin Code"
+                            type="number"
+                            name="pin_code"
+                            placeholder="Pin Code*"
+                            value={formData.pin_code}
+                            onChange={InputValue}
+                            onInput={preventInput}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.pin_code}</p>
+                        </div>
+                        <div className="relative">
+                          <SimpleInput
+                            label="Driving License"
+                            type="text"
+                            name="dl_number"
+                            placeholder="Driving License Number*"
+                            value={formData.dl_number}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.driving}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex-item">
+                        <div className="relative mb-7 mt-4">
+                          <SimpleInput
+                            label="City"
+                            type="text"
+                            name="city_name"
+                            placeholder="City Name*"
+                            value={formData.city_name}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.city}</p>
+                        </div>
+                        <div className="relative">
+                          <SelectionInput
+                            label="State"
+                            type="text"
+                            options={indianStates}
+                            name="state_name"
+                            placeholder="State name*"
+                            value={formData.state_name}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.state}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex-item">
+                        <div className="relative mb-7 mt-4">
+                          <SelectionInput
+                            label="Loan Duration"
+                            type="number"
+                            name="loan_duration"
+                            options={numbers}
+                            placeholder="Enter Loan Duration*"
+                            value={formData.loan_duration}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">
+                            {inputError.loanDuration}
+                          </p>
+                        </div>
+                        <div className="relative">
+                          <SimpleInput
+                            label="Loan Amount"
+                            type="text"
+                            name="loan_amount"
+                            placeholder="Enter Loan Amount*"
+                            value={formData.loan_amount}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">
+                            {inputError.loanAmount}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex-item">
+                        <div className="relative mb-7 mt-4">
+                          <SelectionInput
+                            label="Resident Ownership"
+                            type="text"
+                            name="resident_ownership"
+                            options={ownershipOptions}
+                            placeholder="Resident Ownership*"
+                            value={formData.resident_ownership}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">
+                            {inputError.residentOwnership}
+                          </p>
+                        </div>
+                        <div className="relative">
+                          <SelectionInput
+                            label="Customer Profile"
+                            type="text"
+                            name="customer_profile"
+                            options={employmentOptions}
+                            placeholder="Customer Profile*"
+                            value={formData.customer_profile}
+                            onChange={InputValue}
+                          />
+                          <p className="error absolute text-[10px]">{inputError.profile}</p>
+                        </div>
+                      </div>
+                    </form>
+                  </>
+                )}
+                {page == 2 && (
+                  <>
+                    <h1 className="uppercase text-2xl font-bold text-center my-4">
+                      Parivahan Loans (Used Car Loan)
+                    </h1>
+                    <h2 className="uppercase text-xl font-normal text-[#000] mb-5  whitespace-nowrap text-center my-2">
+                      <span className="text-[#000] font-normal">
+                        Loan Application Form - Personal Information (2/2)
+                      </span>
+                    </h2>
+                    <form className="flex-container">
+                      <div className="flex-item">
+                        <SimpleInput
+                          label="Business Name"
+                          type="text"
+                          name="business_name"
+                          placeholder="Business Name*"
+                          value={formData.business_name}
+                          onChange={InputValue}
+                        />
+                        <p className="error text-[10px]">{inputError.businessName}</p>
+
+                        <SimpleInput
+                          label="Last 12 months sales"
+                          type="number"
+                          name="last_twelve_month_sales"
+                          placeholder="Enter Last 12 months sales*"
+                          value={formData.last_twelve_month_sales}
+                          onChange={InputValue}
+                        />
+                        <p className="error text-[10px]">{inputError.sales}</p>
+                      </div>
+
+                      <div className="flex-item">
+                        <SimpleInput
+                          label="Business Pincode"
+                          type="number"
+                          name="business_pincode"
+                          placeholder="Business Pincode*"
+                          value={formData.business_pincode}
+                          onChange={InputValue}
+                        />
+                        <p className="error text-[10px]">{inputError.businessPincode}</p>
+
+                        <SelectionInput
+                          label="Select constitution"
+                          type="select"
+                          name="constitution"
+                          options={entityOptions}
+                          placeholder="Select constitution*"
+                          value={formData.constitution}
+                          onChange={InputValue}
+                        />
+                        <p className="error text-[10px]">{inputError.constitution}</p>
+                      </div>
+                      <div className="flex-item">
+                        <SelectionInput
+                          label="Number of Years in Business"
+                          type="number"
+                          name="number_of_years_in_business"
+                          options={numbers}
+                          placeholder="Number of Years in Business*"
+                          value={formData.number_of_years_in_business}
+                          onChange={InputValue}
+                        />
+                        <p className="error text-[10px]">{inputError.YearsInBusiness}</p>
+                      </div>
+                    </form>
+                  </>
+                )}
+                {page === 2 && (
+                  <>
+                    <div className="flex mb-2">
+                      <input type="checkbox" required />
+                      <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                        I agree to{" "}
+                        <span
+                          onClick={() => setOpenModal(true)}
+                          className="text-red-500 cursor-pointer"
+                        >
+                          Terms and Conditions
+                        </span>{" "}
+                        and authorize Ambit Finvest to contact me.
+                      </h1>
+                    </div>
+
+                    <div className="flex">
+                      <input type="checkbox" required />
+                      <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
+                        I agree to receive communications and authorize Ambit
+                        Finvest to contact me through SMS, Mail and Whatsapp.
+                      </h1>
+                    </div>
+                  </>
+                )}
+
+                <div className="flex justify-center">
+                  <div className="submit" onClick={handleSubmit}>
+                    {page === 1 ? "Save & Continue" : "Submit"}
+                  </div>
+                  {page == 2 && (
+                    <div className="submit" onClick={() => setPage(1)}>
+                      Back
+                    </div>
+                  )}
+                </div>
+                <ToastContainer />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {/* <Footer /> */}
+        
+        {/* <WhyChooseUs /> */}
       <Modal
         isOpen={isOpenModal}
         onRequestClose={() => setOpenModal(false)}
