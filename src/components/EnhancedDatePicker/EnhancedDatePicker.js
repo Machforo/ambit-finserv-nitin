@@ -294,7 +294,7 @@ const EnhancedDatePicker = ({
       )}
 
       {/* Help text */}
-      {!error && !inputValue && (
+      {!error && (
         <p className="mt-1 text-xs text-gray-500">
           Format: DD/MM/YYYY (Age must be between {minAge} and {maxAge} years)
         </p>

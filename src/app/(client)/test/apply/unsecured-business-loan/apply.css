@@ -10,9 +10,9 @@
   width: 95%; /* Adjusted width to a percentage for responsiveness */
   max-width: 800px; /* Added max-width for larger screens */
   padding: 10px 25px 10px 25px;
-  border: 1px solid #ccc;
+  /* border: 1px solid #ccc;
   border-radius: 20px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
   margin: 20px 0 20px 20px; /* Added margin for spacing */
 }
 
