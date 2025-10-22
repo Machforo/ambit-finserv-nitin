@@ -15,49 +15,69 @@ const nextConfig = {
   generateBuildId: () => 'build',
   // Disable static optimization for large pages
   trailingSlash: false,
+  // Memory optimization settings
+  output: 'standalone',
+  // Disable source maps in production to save memory
+  productionBrowserSourceMaps: false,
+  // Optimize bundle size
+  optimizeFonts: true,
   images: {
     domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com","s3.ap-south-1.amazonaws.com","ambittestbuckets.s3.ap-south-1.amazonaws.com"],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
-  webpack: (config) => {
+  webpack: (config, { isServer, dev }) => {
     config.resolve.alias.canvas = false;
     
-    // Simplified memory optimizations
-    config.optimization = {
-      ...config.optimization,
-      splitChunks: {
-        chunks: 'all',
-        maxInitialRequests: 10,
-        maxAsyncRequests: 10,
-        minSize: 20000,
-        maxSize: 200000,
-        cacheGroups: {
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: 'vendors',
-            chunks: 'all',
-            maxSize: 200000,
-            priority: 10,
-          },
-          common: {
-            name: 'common',
-            minChunks: 2,
-            chunks: 'all',
-            maxSize: 200000,
-            priority: 5,
+    // Memory optimizations for build
+    if (!dev) {
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+          maxInitialRequests: 5,
+          maxAsyncRequests: 5,
+          minSize: 10000,
+          maxSize: 150000,
+          cacheGroups: {
+            vendor: {
+              test: /[\\/]node_modules[\\/]/,
+              name: 'vendors',
+              chunks: 'all',
+              maxSize: 150000,
+              priority: 10,
+            },
+            common: {
+              name: 'common',
+              minChunks: 2,
+              chunks: 'all',
+              maxSize: 150000,
+              priority: 5,
+            },
           },
         },
-      },
-    };
+        // Reduce memory usage
+        minimize: true,
+        usedExports: true,
+        sideEffects: false,
+      };
 
-    // Reduce memory usage during build
-    config.performance = {
-      hints: false,
-      maxEntrypointSize: 400000,
-      maxAssetSize: 400000,
-    };
+      // Reduce memory usage during build
+      config.performance = {
+        hints: false,
+        maxEntrypointSize: 300000,
+        maxAssetSize: 300000,
+      };
+
+      // Optimize for production builds
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        net: false,
+        tls: false,
+      };
+    }
 
     return config;
   },
