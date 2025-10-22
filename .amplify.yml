@@ -3,15 +3,13 @@ frontend:
   phases:
     preBuild:
       commands:
-        - echo "Installing dependencies..."
-        - yarn install --frozen-lockfile --network-timeout 1000000
+        - yarn install --frozen-lockfile
     build:
       commands:
-        - echo "Building the app..."
-        - export NODE_OPTIONS="--max-old-space-size=4096 --max-semi-space-size=128"
+        - export NODE_OPTIONS="--max-old-space-size=8192 --max-semi-space-size=512 --gc-interval=100"
         - export NEXT_WORKER_THREADS=false
         - export NEXT_CPU_COUNT=1
-        - yarn build
+        - yarn build:amplify
   artifacts:
     baseDirectory: .next
     files:
@@ -19,4 +17,3 @@ frontend:
   cache:
     paths:
       - node_modules/**/*
-      - .next/cache/**/*
