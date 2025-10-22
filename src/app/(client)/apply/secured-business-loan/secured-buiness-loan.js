@@ -252,9 +252,12 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           });
         }
 
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
+        // Remove terms_and_conditions and privacy_policy from API payload
+        const { terms_and_conditions, privacy_policy, ...apiData } = formData;
+
+          postQuery({
+            url: apiUrls?.loanApplications?.addLoanApplications,
+          postData: apiData,
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
 
@@ -267,14 +270,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 
                 const payload = {
                   formData: {
-            ...formData,
+              ...formData,
                     firstName,
                     lastName,
                     mobile_number: `+91${formData.mobile_number}`,
-            utm_source: source,
-            utm_medium: medium,
-            utm_campaign: campaign,
-          },
+              utm_source: source,
+              utm_medium: medium,
+              utm_campaign: campaign,
+            },
                 };
                 
                 await fetch("/api/marketing-cloud", {
@@ -312,32 +315,32 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             toast.error(
               "A loan application with this mobile number already exists",
               {
-              position: "top-right",
-              autoClose: 3000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              style: { marginTop: "60px" },
+                    position: "top-right",
+                    autoClose: 3000,
+                    hideProgressBar: false,
+                    closeOnClick: true,
+                    pauseOnHover: true,
+                    draggable: true,
+                    progress: undefined,
+                    style: { marginTop: "60px" },
               }
             );
-          },
+            },
+          });
+        }
+      }
+      if (!otpVerification) {
+        toast.error("OTP Verification is Required", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
         });
       }
-    }
-    if (!otpVerification) {
-      toast.error("OTP Verification is Required", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-    }
   };
 
 
@@ -520,13 +523,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         <div className="block md:hidden">
           {/* Mobile Banner - Top */}
           <div className="w-full relative pt-12">
-            <img 
-              src={VyaparLoanApply2.src} 
+            <img
+              src={VyaparLoanApply2.src}
               className="w-full h-auto object-contain" 
               alt="Secured Business Loan Banner Mobile"
             />
           </div>
-          
+
           {/* Mobile Form - In Between */}
           <div className="px-4 py-6">
             <div className="form-container">
@@ -543,17 +546,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                   <div className="flex-item">
                     <div className="relative mb-7">
                       <SimpleInput
-                        label="Name"
-                        type="text"
-                        name="first_name"
+                              label="Name"
+                              type="text"
+                              name="first_name"
                         placeholder="Name*"
-                        value={formData.first_name}
-                        onChange={InputValue}
-                        onInput={preventInput}
-                      />
+                              value={formData.first_name}
+                              onChange={InputValue}
+                              onInput={preventInput}
+                            />
                       <p className="error absolute text-[10px]">{inputError.first_name}</p>
-                    </div>
-                    <div className="relative">
+                          </div>
+                          <div className="relative">
                       <SimpleInput
                         label="Mobile"
                         type="number"
@@ -568,15 +571,15 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
                   <div className="flex-item">
                     <div className="relative">
-                      <EnhancedDatePicker
+                              <EnhancedDatePicker
                         name="dob"
                         placeholder="DD/MM/YYYY"
                         value={formData.dob}
-                        onChange={handleDateChange}
-                        label=""
-                      />
+                                onChange={handleDateChange}
+                                label=""
+                              />
                       <p className="error absolute text-[10px]">{inputError.dob}</p>
-                    </div>
+                            </div>
                     <div className="relative">
                       <SimpleInput
                         label="One Time Password"
@@ -601,20 +604,20 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         onChange={InputValue}
                       />
                       <p className="error absolute text-[10px]">{inputError.email}</p>
-                    </div>
-                    <div className="relative">
+                          </div>
+                          <div className="relative">
                       <SimpleInput
                         label="Pin Code"
                         type="number"
                         name="pin_code"
                         placeholder="Pin Code*"
                         value={formData.pin_code}
-                        onChange={InputValue}
+                              onChange={InputValue}
                         onInput={preventInput}
                       />
                       <p className="error absolute text-[10px]">{inputError.pin_code}</p>
             </div>
-          </div>
+                          </div>
 
                   <div className="flex-item">
                     <div className="relative mb-7 mt-4">
@@ -628,10 +631,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       />
                       <p className="error absolute text-[10px]">{inputError.city_name}</p>
                     </div>
-                    <div className="relative">
+                          <div className="relative">
                       <SelectionInput
                         label="State"
-                        type="text"
+                              type="text"
                         options={indianStates}
                         name="state_name"
                         placeholder="State name*"
@@ -669,7 +672,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       <p className="error absolute text-[10px]">
                         {inputError.ownership_proof}
                       </p>
-                    </div>
+                                  </div>
                   </div>
 
                   <div className="flex-item">
@@ -792,7 +795,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                     <label htmlFor="terms2-mobile" className="text-sm text-gray-700">
                       I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
                     </label>
-                  </div>
+                                  </div>
                 </div>
               </>
 
@@ -804,8 +807,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               <ToastContainer />
             </div>
           </div>
-        </div>
-        
+                          </div>
+
         {/* Desktop Layout */}
         <div className="hidden md:block">
           {/* Full width banner */}
@@ -1008,7 +1011,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                               <label className="flex items-center">
                                 <input
                                   type="radio"
-                                  name="is_gst_registered"
+                              name="is_gst_registered"
                                   value="Yes"
                                   checked={formData.is_gst_registered === "Yes"}
                                   onChange={InputValue}
@@ -1027,7 +1030,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                                 />
                                 No
                               </label>
-                            </div>
+                          </div>
                             <p className="error absolute text-[10px]">{inputError.is_gst_registered}</p>
                           </div>
                         </div>
@@ -1035,7 +1038,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                     </>
 
                   {/* Terms and Conditions - Desktop */}
-                  <div className="mt-4">
+                            <div className="mt-4">
                     <div className="flex items-start gap-2 mb-3">
                       <input
                         type="checkbox"
@@ -1050,14 +1053,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         className="mt-1"
                       />
                       <label htmlFor="terms1-desktop" className="text-sm text-gray-700">
-                        I agree to{" "}
-                        <span
+                                    I agree to{" "}
+                                    <span
                           className="text-red-600 cursor-pointer underline"
                           onClick={() => setOpenModal(true)}
-                        >
-                          Terms and Conditions
-                        </span>{" "}
-                        and authorize Ambit Finvest to contact me.
+                                    >
+                                      Terms and Conditions
+                                    </span>{" "}
+                                    and authorize Ambit Finvest to contact me.
                       </label>
                     </div>
                     <div className="flex items-start gap-2">
@@ -1065,7 +1068,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         type="checkbox"
                         id="terms2-desktop"
                         checked={formData.privacy_policy}
-                        onChange={(e) =>
+                                onChange={(e) =>
                           setFormData({
                             ...formData,
                             privacy_policy: e.target.checked,
@@ -1076,19 +1079,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       <label htmlFor="terms2-desktop" className="text-sm text-gray-700">
                         I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
                       </label>
-                    </div>
-                  </div>
+                            </div>
+                          </div>
 
                   <div className="flex justify-center">
                     <div className="submit" onClick={handleSubmit}>
                                 Submit
                             </div>
-                      </div>
+                          </div>
                   <ToastContainer />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
         {/* <Footer /> */}
         
         {/* <WhyChooseUs /> */}

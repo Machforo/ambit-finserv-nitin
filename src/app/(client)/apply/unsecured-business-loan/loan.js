@@ -406,9 +406,12 @@ const Udyam = () => {
             });
           }
 
+        // Remove terms_and_conditions and privacy_policy from API payload
+        const { terms_and_conditions, privacy_policy, ...apiData } = formData;
+        
         postQuery({
           url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: formData,
+          postData: apiData,
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
 
