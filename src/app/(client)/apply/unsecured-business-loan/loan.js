@@ -80,8 +80,8 @@ const Udyam = () => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "No",
-    terms_and_conditions: false,
-    privacy_policy: false,
+    // terms_and_conditions: false,
+    // privacy_policy: false,
     loan_type: "Udyam Loan",
     utm_source: source ? source : " ",
     utm_medium: medium ? medium : " ",
@@ -823,21 +823,6 @@ const Udyam = () => {
                       </div>
                       <div className="relative">
                         <SelectionInput
-                          label="Select Constitution"
-                          type="text"
-                          options={entityOptions}
-                          name="constitution"
-                          placeholder="Select Constitution*"
-                          value={formData.constitution}
-                          onChange={handleConstitutionChange}
-                        />
-                        <p className="error absolute text-[10px]">{inputError.constitution}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex-item">
-                      <div className="relative mb-7 mt-4">
-                        <SelectionInput
                           label="Proof Of Business Ownership Proof"
                           type="text"
                           options={ownershipOptions}
@@ -849,6 +834,21 @@ const Udyam = () => {
                         <p className="error absolute text-[10px]">
                           {inputError.ownership_proof}
                         </p>
+                      </div>
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7 mt-4">
+                        <SelectionInput
+                          label="Select Constitution"
+                          type="text"
+                          options={entityOptions}
+                          name="constitution"
+                          placeholder="Select Constitution*"
+                          value={formData.constitution}
+                          onChange={handleConstitutionChange}
+                        />
+                        <p className="error absolute text-[10px]">{inputError.constitution}</p>
                       </div>
                       <div className="relative">
                         <SelectionInput
@@ -879,7 +879,10 @@ const Udyam = () => {
                           {inputError.business_annual_turnover}
                         </p>
                       </div>
-                      <div className="relative">
+                    </div>
+
+                    <div className="flex-item">
+                      <div className="relative mb-7 mt-4">
                         <label className="block text-sm font-medium text-gray-700 mb-2">
                           Is Your Business Registered On the GST Portal?*
                         </label>
@@ -1152,21 +1155,6 @@ const Udyam = () => {
                           </div>
                           <div className="relative">
                             <SelectionInput
-                              label="Select Constitution"
-                              type="text"
-                              options={entityOptions}
-                              name="constitution"
-                              placeholder="Select Constitution*"
-                              value={formData.constitution}
-                              onChange={handleConstitutionChange}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.constitution}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <SelectionInput
                               label="Proof Of Business Ownership Proof"
                               type="text"
                               options={ownershipOptions}
@@ -1178,6 +1166,21 @@ const Udyam = () => {
                             <p className="error absolute text-[10px]">
                               {inputError.ownership_proof}
                             </p>
+                          </div>
+                        </div>
+
+                        <div className="flex-item">
+                          <div className="relative mb-7 mt-4">
+                            <SelectionInput
+                              label="Select Constitution"
+                              type="text"
+                              options={entityOptions}
+                              name="constitution"
+                              placeholder="Select Constitution*"
+                              value={formData.constitution}
+                              onChange={handleConstitutionChange}
+                            />
+                            <p className="error absolute text-[10px]">{inputError.constitution}</p>
                           </div>
                           <div className="relative">
                             <SelectionInput
@@ -1208,7 +1211,10 @@ const Udyam = () => {
                               {inputError.business_annual_turnover}
                             </p>
                           </div>
-                          <div className="relative">
+                        </div>
+
+                        <div className="flex-item">
+                          <div className="relative mb-7 mt-4">
                             <label className="block text-sm font-medium text-gray-700 mb-2">
                               Is Your Business Registered On the GST Portal?*
                             </label>
@@ -1216,7 +1222,7 @@ const Udyam = () => {
                               <label className="flex items-center">
                                 <input
                                   type="radio"
-                              name="is_gst_registered"
+                                  name="is_gst_registered"
                                   value="Yes"
                                   checked={formData.is_gst_registered === "Yes"}
                                   onChange={InputValue}
@@ -1235,7 +1241,7 @@ const Udyam = () => {
                                 />
                                 No
                               </label>
-                          </div>
+                            </div>
                             <p className="error absolute text-[10px]">{inputError.is_gst_registered}</p>
                           </div>
                         </div>
@@ -1307,50 +1313,50 @@ const Udyam = () => {
                       </form>
                     </>
                   )}
-                  {/* Terms and Conditions - Always visible */}
-                  <div className="mt-6">
+                  {/* Terms and Conditions - Desktop */}
+                  <div className="mt-4">
                     <div className="flex items-start gap-2 mb-3">
                       <input
                         type="checkbox"
-                        id="terms1"
+                        id="terms1-desktop"
                         checked={formData.terms_and_conditions}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            terms_and_conditions: e.target.checked,
-                          })
-                        }
+                        // onChange={(e) =>
+                        //   setFormData({
+                        //     ...formData,
+                        //     terms_and_conditions: e.target.checked,
+                        //   })
+                        // }
                         className="mt-1"
                       />
-                      <label htmlFor="terms1" className="text-sm text-gray-700">
-                                    I agree to{" "}
-                                    <span
+                      <label htmlFor="terms1-desktop" className="text-sm text-gray-700">
+                        I agree to{" "}
+                        <span
                           className="text-red-600 cursor-pointer underline"
                           onClick={() => setOpenModal(true)}
-                                    >
-                                      Terms and Conditions
-                                    </span>{" "}
-                                    and authorize Ambit Finvest to contact me.
+                        >
+                          Terms and Conditions
+                        </span>{" "}
+                        and authorize Ambit Finvest to contact me.
                       </label>
                     </div>
                     <div className="flex items-start gap-2">
                       <input
                         type="checkbox"
-                        id="terms2"
+                        id="terms2-desktop"
                         checked={formData.privacy_policy}
-                                onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            privacy_policy: e.target.checked,
-                          })
-                        }
+                        // onChange={(e) =>
+                        //   setFormData({
+                        //     ...formData,
+                        //     privacy_policy: e.target.checked,
+                        //   })
+                        // }
                         className="mt-1"
                       />
-                      <label htmlFor="terms2" className="text-sm text-gray-700">
+                      <label htmlFor="terms2-desktop" className="text-sm text-gray-700">
                         I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
                       </label>
-                            </div>
-                          </div>
+                    </div>
+                  </div>
 
                   <div className="flex justify-center">
                     <div className="submit" onClick={handleSubmit}>
