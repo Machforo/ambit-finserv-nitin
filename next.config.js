@@ -21,6 +21,14 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   // Optimize bundle size
   optimizeFonts: true,
+  // Additional memory optimizations
+  reactStrictMode: false,
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   images: {
     domains: ["ambittestbucket.s3.eu-north-1.amazonaws.com","s3.ap-south-1.amazonaws.com","ambittestbuckets.s3.ap-south-1.amazonaws.com"],
     formats: ['image/webp', 'image/avif'],

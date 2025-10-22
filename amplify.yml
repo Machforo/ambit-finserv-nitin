@@ -11,10 +11,14 @@ frontend:
       commands:
         - echo "Installing dependencies..."
         - yarn install --frozen-lockfile --network-timeout 1000000
+        - echo "Cleaning previous builds..."
+        - rm -rf .next
+        - rm -rf node_modules/.cache
     build:
       commands:
         - echo "Building the application..."
-        - export NODE_OPTIONS="--max-old-space-size=8192 --max-semi-space-size=512 --optimize-for-size --gc-interval=100"
+        - export NODE_OPTIONS="--max-old-space-size=8192 --max-semi-space-size=512 --gc-interval=100"
+        - echo "Node options set: $NODE_OPTIONS"
         - yarn build:amplify
   artifacts:
     baseDirectory: .next
@@ -24,3 +28,4 @@ frontend:
     paths:
       - node_modules/**/*
       - .next/cache/**/*
+      - yarn.lock
