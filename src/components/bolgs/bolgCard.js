@@ -8,6 +8,17 @@ const BlogCard = ({ image, title, desc, date, id }) => {
 
   let route = "union-budget-2025-msme-updates-reforms-benefits";
 
+  
+
+  if (
+    title ===
+    "7 Common Myths About Business Loans Every Indian Entrepreneur Should Know"
+  ) {
+    route = "common-myths-about-business-loans";
+  }
+
+
+
   if (
     title ===
     "Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"

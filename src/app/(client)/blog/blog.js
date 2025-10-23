@@ -51,6 +51,14 @@ export default function BlogPage() {
 
             if (
               item?.title ===
+              "7 Common Myths About Business Loans Every Indian Entrepreneur Should Know"
+            ) {
+              route = "common-myths-about-business-loans";
+            }
+          
+
+            if (
+              item?.title ===
               "Nutan Varsh, Vistrit Vyapar New Year, Expanded Business: 3 Steps to Plan Your Business Growth"
             ) {
               route = "new-year-business-expansion-plan";
@@ -228,6 +236,12 @@ export default function BlogPage() {
               "MSME Growth Through Digital Public Infrastructure"
             ) {
               route = "msme-growth-digital-public-infrastructure";
+            }
+            if (
+              item?.title ===
+              "7 Common Myths About Business Loans Every Indian Entrepreneur Should Know"
+            ) {
+              route = "common-myths-about-business-loans";
             }
             return (
               <div
