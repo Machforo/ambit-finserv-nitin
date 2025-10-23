@@ -6,9 +6,9 @@ frontend:
         - yarn install --frozen-lockfile
     build:
       commands:
-        - export NODE_OPTIONS="--max-old-space-size=8192 --max-semi-space-size=512 --gc-interval=100"
+        - export NODE_OPTIONS="--max-old-space-size=6144 --max-semi-space-size=256"
         - export NEXT_WORKER_THREADS=false
-        - export NEXT_CPU_COUNT=1
+        - export NEXT_CPU_COUNT=2
         - yarn build:amplify
   artifacts:
     baseDirectory: .next
