@@ -252,8 +252,15 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           });
         }
 
-        // Remove terms_and_conditions and privacy_policy from API payload
-        const { terms_and_conditions, privacy_policy, ...apiData } = formData;
+        // Generate lead_id before submission
+        const leadId = Math.floor(100000 + Math.random() * 900000).toString();
+        
+        // Remove terms_and_conditions and privacy_policy from API payload, then add lead_id
+        const { terms_and_conditions, privacy_policy, ...formDataWithoutTnc } = formData;
+        const apiData = {
+          ...formDataWithoutTnc,
+          lead_id: leadId,
+        };
 
           postQuery({
             url: apiUrls?.loanApplications?.addLoanApplications,
@@ -274,6 +281,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                     firstName,
                     lastName,
                     mobile_number: `+91${formData.mobile_number}`,
+                    lead_id: leadId,
               utm_source: source,
               utm_medium: medium,
               utm_campaign: campaign,
@@ -309,7 +317,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             //       progress: undefined,
             //       style: { marginTop: "60px" },
             //     });
-            router.push("/thank-you");
+            router.push("/thank-you?type=secured-business-loan");
           },
           onFail: () => {
             toast.error(
