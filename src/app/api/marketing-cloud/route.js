@@ -120,6 +120,42 @@ export async function POST(request) {
     // Log All_Docs_Collected value for debugging
     console.log('All_Docs_Collected value from formData:', All_Docs_Collected);
     
+    // Helper function to format date as DD-MM-YYYY
+    const formatDateDDMMYYYY = (dateString) => {
+      if (!dateString) return new Date().toLocaleDateString('en-GB');
+      const date = new Date(dateString);
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const year = date.getFullYear();
+      return `${day}-${month}-${year}`;
+    };
+    
+    // Helper function to format time as 24-hour format
+    const formatTime24Hour = () => {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      return `${hours}:${minutes}:${seconds}`;
+    };
+    
+    // Format Date_of_Birth as DD-MM-YYYY
+    const formattedDOB = formatDateDDMMYYYY(dob);
+    
+    // Get current date formatted as DD-MM-YYYY
+    const currentDate = formatDateDDMMYYYY(new Date().toISOString());
+    
+    // Get current time in 24-hour format
+    const currentTime = formatTime24Hour();
+    
+    // Format eligibility date (30 days from now) as DD-MM-YYYY
+    const eligibilityDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    const formattedEligibilityDate = formatDateDDMMYYYY(eligibilityDate.toISOString());
+    
+    // Format next communication date (9 days from now) as DD-MM-YYYY
+    const nextCommDate = new Date(Date.now() + 9 * 24 * 60 * 60 * 1000);
+    const formattedNextCommDate = formatDateDDMMYYYY(nextCommDate.toISOString());
+    
     // Step 3: Prepare data extension payload
     const dataExtensionPayload = [
       {
@@ -129,7 +165,7 @@ export async function POST(request) {
         "values": {
           "FirstName": finalFirstName,
           "LastName": finalLastName,
-          "Date_of_Birth": dob ? new Date(dob).toISOString() : new Date().toISOString(),
+          "Date_of_Birth": formattedDOB,
           "Mobile_Number": mobile_number, // Keep +91 prefix for Marketing Cloud
           "OTP": otp || "",
           "Email": email,
@@ -148,18 +184,18 @@ export async function POST(request) {
           "UTM_Source": utm_source || "",
           "UTM_Medium": utm_medium || "",
           "UTM_Campaign": utm_campaign || "",
-          "Time": new Date().toTimeString().split(' ')[0],
-          "Date": new Date().toISOString(),
+          "Time": currentTime,
+          "Date": currentDate,
           "Existing_Client": "No",
           "DNC_Registered": "No",
           "All_Docs_Collected": All_Docs_Collected || "No", // Use passed value or default to "No"
           "Stop_Nurture_Pool_Sequence": "No",
-          "Eligibility_Date": new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(), // 30 days from now
+          "Eligibility_Date": formattedEligibilityDate,
           "Lead_Stage": "Nurture Pool",
           "Product": "Secured Business Loan",
           "Urgency": "Hot",
-          "Last_Communication_Date": new Date().toISOString(),
-          "Next_Communication_Date": new Date(Date.now() + 9 * 24 * 60 * 60 * 1000).toISOString(), // 9 days from now
+          "Last_Communication_Date": currentDate,
+          "Next_Communication_Date": formattedNextCommDate,
           "Last_Communication_Channel": "Email",
           "Communication_Sequence": "Nurture Pool",
           "Lead_Tagging": "Credit Reject",
