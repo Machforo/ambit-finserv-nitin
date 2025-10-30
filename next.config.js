@@ -44,23 +44,23 @@ const nextConfig = {
         ...config.optimization,
         splitChunks: {
           chunks: 'all',
-          maxInitialRequests: 5,
-          maxAsyncRequests: 5,
-          minSize: 10000,
-          maxSize: 150000,
+          maxInitialRequests: 3,
+          maxAsyncRequests: 3,
+          minSize: 20000,
+          maxSize: 100000,
           cacheGroups: {
             vendor: {
               test: /[\\/]node_modules[\\/]/,
               name: 'vendors',
               chunks: 'all',
-              maxSize: 150000,
+              maxSize: 100000,
               priority: 10,
             },
             common: {
               name: 'common',
-              minChunks: 2,
+              minChunks: 3,
               chunks: 'all',
-              maxSize: 150000,
+              maxSize: 100000,
               priority: 5,
             },
           },
@@ -69,13 +69,16 @@ const nextConfig = {
         minimize: true,
         usedExports: true,
         sideEffects: false,
+        // Additional memory reduction
+        moduleIds: 'deterministic',
+        chunkIds: 'deterministic',
       };
 
-      // Reduce memory usage during build
+      // Reduce memory usage during build - stricter limits
       config.performance = {
         hints: false,
-        maxEntrypointSize: 300000,
-        maxAssetSize: 300000,
+        maxEntrypointSize: 250000,
+        maxAssetSize: 250000,
       };
 
       // Optimize for production builds
@@ -85,6 +88,9 @@ const nextConfig = {
         net: false,
         tls: false,
       };
+      
+      // Reduce memory by limiting parallel processing
+      config.parallelism = 1;
     }
 
     return config;

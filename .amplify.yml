@@ -3,13 +3,13 @@ frontend:
   phases:
     preBuild:
       commands:
-        - yarn install --frozen-lockfile
+        - yarn install --frozen-lockfile --network-timeout 600000
     build:
       commands:
-        - export NODE_OPTIONS="--max-old-space-size=6144 --max-semi-space-size=256"
+        - export NODE_OPTIONS="--max-old-space-size=2048"
         - export NEXT_WORKER_THREADS=false
-        - export NEXT_CPU_COUNT=2
-        - yarn build:amplify
+        - export NEXT_CPU_COUNT=1
+        - yarn build
   artifacts:
     baseDirectory: .next
     files:
