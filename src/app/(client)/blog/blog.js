@@ -6,15 +6,23 @@ import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
 import { useRouter } from "next/navigation";
-import { IoPersonOutline } from "react-icons/io5";
 import NewsLetter from "@/src/components/newsLetter";
+import { IoPersonOutline } from "react-icons/io5";
 import Image from "next/image";
 
 export default function BlogPage() {
   const router = useRouter();
 
   const [blogs, setBlogs] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const blogsPerPage = 9;
   const { getQuery } = useGetQuery();
+
+  // Calculate pagination
+  const totalPages = Math.ceil(blogs.length / blogsPerPage);
+  const startIndex = (currentPage - 1) * blogsPerPage;
+  const endIndex = startIndex + blogsPerPage;
+  const currentBlogs = blogs.slice(startIndex, endIndex);
 
   useEffect(() => {
     const fetchedBlogs = async () => {
@@ -29,7 +37,7 @@ export default function BlogPage() {
       }
     };
     fetchedBlogs();
-  }, []);
+  }, [getQuery]);
 
   const sliderImages = [
     {
@@ -45,8 +53,8 @@ export default function BlogPage() {
       <BackToTop />
       <HeroSection sliderImages={sliderImages} visible={false} nbfc={false} />
       <div className="max-w-7xl  justify-center items-center flex lg:flex-row flex-col flex-wrap mx-auto gap-10 my-10">
-        {blogs?.length > 0 ? (
-          blogs.map((item, index) => {
+        {currentBlogs?.length > 0 ? (
+          currentBlogs.map((item, index) => {
             let route = "union-budget-2025-msme-updates-reforms-benefits";
 
             if (
@@ -253,7 +261,7 @@ export default function BlogPage() {
               >
                 <div
                   style={{ boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px" }}
-                  className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[320px] sm:w-[350px] md:w-[400px] flex flex-col justify-between hover:rounded-none transition-all duration-100  min-h-[300px] "
+                  className=" overflow-hidden rounded-t-md rounded-b-xl bg-[#f5f5f5]  w-[320px] sm:w-[350px] md:w-[400px] flex flex-col justify-between hover:rounded-none transition-all duration-100 h-[340px] "
                 >
                   <div className="relative ">
                     <Image
@@ -267,18 +275,18 @@ export default function BlogPage() {
                   </div>
 
                   <div
-                    className=" p-5 px-8"
+                    className=" pt-2 pb-5 px-8"
                     style={{ backgroundColor: "#f5f5f5" }}
                   >
                     <div className="flex items-center justify-between mb-2  ">
-                      <div className="flex space-x-2 items-center  font-medium text-sm">
+                    <div className="flex space-x-2 items-center  font-medium text-sm">
                         <IoPersonOutline />
                         <span>By admin</span>
                       </div>
                       <div className="text-sm">{item.date}</div>
                     </div>
                     <h2
-                      className={`text-[#3d3d3d] font-medium text-[1.2rem] md:text-xl ${
+                      className={`text-[#3d3d3d] font-medium text-[1.2rem] md:text-xl line-clamp-1 ${
                         index === 1 ? "md:mr-12 mr-8" : ""
                       }`}
                     >
@@ -323,6 +331,44 @@ export default function BlogPage() {
           </button>
         )}
       </div>
+      
+      {/* Pagination Controls */}
+      {blogs.length > blogsPerPage && (
+        <div className="flex justify-center items-center gap-4 py-8">
+          <button
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            disabled={currentPage === 1}
+            className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+          >
+            Previous
+          </button>
+          
+          <div className="flex gap-2">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  currentPage === page
+                    ? 'bg-red-600 text-white'
+                    : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+          </div>
+          
+          <button
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            disabled={currentPage === totalPages}
+            className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+          >
+            Next
+          </button>
+        </div>
+      )}
+      
       <NewsLetter />
     </div>
   );
