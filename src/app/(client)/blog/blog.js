@@ -37,7 +37,7 @@ export default function BlogPage() {
       }
     };
     fetchedBlogs();
-  }, [getQuery]);
+  }, []);
 
   const sliderImages = [
     {
