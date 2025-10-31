@@ -218,7 +218,7 @@ export default function NewYearExpansionBlogPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  Nutan Varsh, Vistrit Vyapar (New Year, Expanded Business): 3 Steps to Plan Your Business Growth
+                  <h1>Nutan Varsh, Vistrit Vyapar (New Year, Expanded Business): 3 Steps to Plan Your Business Growth</h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> January 1,
@@ -541,7 +541,14 @@ export default function NewYearExpansionBlogPage() {
                     Step 4: How to Grow a Small Business in India
                   </h2>
                   <p className="mb-4">
-                    Growing a small business in India requires more than just
+                    Growing a{" "}
+                    <a
+                      className="text-[#853047] underline font-bold"
+                      href="https://finvest.ambit.co/unsecured-business-loan"
+                    >
+                      small business in India
+                    </a>{" "}
+                    requires more than just
                     money; it necessitates smart planning and effective
                     strategy. Here are practical steps to help you expand
                     effectively:

@@ -223,7 +223,8 @@ export default function BusinessLoanEligibilityBlogPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  Understanding Your Business Loan Eligibility: A Simple Guide for Shopkeepers
+                  Understanding Your Business Loan Eligibility: A Simple Guide
+                  for Shopkeepers
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> January 15,
@@ -237,35 +238,58 @@ export default function BusinessLoanEligibilityBlogPage() {
                 <SocialMediaIcons />
 
                 <p className="mb-4">
-                  Are you someone looking to grow/expand your business, restock for the festive demand, or hire support staff to handle the festive rush? Business loans can help you do that. The real question stands, whether you will be eligible for a business loan or not?
+                  Are you someone looking to grow/expand your business, restock
+                  for the festive demand, or hire support staff to handle the
+                  festive rush? Business loans can help you do that. The real
+                  question stands, whether you will be eligible for a business
+                  loan or not?
                 </p>
 
                 <p className="mb-4">
-                  The business loan application process can be confusing and lengthy. Most shopkeepers and MSME owners are worried that they will spend more time completing the paperwork and loan process, less time growing their business. The stress of the loan not getting approved is again another bigger issue. Sometimes, shopkeepers are unaware of what the lenders are looking for.
+                  The business loan application process can be confusing and
+                  lengthy. Most shopkeepers and MSME owners are worried that
+                  they will spend more time completing the paperwork and loan
+                  process, less time growing their business. The stress of the
+                  loan not getting approved is again another bigger issue.
+                  Sometimes, shopkeepers are unaware of what the lenders are
+                  looking for.
                 </p>
 
                 <p className="mb-4">
-                  We have put together a simple guide to help you understand what loan eligibility is, how to check it, the documents required and various other factors that qualify you for a business loan. Let&apos;s get you up to speed.
+                  We have put together a simple guide to help you understand
+                  what loan eligibility is, how to check it, the documents
+                  required and various other factors that qualify you for a
+                  business loan. Let&apos;s get you up to speed.
                 </p>
 
                 <div className="relative w-full p-4 pb-2  ">
                   <div className="absolute bottom-0 right-0 w-1/3 h-14 border-r-2 border-b-2 border-r-[#F30402] border-b-[#F30402]"></div>
                   <div className="absolute top-0 left-0 w-1/3 h-14 bg-transparent border-l-2 border-l-[#F30402] border-t-2 border-t-[#F30402]"></div>
-                  <h2 className="text-2xl font-semibold mb-3">
-                    Key Takeaways
-                  </h2>
+                  <h2 className="text-2xl font-semibold mb-3">Key Takeaways</h2>
                   <ul className={style.listDisc}>
                     <li>
-                      <strong>Loan eligibility is a lender&apos;s way of ensuring that the application is a low-risk profile.</strong>
+                      <strong>
+                        Loan eligibility is a lender&apos;s way of ensuring that
+                        the application is a low-risk profile.
+                      </strong>
                     </li>
                     <li>
-                      <strong>Business loans can help with business expansion, bulk restocking, and resolving cash flow issues.</strong>
+                      <strong>
+                        Business loans can help with business expansion, bulk
+                        restocking, and resolving cash flow issues.
+                      </strong>
                     </li>
                     <li>
-                      <strong>Business documentation helps prove the legal and physical presence of your business.</strong>
+                      <strong>
+                        Business documentation helps prove the legal and
+                        physical presence of your business.
+                      </strong>
                     </li>
                     <li>
-                      <strong>Financial statements enable lenders to assess your financial stability, cash flow, and other key factors.</strong>
+                      <strong>
+                        Financial statements enable lenders to assess your
+                        financial stability, cash flow, and other key factors.
+                      </strong>
                     </li>
                   </ul>
                 </div>
@@ -282,15 +306,22 @@ export default function BusinessLoanEligibilityBlogPage() {
                       What is loan eligibility?
                     </h2>
                     <p className="mb-4">
-                      Loan eligibility is simply the lender&apos;s calculation of whether you are a &quot;safe&quot; person to lend money to. They want to ensure you can comfortably repay the loan on time.
+                      Loan eligibility is simply the lender&apos;s calculation
+                      of whether you are a &quot;safe&quot; person to lend money
+                      to. They want to ensure you can comfortably repay the loan
+                      on time.
                     </p>
 
                     <p className="mb-4">
-                      The eligibility checks are carried out based on various factors including CIBIL score, documents, business age, which we will discuss in detail, in the upcoming sections.
+                      The eligibility checks are carried out based on various
+                      factors including CIBIL score, documents, business age,
+                      which we will discuss in detail, in the upcoming sections.
                     </p>
 
                     <p className="mb-4">
-                      Based on these factors, lenders find out how much EMI you can afford, based on your current financial health and business history.
+                      Based on these factors, lenders find out how much EMI you
+                      can afford, based on your current financial health and
+                      business history.
                     </p>
                   </div>
                 </section>
@@ -306,26 +337,47 @@ export default function BusinessLoanEligibilityBlogPage() {
                     How do business loans benefit shopkeepers?
                   </h2>
                   <p className="mb-4">
-                    Business loans can be a significant advantage to shopkeepers during the festive season. With the introduction of new GST 2.0 reforms, shopkeepers can expect to see more consumers walking in. Our blog on GST 2.0 reforms can help you understand the rate changes and their importance.
+                    Business loans can be a significant advantage to shopkeepers
+                    during the festive season. With the introduction of new GST
+                    2.0 reforms, shopkeepers can expect to see more consumers
+                    walking in. Our blog on GST 2.0 reforms can help you
+                    understand the rate changes and their importance.
                   </p>
 
-                  <p className="mb-4">Let&apos;s understand how shopkeepers can benefit from business loans:</p>
+                  <p className="mb-4">
+                    Let&apos;s understand how shopkeepers can benefit from
+                    business loans:
+                  </p>
 
                   <ul className={style.listDisc}>
                     <li>
-                      <strong>Business expansion:</strong> It helps grow your shop, and add a new section for different products, or even renovate for a more modern look.
+                      <strong>Business expansion:</strong> It helps grow your
+                      shop, and add a new section for different products, or
+                      even renovate for a more modern look.
                     </li>
                     <li>
-                      <strong>Bulk restocking:</strong> It enables purchasing inventory in bulk, especially before festivals, to meet customer demand and secure better prices from suppliers.
+                      <strong>Bulk restocking:</strong> It enables purchasing
+                      inventory in bulk, especially before festivals, to meet
+                      customer demand and secure better prices from suppliers.
                     </li>
                     <li>
-                      <strong>Improve cash flow:</strong> A loan can help you manage your daily expenses (like rent, salaries, electricity bills) without stress, especially during slower business periods.
+                      <strong>Improve cash flow:</strong> A loan can help you
+                      manage your daily expenses (like rent, salaries,
+                      electricity bills) without stress, especially during
+                      slower business periods.
                     </li>
                     <li>
-                      <strong>Upgrade equipment & technology:</strong> Invest in a new refrigerator, better shelving, or a modern computerised billing system to improve your efficiency and customer service.
+                      <strong>Upgrade equipment & technology:</strong> Invest in
+                      a new refrigerator, better shelving, or a modern
+                      computerised billing system to improve your efficiency and
+                      customer service.
                     </li>
                     <li>
-                      <strong>Build a good credit history:</strong> When you take a business loan and repay it on time, you build a positive credit history for your business. This makes it easier to secure larger loans on more favourable terms in the future.
+                      <strong>Build a good credit history:</strong> When you
+                      take a business loan and repay it on time, you build a
+                      positive credit history for your business. This makes it
+                      easier to secure larger loans on more favourable terms in
+                      the future.
                     </li>
                   </ul>
                 </section>
@@ -341,11 +393,15 @@ export default function BusinessLoanEligibilityBlogPage() {
                     5 Main Factors That Decide Your Eligibility
                   </h2>
                   <p className="mb-4">
-                    Business loan eligibility is decided based on various factors and documents. Since the lending company will offer you financial assistance, they will assess your qualifications, and then the loan will be disbursed.
+                    Business loan eligibility is decided based on various
+                    factors and documents. Since the lending company will offer
+                    you financial assistance, they will assess your
+                    qualifications, and then the loan will be disbursed.
                   </p>
 
                   <p className="mb-4">
-                    Now, let&apos;s discuss the eligibility criteria and reasons why lenders base their decisions on these.
+                    Now, let&apos;s discuss the eligibility criteria and reasons
+                    why lenders base their decisions on these.
                   </p>
                 </section>
                 <br />
@@ -360,15 +416,25 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Business Stability & Age
                   </h2>
                   <p className="mb-4">
-                    The first factor that lenders will consider is the business&apos;s stability and age. Lenders prefer shops/companies that are operational for at least 2-3 years.
+                    The first factor that lenders will consider is the
+                    business&apos;s stability and age. Lenders prefer
+                    shops/companies that are operational for at least 2-3 years.
                   </p>
 
                   <p className="mb-4">
-                    Businesses that have been operating in the market for more than 2-3 years have proven that their idea works, and they have customers coming in. These businesses have also managed their day-to-day operations and survived the initial challenges.
+                    Businesses that have been operating in the market for more
+                    than 2-3 years have proven that their idea works, and they
+                    have customers coming in. These businesses have also managed
+                    their day-to-day operations and survived the initial
+                    challenges.
                   </p>
 
                   <p className="mb-4">
-                    If you have been operating a shop at the same location for a considerable number of years, it means that you have established trust and built a loyal customer base. Having loyal customers showcases a reliable business model and is a low-risk indicator.
+                    If you have been operating a shop at the same location for a
+                    considerable number of years, it means that you have
+                    established trust and built a loyal customer base. Having
+                    loyal customers showcases a reliable business model and is a
+                    low-risk indicator.
                   </p>
                 </section>
                 <br />
@@ -383,15 +449,22 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Your Business&apos;s Income
                   </h2>
                   <p className="mb-4">
-                    Now that your presence has been verified, it is time for the lenders to review your income. In most cases, shopkeepers will have a consistent income, but the belief should align with your bank statements.
+                    Now that your presence has been verified, it is time for the
+                    lenders to review your income. In most cases, shopkeepers
+                    will have a consistent income, but the belief should align
+                    with your bank statements.
                   </p>
 
                   <p className="mb-4">
-                    Lenders will review your bank statements to identify patterns that indicate consistent income. Lenders will check your average monthly balance and total sales turnover.
+                    Lenders will review your bank statements to identify
+                    patterns that indicate consistent income. Lenders will check
+                    your average monthly balance and total sales turnover.
                   </p>
 
                   <p className="mb-4">
-                    A regular income gives lenders an assurance that you can pay your loan EMIs on time. Hence, building more confidence to approve your loan application.
+                    A regular income gives lenders an assurance that you can pay
+                    your loan EMIs on time. Hence, building more confidence to
+                    approve your loan application.
                   </p>
                 </section>
                 <br />
@@ -406,23 +479,42 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Your Credit History (CIBIL Score)
                   </h2>
                   <p className="mb-4">
-                    Credit history is going to make or break your application. When it comes to a loan, eligibility goes through various stages. One of them is checking your loan repayment history.
+                    Credit history is going to make or break your application.
+                    When it comes to a loan, eligibility goes through various
+                    stages. One of them is checking your loan repayment history.
                   </p>
 
                   <p className="mb-4">
-                    CIBIL score is the best measure of your loan repayment history. The score ranges from 300 to 900, where 300 is the lowest and 900 is the highest. On this scale, the higher your CIBIL score, the more chances you have of getting eligible for a business loan.
+                    CIBIL score is the best measure of your loan repayment
+                    history. The score ranges from 300 to 900, where 300 is the
+                    lowest and 900 is the highest. On this scale, the higher
+                    your CIBIL score, the more chances you have of getting
+                    eligible for a business loan.
                   </p>
 
                   <p className="mb-4">
-                    Whether it&apos;s a secured business loan or an unsecured business loan, the credit score plays a crucial role.
+                    Whether it&apos;s a secured business loan or an{" "}
+                    <a
+                      className="text-[#853047] underline font-bold"
+                      href="https://finvest.ambit.co/unsecured-business-loan"
+                    >
+                      unsecured business loan
+                    </a>
+                    , the credit score plays a crucial role.
                   </p>
 
                   <p className="mb-4">
-                    You should aim for a score of 700 to qualify for a business loan, as this is the minimum requirement set by all lenders.
+                    You should aim for a score of 700 to qualify for a business
+                    loan, as this is the minimum requirement set by all lenders.
                   </p>
 
                   <p className="mb-4">
-                    Your CIBIL score demonstrates your creditworthiness to lenders and significantly impacts your chances of securing a business loan, as well as the interest rates you are offered. A higher score indicates responsible financial habits, while lower scores can lead to rejected loan applications.
+                    Your CIBIL score demonstrates your creditworthiness to
+                    lenders and significantly impacts your chances of securing a
+                    business loan, as well as the interest rates you are
+                    offered. A higher score indicates responsible financial
+                    habits, while lower scores can lead to rejected loan
+                    applications.
                   </p>
 
                   <p className="mb-4">
@@ -448,15 +540,24 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Existing Loans & Debts
                   </h2>
                   <p className="mb-4">
-                    Lenders will review your current EMIs to determine if your income can support additional EMIs. If not, the lender will reject your loan. Lenders can find all your loan-related information in your CIBIL report. You should declare all the existing liabilities and EMIs to maintain transparency.
+                    Lenders will review your current EMIs to determine if your
+                    income can support additional EMIs. If not, the lender will
+                    reject your loan. Lenders can find all your loan-related
+                    information in your CIBIL report. You should declare all the
+                    existing liabilities and EMIs to maintain transparency.
                   </p>
 
                   <p className="mb-4">
-                    If you declare false information in the business loan application, the lender is undoubtedly going to reject your loan request. If you have too many EMIs, lenders may think another loan can become a burden on you and you won&apos;t be able to pay it back.
+                    If you declare false information in the business loan
+                    application, the lender is undoubtedly going to reject your
+                    loan request. If you have too many EMIs, lenders may think
+                    another loan can become a burden on you and you won&apos;t
+                    be able to pay it back.
                   </p>
 
                   <p className="mb-4">
-                    To ensure that all information is presented accurately, take your time while completing the application.
+                    To ensure that all information is presented accurately, take
+                    your time while completing the application.
                   </p>
                 </section>
                 <br />
@@ -471,104 +572,226 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Business Documents & Registration
                   </h2>
                   <p className="mb-4">
-                    Coming to the critical aspect of the business loan application, the documentation. For many shopkeepers, this is a confusing part. However, let us help you understand the required documentation and why it is needed.
+                    Coming to the critical aspect of the business loan
+                    application, the documentation. For many shopkeepers, this
+                    is a confusing part. However, let us help you understand the
+                    required documentation and why it is needed.
                   </p>
 
                   <h3 className="text-xl font-semibold mb-3">
                     KYC of the applicant
                   </h3>
                   <p className="mb-4">
-                    The owners&apos; PAN and Aadhar card helps the lender confirm the identity of the applicant. These documents seem like an additional layer of paperwork, but it is more than that.
+                    The owners&apos; PAN and Aadhar card helps the lender
+                    confirm the identity of the applicant. These documents seem
+                    like an additional layer of paperwork, but it is more than
+                    that.
                   </p>
 
                   <p className="mb-4">
-                    RBI has mandated financial institutions, including business loan lenders, to collect applicants&apos; KYC documents. This is important to ensure that the applicant is who they claim to be. It also helps in preventing identity theft and financial fraud.
+                    RBI has mandated financial institutions, including business
+                    loan lenders, to collect applicants&apos; KYC documents.
+                    This is important to ensure that the applicant is who they
+                    claim to be. It also helps in preventing identity theft and
+                    financial fraud.
                   </p>
 
                   <p className="mb-4">
-                    These are government documents that help lenders understand applicants&apos; financial history and dealings.
+                    These are government documents that help lenders understand
+                    applicants&apos; financial history and dealings.
                   </p>
 
                   <h3 className="text-xl font-semibold mb-3">
                     Business registration documents
                   </h3>
                   <p className="mb-4">
-                    These documents, at a fundamental level, provide proof of the business&apos;s legal existence. They let the lenders know that the company is a legally recognised entity.
+                    These documents, at a fundamental level, provide proof of
+                    the business&apos;s legal existence. They let the lenders
+                    know that the company is a legally recognised entity.
                   </p>
 
                   <p className="mb-4">
-                    If these documents are clear, your business passes the first level of checks, allowing lenders to understand your business&apos;s legal presence, legitimacy, and structure, as well as other inherent risks associated with a potential borrower.
+                    If these documents are clear, your business passes the first
+                    level of checks, allowing lenders to understand your
+                    business&apos;s legal presence, legitimacy, and structure,
+                    as well as other inherent risks associated with a potential
+                    borrower.
                   </p>
 
                   <p className="mb-4">
-                    While the first pass checks are passed, these documents delve deeper into the legal structure and liability of the business. Let&apos;s understand them in one line:
+                    While the first pass checks are passed, these documents
+                    delve deeper into the legal structure and liability of the
+                    business. Let&apos;s understand them in one line:
                   </p>
 
                   <ul className={style.listDisc}>
                     <li>
-                      <strong>Sole Proprietorship:</strong> Registration documents showcase that the business and the owner are legally the same entity. This means that the business&apos;s liability is concentrated in a single entity, and its personal assets will be at risk in the event of default.
+                      <strong>Sole Proprietorship:</strong> Registration
+                      documents showcase that the business and the owner are
+                      legally the same entity. This means that the
+                      business&apos;s liability is concentrated in a single
+                      entity, and its personal assets will be at risk in the
+                      event of default.
                     </li>
                     <li>
-                      <strong>Partnership firm:</strong> A partnership deed outlines the roles and responsibilities of each partner, profit-sharing ratios, and other relevant details. It also clarifies whether the partners have unlimited or limited liability.
+                      <strong>Partnership firm:</strong> A partnership deed
+                      outlines the roles and responsibilities of each partner,
+                      profit-sharing ratios, and other relevant details. It also
+                      clarifies whether the partners have unlimited or limited
+                      liability.
                     </li>
                     <li>
-                      <strong>Private company or LLP:</strong> The certificate of incorporation and the Memorandum of Association highlight the business as a separate legal entity. This bestows limited liability on the owner, meaning that the personal assets of the owner or shareholder are generally protected from business debts.
+                      <strong>Private company or LLP:</strong> The certificate
+                      of incorporation and the Memorandum of Association
+                      highlight the business as a separate legal entity. This
+                      bestows limited liability on the owner, meaning that the
+                      personal assets of the owner or shareholder are generally
+                      protected from business debts.
                     </li>
                   </ul>
 
                   <p className="mb-4">
-                    Business registration documents help lenders understand the nature of the business, the structure of the industry, the liability information and the legitimacy of the company. To understand the business documents, please check the table below:
+                    Business registration documents help lenders understand the
+                    nature of the business, the structure of the industry, the
+                    liability information and the legitimacy of the company. To
+                    understand the business documents, please check the table
+                    below:
                   </p>
 
                   <div className="overflow-x-auto mb-4">
-                    <table className={`${style.documentTable} w-full text-left border border-gray-300`}>
+                    <table
+                      className={`${style.documentTable} w-full text-left border border-gray-300`}
+                    >
                       <thead className="bg-gray-100">
                         <tr>
-                          <th className="border border-gray-300 p-2 font-semibold">Document Category</th>
-                          <th className="border border-gray-300 p-2 font-semibold">Specific Document</th>
-                          <th className="border border-gray-300 p-2 font-semibold">Purpose & Importance</th>
+                          <th className="border border-gray-300 p-2 font-semibold">
+                            Document Category
+                          </th>
+                          <th className="border border-gray-300 p-2 font-semibold">
+                            Specific Document
+                          </th>
+                          <th className="border border-gray-300 p-2 font-semibold">
+                            Purpose & Importance
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td className="border border-gray-300 p-2 font-semibold" rowSpan="2">Personal KYC Documents</td>
-                          <td className="border border-gray-300 p-2">Proof of Identity: PAN Card (Mandatory), Aadhaar Card, Passport, Voter&apos;s ID, Driving License</td>
-                          <td className="border border-gray-300 p-2">To verify the personal identity of the shop&apos;s owner (proprietor). Required for all legal and financial processes.</td>
+                          <td
+                            className="border border-gray-300 p-2 font-semibold"
+                            rowSpan="2"
+                          >
+                            Personal KYC Documents
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Proof of Identity: PAN Card (Mandatory), Aadhaar
+                            Card, Passport, Voter&apos;s ID, Driving License
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            To verify the personal identity of the shop&apos;s
+                            owner (proprietor). Required for all legal and
+                            financial processes.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2">Proof of Address: Aadhaar Card, Recent Utility Bills (Electricity, Water), Passport, Voter&apos;s ID</td>
-                          <td className="border border-gray-300 p-2">To verify the residential address of the owner. Necessary for opening bank accounts and registrations.</td>
+                          <td className="border border-gray-300 p-2">
+                            Proof of Address: Aadhaar Card, Recent Utility Bills
+                            (Electricity, Water), Passport, Voter&apos;s ID
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            To verify the residential address of the owner.
+                            Necessary for opening bank accounts and
+                            registrations.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2 font-semibold">Business Entity Documents</td>
-                          <td className="border border-gray-300 p-2">For a Sole Proprietorship: No formal business registration document. The business is legally tied to the owner.</td>
-                          <td className="border border-gray-300 p-2">The business is identified through the owner&apos;s identity and the licenses obtained in the business&apos;s name.</td>
+                          <td className="border border-gray-300 p-2 font-semibold">
+                            Business Entity Documents
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            For a Sole Proprietorship: No formal business
+                            registration document. The business is legally tied
+                            to the owner.
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            The business is identified through the owner&apos;s
+                            identity and the licenses obtained in the
+                            business&apos;s name.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2 font-semibold" rowSpan="2">Shop Premises Documents</td>
-                          <td className="border border-gray-300 p-2">If you own the shop: Property Deeds, Sale Agreement, or recent Property Tax Receipts.</td>
-                          <td className="border border-gray-300 p-2">Establishes the legal ownership of the commercial space where the shop is located.</td>
+                          <td
+                            className="border border-gray-300 p-2 font-semibold"
+                            rowSpan="2"
+                          >
+                            Shop Premises Documents
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            If you own the shop: Property Deeds, Sale Agreement,
+                            or recent Property Tax Receipts.
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Establishes the legal ownership of the commercial
+                            space where the shop is located.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2">If you have rented the shop: Rent Agreement/Lease Deed and a No Objection Certificate (NOC) from the landlord.</td>
-                          <td className="border border-gray-300 p-2">Proves your legal right to conduct business from the rented premises.</td>
+                          <td className="border border-gray-300 p-2">
+                            If you have rented the shop: Rent Agreement/Lease
+                            Deed and a No Objection Certificate (NOC) from the
+                            landlord.
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Proves your legal right to conduct business from the
+                            rented premises.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2 font-semibold" rowSpan="4">Mandatory Licenses & Registrations</td>
-                          <td className="border border-gray-300 p-2">Gumasta License (Shop and Establishment Registration)</td>
-                          <td className="border border-gray-300 p-2">Mandatory in Mumbai. Issued by the BMC, it legally permits you to operate a commercial establishment and regulates working conditions.</td>
+                          <td
+                            className="border border-gray-300 p-2 font-semibold"
+                            rowSpan="4"
+                          >
+                            Mandatory Licenses & Registrations
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Gumasta License (Shop and Establishment
+                            Registration)
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Mandatory in Mumbai. Issued by the BMC, it legally
+                            permits you to operate a commercial establishment
+                            and regulates working conditions.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2">GST Registration Certificate</td>
-                          <td className="border border-gray-300 p-2">Mandatory if annual turnover exceeds ₹40 lakh for goods. Allows you to legally collect GST and claim input tax credits.</td>
+                          <td className="border border-gray-300 p-2">
+                            GST Registration Certificate
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Mandatory if annual turnover exceeds ₹40 lakh for
+                            goods. Allows you to legally collect GST and claim
+                            input tax credits.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2">Udyam Registration (formerly MSME Registration)</td>
-                          <td className="border border-gray-300 p-2">Highly Recommended. Provides access to government schemes, priority bank lending, and other benefits for small businesses.</td>
+                          <td className="border border-gray-300 p-2">
+                            Udyam Registration (formerly MSME Registration)
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            Highly Recommended. Provides access to government
+                            schemes, priority bank lending, and other benefits
+                            for small businesses.
+                          </td>
                         </tr>
                         <tr>
-                          <td className="border border-gray-300 p-2">Trade License</td>
-                          <td className="border border-gray-300 p-2">May be required by the BMC depending on the specific type of goods you sell. It ensures the business complies with public health and safety norms.</td>
+                          <td className="border border-gray-300 p-2">
+                            Trade License
+                          </td>
+                          <td className="border border-gray-300 p-2">
+                            May be required by the BMC depending on the specific
+                            type of goods you sell. It ensures the business
+                            complies with public health and safety norms.
+                          </td>
                         </tr>
                       </tbody>
                     </table>
@@ -578,26 +801,44 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Bank statements
                   </h3>
                   <p className="mb-4">
-                    Your bank statements from the last 1-2 years, as of the application date, are crucial for lenders to understand your transactions, dealings, spending, and financial performance.
+                    Your bank statements from the last 1-2 years, as of the
+                    application date, are crucial for lenders to understand your
+                    transactions, dealings, spending, and financial performance.
                   </p>
 
                   <p className="mb-4">
-                    Based on the transactions, the lenders can understand your income, whether it is consistent every month or has a trend. It also provides a clear understanding of your cash flow. A consistent cash flow indicates that the shopkeeper has a loyal customer base and stable demand.
+                    Based on the transactions, the lenders can understand your
+                    income, whether it is consistent every month or has a trend.
+                    It also provides a clear understanding of your cash flow. A
+                    consistent cash flow indicates that the shopkeeper has a
+                    loyal customer base and stable demand.
                   </p>
 
                   <p className="mb-4">
-                    All these factors provide lenders with a fair understanding of the borrower&apos;s risk profile. When the cash flow is good and fund utilisation is as expected, it showcases a stable financial history, making the profile a low-risk one. This translates into more favourable interest rates and repayment terms, helping reduce EMI burden.
+                    All these factors provide lenders with a fair understanding
+                    of the borrower&apos;s risk profile. When the cash flow is
+                    good and fund utilisation is as expected, it showcases a
+                    stable financial history, making the profile a low-risk one.
+                    This translates into more favourable interest rates and
+                    repayment terms, helping reduce EMI burden.
                   </p>
 
                   <h3 className="text-xl font-semibold mb-3">
                     GST registration & fillings
                   </h3>
                   <p className="mb-4">
-                    GST registration is one of the crucial documents required for business registration and proving the physical presence of the business. While GST registration might not be mandatory, it is good to have a document. If you are filing GST returns, this document helps build credibility in the eyes of lenders.
+                    GST registration is one of the crucial documents required
+                    for business registration and proving the physical presence
+                    of the business. While GST registration might not be
+                    mandatory, it is good to have a document. If you are filing
+                    GST returns, this document helps build credibility in the
+                    eyes of lenders.
                   </p>
 
                   <p className="mb-4">
-                    By analysing a series of monthly or quarterly GST returns, lenders identify growth in turnover, seasonal patterns, and assess overall stability in the revenue stream.
+                    By analysing a series of monthly or quarterly GST returns,
+                    lenders identify growth in turnover, seasonal patterns, and
+                    assess overall stability in the revenue stream.
                   </p>
                 </section>
                 <br />
@@ -612,27 +853,44 @@ export default function BusinessLoanEligibilityBlogPage() {
                     Quick Tips to Improve Your Loan Eligibility
                   </h2>
                   <p className="mb-4">
-                    So far, you might have realized the requirements to become eligible for a business loan, the factors and documents considered to check eligibility of a borrower. Now, let us give you some one-liner quick tips to improve your loan eligibility.
+                    So far, you might have realized the requirements to become
+                    eligible for a business loan, the factors and documents
+                    considered to check eligibility of a borrower. Now, let us
+                    give you some one-liner quick tips to improve your loan
+                    eligibility.
                   </p>
 
                   <ul className={style.listDisc}>
                     <li>
-                      <strong>Maintain a healthy bank balance:</strong> Avoid letting your business account balance drop to zero.
+                      <strong>Maintain a healthy bank balance:</strong> Avoid
+                      letting your business account balance drop to zero.
                     </li>
                     <li>
-                      <strong>Pay EMIs on time:</strong> This is the best way to build a strong CIBIL score.
+                      <strong>Pay EMIs on time:</strong> This is the best way to
+                      build a strong CIBIL score.
                     </li>
                     <li>
-                      <strong>File your ITR and GST regularly:</strong> This creates an official record of your income.
+                      <strong>File your ITR and GST regularly:</strong> This
+                      creates an official record of your income.
                     </li>
                     <li>
-                      <strong>Prepare a simple plan:</strong> Write down exactly how you will use the loan money (e.g., &quot;₹50,000 for new stock, ₹20,000 for marketing&quot;). This shows the lender you are serious.
+                      <strong>Prepare a simple plan:</strong> Write down exactly
+                      how you will use the loan money (e.g., &quot;₹50,000 for
+                      new stock, ₹20,000 for marketing&quot;). This shows the
+                      lender you are serious.
                     </li>
                     <li>
-                      <strong>Don&apos;t apply for too many loans at once:</strong> Each application inquiry can slightly lower your credit score.
+                      <strong>
+                        Don&apos;t apply for too many loans at once:
+                      </strong>{" "}
+                      Each application inquiry can slightly lower your credit
+                      score.
                     </li>
                     <li>
-                      <strong>Start with a smaller loan:</strong> If you&apos;re new to business loans, consider taking out a smaller amount first and repaying it on time to establish a good credit history.
+                      <strong>Start with a smaller loan:</strong> If you&apos;re
+                      new to business loans, consider taking out a smaller
+                      amount first and repaying it on time to establish a good
+                      credit history.
                     </li>
                   </ul>
                 </section>
@@ -646,7 +904,19 @@ export default function BusinessLoanEligibilityBlogPage() {
                 >
                   <h2 className="text-2xl font-semibold mb-3">Conclusion</h2>
                   <p className="mb-4">
-                    Understanding business loan eligibility can be challenging at times, but our comprehensive guide should help you grasp the details of becoming eligible for a business loan. Keep your documents ready, ensure you understand the business loan requirements, and then choose a trusted partner to help you get eligible for a business loan without any hassles.
+                    Understanding{" "}
+                    <a
+                      className="text-[#853047] underline font-bold"
+                      href="https://finvest.ambit.co/blog/business-loans-types-eligibility-documents"
+                    >
+                      business loan eligibility
+                    </a>{" "}
+                    can be challenging
+                    at times, but our comprehensive guide should help you grasp
+                    the details of becoming eligible for a business loan. Keep
+                    your documents ready, ensure you understand the business
+                    loan requirements, and then choose a trusted partner to help
+                    you get eligible for a business loan without any hassles.
                   </p>
                 </section>
                 <br />
@@ -664,37 +934,58 @@ export default function BusinessLoanEligibilityBlogPage() {
                   <div className="space-y-4">
                     <div>
                       <h3 className="text-lg font-semibold mb-2">
-                        What is a good CIBIL score to get a business loan for my shop?
+                        What is a good CIBIL score to get a business loan for my
+                        shop?
                       </h3>
                       <p className="mb-4">
-                        A good CIBIL score to get a business loan for your shop should be 675 and above. A score above this indicates that you are a reliable borrower, which increases your chances of approval and potentially secures better interest rates.
+                        A good CIBIL score to get a business loan for your shop
+                        should be 675 and above. A score above this indicates
+                        that you are a reliable borrower, which increases your
+                        chances of approval and potentially secures better
+                        interest rates.
                       </p>
                     </div>
 
                     <div>
                       <h3 className="text-lg font-semibold mb-2">
-                        Can I get a business loan without providing ITR (Income Tax Returns)?
+                        Can I get a business loan without providing ITR (Income
+                        Tax Returns)?
                       </h3>
                       <p className="mb-4">
-                        Yes, you can get a business loan without providing ITR, but you will likely face higher interest rates. Providing ITR makes your application much stronger. You should also offer other bank documents, such as the bank statement and GST return. The more, the better.
+                        Yes, you can get a business loan without providing ITR,
+                        but you will likely face higher interest rates.
+                        Providing ITR makes your application much stronger. You
+                        should also offer other bank documents, such as the bank
+                        statement and GST return. The more, the better.
                       </p>
                     </div>
 
                     <div>
                       <h3 className="text-lg font-semibold mb-2">
-                        How much business loan can I get based on my shop&apos;s daily sales?
+                        How much business loan can I get based on my shop&apos;s
+                        daily sales?
                       </h3>
                       <p className="mb-4">
-                        The business loan amount you can get based on your shop&apos;s daily sales will depend on the lender and your business&apos;s specific financial history. Typically, you can get business loans ranging from ₹5 Lakh to ₹3 crores.
+                        The business loan amount you can get based on your
+                        shop&apos;s daily sales will depend on the lender and
+                        your business&apos;s specific financial history.
+                        Typically, you can get business loans ranging from ₹5
+                        Lakh to ₹3 crores.
                       </p>
                     </div>
 
                     <div>
                       <h3 className="text-lg font-semibold mb-2">
-                        How quickly can my business loan be approved and disbursed?
+                        How quickly can my business loan be approved and
+                        disbursed?
                       </h3>
                       <p className="mb-4">
-                        The approval and disbursement times for business loans vary from lender to lender. Several factors contribute to these differences in timelines. The completeness of your application, creditworthiness, and other factors will determine the time required for business loan approval and disbursement.
+                        The approval and disbursement times for business loans
+                        vary from lender to lender. Several factors contribute
+                        to these differences in timelines. The completeness of
+                        your application, creditworthiness, and other factors
+                        will determine the time required for business loan
+                        approval and disbursement.
                       </p>
                     </div>
 
@@ -703,7 +994,12 @@ export default function BusinessLoanEligibilityBlogPage() {
                         Does applying for a business loan affect my CIBIL score?
                       </h3>
                       <p className="mb-4">
-                        Yes, applying for a business loan might affect your CIBIL score. When you apply for a business loan, the lender makes a &quot;hard inquiry&quot; on your credit report, which can temporarily lower your score by a few points. Therefore, you should not apply for a business loan with different lenders at the same time.
+                        Yes, applying for a business loan might affect your
+                        CIBIL score. When you apply for a business loan, the
+                        lender makes a &quot;hard inquiry&quot; on your credit
+                        report, which can temporarily lower your score by a few
+                        points. Therefore, you should not apply for a business
+                        loan with different lenders at the same time.
                       </p>
                     </div>
                   </div>

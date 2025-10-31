@@ -232,6 +232,7 @@ export default function CommonMythsAboutBusinessLoans() {
                 <img
                   src={image.src}
                   className="border rounded-md object-cover w-full h-96"
+                  alt="Common Myths About Business Loans"
                 />
                 <SocialMediaIcons />
                 <p className="mb-4">
@@ -399,7 +400,7 @@ export default function CommonMythsAboutBusinessLoans() {
                     Small business owners think, no collateral means no business loans. It is true to a certain extent, but it is not set in stone. Business loans come in 2 categories: secured business loan, unsecured business loan. Collateral is mandatory for secured business loans. But with the right documentation, you will qualify for an unsecured business loan where the collateral is not a mandatory requirement.
                   </p>
                   <p className="mb-4">
-                    While banks may often offer only secured business loans, fintech platforms, and NBFCs offer unsecured business loans as well. Ambit Finvest has a product tailor-made for your requirements, Udyam Loans, with minimal paperwork, maximum convenience and quick processing time.
+                    While banks may often offer only <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/secured-business-loan">secured business loans</a>, fintech platforms, and NBFCs offer unsecured business loans as well. Ambit Finvest has a product tailor-made for your requirements, Udyam Loans, with minimal paperwork, maximum convenience and quick processing time.
                   </p>
 
                   <h3 className="text-lg font-semibold mb-3">
@@ -457,7 +458,7 @@ export default function CommonMythsAboutBusinessLoans() {
                     While traditionally, banks have been a go-to for business loans, they are no longer the sole business loan providers. Today, NBFCs, fintech, and government programs have made funding accessible for businesses.
                   </p>
                   <p className="mb-4">
-                    NBFC-sanctioned business loans have gained popularity because of the many advantages these offer over bank-sanctioned business loans. These lenders ensure faster approvals, minimal paperwork, and flexible eligibility criteria. NBFCs provide collateral-free business loans up to ₹50 lakhs, which you can apply for{" "}
+                    NBFC-sanctioned business loans have gained popularity because of the many advantages these offer over bank-sanctioned business loans. These lenders ensure faster approvals, minimal paperwork, and flexible eligibility criteria. NBFCs provide <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/blog/collateral-free-loans-india">collateral-free business loans</a> up to ₹50 lakhs, which you can apply for{" "}
                     <a
                       className="text-[#853047] underline font-bold"
                       href="https://finvest.ambit.co/unsecured-business-loan"
@@ -583,7 +584,7 @@ export default function CommonMythsAboutBusinessLoans() {
                   <h3>
                     <strong>Is collateral always mandatory for business loans?</strong>
                   </h3>
-                  No, collateral is not always mandatory. While secured business loans require collateral, unsecured business loans are available from NBFCs and fintech platforms, often with minimal documentation.
+                  No, collateral is not always mandatory. While secured business loans require collateral, <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/unsecured-business-loan">unsecured business loans</a> are available from NBFCs and fintech platforms, often with minimal documentation.
                   <br />
                   <br />
                   <h3>

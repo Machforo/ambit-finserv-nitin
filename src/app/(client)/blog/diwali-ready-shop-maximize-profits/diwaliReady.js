@@ -219,8 +219,8 @@ export default function DiwaliReadyBlogPage() {
                   id="0"
                   className="text-3xl font-bold mb-4"
                 >
-                  5 Steps to Get Your Shop Diwali Ready &
-                  Maximise Your Profits
+                 <h1> 5 Steps to Get Your Shop Diwali Ready &
+                  Maximise Your Profits</h1>
                 </section>
                 <p className="md:ml-[0px] flex items-center gap-1 ml-10 mb-4 text-base font-medium text-gray-400">
                   <IoIosCalendar fill="gray" className="h-5 w-5" /> October 15, 2025
