@@ -43,6 +43,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
   const [CareerOpen, setCareerOpen] = useState(false);
   const [AboutOpen, setAboutOpen] = useState(false);
   const [AddressOpen, setAddressOpen] = useState(false);
+  const [LoanApplicationOpen, setLoanApplicationOpen] = useState(false);
   const [users, setUsers] = useState({});
 
   let { setLoginState } = useContext(LoginContext);
@@ -406,16 +407,41 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen = () => {} }) => {
                       </Link>
                     </div>
                   )}
-                  <Link
-                    href="/admin/LoanApplication"
-                    className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                  <div
+                    onClick={() => setLoanApplicationOpen((prev) => !prev)}
+                    className={`group cursor-pointer relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
                       pathname.includes("calendar") &&
                       "bg-graydark dark:bg-meta-4"
                     }`}
                   >
                     <GiPiggyBank size={16} />
                     Loan Applications
-                  </Link>
+                    <IoIosArrowDown
+                      className={`ml-2 ${LoanApplicationOpen && "rotate-180"}`}
+                    />
+                  </div>
+                  {LoanApplicationOpen && (
+                    <div className="pl-4">
+                      <Link
+                        href="/admin/LoanApplication?type=vyapar-udyam"
+                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                          pathname.includes("calendar") &&
+                          "bg-graydark dark:bg-meta-4"
+                        }`}
+                      >
+                        Vyapar & Udyam
+                      </Link>
+                      <Link
+                        href="/admin/LoanApplication?type=ucv"
+                        className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                          pathname.includes("calendar") &&
+                          "bg-graydark dark:bg-meta-4"
+                        }`}
+                      >
+                        UCV
+                      </Link>
+                    </div>
+                  )}
                   <Link
                     href="/admin/affiliateMarketing"
                     className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${

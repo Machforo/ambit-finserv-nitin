@@ -9,8 +9,10 @@ import xlsx from "json-as-xlsx";
 import moment from "moment";
 import Button from "@/src/components/button";
 import { ChevronLeftIcon, ChevronRightIcon } from "@chakra-ui/icons";
+import { useSearchParams } from "next/navigation";
 
 const LoanApplications = () => {
+  const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
   const [fromDate, setFromDate] = useState("");
@@ -24,8 +26,6 @@ const LoanApplications = () => {
   const [totalEntries, setTotalEntries]  = useState(0)
   
 
-  
-
 
 
   // Fetch applications function (used by both button and effect)
@@ -33,41 +33,112 @@ const LoanApplications = () => {
 
   const fetchLoanApplications = useCallback(async () => {
     setLoading(true);
-    const queryParams = new URLSearchParams();
-    queryParams.delete("page");
-    queryParams.delete("limit");
+    const type = searchParams.get("type");
+    
+    // If type is vyapar-udyam, we need to fetch both separately and combine
+    if (type === "vyapar-udyam" || type === "ucv") {
+      if (type === "vyapar-udyam") {
+        const queryParams = new URLSearchParams();
+        if (fromDate) queryParams.append("fromDate", fromDate);
+        if (toDate) queryParams.append("toDate", toDate);
+        
+        try {
+          // Fetch Vyapar loans
+          const vyaparQuery = new URLSearchParams(queryParams);
+          vyaparQuery.append("loan_type", "Vyapar Loan");
+          vyaparQuery.append("page", currentPage);
+          vyaparQuery.append("limit", pageLimit);
+          const vyaparUrl = `${apiUrls?.loanApplications?.getLoanApplications}?${vyaparQuery.toString()}`;
+          
+          // Fetch Udyam loans
+          const udyamQuery = new URLSearchParams(queryParams);
+          udyamQuery.append("loan_type", "Udyam Loan");
+          udyamQuery.append("page", currentPage);
+          udyamQuery.append("limit", pageLimit);
+          const udyamUrl = `${apiUrls?.loanApplications?.getLoanApplications}?${udyamQuery.toString()}`;
+          
+          // Fetch both in parallel
+          const [vyaparResult, udyamResult] = await Promise.all([
+            getQuery({ url: vyaparUrl }),
+            getQuery({ url: udyamUrl })
+          ]);
+          
+          // Combine results
+          const combinedData = [...(vyaparResult?.data || []), ...(udyamResult?.data || [])];
+          const combinedTotal = (vyaparResult?.pagination?.totalEntries || 0) + (udyamResult?.pagination?.totalEntries || 0);
+          const combinedTotalPages = Math.ceil(combinedTotal / pageLimit);
+          
+          setData(combinedData);
+          setTotalPages(combinedTotalPages);
+          setTotalEntries(combinedTotal);
+          setLoading(false);
+        } catch (err) {
+          console.log(err);
+          setLoading(false);
+        }
+      } else if (type === "ucv") {
+        // Fetch UCV loans only
+        const queryParams = new URLSearchParams();
+        if (fromDate) queryParams.append("fromDate", fromDate);
+        if (toDate) queryParams.append("toDate", toDate);
+        queryParams.append("loan_type", "Used Commercial Vehicle Loan");
+        queryParams.append("page", currentPage);
+        queryParams.append("limit", pageLimit);
+        
+        const url = `${apiUrls?.loanApplications?.getLoanApplications}?${queryParams.toString()}`;
+        
+        await getQuery({
+          url: url,
+          onSuccess: (result) => {
+            setData(result?.data);
+            setTotalPages(result?.pagination.totalPages);
+            setLoading(false);
+            setTotalEntries(result?.pagination?.totalEntries);
+          },
+          onFail: (err) => {
+            console.log(err);
+            setLoading(false);
+          },
+        });
+      }
+    } else {
+      // Normal fetch for single type
+      const queryParams = new URLSearchParams();
+      queryParams.delete("page");
+      queryParams.delete("limit");
 
-    if (fromDate) queryParams.append("fromDate", fromDate);
-    if (toDate) queryParams.append("toDate", toDate);
-    if (loanType) queryParams.append("loan_type", loanType);
+      if (fromDate) queryParams.append("fromDate", fromDate);
+      if (toDate) queryParams.append("toDate", toDate);
+      if (loanType) queryParams.append("loan_type", loanType);
 
-    let url = `${apiUrls?.loanApplications?.getLoanApplications}?${queryParams.toString()}`;
-    if (pageLimit) url += `&limit=${pageLimit}`;
-    if (currentPage) url += `&page=${currentPage}`;
+      let url = `${apiUrls?.loanApplications?.getLoanApplications}?${queryParams.toString()}`;
+      if (pageLimit) url += `&limit=${pageLimit}`;
+      if (currentPage) url += `&page=${currentPage}`;
 
-    // Prevent duplicate fetches if URL hasn't changed
-    if (lastUrlRef.current === url) {
-      setLoading(false);
-      return;
+      // Prevent duplicate fetches if URL hasn't changed
+      if (lastUrlRef.current === url) {
+        setLoading(false);
+        return;
+      }
+      lastUrlRef.current = url;
+
+      await getQuery({
+        url: url,
+        onSuccess: (result) => {
+          setData(result?.data);
+          setTotalPages(result?.pagination.totalPages);
+          setLoading(false);
+          setTotalEntries(result?.pagination?.totalEntries);
+        },
+        onFail: (err) => {
+          console.log(err);
+          setLoading(false);
+        },
+      });
     }
-    lastUrlRef.current = url;
-
-    await getQuery({
-      url: url,
-      onSuccess: (result) => {
-        setData(result?.data);
-        setTotalPages(result?.pagination.totalPages);
-        setLoading(false);
-        setTotalEntries(result?.pagination?.totalEntries);
-      },
-      onFail: (err) => {
-        console.log(err);
-        setLoading(false);
-      },
-    });
     // getQuery is stable enough for our usage; exclude from deps to prevent loops
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPage, pageLimit, fromDate, toDate, loanType]);
+  }, [currentPage, pageLimit, fromDate, toDate, loanType, searchParams]);
 
   // Trigger fetch when filters/pagination change
   useEffect(() => {
