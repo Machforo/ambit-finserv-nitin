@@ -37,6 +37,7 @@ export default function BlogPage() {
       }
     };
     fetchedBlogs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const sliderImages = [
@@ -250,6 +251,12 @@ export default function BlogPage() {
               "7 Common Myths About Business Loans Every Indian Entrepreneur Should Know"
             ) {
               route = "common-myths-about-business-loans";
+            }
+            if (
+              item?.title ===
+              "Seasonal Business Loans: Smart Funding Tips for Indian SMEs"
+            ) {
+              route = "seasonal-business-loans-smart-funding-tips-indian-smes";
             }
             return (
               <div
