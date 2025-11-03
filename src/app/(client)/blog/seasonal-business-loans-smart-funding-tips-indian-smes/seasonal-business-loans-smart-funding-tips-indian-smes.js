@@ -636,7 +636,7 @@ export default function SeasonalBusinessLoansPage() {
                   </table>
 
                   <p className="mb-4">
-                    Address these challenges by availing of a seasonal business loan with quick loan processing and attractive interest rates.
+                    Address these challenges by availing of a <a  href="https://finvest.ambit.co/unsecured-business-loan" className="underline font-bold text-[#853047]">seasonal business loan</a>b with quick loan processing and attractive interest rates.
                   </p>
                 </section>
                 <br />
@@ -722,7 +722,7 @@ export default function SeasonalBusinessLoansPage() {
                   </p>
 
                   <h4 className="text-lg font-semibold mb-2">
-                    Should you avail of a seasonal business loan early?
+                    Should you avail of a <a href="https://finvest.ambit.co/unsecured-business-loan" className="underline font-bold text-[#853047]">seasonal business loan</a> early?
                   </h4>
                   <p className="mb-4">
                     Yes, this ensures you have timely access to funds to meet peak season demand.
@@ -902,7 +902,7 @@ export default function SeasonalBusinessLoansPage() {
 
                     <div>
                       <h3 className="text-lg font-semibold mb-2">
-                        What documents are required to avail of a seasonal business loan?
+                        What <a href="https://finvest.ambit.co/unsecured-business-loan" className="underline font-bold text-[#853047]">documents</a> are required to avail of a seasonal business loan?
                       </h3>
                       <p className="mb-4">
                         To avail a seasonal business loan, you require financial statements, bank account details, income tax returns, business registration proof, and identity/address proof of the business owner.
