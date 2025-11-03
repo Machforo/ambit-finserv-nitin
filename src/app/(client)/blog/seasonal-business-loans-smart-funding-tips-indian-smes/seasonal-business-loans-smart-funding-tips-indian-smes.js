@@ -14,7 +14,7 @@ import Link from "next/link";
 import Image from "next/image";
 import TableOfContent from "@/src/components/slideTableOfContents";
 import MobileDropdown from "@/src/components/mobileTableOfContents";
-import image from "../../../../assets/images/sme.png";
+import image from "../../../../assets/images/sme.jpg";
 
 export default function SeasonalBusinessLoansPage() {
   const router = useRouter();
@@ -636,7 +636,7 @@ export default function SeasonalBusinessLoansPage() {
                   </table>
 
                   <p className="mb-4">
-                    Address these challenges by availing of a <a  href="https://finvest.ambit.co/unsecured-business-loan" className="underline font-bold text-[#853047]">seasonal business loan</a>b with quick loan processing and attractive interest rates.
+                    Address these challenges by availing of a <a  href="https://finvest.ambit.co/unsecured-business-loan" className="underline font-bold text-[#853047]">seasonal business loan</a> with quick loan processing and attractive interest rates.
                   </p>
                 </section>
                 <br />
