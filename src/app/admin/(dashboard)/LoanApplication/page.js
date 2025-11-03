@@ -290,120 +290,159 @@ const LoanApplications = () => {
   ];
 
   const handleDownloadExcel = () => {
+    const type = searchParams.get("type");
     const queryParams = new URLSearchParams();
     queryParams.delete("page")
     queryParams.delete("limit")
 
     if (fromDate) queryParams.append("fromDate", fromDate);
     if (toDate) queryParams.append("toDate", toDate);
-    if (loanType) queryParams.append("loan_type", loanType);
+    
+    // If type is set, use it for filtering
+    if (type === "ucv") {
+      queryParams.append("loan_type", "Used Commercial Vehicle Loan");
+    } else if (type === "vyapar-udyam") {
+      // For vyapar-udyam, we need to fetch and combine both types
+      // We'll handle this specially below
+    } else if (loanType) {
+      queryParams.append("loan_type", loanType);
+    }
 
     let url = `${
       apiUrls?.loanApplications?.getLoanApplications
     }?${queryParams.toString()}&excel=true`;
 
+    // Handle vyapar-udyam specially since we need to combine two types
+    if (type === "vyapar-udyam") {
+      const vyaparQuery = new URLSearchParams();
+      const udyamQuery = new URLSearchParams();
+      
+      if (fromDate) vyaparQuery.append("fromDate", fromDate);
+      if (toDate) vyaparQuery.append("toDate", toDate);
+      if (fromDate) udyamQuery.append("fromDate", fromDate);
+      if (toDate) udyamQuery.append("toDate", toDate);
+      
+      vyaparQuery.append("loan_type", "Vyapar Loan");
+      udyamQuery.append("loan_type", "Udyam Loan");
+      
+      const vyaparUrl = `${apiUrls?.loanApplications?.getLoanApplications}?${vyaparQuery.toString()}&excel=true`;
+      const udyamUrl = `${apiUrls?.loanApplications?.getLoanApplications}?${udyamQuery.toString()}&excel=true`;
+      
+      Promise.all([
+        getQuery({ url: vyaparUrl }),
+        getQuery({ url: udyamUrl })
+      ]).then(([vyaparResult, udyamResult]) => {
+        const combinedData = [...(vyaparResult?.data || []), ...(udyamResult?.data || [])];
+        processExcelData(combinedData);
+      }).catch((err) => {
+        console.log(err);
+      });
+      return;
+    }
+
      getQuery({
       url: url,
       onSuccess: (result) => {
-        const dataForExcel = result.data.map((item) => ({
-          "Date_of_Birth": item.dob,
-          "Mobile_Number": item.mobile_number,
-           "Pincode": item.pin_code,
-          "Lead_ID": item.lead_id,
-          "Pincode": item.pin_code,
-          "City_Name": item.city_name,
-          "State_Name": item.state_name,
-          "Loan_Type": item.loan_type,
-          "Loan_Amount": item.loan_amount,
-          "First_Name": item.first_name,
-          "Last_Name": item.last_name,
-          Email: item.email,
-          "PAN_Number": item.pan_number,
-          "Aadhar_Number": item.aadhar_number,
-          "DL_Number": item.dl_number,
-          "Loan_Duration": item.loan_duration,
-          "Resident_Ownership": item.resident_ownership,
-          "Customer_Profile": item.customer_profile,
-          "Business_Name": item.business_name,
-          "Business_Pin_Code": item.business_pincode,
-          "Last_Twelve_Month_Sales": item.last_twelve_month_sales,
-          "Constitution": item.constitution,
-          "Number_of_Years_in_Business": item.number_of_years_in_business,
-          "Business_Annual_Turnover": item.business_annual_turnover,
-          "Ownership_Proof": item.ownership_proof,
-          "Business_Registered_On_the_GST_Portal": item.is_gst_registered,
-          "Date": moment(item.updatedAt).format("DD MMM YYYY"),
-          "Time": moment(item.updatedAt).format("h:mm A"),
-          "UTM_Campaign": item.utm_campaign,
-          "UTM_Source": item.utm_source,
-          "UTM_Medium": item.utm_medium,
-        }));
-    
-        const settings = {
-          fileName: "LoanApplications",
-          extraLength: 3,
-          writeOptions: {},
-        };
-    
-        const sheetData = [
-          {
-            sheet: "LoanApplications",
-            columns: [
-              { label: "Lead_ID", value: "Lead_ID" },
-              { label: "Loan_Type", value: "Loan_Type" },
-              { label: "First_Name", value: "First_Name" },
-              { label: "Last_Name", value: "Last_Name" },
-              { label: "Email", value: "Email" },
-              { label: "Date_of_Birth", value: "Date_of_Birth" },
-              { label: "Mobile_Number", value: "Mobile_Number" },
-              { label: "PAN_Number", value: "PAN_Number" },
-              { label: "Aadhar_Number", value: "Aadhar_Number" },
-              { label: "DL_Number", value: "DL_Number" },
-              { label: "Pincode", value: "Pincode" },
-              { label: "City_Name", value: "City_Name" },
-              { label: "State_Name", value: "State_Name" }, 
-              { label: "Loan_Amount", value: "Loan_Amount" },
-              { label: "Loan_Duration", value: "Loan_Duration" },
-              { label: "Resident Ownership", value: "Resident_Ownership" },
-              { label: "Customer_Profile", value: "Customer_Profile" },
-              { label: "Business Name", value: "Business_Name" },
-              { label: "Business_Pin_Code", value: "Business_Pin_Code" },
-              {
-                label: "Last_Twelve_Month_Sales",
-                value: "Last_Twelve_Month_Sales",
-              },
-              { label: "Constitution", value: "Constitution" },
-              {
-                label: "Number_of_Years_in_Business",
-                value: "Number_of_Years_in_Business",
-              },
-              {
-                label: "Business_Annual_Turnover",
-                value: "Business_Annual_Turnover",
-              },
-              { label: "Ownership_Proof", value: "Ownership_Proof" },
-              {
-                label: "Business_Registered_On_the_GST_Portal",
-                value: "Business_Registered_On_the_GST_Portal",
-              },
-              { label: "Date", value: "Date" },
-              { label: "Time", value: "Time" },
-              { label: "UTM_Campaign", value: "UTM_Campaign" },
-              { label: "UTM_Source", value: "UTM_Source" },
-              { label: "UTM_Medium", value: "UTM_Medium" },
-            ],
-            content: dataForExcel,
-          },
-        ];
-    
-        xlsx(sheetData, settings);
+        processExcelData(result.data);
       },
       onFail: (err) => {
         console.log(err);
-        setLoading(false);
       },
     });
-   
+  };
+
+  const processExcelData = (data) => {
+    const dataForExcel = data.map((item) => ({
+      "Date_of_Birth": item.dob,
+      "Mobile_Number": item.mobile_number,
+      "Pincode": item.pin_code,
+      "Lead_ID": item.lead_id,
+      "City_Name": item.city_name,
+      "State_Name": item.state_name,
+      "Loan_Type": item.loan_type,
+      "Loan_Amount": item.loan_amount,
+      "First_Name": item.first_name,
+      "Last_Name": item.last_name,
+      Email: item.email,
+      "PAN_Number": item.pan_number,
+      "Aadhar_Number": item.aadhar_number,
+      "DL_Number": item.dl_number,
+      "Loan_Duration": item.loan_duration,
+      "Resident_Ownership": item.resident_ownership,
+      "Customer_Profile": item.customer_profile,
+      "Business_Name": item.business_name,
+      "Business_Pin_Code": item.business_pincode,
+      "Last_Twelve_Month_Sales": item.last_twelve_month_sales,
+      "Constitution": item.constitution,
+      "Number_of_Years_in_Business": item.number_of_years_in_business,
+      "Business_Annual_Turnover": item.business_annual_turnover,
+      "Ownership_Proof": item.ownership_proof,
+      "Business_Registered_On_the_GST_Portal": item.is_gst_registered,
+      "Date": moment(item.updatedAt).format("DD MMM YYYY"),
+      "Time": moment(item.updatedAt).format("h:mm A"),
+      "UTM_Campaign": item.utm_campaign,
+      "UTM_Source": item.utm_source,
+      "UTM_Medium": item.utm_medium,
+    }));
+  
+    const settings = {
+      fileName: "LoanApplications",
+      extraLength: 3,
+      writeOptions: {},
+    };
+  
+    const sheetData = [
+      {
+        sheet: "LoanApplications",
+        columns: [
+          { label: "Lead_ID", value: "Lead_ID" },
+          { label: "Loan_Type", value: "Loan_Type" },
+          { label: "First_Name", value: "First_Name" },
+          { label: "Last_Name", value: "Last_Name" },
+          { label: "Email", value: "Email" },
+          { label: "Date_of_Birth", value: "Date_of_Birth" },
+          { label: "Mobile_Number", value: "Mobile_Number" },
+          { label: "PAN_Number", value: "PAN_Number" },
+          { label: "Aadhar_Number", value: "Aadhar_Number" },
+          { label: "DL_Number", value: "DL_Number" },
+          { label: "Pincode", value: "Pincode" },
+          { label: "City_Name", value: "City_Name" },
+          { label: "State_Name", value: "State_Name" }, 
+          { label: "Loan_Amount", value: "Loan_Amount" },
+          { label: "Loan_Duration", value: "Loan_Duration" },
+          { label: "Resident Ownership", value: "Resident_Ownership" },
+          { label: "Customer_Profile", value: "Customer_Profile" },
+          { label: "Business Name", value: "Business_Name" },
+          { label: "Business_Pin_Code", value: "Business_Pin_Code" },
+          {
+            label: "Last_Twelve_Month_Sales",
+            value: "Last_Twelve_Month_Sales",
+          },
+          { label: "Constitution", value: "Constitution" },
+          {
+            label: "Number_of_Years_in_Business",
+            value: "Number_of_Years_in_Business",
+          },
+          {
+            label: "Business_Annual_Turnover",
+            value: "Business_Annual_Turnover",
+          },
+          { label: "Ownership_Proof", value: "Ownership_Proof" },
+          {
+            label: "Business_Registered_On_the_GST_Portal",
+            value: "Business_Registered_On_the_GST_Portal",
+          },
+          { label: "Date", value: "Date" },
+          { label: "Time", value: "Time" },
+          { label: "UTM_Campaign", value: "UTM_Campaign" },
+          { label: "UTM_Source", value: "UTM_Source" },
+          { label: "UTM_Medium", value: "UTM_Medium" },
+        ],
+        content: dataForExcel,
+      },
+    ];
+  
+    xlsx(sheetData, settings);
   };
 
   if (loading) {
