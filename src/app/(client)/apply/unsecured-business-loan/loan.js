@@ -415,38 +415,37 @@ const Udyam = () => {
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
 
-              // Marketing Cloud integration
-              const sendToMarketingCloud = async () => {
-                try {
-                  const nameParts = formData.first_name.trim().split(' ');
-                  const firstName = nameParts[0] || '';
-                  const lastName = nameParts.slice(1).join(' ') || '';
+            //   const sendToMarketingCloud = async () => {
+            //     try {
+            //       const nameParts = formData.first_name.trim().split(' ');
+            //       const firstName = nameParts[0] || '';
+            //       const lastName = nameParts.slice(1).join(' ') || '';
                   
-                  const payload = {
-                    formData: {
-              ...formData,
-                      firstName,
-                      lastName,
-                      mobile_number: `+91${formData.mobile_number}`,
-              utm_source: source,
-              utm_medium: medium,
-              utm_campaign: campaign,
-            },
-                  };
+            //       const payload = {
+            //         formData: {
+            //   ...formData,
+            //           firstName,
+            //           lastName,
+            //           mobile_number: `+91${formData.mobile_number}`,
+            //   utm_source: source,
+            //   utm_medium: medium,
+            //   utm_campaign: campaign,
+            // },
+            //       };
                   
-                  await fetch("/api/marketing-cloud", {
-                    method: "POST",
-                    headers: {
-                      "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(payload),
-                  });
-                } catch (error) {
-                  console.error("Marketing Cloud error:", error);
-                }
-              };
+            //       await fetch("/api/marketing-cloud", {
+            //         method: "POST",
+            //         headers: {
+            //           "Content-Type": "application/json",
+            //         },
+            //         body: JSON.stringify(payload),
+            //       });
+            //     } catch (error) {
+            //       console.error("Marketing Cloud error:", error);
+            //     }
+            //   };
 
-              sendToMarketingCloud();
+            //   sendToMarketingCloud();
 
               // WhatsApp integration
               const whatsappMessage = `Hi! I'm interested in Unsecured Business Loan. Name: ${formData.first_name}, Mobile: ${formData.mobile_number}, Email: ${formData.email}, Loan Amount: ${formData.loan_amount}`;
