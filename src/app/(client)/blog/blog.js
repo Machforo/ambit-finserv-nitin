@@ -258,6 +258,12 @@ export default function BlogPage() {
             ) {
               route = "seasonal-business-loans-smart-funding-tips-indian-smes";
             }
+            if (
+              item?.title ===
+              "Why Should You Choose a Secured Business Loan in 2025"
+            ) {
+              route = "why-choose-secured-business-loan-2025";
+            }
             return (
               <div
                 // data-aos="fade-up"

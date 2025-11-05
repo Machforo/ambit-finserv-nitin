@@ -48,21 +48,6 @@ const Udyam = () => {
       zIndex: 50,
     },
   };
-  const getFormattedDate = (date) => {
-    const year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    // Add leading zero if month or day is less than 10
-    if (month < 10) {
-      month = "0" + month;
-    }
-    if (day < 10) {
-      day = "0" + day;
-    }
-
-    return `${year}-${month}-${day}`;
-  };
   const [page, setPage] = useState(1);
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
@@ -414,39 +399,6 @@ const Udyam = () => {
           postData: apiData,
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
-
-            //   const sendToMarketingCloud = async () => {
-            //     try {
-            //       const nameParts = formData.first_name.trim().split(' ');
-            //       const firstName = nameParts[0] || '';
-            //       const lastName = nameParts.slice(1).join(' ') || '';
-                  
-            //       const payload = {
-            //         formData: {
-            //   ...formData,
-            //           firstName,
-            //           lastName,
-            //           mobile_number: `+91${formData.mobile_number}`,
-            //   utm_source: source,
-            //   utm_medium: medium,
-            //   utm_campaign: campaign,
-            // },
-            //       };
-                  
-            //       await fetch("/api/marketing-cloud", {
-            //         method: "POST",
-            //         headers: {
-            //           "Content-Type": "application/json",
-            //         },
-            //         body: JSON.stringify(payload),
-            //       });
-            //     } catch (error) {
-            //       console.error("Marketing Cloud error:", error);
-            //     }
-            //   };
-
-            //   sendToMarketingCloud();
-
               // WhatsApp integration
               const whatsappMessage = `Hi! I'm interested in Unsecured Business Loan. Name: ${formData.first_name}, Mobile: ${formData.mobile_number}, Email: ${formData.email}, Loan Amount: ${formData.loan_amount}`;
               const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(whatsappMessage)}`;
