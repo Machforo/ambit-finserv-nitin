@@ -1,26 +1,41 @@
-"use client";
 import React from "react";
 import banner from "@/src/assets/images/u.png";
-import diwaliBannerDesktop1 from "@/src/assets/images/diwali/2.png";
-import diwaliBannerDesktop2 from "@/src/assets/images/diwali/1.png";
-import diwaliBannerMobile1 from "@/src/assets/images/diwali/8.png";
-import diwaliBannerMobile2 from "@/src/assets/images/diwali/7.png";
+import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
 import ParivahanLoanComponent from "@/src/components/parivahanLoanComponent";
 import Script from "next/script";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
+
+export const metadata = {
+  title: "Used Commercial Vehicle Loan Up to ₹3 Crores | Ambit Finvest",
+  description:
+    "Apply for a used commercial vehicle loan up to ₹3 Crores with Ambit Finvest. Enjoy low interest rates, quick approval, flexible terms, and minimal documentation.",
+  keywords:
+    "Commercial Vehicle Loans, Commercial Vehicle Financing, Commercial Vehicle Loan Rates, Used Commercial Vehicle Loans, Commercial Vehicle Loan Application, Low Interest Commercial Vehicle Loans, Financing for Commercial Vehicles, Best Commercial Vehicle Loans, Commercial Auto Loans, Flexible Commercial Vehicle Loans, Quick Commercial Vehicle Loans, Commercial Truck Loans, second hand commercial vehicle finance",
+    alternates: {
+      canonical: "https://finvest.ambit.co/used-commercial-vehicle-loan",
+    },
+    openGraph: {
+      title: "Second Hand Commercial Vehicle Finance - Ambit Finvest",
+      description:
+        "Get the best deals on second hand commercial vehicle finance. Easy application process and competitive interest rates tailored to your needs.",
+      keywords:
+        "second hand commercial vehicle loan, second hand commercial vehicle finance",
+      url: "https://finvest.ambit.co/used-commercial-vehicle-loan",
+      siteName: "Ambit Finvest",
+    },
+  
+};
 
 export default function ParivahanLoan() {
-  const router = useRouter();
-
-  const handleBannerClick1 = () => {
-    router.push("/apply/parivahan/used-commercial-vehicle-loan");
-  };
-
-  const handleBannerClick2 = () => {
-    router.push("/apply/parivahan/used-car-loan");
-  };
+  const sliderImages = [
+    {
+      image: banner,
+      alt: "User-focused commercial vehicle loan services.",
+      heading1: "Your Vehicle, Your Success, ",
+      heading2: "Our Support!",
+      title: "User-Centric Commercial Vehicle Loan Solutions"
+    },
+  ];
 
   const productSchema = {
     "@context": "https://schema.org/",
@@ -158,69 +173,11 @@ export default function ParivahanLoan() {
       />
 
       <BackToTop />
-      
-      {/* Desktop Banner 1 */}
-      <div 
-        className="w-full" 
-        style={{
-          margin: 0, 
-          padding: 0, 
-          lineHeight: 0, 
-          paddingTop: '7rem',
-          display: 'none'
-        }}
-        ref={(el) => {
-          if (el) {
-            const mediaQuery = window.matchMedia('(min-width: 768px)');
-            const updateDisplay = () => {
-              el.style.display = mediaQuery.matches ? 'block' : 'none';
-            };
-            mediaQuery.addListener(updateDisplay);
-            updateDisplay();
-          }
-        }}
-      >
-        <Image
-          src={diwaliBannerDesktop1}
-          alt="Diwali Banner"
-          className="w-full h-auto cursor-pointer"
-          onClick={handleBannerClick1}
-          priority
-          style={{margin: 0, padding: 0, display: 'block'}}
-        />
-      </div>
-      
-      {/* Mobile Banner 1 */}
-      <div 
-        className="w-full" 
-        style={{
-          margin: 0, 
-          padding: 0, 
-          lineHeight: 0, 
-          paddingTop: '10rem',
-          display: 'block'
-        }}
-        ref={(el) => {
-          if (el) {
-            const mediaQuery = window.matchMedia('(min-width: 768px)');
-            const updateDisplay = () => {
-              el.style.display = mediaQuery.matches ? 'none' : 'block';
-            };
-            mediaQuery.addListener(updateDisplay);
-            updateDisplay();
-          }
-        }}
-      >
-        <Image
-          src={diwaliBannerMobile1}
-          alt="Diwali Banner Mobile"
-          className="w-full h-auto cursor-pointer"
-          onClick={handleBannerClick1}
-          priority
-          style={{margin: 0, padding: 0, display: 'block'}}
-        />
-      </div>
-      
+      <HeroSection
+        visible={true}
+        sliderImages={sliderImages}
+        parivahan={true}
+      />
       <ParivahanLoanComponent />
     </>
   );

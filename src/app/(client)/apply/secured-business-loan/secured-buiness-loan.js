@@ -6,8 +6,8 @@ import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import EnhancedDatePicker from "@/src/components/EnhancedDatePicker/EnhancedDatePicker";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/landingpagebanners/5.png";
-import VyaparLoanApply2 from "@/src/assets/images/landingpagebanners/1.png";
+import VyaparLoanApply from "@/src/assets/images/document-upload/secure-bussiness-loan-web1.jpg";
+import VyaparLoanApply2 from "@/src/assets/images/document-upload/vypar-mobile.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -540,7 +540,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
           {/* Mobile Form - In Between */}
           <div className="px-4 py-6">
-            <div className="form-container">
+            <div className="form-container bg-white rounded-lg p-4">
               <>
                 <h1 className="uppercase text-md font-semibold text-center my-1">
                   Secured Business Loan (Vyapar Loan)
@@ -828,7 +828,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               />
               {/* Form positioned on top of banner - right side */}
               <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-8">
-                <div className="form-container">
+                <div className="form-container bg-white rounded-lg p-4">
                   <>
                     <h1 className="uppercase text-md font-semibold text-center my-1">
                       Secured Business Loan (Vyapar Loan)
