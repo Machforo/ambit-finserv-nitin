@@ -274,7 +274,7 @@ export default function BlogDetailPage() {
                     Lower interest rates = Lower cost of borrowing
                   </h2>
                   <p className="mb-4">
-                    Business loans can be tricky, picking the wrong ones can drain your savings and profits into EMIs. Secured business loans offer better interest rates which translates to lower cost of borrowing, in turn, increasing your profits. How, you ask? Simple, your payable EMIs against your loan go down, which can then be saved as a part of profit.
+                    Business loans can be tricky, picking the wrong ones can drain your savings and profits into EMIs. <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/secured-business-loan">Secured business loans</a> offer better interest rates which translates to lower cost of borrowing, in turn, increasing your profits. How, you ask? Simple, your payable EMIs against your loan go down, which can then be saved as a part of profit.
                   </p>
                   <p className="mb-4">
                     And why does it happen? Again, simple. You pledge a collateral like a house, expensive machinery, or inventory. These collaterals help banks realize that if, by chance, you default on EMIs, it can be recovered through these collaterals.
@@ -317,7 +317,7 @@ export default function BlogDetailPage() {
                     Longer repayment tenure = Easier cash flow management
                   </h2>
                   <p className="mb-4">
-                    Secured business loans usually come with a longer repayment tenure. The reason is that you can get a bigger loan for a longer tenure, as compared to an unsecured business loan.
+                    Secured business loans usually come with a longer repayment tenure. The reason is that you can get a bigger loan for a longer tenure, as compared to an <a className="text-[#853047] underline font-bold" href="https://finvest.ambit.co/unsecured-business-loan">unsecured business loan</a>.
                   </p>
                   <p className="mb-4">
                     Longer tenure with fixed payments can help manage your cash flow better. Longer tenures mean lower EMIs, reducing the strain on monthly cash flows and providing financial flexibility.
