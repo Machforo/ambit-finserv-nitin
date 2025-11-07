@@ -410,22 +410,21 @@ export default function BlogDetailPage() {
                     </tbody>
                   </table>
                   <p className="mb-4">
-                   Secured business loans vs. Unsecured business loans - {" "}
+                    Secured business loans vs. Unsecured business loans - {" "}
                     <a
-                      className="text-[#853047] underline font-bold"
-                      
-                       href="https://finvest.ambit.co/blog/types-of-business-loans-secured-vs-unsecured"
+                      className="inline-block bg-[#853047] text-white font-semibold px-4 py-2 rounded-md hover:bg-[#6d2540] transition-colors duration-200 no-underline ml-2"
+                      href="https://finvest.ambit.co/blog/types-of-business-loans-secured-vs-unsecured"
                     >
                       Read more
                     </a>
                   </p>
                   <p className="mb-4">
-                  How to apply for your first business loan{" "} - {" "}
+                    How to apply for your first business loan{" "} - {" "}
                     <a
-                      className="text-[#853047] underline font-bold"
-                     href="https://finvest.ambit.co/blog/how-to-get-first-business-loan-india-step-by-step-guide"
+                      className="inline-block bg-[#853047] text-white font-semibold px-4 py-2 rounded-md hover:bg-[#6d2540] transition-colors duration-200 no-underline ml-2"
+                      href="https://finvest.ambit.co/blog/how-to-get-first-business-loan-india-step-by-step-guide"
                     >
-                     Read more
+                      Read more
                     </a>
                   </p>
                 </section>
