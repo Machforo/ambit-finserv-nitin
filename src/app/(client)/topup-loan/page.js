@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import banner1 from "../../../assets/images/topup.png";
 import bannerMobile from "../../../assets/images/topup-mobile.jpg";
 import { useRouter } from "next/navigation";
@@ -49,8 +49,11 @@ const schema = yup.object().shape({
 
 export default function TopupLoan() {
   const router = useRouter();
-  const [otpSent, setOtpSent] = useState(false);
-  const [generatedOtp, setGeneratedOtp] = useState("");
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+  const [otpToken, setOtpToken] = useState(null);
+  const [otpCountdown, setOtpCountdown] = useState(0);
+  const [otpVerified, setOtpVerified] = useState(false);
   const [uploadedDocument, setUploadedDocument] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
   const customStyles = {
@@ -77,39 +80,172 @@ export default function TopupLoan() {
     formState: { errors },
     reset,
     watch,
+    getValues,
+    setError,
+    clearErrors,
+    setValue,
   } = useForm({
     resolver: yupResolver(schema),
   });
 
   const { postQuery, loading } = usePostQuery();
-  const mobileNumber = watch("mobile");
 
-  const sendOtp = async (mobile) => {
-    if (mobile.length === 10 && !otpSent) {
-      const otp = Math.floor(100000 + Math.random() * 900000).toString();
-      setGeneratedOtp(otp);
-      setOtpSent(true);
-
-      try {
-        await fetch(
-          `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=Your one-time password for the connector onboarding application with Ambit Finvest is ${otp}&dlr-mask=19&password=tion8922&dlr-url=null`
-        );
-        toast.success("OTP Sent Successfully");
-      } catch (error) {
-        console.error("Error sending OTP:", error);
-        // toast.error("Failed to send OTP");
-        toast.success("OTP Sent Successfully");
-      }
+  const requestOtp = useCallback(async () => {
+    const mobile = getValues("mobile")?.trim();
+    if (!mobile || !/^\d{10}$/.test(mobile)) {
+      setError("mobile", {
+        type: "manual",
+        message: "Mobile Number must be 10 digits",
+      });
+      toast.error("Enter a valid 10 digit mobile number before requesting OTP");
+      return;
     }
-  };
+    if (otpCountdown > 0 || isSendingOtp) {
+      return;
+    }
+    setIsSendingOtp(true);
+    try {
+      const response = await fetch("/api/otp/request", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          mobile,
+          context: "topup_loan",
+        }),
+      });
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({}));
+        throw new Error(payload?.message ?? "Failed to send OTP");
+      }
+      const payload = await response.json();
+      setOtpToken(payload.token);
+      setOtpCountdown(payload.cooldown ?? 60);
+      setOtpVerified(false);
+      setValue("otp", "");
+      clearErrors("otp");
+      toast.success("OTP sent successfully");
+    } catch (error) {
+      console.error("Error requesting OTP:", error);
+      toast.error(error.message ?? "Failed to send OTP. Please try again.");
+    } finally {
+      setIsSendingOtp(false);
+    }
+  }, [
+    clearErrors,
+    getValues,
+    isSendingOtp,
+    otpCountdown,
+    setError,
+    setValue,
+  ]);
 
-  if (mobileNumber?.length === 10) {
-    sendOtp(mobileNumber);
-  }
+  const verifyOtp = useCallback(async ({ quiet = false } = {}) => {
+    const mobile = getValues("mobile")?.trim();
+    const otp = getValues("otp")?.trim();
+
+    if (!otpToken) {
+      if (!quiet) {
+        toast.error("Please request an OTP before verifying.");
+      }
+      return false;
+    }
+
+    if (!otp || !/^\d{6}$/.test(otp)) {
+      setError("otp", {
+        type: "manual",
+        message: "OTP must be 6 digits",
+      });
+      if (!quiet) {
+        toast.error("Enter the 6 digit OTP received on your mobile.");
+      }
+      return false;
+    }
+
+    setIsVerifyingOtp(true);
+    try {
+      const response = await fetch("/api/otp/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          token: otpToken,
+          otp,
+          mobile,
+          context: "topup_loan",
+        }),
+      });
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({}));
+        throw new Error(payload?.message ?? "OTP verification failed");
+      }
+      setOtpVerified(true);
+      lastOtpAttemptRef.current = otp;
+      if (!quiet) {
+        toast.success("OTP verified successfully");
+      }
+      return true;
+    } catch (error) {
+      console.error("Error verifying OTP:", error);
+      setOtpVerified(false);
+      lastOtpAttemptRef.current = null;
+      if (!quiet) {
+        toast.error(error.message ?? "Failed to verify OTP");
+      }
+      return false;
+    } finally {
+      setIsVerifyingOtp(false);
+    }
+  }, [getValues, otpToken, setError]);
+
+  const mobileValue = watch("mobile");
+  const otpValue = watch("otp");
+  const lastOtpAttemptRef = useRef(null);
+
+  useEffect(() => {
+    if (otpCountdown <= 0) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setOtpCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [otpCountdown]);
+
+  useEffect(() => {
+    setOtpVerified(false);
+    setOtpToken(null);
+    setOtpCountdown(0);
+  }, [mobileValue]);
+
+  useEffect(() => {
+    if (mobileValue && mobileValue.trim().length === 10) {
+      requestOtp();
+    }
+  }, [mobileValue, requestOtp]);
+
+  useEffect(() => {
+    const trimmedOtp = otpValue?.trim();
+    if (!trimmedOtp || trimmedOtp.length !== 6) {
+      lastOtpAttemptRef.current = null;
+      return;
+    }
+    if (otpVerified || isVerifyingOtp) {
+      return;
+    }
+    if (lastOtpAttemptRef.current === trimmedOtp) {
+      return;
+    }
+    lastOtpAttemptRef.current = trimmedOtp;
+    verifyOtp();
+  }, [otpValue, otpVerified, isVerifyingOtp, verifyOtp]);
 
   const onSubmit = async (data) => {
-    if (data.otp !== generatedOtp) {
-      toast.error("Invalid OTP");
+    const otpIsValid = otpVerified ? true : await verifyOtp({ quiet: true });
+    if (!otpIsValid) {
+      toast.error("Please verify the OTP before submitting.");
       return;
     }
     try {
@@ -128,7 +264,9 @@ export default function TopupLoan() {
           onSuccess: () => {
             toast.success("Your Details are submitted");
             reset();
-            setOtpSent(false);
+            setOtpToken(null);
+            setOtpVerified(false);
+            setOtpCountdown(0);
             router.push("/thank-you");
           },
           onFail: (error) => {
@@ -158,7 +296,9 @@ export default function TopupLoan() {
               onSuccess: () => {
                 toast.success("Your Details are submitted");
                 reset();
-                setOtpSent(false);
+                setOtpToken(null);
+                setOtpVerified(false);
+                setOtpCountdown(0);
                 router.push("/thank-you");
               },
               onFail: (error) => {
@@ -325,33 +465,39 @@ export default function TopupLoan() {
                     </label>
                     <input
                       {...register("mobile")}
-                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                      type="number"
-                      onWheel={(e) => {
-                        e.target.blur();
-                      }}
+                      className="w-full border border-[#00000080] p-4 rounded focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      pattern="[0-9]*"
+                      placeholder="Enter 10 digit mobile number"
                     />
-                 <p className="absolute text-[8px]">
-                      (OTP for verification will be sent to this mobile number)
+                    <p className="text-[11px] mt-1 text-gray-600">
+                      OTP will be sent automatically once you enter a valid mobile number.
                     </p>
                     {errors.mobile && (
-                  <p className="text-red-500 text-sm mt-4">
-                        {errors.mobile.message}
-                      </p>
+                      <p className="text-red-500 text-sm">{errors.mobile.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-sm font-medium">OTP</label>
                     <input
-                      {...register("otp")}
-                      className="w-full border border-[#00000080] p-4 rounded mb-2 focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
-                      type="number"
-                      onWheel={(e) => {
-                        e.target.blur();
-                      }}
+                      {...register("otp", {
+                        onChange: () => {
+                          if (otpVerified) {
+                            setOtpVerified(false);
+                          }
+                        },
+                      })}
+                      className="w-full border border-[#00000080] p-4 rounded focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      pattern="[0-9]*"
+                      placeholder="Enter 6 digit OTP"
                     />
                     {errors.otp && (
-                  <p className="text-red-500 text-sm">{errors.otp.message}</p>
+                      <p className="text-red-500 text-sm">{errors.otp.message}</p>
                     )}
                   </div>
                   <div>

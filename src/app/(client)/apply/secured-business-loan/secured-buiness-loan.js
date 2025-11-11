@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
@@ -11,7 +11,6 @@ import VyaparLoanApply2 from "@/src/assets/images/landingpagebanners/1.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
-import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
@@ -50,11 +49,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     console.log(formData, "secured business loan");
   }, [formData]);
   const { postQuery, loading: addFormLoading } = usePostQuery();
-  const [otp, setOtp] = useState();
+  const [otpToken, setOtpToken] = useState(null);
+  const [otpCountdown, setOtpCountdown] = useState(0);
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [otpVerification, setOtpVerification] = useState(false);
-  const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
+  const lastOtpAttemptRef = useRef(null);
+  const otpSessionRef = useRef({ mobile: "", requested: false, lastSentAt: 0 });
+  const updateEnteredOtp = (value) => {
+    const sanitized = value.replace(/\D/g, "").slice(0, 6);
+    setEnteredOtp(sanitized);
+  };
 
   const customStyles = {
     content: {
@@ -91,16 +98,38 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "",
+    otp: "",
   });
 
   const InputValue = (e) => {
-    const { name, value } = e.target;
+    const { name } = e.target;
+    let { value } = e.target;
+
+    if (name === "mobile_number") {
+      value = value.replace(/\D/g, "").slice(0, 10);
+    }
 
     // Update form data
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+
+    setInputError((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+
+    if (name === "mobile_number") {
+      setOtpVerification(false);
+      setOtpToken(null);
+      setOtpCountdown(0);
+      setEnteredOtp("");
+      setInputError((prev) => ({
+        ...prev,
+        otp: "",
+      }));
+    }
 
     // Meta Pixel tracking for form interactions
     if (typeof window !== "undefined" && window.fbq) {
@@ -228,125 +257,118 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     return pinRegex.test(pin_code);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (validate() && otpVerification) {
-      if (verify()) {
-        // Clarity tracking for form submission
-        try {
-          if (typeof window !== "undefined" && window.clarity && typeof window.clarity === "function") {
-            window.clarity("event", "secured-business-loan-form-submitted");
-          }
-        } catch (error) {
-          console.log("Clarity tracking error:", error);
+    if (!validate()) {
+      return;
+    }
+
+    const otpIsValid = otpVerification ? true : await handleVerifyOtp({ quiet: true });
+    if (!otpIsValid) {
+      toast.error("OTP verification is required", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+      return;
+    }
+
+    if (verify()) {
+      // Clarity tracking for form submission
+      try {
+        if (typeof window !== "undefined" && window.clarity && typeof window.clarity === "function") {
+          window.clarity("event", "secured-business-loan-form-submitted");
         }
-
-        // Facebook Conversion API tracking
-        if (typeof window !== "undefined" && window.fbq) {
-          window.fbq("track", "Lead", {
-            content_name: "Secured Business Loan Application",
-            content_category: "Loan Application",
-            value: formData.loan_amount || 0,
-            currency: "INR",
-          });
-        }
-
-        // Generate lead_id before submission
-        const leadId = Math.floor(100000 + Math.random() * 900000).toString();
-        
-        // Remove terms_and_conditions and privacy_policy from API payload, then add lead_id
-        const { terms_and_conditions, privacy_policy, ...formDataWithoutTnc } = formData;
-        const apiData = {
-          ...formDataWithoutTnc,
-          lead_id: leadId,
-        };
-
-          postQuery({
-            url: apiUrls?.loanApplications?.addLoanApplications,
-          postData: apiData,
-          onSuccess: () => {
-            localStorage.setItem("thankyou", "form");
-
-            // Marketing Cloud integration
-            const sendToMarketingCloud = async () => {
-              try {
-                const nameParts = formData.first_name.trim().split(' ');
-                const firstName = nameParts[0] || '';
-                const lastName = nameParts.slice(1).join(' ') || '';
-                
-                const payload = {
-                  formData: {
-              ...formData,
-                    firstName,
-                    lastName,
-                    mobile_number: `+91${formData.mobile_number}`,
-                    lead_id: leadId,
-              utm_source: source,
-              utm_medium: medium,
-              utm_campaign: campaign,
-            },
-                };
-                
-                await fetch("/api/marketing-cloud", {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                  },
-                  body: JSON.stringify(payload),
-                });
-              } catch (error) {
-                console.error("Marketing Cloud error:", error);
-              }
-            };
-
-            sendToMarketingCloud();
-
-            // WhatsApp integration
-            const whatsappMessage = `Hi! I'm interested in Secured Business Loan. Name: ${formData.first_name}, Mobile: ${formData.mobile_number}, Email: ${formData.email}, Loan Amount: ${formData.loan_amount}`;
-            const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(whatsappMessage)}`;
-
-            toast.success("Loan Application added successfully");
-            // toast.success("Form submitted successfully!", {
-            //       position: "top-right",
-            //       autoClose: 3000,
-            //       hideProgressBar: false,
-            //       closeOnClick: true,
-            //       pauseOnHover: true,
-            //       draggable: true,
-            //       progress: undefined,
-            //       style: { marginTop: "60px" },
-            //     });
-            router.push("/thank-you?type=secured-business-loan");
-          },
-          onFail: () => {
-            toast.error(
-              "A loan application with this mobile number already exists",
-              {
-                    position: "top-right",
-                    autoClose: 3000,
-                    hideProgressBar: false,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                    style: { marginTop: "60px" },
-              }
-            );
-            },
-          });
-        }
+      } catch (error) {
+        console.log("Clarity tracking error:", error);
       }
-      if (!otpVerification) {
-        toast.error("OTP Verification is Required", {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          style: { marginTop: "60px" },
+
+      // Facebook Conversion API tracking
+      if (typeof window !== "undefined" && window.fbq) {
+        window.fbq("track", "Lead", {
+          content_name: "Secured Business Loan Application",
+          content_category: "Loan Application",
+          value: formData.loan_amount || 0,
+          currency: "INR",
+        });
+      }
+
+      // Generate lead_id before submission
+      const leadId = Math.floor(100000 + Math.random() * 900000).toString();
+      
+      // Remove terms_and_conditions and privacy_policy from API payload, then add lead_id
+      const { terms_and_conditions, privacy_policy, ...formDataWithoutTnc } = formData;
+      const apiData = {
+        ...formDataWithoutTnc,
+        lead_id: leadId,
+      };
+
+        postQuery({
+          url: apiUrls?.loanApplications?.addLoanApplications,
+        postData: apiData,
+        onSuccess: () => {
+          localStorage.setItem("thankyou", "form");
+
+          // Marketing Cloud integration
+          const sendToMarketingCloud = async () => {
+            try {
+              const nameParts = formData.first_name.trim().split(' ');
+              const firstName = nameParts[0] || '';
+              const lastName = nameParts.slice(1).join(' ') || '';
+              
+              const payload = {
+                formData: {
+            ...formData,
+                  firstName,
+                  lastName,
+                  mobile_number: `+91${formData.mobile_number}`,
+                  lead_id: leadId,
+            utm_source: source,
+            utm_medium: medium,
+            utm_campaign: campaign,
+          },
+              };
+              
+              await fetch("/api/marketing-cloud", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(payload),
+              });
+            } catch (error) {
+              console.error("Marketing Cloud error:", error);
+            }
+          };
+
+          sendToMarketingCloud();
+
+          // WhatsApp integration
+
+          toast.success("Loan Application added successfully");
+          router.push("/thank-you?type=secured-business-loan");
+        },
+        onFail: () => {
+          toast.error(
+            "A loan application with this mobile number already exists",
+            {
+                  position: "top-right",
+                  autoClose: 3000,
+                  hideProgressBar: false,
+                  closeOnClick: true,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  style: { marginTop: "60px" },
+            }
+          );
+          },
         });
       }
   };
@@ -478,20 +500,41 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   ];
 
   useEffect(() => {
-    const sendOtp = async () => {
-      if (isValidMobile(formData.mobile_number)) {
-          const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-          setOtp(generatedOtp);
+    if (otpCountdown <= 0) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setOtpCountdown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [otpCountdown]);
 
-          const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+  useEffect(() => {
+    const trimmed = formData.mobile_number?.trim() ?? "";
+    setOtpVerification(false);
+    setOtpToken(null);
+    setEnteredOtp("");
+    setOtpCountdown(0);
+    otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
+    setInputError((prev) => ({
+      ...prev,
+      otp: "",
+    }));
+  }, [formData.mobile_number]);
 
-        try {
-          const response = await axios.get(url);
-          console.log("OTP sent successfully:", response);
-          setOtpSent(true);
-        } catch (error) {
-        } finally {
-          toast.success("OTP Sent Successfully!", {
+  const lastOtpSentAtRef = useRef(0);
+  const handleRequestOtp = useCallback(
+    async (rawMobile, { showValidation = true } = {}) => {
+      const mobile = rawMobile?.trim() ?? "";
+
+      if (!/^\d{10}$/.test(mobile)) {
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+        if (showValidation) {
+          setInputError((prev) => ({
+            ...prev,
+            mobile_number: "Invalid Mobile Number",
+          }));
+          toast.error("Enter a valid 10 digit mobile number before requesting OTP", {
             position: "top-right",
             autoClose: 3000,
             hideProgressBar: false,
@@ -502,28 +545,206 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             style: { marginTop: "60px" },
           });
         }
+        return;
       }
-    };
 
-    sendOtp();
-  }, [formData.mobile_number]);
-  useEffect(() => {
-    if (enteredOtp == otp) {
-      setOtpVerification(true);
-      toast.success("OTP Verified Successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-    } else {
-      setOtpVerification(false);
+      if (otpSessionRef.current.mobile !== mobile) {
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+      }
+
+      if (otpSessionRef.current.requested || isSendingOtp) {
+        return;
+      }
+
+      setIsSendingOtp(true);
+      const now = Date.now();
+      try {
+        const response = await fetch("/api/otp/request", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            mobile,
+            context: "secured_business_loan",
+          }),
+        });
+
+        if (!response.ok) {
+          const payload = await response.json().catch(() => ({}));
+          throw new Error(payload?.message ?? "Failed to send OTP");
+        }
+
+        const payload = await response.json();
+        setOtpToken(payload.token);
+        setOtpCountdown(payload.cooldown ?? 60);
+        setOtpVerification(false);
+        setEnteredOtp("");
+        setInputError((prev) => ({
+          ...prev,
+          otp: "",
+        }));
+        otpSessionRef.current = { mobile, requested: true, lastSentAt: now };
+
+        toast.success("OTP Sent Successfully!", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      } catch (error) {
+        console.error("Error requesting OTP:", error);
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+        if (showValidation) {
+          toast.error(error.message ?? "Failed to send OTP. Please try again.", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+        }
+      } finally {
+        setIsSendingOtp(false);
+      }
+    },
+    [isSendingOtp, setInputError]
+  );
+
+  const handleVerifyOtp = useCallback(async ({ quiet = false } = {}) => {
+    const trimmedOtp = enteredOtp.trim();
+
+    if (!otpToken) {
+      if (!quiet) {
+        toast.error("Please request an OTP before verifying.", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return false;
     }
-  }, [enteredOtp]);
+
+    if (!/^\d{6}$/.test(trimmedOtp)) {
+      setInputError((prev) => ({
+        ...prev,
+        otp: "OTP must be 6 digits",
+      }));
+      if (!quiet) {
+        toast.error("Enter the 6 digit OTP received on your mobile.", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return false;
+    }
+
+    setIsVerifyingOtp(true);
+    try {
+      const response = await fetch("/api/otp/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          token: otpToken,
+          otp: trimmedOtp,
+          mobile: formData.mobile_number,
+          context: "secured_business_loan",
+        }),
+      });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({}));
+        throw new Error(payload?.message ?? "OTP verification failed");
+      }
+
+      setOtpVerification(true);
+      lastOtpAttemptRef.current = trimmedOtp;
+      setInputError((prev) => ({
+        ...prev,
+        otp: "",
+      }));
+      if (!quiet) {
+        toast.success("OTP Verified Successfully!", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return true;
+    } catch (error) {
+      console.error("Error verifying OTP:", error);
+      setOtpVerification(false);
+      lastOtpAttemptRef.current = null;
+      setInputError((prev) => ({
+        ...prev,
+        otp: error.message ?? "Invalid OTP",
+      }));
+      if (!quiet) {
+        toast.error(error.message ?? "Failed to verify OTP", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return false;
+    } finally {
+      setIsVerifyingOtp(false);
+    }
+  }, [enteredOtp, otpToken, setInputError]);
+
+  useEffect(() => {
+    const trimmed = formData.mobile_number?.trim() ?? "";
+    if (trimmed.length !== 10) {
+      otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
+      return;
+    }
+    handleRequestOtp(trimmed, { showValidation: false });
+  }, [formData.mobile_number, handleRequestOtp]);
+
+  useEffect(() => {
+    if (!enteredOtp || enteredOtp.trim().length !== 6) {
+      lastOtpAttemptRef.current = null;
+      return;
+    }
+    if (otpVerification || isVerifyingOtp) {
+      return;
+    }
+    if (lastOtpAttemptRef.current === enteredOtp.trim()) {
+      return;
+    }
+    lastOtpAttemptRef.current = enteredOtp.trim();
+    handleVerifyOtp();
+  }, [enteredOtp, otpVerification, isVerifyingOtp, handleVerifyOtp]);
 
   return (
       <div className="pt-[65px]">
@@ -564,40 +785,62 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             />
                       <p className="error absolute text-[10px]">{inputError.first_name}</p>
                           </div>
-                          <div className="relative">
+                        <div className="relative">
                       <SimpleInput
                         label="Mobile"
-                        type="number"
+                        type="tel"
                         name="mobile_number"
                         placeholder="Mobile Number*"
                         value={formData.mobile_number}
                         onChange={InputValue}
+                        inputProps={{
+                          inputMode: "numeric",
+                          maxLength: 10,
+                          pattern: "[0-9]*",
+                        }}
                       />
+                      <p className="text-[10px] text-gray-600 mt-1">
+                        OTP will be sent automatically once you enter a valid mobile number.
+                      </p>
                       <p className="error absolute text-[10px]">{inputError.mobile_number}</p>
                     </div>
                   </div>
 
                   <div className="flex-item">
-                    <div className="relative">
-                              <EnhancedDatePicker
-                        name="dob"
-                        placeholder="DD/MM/YYYY"
-                        value={formData.dob}
-                                onChange={handleDateChange}
-                                label=""
-                              />
-                      <p className="error absolute text-[10px]">{inputError.dob}</p>
-                            </div>
-                    <div className="relative">
+                    <div className="relative mb-7">
                       <SimpleInput
                         label="One Time Password"
-                        type="number"
+                        type="text"
                         name="OTP"
                         placeholder="OTP*"
                         value={enteredOtp}
-                        onChange={(e) => setEnteredOtp(e.target.value)}
+                        onChange={(e) => {
+                          updateEnteredOtp(e.target.value);
+                          if (otpVerification) {
+                            setOtpVerification(false);
+                          }
+                          setInputError((prev) => ({
+                            ...prev,
+                            otp: "",
+                          }));
+                        }}
+                        inputProps={{
+                          inputMode: "numeric",
+                          maxLength: 6,
+                          pattern: "[0-9]*",
+                        }}
                       />
-                      <p className="error absolute text-[10px]"></p>
+                      <p className="error absolute text-[10px]">{inputError.otp}</p>
+                    </div>
+                    <div className="relative">
+                      <EnhancedDatePicker
+                        name="dob"
+                        placeholder="DD/MM/YYYY"
+                        value={formData.dob}
+                        onChange={handleDateChange}
+                        label=""
+                      />
+                      <p className="error absolute text-[10px]">{inputError.dob}</p>
                     </div>
                   </div>
 
@@ -655,17 +898,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
                   <div className="flex-item">
                     <div className="relative mb-7 mt-4">
-                      <SimpleInput
-                        label="Loan Amount"
+                      <SelectionInput
+                        label="Select Constitution"
                         type="text"
-                        name="loan_amount"
-                        placeholder="Enter Loan Amount*"
-                        value={formData.loan_amount}
-                        onChange={InputValue}
+                        options={entityOptions}
+                        name="constitution"
+                        placeholder="Select Constitution*"
+                        value={formData.constitution}
+                        onChange={handleConstitutionChange}
                       />
-                      <p className="error absolute text-[10px]">
-                        {inputError.loan_amount}
-                      </p>
+                      <p className="error absolute text-[10px]">{inputError.constitution}</p>
                     </div>
                     <div className="relative">
                       <SelectionInput
@@ -680,21 +922,22 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       <p className="error absolute text-[10px]">
                         {inputError.ownership_proof}
                       </p>
-                                  </div>
+                    </div>
                   </div>
 
                   <div className="flex-item">
                     <div className="relative mb-7 mt-4">
-                      <SelectionInput
-                        label="Select Constitution"
+                      <SimpleInput
+                        label="Loan Amount"
                         type="text"
-                        options={entityOptions}
-                        name="constitution"
-                        placeholder="Select Constitution*"
-                        value={formData.constitution}
-                        onChange={handleConstitutionChange}
+                        name="loan_amount"
+                        placeholder="Enter Loan Amount*"
+                        value={formData.loan_amount}
+                        onChange={InputValue}
                       />
-                      <p className="error absolute text-[10px]">{inputError.constitution}</p>
+                      <p className="error absolute text-[10px]">
+                        {inputError.loan_amount}
+                      </p>
                     </div>
                     <div className="relative">
                       <SelectionInput
@@ -847,42 +1090,64 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             />
                             <p className="error absolute text-[10px]">{inputError.first_name}</p>
                           </div>
-                          <div className="relative">
-                            <SimpleInput
-                              label="Mobile"
-                              type="number"
-                              name="mobile_number"
-                              placeholder="Mobile Number*"
-                              value={formData.mobile_number}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.mobile_number}</p>
-                          </div>
+                        <div className="relative">
+                              <SimpleInput
+                                label="Mobile"
+                                type="tel"
+                                name="mobile_number"
+                                placeholder="Mobile Number*"
+                                value={formData.mobile_number}
+                                onChange={InputValue}
+                                inputProps={{
+                                  inputMode: "numeric",
+                                  maxLength: 10,
+                                  pattern: "[0-9]*",
+                                }}
+                              />
+                              <p className="text-[10px] text-gray-600 mt-1">
+                                OTP will be sent automatically once you enter a valid mobile number.
+                              </p>
+                              <p className="error absolute text-[10px]">{inputError.mobile_number}</p>
+                            </div>
                           </div>
 
                         <div className="flex-item">
                           <div className="relative">
-                        <EnhancedDatePicker
-                          name="dob"
-                          placeholder="DD/MM/YYYY"
-                          value={formData.dob}
-                          onChange={handleDateChange}
-                          label=""
-                        />
-                            <p className="error absolute text-[10px]">{inputError.dob}</p>
-                          </div>
-                          <div className="relative">
                             <SimpleInput
                               label="One Time Password"
-                              type="number"
+                              type="text"
                               name="OTP"
                               placeholder="OTP*"
                               value={enteredOtp}
-                              onChange={(e) => setEnteredOtp(e.target.value)}
+                              onChange={(e) => {
+                                updateEnteredOtp(e.target.value);
+                                if (otpVerification) {
+                                  setOtpVerification(false);
+                                }
+                                setInputError((prev) => ({
+                                  ...prev,
+                                  otp: "",
+                                }));
+                              }}
+                              inputProps={{
+                                inputMode: "numeric",
+                                maxLength: 6,
+                                pattern: "[0-9]*",
+                              }}
                             />
-                            <p className="error absolute text-[10px]"></p>
-                                  </div>
+                            <p className="error absolute text-[10px]">{inputError.otp}</p>
                           </div>
+                    <div className="relative mt-7">
+                            <EnhancedDatePicker
+                              name="dob"
+                              placeholder="DD/MM/YYYY"
+                              value={formData.dob}
+                              onChange={handleDateChange}
+                              label=""
+                            />
+                            <p className="error absolute text-[10px]">{inputError.dob}</p>
+                          </div>
+                        </div>
 
                         <div className="flex-item">
                           <div className="relative mb-7 mt-4">
@@ -938,17 +1203,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
                         <div className="flex-item">
                           <div className="relative mb-7 mt-4">
-                            <SimpleInput
-                              label="Loan Amount"
+                            <SelectionInput
+                              label="Select Constitution"
                               type="text"
-                              name="loan_amount"
-                              placeholder="Enter Loan Amount*"
-                              value={formData.loan_amount}
-                              onChange={InputValue}
+                              options={entityOptions}
+                              name="constitution"
+                              placeholder="Select Constitution*"
+                              value={formData.constitution}
+                              onChange={handleConstitutionChange}
                             />
-                            <p className="error absolute text-[10px]">
-                              {inputError.loan_amount}
-                            </p>
+                            <p className="error absolute text-[10px]">{inputError.constitution}</p>
                           </div>
                           <div className="relative">
                             <SelectionInput
@@ -968,16 +1232,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
                         <div className="flex-item">
                           <div className="relative mb-7 mt-4">
-                            <SelectionInput
-                              label="Select Constitution"
+                            <SimpleInput
+                              label="Loan Amount"
                               type="text"
-                              options={entityOptions}
-                              name="constitution"
-                              placeholder="Select Constitution*"
-                              value={formData.constitution}
-                              onChange={handleConstitutionChange}
+                              name="loan_amount"
+                              placeholder="Enter Loan Amount*"
+                              value={formData.loan_amount}
+                              onChange={InputValue}
                             />
-                            <p className="error absolute text-[10px]">{inputError.constitution}</p>
+                            <p className="error absolute text-[10px]">
+                              {inputError.loan_amount}
+                            </p>
                           </div>
                           <div className="relative">
                             <SelectionInput
