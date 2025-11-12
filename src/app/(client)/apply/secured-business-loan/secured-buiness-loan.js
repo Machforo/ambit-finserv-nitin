@@ -518,6 +518,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     setOtpCountdown(0);
     otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
     setVerifiedMobile("");
+    lastOtpAttemptRef.current = null;
     setInputError((prev) => ({
       ...prev,
       otp: "",
@@ -622,6 +623,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   const handleVerifyOtp = useCallback(async ({ quiet = false } = {}) => {
     const trimmedOtp = enteredOtp.trim();
+    const currentMobile = formData.mobile_number?.trim() ?? "";
 
     if (!otpToken) {
       if (!quiet) {
@@ -669,7 +671,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         body: JSON.stringify({
           token: otpToken,
           otp: trimmedOtp,
-          mobile: formData.mobile_number,
+          mobile: currentMobile,
           context: "secured_business_loan",
         }),
       });
@@ -680,7 +682,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       }
 
       setOtpVerification(true);
-      setVerifiedMobile(formData.mobile_number?.trim() ?? "");
+      setVerifiedMobile(currentMobile);
       lastOtpAttemptRef.current = trimmedOtp;
       setInputError((prev) => ({
         ...prev,
@@ -703,7 +705,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       console.error("Error verifying OTP:", error);
       setOtpVerification(false);
       setVerifiedMobile("");
-      lastOtpAttemptRef.current = null;
+      // Keep the failed attempt in lastOtpAttemptRef to prevent loop
+      lastOtpAttemptRef.current = trimmedOtp;
       setInputError((prev) => ({
         ...prev,
         otp: error.message ?? "Invalid OTP",
@@ -724,7 +727,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     } finally {
       setIsVerifyingOtp(false);
     }
-  }, [enteredOtp, otpToken, setInputError]);
+  }, [enteredOtp, otpToken, formData.mobile_number, setInputError]);
 
   useEffect(() => {
     const trimmed = formData.mobile_number?.trim() ?? "";
@@ -736,19 +739,30 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   }, [formData.mobile_number, handleRequestOtp]);
 
   useEffect(() => {
-    if (!enteredOtp || enteredOtp.trim().length !== 6) {
-      lastOtpAttemptRef.current = null;
+    const trimmedOtp = enteredOtp.trim();
+    
+    if (!trimmedOtp || trimmedOtp.length !== 6) {
+      if (trimmedOtp.length === 0) {
+        lastOtpAttemptRef.current = null;
+      }
       return;
     }
+    
+    if (!otpToken) {
+      return;
+    }
+    
     if (otpVerification || isVerifyingOtp) {
       return;
     }
-    if (lastOtpAttemptRef.current === enteredOtp.trim()) {
+    
+    if (lastOtpAttemptRef.current === trimmedOtp) {
       return;
     }
-    lastOtpAttemptRef.current = enteredOtp.trim();
-    handleVerifyOtp();
-  }, [enteredOtp, otpVerification, isVerifyingOtp, handleVerifyOtp]);
+    
+    lastOtpAttemptRef.current = trimmedOtp;
+    handleVerifyOtp({ quiet: false });
+  }, [enteredOtp, otpToken, otpVerification, isVerifyingOtp, handleVerifyOtp]);
 
   return (
       <div className="pt-[65px]">

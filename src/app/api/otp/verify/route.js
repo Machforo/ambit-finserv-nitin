@@ -22,28 +22,50 @@ export async function POST(request) {
 
     const record = globalThis.__ambitOtpStore.get(token);
     if (!record) {
-      return NextResponse.json({ message: "OTP has expired or is invalid." }, { status: 410 });
+      console.error("OTP verification: Token not found", { token, context, mobile });
+      return NextResponse.json({ message: "OTP has expired or is invalid. Please request a new OTP." }, { status: 410 });
     }
 
     if (record.context !== context) {
+      console.error("OTP verification: Context mismatch", { 
+        expected: record.context, 
+        received: context,
+        token 
+      });
       return NextResponse.json({ message: "OTP context mismatch." }, { status: 403 });
     }
 
     if (mobile && record.mobile !== mobile) {
+      console.error("OTP verification: Mobile mismatch", { 
+        expected: record.mobile, 
+        received: mobile,
+        token 
+      });
       return NextResponse.json({ message: "Mobile number mismatch." }, { status: 403 });
     }
 
     if (Date.now() > record.expiresAt) {
       globalThis.__ambitOtpStore.delete(token);
-      return NextResponse.json({ message: "OTP has expired." }, { status: 410 });
+      console.error("OTP verification: Expired", { 
+        expiresAt: record.expiresAt, 
+        now: Date.now(),
+        token 
+      });
+      return NextResponse.json({ message: "OTP has expired. Please request a new OTP." }, { status: 410 });
     }
 
     const hashedValue = crypto.createHash("sha256").update(`${otp}:${token}`).digest("hex");
     if (hashedValue !== record.hashedOtp) {
-      return NextResponse.json({ message: "Invalid OTP." }, { status: 401 });
+      console.error("OTP verification: Invalid OTP", { 
+        token,
+        expectedHash: record.hashedOtp.substring(0, 10) + "...",
+        receivedHash: hashedValue.substring(0, 10) + "..."
+      });
+      return NextResponse.json({ message: "Invalid OTP. Please check and try again." }, { status: 401 });
     }
 
     globalThis.__ambitOtpStore.delete(token);
+    console.log("OTP verification: Success", { token, mobile, context });
 
     return NextResponse.json({ verified: true });
   } catch (error) {
