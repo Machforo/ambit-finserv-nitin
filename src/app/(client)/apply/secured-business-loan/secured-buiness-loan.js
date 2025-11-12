@@ -62,6 +62,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     const sanitized = value.replace(/\D/g, "").slice(0, 6);
     setEnteredOtp(sanitized);
   };
+  const [verifiedMobile, setVerifiedMobile] = useState("");
 
   const customStyles = {
     content: {
@@ -260,13 +261,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!validate()) {
-      return;
-    }
-
-    const otpIsValid = otpVerification ? true : await handleVerifyOtp({ quiet: true });
-    if (!otpIsValid) {
-      toast.error("OTP verification is required", {
+    const currentMobile = formData.mobile_number?.trim();
+    if (!otpVerification || !currentMobile || currentMobile !== verifiedMobile) {
+      toast.error("Please verify the OTP for this mobile number before submitting.", {
         position: "top-right",
         autoClose: 3000,
         hideProgressBar: false,
@@ -276,6 +273,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         progress: undefined,
         style: { marginTop: "60px" },
       });
+      return;
+    }
+
+    if (!validate()) {
       return;
     }
 
@@ -516,6 +517,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     setEnteredOtp("");
     setOtpCountdown(0);
     otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
+    setVerifiedMobile("");
     setInputError((prev) => ({
       ...prev,
       otp: "",
@@ -678,6 +680,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       }
 
       setOtpVerification(true);
+      setVerifiedMobile(formData.mobile_number?.trim() ?? "");
       lastOtpAttemptRef.current = trimmedOtp;
       setInputError((prev) => ({
         ...prev,
@@ -699,6 +702,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     } catch (error) {
       console.error("Error verifying OTP:", error);
       setOtpVerification(false);
+      setVerifiedMobile("");
       lastOtpAttemptRef.current = null;
       setInputError((prev) => ({
         ...prev,
@@ -797,6 +801,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           inputMode: "numeric",
                           maxLength: 10,
                           pattern: "[0-9]*",
+                          readOnly: otpVerification,
                         }}
                       />
                       <p className="text-[10px] text-gray-600 mt-1">
@@ -1102,6 +1107,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                                   inputMode: "numeric",
                                   maxLength: 10,
                                   pattern: "[0-9]*",
+                                  readOnly: otpVerification,
                                 }}
                               />
                               <p className="text-[10px] text-gray-600 mt-1">
@@ -1112,7 +1118,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           </div>
 
                         <div className="flex-item">
-                          <div className="relative">
+                          <div className="relative mb-7">
+                            <EnhancedDatePicker
+                              name="dob"
+                              placeholder="DD/MM/YYYY"
+                              value={formData.dob}
+                              onChange={handleDateChange}
+                              label=""
+                            />
+                            <p className="error absolute text-[10px]">{inputError.dob}</p>
+                          </div>
+                          <div className="relative mt-7">
                             <SimpleInput
                               label="One Time Password"
                               type="text"
@@ -1136,16 +1152,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                               }}
                             />
                             <p className="error absolute text-[10px]">{inputError.otp}</p>
-                          </div>
-                    <div className="relative mt-7">
-                            <EnhancedDatePicker
-                              name="dob"
-                              placeholder="DD/MM/YYYY"
-                              value={formData.dob}
-                              onChange={handleDateChange}
-                              label=""
-                            />
-                            <p className="error absolute text-[10px]">{inputError.dob}</p>
                           </div>
                         </div>
 

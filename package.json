@@ -25,6 +25,7 @@
     "@hookform/resolvers": "^3.3.4",
     "@mui/material": "^7.3.2",
     "antd": "^5.24.2",
+    "jose": "^5.1.1",
     "axios": "^1.6.5",
     "axios-retry": "^4.0.0",
     "chart.js": "^4.4.1",

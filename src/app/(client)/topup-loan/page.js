@@ -56,6 +56,7 @@ export default function TopupLoan() {
   const [otpVerified, setOtpVerified] = useState(false);
   const [uploadedDocument, setUploadedDocument] = useState("");
   const [isOpenModal, setOpenModal] = useState(false);
+  const [verifiedMobile, setVerifiedMobile] = useState("");
   const customStyles = {
     content: {
       top: "50%",
@@ -186,11 +187,12 @@ export default function TopupLoan() {
       if (!quiet) {
         toast.success("OTP verified successfully");
       }
+      setVerifiedMobile(mobile);
       return true;
     } catch (error) {
       console.error("Error verifying OTP:", error);
       setOtpVerified(false);
-      lastOtpAttemptRef.current = null;
+      setVerifiedMobile("");
       if (!quiet) {
         toast.error(error.message ?? "Failed to verify OTP");
       }
@@ -218,6 +220,7 @@ export default function TopupLoan() {
     setOtpVerified(false);
     setOtpToken(null);
     setOtpCountdown(0);
+    setVerifiedMobile("");
   }, [mobileValue]);
 
   useEffect(() => {
@@ -244,8 +247,9 @@ export default function TopupLoan() {
 
   const onSubmit = async (data) => {
     const otpIsValid = otpVerified ? true : await verifyOtp({ quiet: true });
-    if (!otpIsValid) {
-      toast.error("Please verify the OTP before submitting.");
+    const currentMobile = data.mobile?.trim();
+    if (!otpIsValid || !currentMobile || currentMobile !== verifiedMobile) {
+      toast.error("Please verify the OTP for this mobile number before submitting.");
       return;
     }
     try {
@@ -471,6 +475,7 @@ export default function TopupLoan() {
                       maxLength={10}
                       pattern="[0-9]*"
                       placeholder="Enter 10 digit mobile number"
+                      readOnly={otpVerified}
                     />
                     <p className="text-[11px] mt-1 text-gray-600">
                       OTP will be sent automatically once you enter a valid mobile number.
