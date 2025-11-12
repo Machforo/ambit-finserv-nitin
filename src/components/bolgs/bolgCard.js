@@ -8,7 +8,12 @@ const BlogCard = ({ image, title, desc, date, id }) => {
 
   let route = "union-budget-2025-msme-updates-reforms-benefits";
 
-  
+  if (
+    title ===
+    "Seasonal Business Loans: Smart Funding Tips for Indian SMEs"
+  ) {
+    route = "seasonal-business-loans-smart-funding-tips-indian-smes";
+  }
 
   if (
     title ===
@@ -153,6 +158,9 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   }
   if (title === "MSME Growth Through Digital Public Infrastructure") {
     route = "msme-growth-digital-public-infrastructure";
+  }
+  if (title === "Why Should You Choose a Secured Business Loan in 2025") {
+    route = "why-choose-secured-business-loan-2025";
   }
 
   return (

@@ -48,21 +48,6 @@ const Udyam = () => {
       zIndex: 50,
     },
   };
-  const getFormattedDate = (date) => {
-    const year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    // Add leading zero if month or day is less than 10
-    if (month < 10) {
-      month = "0" + month;
-    }
-    if (day < 10) {
-      day = "0" + day;
-    }
-
-    return `${year}-${month}-${day}`;
-  };
   const [page, setPage] = useState(1);
   const [selectedDate, setSelectedDate] = useState();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
