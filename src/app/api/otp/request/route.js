@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 
-const OTP_EXPIRATION_MS = 5 * 60 * 1000; // 5 minutes
+const OTP_EXPIRATION_MS = 3000; // 3 seconds
 const OTP_RESEND_INTERVAL_MS = 60 * 1000; // 60 seconds
 
 if (!globalThis.__ambitOtpStore) {
