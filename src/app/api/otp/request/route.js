@@ -1,13 +1,11 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
-const OTP_EXPIRATION_MS = 3000; // 3 seconds
+const OTP_EXPIRATION_MS = 5 * 60 * 1000; // 5 minutes
 const OTP_RESEND_INTERVAL_MS = 60 * 1000; // 60 seconds
 
-if (!globalThis.__ambitOtpStore) {
-  globalThis.__ambitOtpStore = new Map();
-}
-
+// Rate limiter still uses in-memory (per-instance, acceptable for rate limiting)
 if (!globalThis.__ambitOtpRateLimiter) {
   globalThis.__ambitOtpRateLimiter = new Map();
 }
@@ -82,7 +80,17 @@ export async function POST(request) {
 
     await dispatchSms({ mobile, otp, context });
 
-    globalThis.__ambitOtpStore.set(token, { hashedOtp, mobile, expiresAt, context });
+    // Store OTP data in HTTP-only cookie (works across serverless instances)
+    const otpData = JSON.stringify({ hashedOtp, mobile, expiresAt, context });
+    const cookieStore = cookies();
+    cookieStore.set(`otp_${token}`, otpData, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: Math.round(OTP_EXPIRATION_MS / 1000),
+      path: "/",
+    });
+
     globalThis.__ambitOtpRateLimiter.set(mobile, now);
 
     return NextResponse.json({

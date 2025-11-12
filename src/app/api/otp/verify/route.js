@@ -1,9 +1,6 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-
-if (!globalThis.__ambitOtpStore) {
-  globalThis.__ambitOtpStore = new Map();
-}
+import { cookies } from "next/headers";
 
 export async function POST(request) {
   try {
@@ -20,9 +17,22 @@ export async function POST(request) {
       );
     }
 
-    const record = globalThis.__ambitOtpStore.get(token);
-    if (!record) {
+    // Retrieve OTP data from HTTP-only cookie
+    const cookieStore = cookies();
+    const cookieName = `otp_${token}`;
+    const otpCookie = cookieStore.get(cookieName);
+
+    if (!otpCookie?.value) {
       console.error("OTP verification: Token not found", { token, context, mobile });
+      return NextResponse.json({ message: "OTP has expired or is invalid. Please request a new OTP." }, { status: 410 });
+    }
+
+    let record;
+    try {
+      record = JSON.parse(otpCookie.value);
+    } catch (parseError) {
+      console.error("OTP verification: Invalid cookie data", { token });
+      cookieStore.delete(cookieName);
       return NextResponse.json({ message: "OTP has expired or is invalid. Please request a new OTP." }, { status: 410 });
     }
 
@@ -45,7 +55,7 @@ export async function POST(request) {
     }
 
     if (Date.now() > record.expiresAt) {
-      globalThis.__ambitOtpStore.delete(token);
+      cookieStore.delete(cookieName);
       console.error("OTP verification: Expired", { 
         expiresAt: record.expiresAt, 
         now: Date.now(),
@@ -64,7 +74,8 @@ export async function POST(request) {
       return NextResponse.json({ message: "Invalid OTP. Please check and try again." }, { status: 401 });
     }
 
-    globalThis.__ambitOtpStore.delete(token);
+    // Delete cookie after successful verification
+    cookieStore.delete(cookieName);
     console.log("OTP verification: Success", { token, mobile, context });
 
     return NextResponse.json({ verified: true });
