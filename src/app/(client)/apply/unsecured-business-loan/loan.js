@@ -6,8 +6,8 @@ import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import EnhancedDatePicker from "@/src/components/EnhancedDatePicker/EnhancedDatePicker";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/landingpagebanners/6.png";
-import VyaparLoanApply2 from "@/src/assets/images/landingpagebanners/2.png";
+import VyaparLoanApply from "@/src/assets/images/desktop/2.png";
+import VyaparLoanApply2 from "@/src/assets/images/mobile/2.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
@@ -399,6 +399,40 @@ const Udyam = () => {
           postData: apiData,
           onSuccess: () => {
             localStorage.setItem("thankyou", "form");
+
+              // Marketing Cloud integration
+            //   const sendToMarketingCloud = async () => {
+            //     try {
+            //       const nameParts = formData.first_name.trim().split(' ');
+            //       const firstName = nameParts[0] || '';
+            //       const lastName = nameParts.slice(1).join(' ') || '';
+                  
+            //       const payload = {
+            //         formData: {
+            //   ...formData,
+            //           firstName,
+            //           lastName,
+            //           mobile_number: `+91${formData.mobile_number}`,
+            //   utm_source: source,
+            //   utm_medium: medium,
+            //   utm_campaign: campaign,
+            // },
+            //       };
+                  
+            //       await fetch("/api/marketing-cloud", {
+            //         method: "POST",
+            //         headers: {
+            //           "Content-Type": "application/json",
+            //         },
+            //         body: JSON.stringify(payload),
+            //       });
+            //     } catch (error) {
+            //       console.error("Marketing Cloud error:", error);
+            //     }
+            //   };
+
+            //   sendToMarketingCloud();
+
               // WhatsApp integration
               const whatsappMessage = `Hi! I'm interested in Unsecured Business Loan. Name: ${formData.first_name}, Mobile: ${formData.mobile_number}, Email: ${formData.email}, Loan Amount: ${formData.loan_amount}`;
               const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(whatsappMessage)}`;
@@ -647,7 +681,7 @@ const Udyam = () => {
 
           {/* Mobile Form - In Between */}
           <div className="px-4 py-6">
-            <div className="form-container">
+            <div className="form-container bg-white rounded-lg p-4">
               {page == 1 && (
               <>
                 <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -984,7 +1018,7 @@ const Udyam = () => {
               />
               {/* Form positioned on top of banner - right side */}
               <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-8">
-                <div className="form-container">
+                <div className="form-container bg-white rounded-lg p-4">
                   {page == 1 && (
                     <>
                       <h1 className="uppercase text-md font-semibold text-center my-1">
