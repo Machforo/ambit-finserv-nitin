@@ -127,7 +127,7 @@ export default function Footer() {
               <div className="space-y-2 md:px-4 text-center md:text-left">
                 <div className="text-2xl text-left">Our Products</div>
                 <div>
-                  <ul className="text-md space-y-2 md:list-disc">
+                  <ul className="text-md ml-5 space-y-2 list-disc md:list-disc">
                     <FooterItem
                       title={"Secured Business Loan"}
                       link="/secured-business-loan"

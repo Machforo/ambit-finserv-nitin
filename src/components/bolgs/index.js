@@ -66,7 +66,7 @@ const BlogSection = () => {
             },
           }}
         >
-          {blogs?.map((item, index) => (
+          {blogs?.slice(0, 3).map((item, index) => (
             <SwiperSlide key={index}>
               <BlogCard
                 key={item._id}

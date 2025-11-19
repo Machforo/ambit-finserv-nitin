@@ -1,6 +1,6 @@
 "use client";
 import "./index.css";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import apiUrls from "@/src/apis/urls";
 import "swiper/css";
@@ -19,6 +19,7 @@ const AwardsCarousel = () => {
   const [award, setAward] = useState([]);
   const { getQuery } = useGetQuery();
   const [effect, setEffect] = useState("coverflow");
+  const swiperRef = useRef(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -43,6 +44,17 @@ const AwardsCarousel = () => {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (swiperRef.current && award.length >= 6) {
+      if (swiperRef.current.slideToLoop) {
+        swiperRef.current.slideToLoop(5, 0);
+      } else {
+        swiperRef.current.slideTo(5, 0);
+      }
+    }
+  }, [award]);
+  
   useEffect(() => {
     const fetchedAwards = async () => {
       await getQuery({
@@ -80,7 +92,7 @@ const AwardsCarousel = () => {
       style={{
         backgroundImage: `url("${bg2}")`,
       }}
-      className="z-20 pt-8 bg-no-repeat bg-cover "
+      className="z-20 pt-8 bg-no-repeat bg-cover"
     >
       <h2 className="text-5xl pb-8 md:pb-0 md:text-5xl lg:text-5xl font-bold text-center uppercase text-[rgb(0,0,0)]  ">
         AWARDS
@@ -103,10 +115,13 @@ const AwardsCarousel = () => {
           }}
           pagination={{ clickable: true }}
           modules={[EffectCoverflow, Pagination, Autoplay]}
-          className="swiper-container h-[360px] md:h-[520px]"
+          className="swiper-container h-[360px] md:h-[520px] mx-auto"
           loop={true}
           loopAdditionalSlides={1}
-          initialSlide={0}
+          initialSlide={5}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
         >
           {award.map((item, index) => (
             <SwiperSlide key={index}>
