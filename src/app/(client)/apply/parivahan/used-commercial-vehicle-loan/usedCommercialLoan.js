@@ -1,5 +1,5 @@
 "use client";
-import ParivahanLoanApplyDesktop from "@/src/assets/images/desktop/3.png";
+import ParivahanLoanApplyDesktop from "@/src/assets/images/newbanner/3.jpg";
 import ParivahanLoanApplyMobile from "@/src/assets/images/mobile/3.png";
 import SelectionInput from "@/src/components/SelectionInput";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
@@ -464,7 +464,7 @@ const UsedCommercialVehicle = () => {
           
           {/* Mobile Form - In Between */}
           <div className="px-4 py-6">
-            <div className="form-container">
+            <div className="form-container bg-white rounded-lg p-4">
               {page == 1 && (
                 <>
                   <h1 className="uppercase text-md font-semibold text-center my-1">
@@ -813,7 +813,7 @@ const UsedCommercialVehicle = () => {
               />
               {/* Form positioned on top of banner - right side */}
               <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-16">
-                <div className="form-container">
+                <div className="form-container bg-white rounded-lg p-4">
                   {page == 1 && (
                     <>
                       <h1 className="uppercase text-md font-semibold text-center my-1">
