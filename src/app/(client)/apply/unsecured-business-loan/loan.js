@@ -672,12 +672,23 @@ const Udyam = () => {
         <div className="block md:hidden">
           {/* Mobile Banner - Top */}
           <div className="w-full relative pt-12">
-          <img
-            src={VyaparLoanApply2.src}
+            <img
+              src={VyaparLoanApply2.src}
               className="w-full h-auto object-contain" 
               alt="Unsecured Business Loan Banner Mobile"
-          />
-        </div>
+            />
+            {/* Text positioned on top of banner - mobile */}
+            <div className="absolute top-0 left-0 w-full h-full flex items-center justify-start px-4 pt-12">
+              <div className="text-white text-left">
+                <p className="text-sm md:text-base font-medium mb-2">
+                  Ambit Finvest is a RBI registered NBFC
+                </p>
+                <p className="text-xl md:text-2xl font-extrabold">
+                  Get business loan <span className="whitespace-nowrap">upto 50 lakh</span>
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* Mobile Form - In Between */}
           <div className="px-4 py-6">
