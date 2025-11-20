@@ -775,6 +775,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               className="w-full h-auto object-contain" 
               alt="Secured Business Loan Banner Mobile"
             />
+            {/* Text positioned on top of banner - mobile */}
+            <div className="absolute top-0 left-0 w-full h-full flex items-center justify-start px-4 pt-12">
+              <div className="text-white text-left">
+                <p className="text-sm md:text-base font-medium mb-2">
+                  Ambit Finvest is a RBI registered NBFC
+                </p>
+                <p className="text-xl md:text-2xl font-extrabold">
+                  Get a Business Loan <span className="whitespace-nowrap">upto 3 crore</span>
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Mobile Form - In Between */}
@@ -1088,6 +1099,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 className="w-full h-auto object-contain" 
                 alt="Secured Business Loan Banner Desktop"
               />
+              {/* Text positioned on top of banner - left side */}
+              <div className="absolute top-0 left-0 w-[47%] h-full flex items-center justify-start pl-8 pt-12">
+                <div className="text-white">
+                  <p className="text-lg md:text-xl font-medium mb-3">
+                    Ambit Finvest is a RBI registered NBFC
+                  </p>
+                  <p className="text-3xl md:text-4xl lg:text-5xl font-extrabold">
+                    Get a Business Loan <span className="whitespace-nowrap">upto 3 crore</span>
+                  </p>
+                </div>
+              </div>
               {/* Form positioned on top of banner - right side */}
               <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-12">
                 <div className="form-container bg-white rounded-lg p-4">
