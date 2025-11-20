@@ -6,7 +6,7 @@ import SimpleInput from "@/src/components/simpleInput";
 import SelectionInput from "@/src/components/SelectionInput";
 import EnhancedDatePicker from "@/src/components/EnhancedDatePicker/EnhancedDatePicker";
 import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
-import VyaparLoanApply from "@/src/assets/images/desktop/1.png";
+import VyaparLoanApply from "@/src/assets/images/newbanner/1.jpg";
 import VyaparLoanApply2 from "@/src/assets/images/mobile/1.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
@@ -775,11 +775,22 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               className="w-full h-auto object-contain" 
               alt="Secured Business Loan Banner Mobile"
             />
+            {/* Text positioned on top of banner - mobile */}
+            <div className="absolute top-0 left-0 w-full h-full flex items-center justify-start px-4 pt-12">
+              <div className="text-white text-left">
+                <p className="text-sm md:text-base font-medium mb-2">
+                  Ambit Finvest is a RBI registered NBFC
+                </p>
+                <p className="text-xl md:text-2xl font-extrabold">
+                  Get a Business Loan <span className="whitespace-nowrap">upto 3 crore</span>
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Mobile Form - In Between */}
-          <div className="px-4 py-6">
-            <div className="form-container bg-white rounded-lg p-4">
+          <div className="px-4 py-6 bg-white">
+            <div className="form-container bg-white rounded-lg p-4 mt-8">
               <>
                 <h1 className="uppercase text-md font-semibold text-center my-1">
                   Secured Business Loan (Vyapar Loan)
@@ -1088,8 +1099,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 className="w-full h-auto object-contain" 
                 alt="Secured Business Loan Banner Desktop"
               />
+              {/* Text positioned on top of banner - left side */}
+              <div className="absolute top-0 left-0 w-[47%] h-full flex items-center justify-start pl-8 pt-12">
+                <div className="text-white">
+                  <p className="text-lg md:text-xl font-medium mb-3">
+                    Ambit Finvest is a RBI registered NBFC
+                  </p>
+                  <p className="text-3xl md:text-4xl lg:text-5xl font-extrabold">
+                    Get a Business Loan <span className="whitespace-nowrap">upto 3 crore</span>
+                  </p>
+                </div>
+              </div>
               {/* Form positioned on top of banner - right side */}
-              <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-8">
+              <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-12">
                 <div className="form-container bg-white rounded-lg p-4">
                   <>
                     <h1 className="uppercase text-md font-semibold text-center my-1">
