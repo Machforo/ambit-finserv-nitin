@@ -70,6 +70,16 @@ const AwardsCarousel = () => {
     };
     fetchedAwards();
   }, []);
+
+ useEffect(() => {
+  if (swiperRef.current && award.length > 0) {
+    setTimeout(() => {
+      swiperRef.current.update();
+      swiperRef.current.autoplay.start();
+    }, 300);
+  }
+}, [award]);
+
   const colors = [
     "bg-[#E0F1F7]",
     "bg-[#FEF5CD]",
@@ -101,8 +111,8 @@ const AwardsCarousel = () => {
         <Swiper
           effect={effect}
           grabCursor={true}
-          autoplay={false}
-          // autoplay={{ delay: 1500 }}
+          // autoplay={false}
+          autoplay={{ delay: 2000, disableOnInteraction: false }}
           centeredSlides={true}
           slidesPerView={"auto"}
           spaceBetween={200}
