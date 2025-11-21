@@ -17,7 +17,7 @@ const Vision = () => {
         className="w-full bg-gradient-to-r to-[#f68c28] from-[#722e3e]"
       >
         <div className="heading text-center text-4xl font-semibold py-5 uppercase">
-          Vision
+        Our Vision for Seamless Financial Solutions
         </div>
 
         <div className="data leading-9 pb-12 text-xl text-justify ">
