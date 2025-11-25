@@ -179,6 +179,7 @@ export default function BlogDetailPage() {
     { id: "9", title: "Keep Credit Utilization Low" },
     { id: "10", title: "Avoid New Credit Applications" },
     { id: "11", title: "Regularly Check Your CIBIL Score" },
+    { id: "12", title: "FAQs About How to improve CIBIL Score" },
   ];
   const [activeId, setActiveId] = useState("0");
   const sectionRefs = useRef([]);
@@ -703,6 +704,17 @@ export default function BlogDetailPage() {
                     patience will pay off in the long run
                   </p>
                 </section>
+                <section id="12" ref={(el) => (sectionRefs.current[sectionRefs.current.length] = el)}>
+                  <h2 className="text-xl font-semibold mb-3">
+                    FAQs About How to improve CIBIL Score </h2>
+                    <ol className={style.listDecimal}>
+                      <li className="mb-3"> <strong>What is a CIBIL Score and why is it important?</strong> The CIBIL score is a 300–900 number that reflects your credit-worthiness in India. It's used by lenders to evaluate your loan or credit-card applications.</li>
+                      <li className="mb-3"> <strong>What credit-score range is considered good or excellent?</strong> A CIBIL score of 750–900 is classed as "Excellent", offering the best chances for approval at favourable terms.</li>
+                      <li className="mb-3"> <strong>How can I check and correct errors in my CIBIL report?</strong> Regularly review your CIBIL report for inaccuracies (e.g., incorrect balances or duplicate entries) and raise a dispute with the bureau to get them fixed. </li>
+                      <li className="mb-3"> <strong>What are the key steps to improve my CIBIL score quickly?</strong> Clear outstanding debts, pay all bills on time, keep credit-utilisation under about 30%, avoid opening many new accounts, and monitor your credit report consistently. </li>
+                      <li className="mb-3"> <strong>How soon can I expect my CIBIL score to improve after making changes?</strong> While some improvement can show in a few months, meaningful gains typically take 6-12 months of consistent positive behaviour (e.g., timely payments, low utilisation). </li>
+                      </ol>
+                      </section>
                 <br />
               </div>
               <div className="ml-4 mb-10">
