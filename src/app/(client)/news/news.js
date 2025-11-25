@@ -29,9 +29,12 @@ const News = () => {
   };
   useEffect(() => {
     getNewsQuery({
-      url: apiUrls?.news?.getNews,
+      url: apiUrls?.newsV2?.getAllNews({ page: 1, limit: 100 }),
       onSuccess: (result) => {
-        setNewsData(result?.data);
+        // Response structure: { success: true, data: { news: [...], pagination: {...} } }
+        // or might be { success: true, data: { data: { news: [...] }, pagination: {...} } }
+        const data = result?.data?.data?.news || result?.data?.news || result?.data?.data || result?.data || [];
+        setNewsData(data);
       },
     });
 

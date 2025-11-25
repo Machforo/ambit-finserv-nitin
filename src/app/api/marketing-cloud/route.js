@@ -79,7 +79,7 @@ export async function POST(request) {
       clientSecret: "BWxwXblOXFxNnInQbxxuOsph",
       accountId: "542000870",
       authUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.auth.marketingcloudapis.com/v2/token",
-      dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_DE/rowset",
+      dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_Entry_Audience_UAT/rowset",
     };
 
     console.log('Starting Marketing Cloud authentication...');
@@ -119,6 +119,22 @@ export async function POST(request) {
     
     // Log All_Docs_Collected value for debugging
     console.log('All_Docs_Collected value from formData:', All_Docs_Collected);
+    
+    // Helper function to format date as YYYY-MM-DD
+    const formatDateYYYYMMDD = (dateString) => {
+      if (!dateString) {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+      const date = new Date(dateString);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    };
     
     // Helper function to format date as DD-MM-YYYY
     const formatDateDDMMYYYY = (dateString) => {
@@ -165,7 +181,7 @@ export async function POST(request) {
         "values": {
           "FirstName": finalFirstName,
           "LastName": finalLastName,
-          "Date_of_Birth": dob ? new Date(dob).toISOString() : new Date().toISOString(),
+          "Date_of_Birth": formatDateYYYYMMDD(dob),
           "Mobile_Number": mobile_number, // Keep +91 prefix for Marketing Cloud
           "OTP": otp || "",
           "Email": email,
@@ -185,7 +201,7 @@ export async function POST(request) {
           "UTM_Medium": utm_medium || "",
           "UTM_Campaign": utm_campaign || "",
           "Time": new Date().toTimeString().split(' ')[0],
-          "Date": new Date().toISOString(),
+          "Date": formatDateYYYYMMDD(new Date().toISOString()),
           "Existing_Client": "No",
           "DNC_Registered": "No",
           "All_Docs_Collected": All_Docs_Collected || "No", // Use passed value or default to "No"
