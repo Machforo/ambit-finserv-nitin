@@ -1100,7 +1100,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 alt="Secured Business Loan Banner Desktop"
               />
               {/* Text positioned on top of banner - left side */}
-              <div className="absolute top-0 left-0 w-[47%] h-full flex items-center justify-start pl-8 pt-12">
+              <div className="absolute top-0 left-0 w-[47%] h-full flex items-start justify-start pl-8 pt-0">
                 <div className="text-white">
                   <p className="text-lg md:text-xl font-medium mb-3">
                     Ambit Finvest is a RBI registered NBFC

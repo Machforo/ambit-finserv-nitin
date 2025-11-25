@@ -24,12 +24,13 @@ export default function PartnershipCard({ props }) {
             alt=""
           />
         </div>
-        <Link
-          href={props?.contact ? props?.contact : "#"}
-          className="absolute -bottom-9 h-[39px] w-[236px] rounded-md bg-[#f30402] flex items-center justify-center text-white"
-        >
-          Contact
-        </Link>
+        {!props?.hideContact && props?.contact && (
+          <Link
+          href={props?.contact}
+          className="absolute -bottom-9 h-[39px] w-[236px] rounded-md bg-[#f30402] flex items-center justify-center text-white">
+            Contact
+          </Link>
+        )}
       </div>
       <div className="w-[290px] border rounded-md pt-10 pb-3 text-sm">
         <h1 className="text-center text-lg">{props?.heading}</h1>
