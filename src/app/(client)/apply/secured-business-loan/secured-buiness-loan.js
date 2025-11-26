@@ -311,7 +311,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       };
 
         postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
+          url: apiUrls?.loanApplicationsV2?.createLoanApplication,
         postData: apiData,
         onSuccess: () => {
           localStorage.setItem("thankyou", "form");
