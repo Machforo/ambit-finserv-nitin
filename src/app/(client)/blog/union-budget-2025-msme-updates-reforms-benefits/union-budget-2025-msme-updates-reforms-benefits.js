@@ -403,11 +403,10 @@ export default function BlogDetailPage() {
                       easier access to credit, subsidies, and government
                       contracts.
                     </li>
-                    <li>
-                      The government&#39;s Credit Guarantee Schemes for MSMEs
-                      will now apply to a wider range of firms, enabling easier
-                      access to both secured and unsecured business loans.
-                    </li>
+                    <li>The government&#39;s Credit Guarantee Schemes for MSMEs will now apply to a wider range of firms, enabling easier access to both secured and{' '}
+                      <a href="https://finvest.ambit.co/unsecured-business-loan" style={{ textDecoration: 'underline' }}
+                      > unsecured business loans</a>.
+                      </li>
                     <li>
                       Growing firms will not have to fear losing their MSME
                       benefits if they scale up.
