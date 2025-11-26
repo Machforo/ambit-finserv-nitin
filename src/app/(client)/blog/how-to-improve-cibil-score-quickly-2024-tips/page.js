@@ -17,60 +17,54 @@ export const metadata = {
   },
 };
 
-
-const page = () => {
-  return (
-    <>
-    <CIBIL/>
-
-    <Script id="faq-schema" type="application/ld+json">
-{`
-{
+const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [{
-    "@type": "Question",
-    "name": "What is a CIBIL Score and why is it important?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The CIBIL score is a 300–900 number that reflects your credit-worthiness in India. It's used by lenders to evaluate your loan or credit-card applications."
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a CIBIL Score and why is it important?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CIBIL score is a 300–900 number that reflects your credit-worthiness in India. It's used by lenders to evaluate your loan or credit-card applications."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What credit-score range is considered good or excellent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CIBIL score of 750–900 is classed as 'Excellent', offering the best chances for approval at favourable terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I check and correct errors in my CIBIL report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regularly review your CIBIL report for inaccuracies (e.g., incorrect balances or duplicate entries) and raise a dispute with the bureau to get them fixed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the key steps to improve my CIBIL score quickly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clear outstanding debts, pay all bills on time, keep credit-utilisation under about 30%, avoid opening many new accounts, and monitor your credit report consistently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How soon can I expect my CIBIL score to improve after making changes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While some improvement can show in a few months, meaningful gains typically take 6-12 months of consistent positive behaviour (e.g., timely payments, low utilisation)."
+      }
     }
-  },{
-    "@type": "Question",
-    "name": "What credit-score range is considered good or excellent?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A CIBIL score of 750–900 is classed as 'Excellent', offering the best chances for approval at favourable terms."
-    }
-  },{
-    "@type": "Question",
-    "name": "How can I check and correct errors in my CIBIL report?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Regularly review your CIBIL report for inaccuracies (e.g., incorrect balances or duplicate entries) and raise a dispute with the bureau to get them fixed."
-    }
-  },{
-    "@type": "Question",
-    "name": "What are the key steps to improve my CIBIL score quickly?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Clear outstanding debts, pay all bills on time, keep credit-utilisation under about 30%, avoid opening many new accounts, and monitor your credit report consistently."
-    }
-  },{
-    "@type": "Question",
-    "name": "How soon can I expect my CIBIL score to improve after making changes?",
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "While some improvement can show in a few months, meaningful gains typically take 6-12 months of consistent positive behaviour (e.g., timely payments, low utilisation)."
-    }
-  }]
-}
-`}
-</Script>
+  ]
+};
 
-<Script id="article-schema" type="application/ld+json">
-{`
-{
+const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "mainEntityOfPage": {
@@ -90,13 +84,31 @@ const page = () => {
     "name": "Ambit Finvest",
     "logo": {
       "@type": "ImageObject",
-      "url": ""
+      "url": "https://finvest.ambit.co/_next/static/media/logo.166a9686.svg"
     }
   },
   "datePublished": "2024-09-02"
-}
-`}
-</Script>
+};
+
+
+const page = () => {
+  return (
+    <>
+      <CIBIL/>
+
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      <Script
+        id="article-schema"
+        type="application/ld+json"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
     </>
   )
 }
