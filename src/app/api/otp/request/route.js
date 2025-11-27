@@ -44,7 +44,16 @@ async function dispatchSms({ mobile, otp, context }) {
 
 export async function POST(request) {
   try {
-    const body = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch (parseError) {
+      return NextResponse.json(
+        { message: "Invalid request body. Expected JSON with 'mobile' field." },
+        { status: 400 }
+      );
+    }
+    
     const mobile = body?.mobile?.trim();
     const context = body?.context ?? "public";
 
