@@ -35,9 +35,9 @@ const CustomersRedressal = ({ handleTabChange, activeTab }) => {
       content: {
         heading: "Principal Nodal Officer (PNO) Grievance Redressal Officer",
         description: "If the resolution provided at Level 2 does not meet your expectation, please give us 7 working days to resolve it, you can approach our Principal Nodal Officer through any of our access channels mentioned below:",
-        person: "Mr. Ganesh Shanbhag",
+        person: "Mr. Vaseem Khan",
         email: "principalnodalofficer@ambit.co / grievance.sme@ambit.co",
-        phone: "022-68410080"
+        phone: "022-68410051"
       }
     },
     {
