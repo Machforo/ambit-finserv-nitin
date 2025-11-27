@@ -684,7 +684,8 @@ const Udyam = () => {
                   Ambit Finvest is a RBI registered NBFC
                 </p>
                 <p className="text-xl md:text-2xl font-extrabold">
-                  Get business loan <span className="whitespace-nowrap">upto 50 lakh</span>
+                  Get a Business<br />
+                  <span className="whitespace-nowrap">loan upto 50 lakh</span>
                 </p>
               </div>
             </div>
@@ -1028,13 +1029,14 @@ const Udyam = () => {
                 alt="Unsecured Business Loan Banner Desktop"
               />
               {/* Text positioned on top of banner - left side */}
-              <div className="absolute top-0 left-0 w-[47%] h-full flex items-center justify-start pl-8 pt-12">
+              <div className="absolute top-0 left-0 w-[47%] h-full flex items-start justify-start pl-8 pt-56">
                 <div className="text-white">
                   <p className="text-lg md:text-xl font-medium mb-3">
                     Ambit Finvest is a RBI registered NBFC
                   </p>
                   <p className="text-3xl md:text-4xl lg:text-5xl font-extrabold">
-                    Get business loan <span className="whitespace-nowrap">upto 50 lakh</span>
+                    Get a Business<br />
+                    <span className="whitespace-nowrap">loan upto 50 lakh</span>
                   </p>
                 </div>
               </div>

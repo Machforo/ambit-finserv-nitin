@@ -782,7 +782,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                   Ambit Finvest is a RBI registered NBFC
                 </p>
                 <p className="text-xl md:text-2xl font-extrabold">
-                  Get a Business Loan <span className="whitespace-nowrap">upto 3 crore</span>
+                  Get a Business<br />
+                  <span className="whitespace-nowrap">Loan upto 3 crore</span>
                 </p>
               </div>
             </div>
@@ -1100,13 +1101,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                 alt="Secured Business Loan Banner Desktop"
               />
               {/* Text positioned on top of banner - left side */}
-              <div className="absolute top-0 left-0 w-[47%] h-full flex items-start justify-start pl-8 pt-36">
+              <div className="absolute top-0 left-0 w-[47%] h-full flex items-start justify-start pl-8 pt-56">
                 <div className="text-white">
                   <p className="text-lg md:text-xl font-medium mb-3">
                     Ambit Finvest is a RBI registered NBFC
                   </p>
                   <p className="text-3xl md:text-4xl lg:text-5xl font-extrabold">
-                    Get a Business Loan <span className="whitespace-nowrap">upto 3 crore</span>
+                    Get a Business<br />
+                    <span className="whitespace-nowrap">Loan upto 3 crore</span>
                   </p>
                 </div>
               </div>
