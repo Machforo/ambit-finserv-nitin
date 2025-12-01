@@ -96,6 +96,467 @@ const nextConfig = {
 
   async redirects() {
     return [
+{
+  source: "/docs/22%20June%202024%20Ambit%20Finvest%20Business%20Standarda%20Hindi%20Delhi%2014x9.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/22 June 2024 Ambit Finvest Business Standarda Hindi Delhi 14x9.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/List%20of%20Branches%20as%20on%2016%20Feb%202024%20167%20branch.docx.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/List of Branches as on 16 Feb 2024 167 branch.docx.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE-AU%20NCDs-August%202022_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE-AU NCDs-August 2022_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Letter%20to%20BSE%20-%20ISIN_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Letter to BSE - ISIN_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/our-partners",
+  destination: "/partnership",
+  permanent: true,
+},
+
+{
+  source: "/docs/SDD%20Compliance%20Certificate%20-%20Sept%202022.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/SDD Compliance Certificate - Sept 2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Liquidity%20Risk%20-%20September%202022.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Liquidity Risk - September 2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Audited%20Financial%20Results%20as%20on%20March%2031%202022.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Audited Financial Results as on March 31 2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/loans/udyam-loan/eligibility-and-documents",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Annual%20Report%20-%20FY22.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Annual Report - FY22.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/apply-now",
+  destination: "/contact-us",
+  permanent: true,
+},
+
+{
+  source: "/docs/Policy-Prevention_of_Insider_Trading.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Notice%20of%20EGM%20-%2017.08.2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Notice of EGM - 17.08.2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/regulatory-information/annual-reports",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Newspaper%20Publication%20Intimation_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Newspaper Publication Intimation_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/apply/vyapar",
+  destination: "/contact-us",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20-%20AU%20NCDs%20disclosure%20-%2057(1)%20-%20April%202023.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE - AU NCDs disclosure - 57(1) - April 2023.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20Intimation%20-%20Board%20Meeting%20-%2031.12.2021.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE Intimation - Board Meeting - 31.12.2021.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Letter%20to%20BSE%20-%20Outcome.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Letter to BSE - Outcome.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Ahmedabad-APRIL-18--2024-page-1.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/163%20Branch%20-%2016%20Jan.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/163 Branch - 16 Jan.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Reg%2050(1)%20-%20BM%20Intimation%20-%20Final%20-%20signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Reg 50(1) - BM Intimation - Final - signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Policy-Preservation_of_Documents.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/statement%20of%20investor%20compliants%20-%20December%202020.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/statement of investor compliants - December 2020.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Letter%20to%20BSE%20-%20ISIN.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Letter to BSE - ISIN.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Letter%20to%20BSE%20-%20Reg%2061.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Letter to BSE - Reg 61.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20-%20AU%20NCDs%20disclosure%20-%2060(2)_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE - AU NCDs disclosure - 60(2)_signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Nawa%20Zamana-%20PUNJABI%20PUBLICATION.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Nawa Zamana- PUNJABI PUBLICATION.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20Intimation%20-%20Change%20of%20CS.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE Intimation - Change of CS.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Procedure-%20Return%20of%20property%20documents.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Procedure- Return of property documents.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Mumbai-APRIL-18--2024-page-21.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20-%20AU%20NCDs%20disclosure%20-%2057(1)%20-%20September%202023.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE - AU NCDs disclosure - 57(1) - September 2023.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Liquidity%20Risk%20-%20March%202022.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Liquidity Risk - March 2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/20240423_7.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20-%20AU%20NCDs%20disclosure%20-%2057(1)%20-%20May%202023.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE - AU NCDs disclosure - 57(1) - May 2023.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/blog/types-of-business-loans-in-ind",
+  destination: "/secured-business-loan",
+  permanent: true,
+},
+
+{
+  source: "/docs/MEHAMIA%20NIWAR%20COMPANY%20AUCTION%20NOTICE%20WITH%20GPO%20SLIP.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/MEHAMIA NIWAR COMPANY AUCTION NOTICE WITH GPO SLIP.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Schedule_of_Charges_otherInfo.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE-AU%20NCDs-February%202022.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE-AU NCDs-February 2022.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/page3%20(18-04-2024).pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/page3 (18-04-2024).pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Letter%20to%20BSE%20-%20Outcome%20of%20meeting.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Letter to BSE - Outcome of meeting.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Letter%20to%20BSE%20-%20Outcome%20of%20meeting%20-%20May%2012,%202023.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/Letter to BSE - Outcome of meeting - May 12, 2023.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/BSE%20-%20AU%20NCDs%20disclosure%20-%2057(1)%20(1)_Signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/BSE - AU NCDs disclosure - 57(1) (1)_Signed.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Appendix_I-December_2020.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/docs/Disclosure-Annual_Return_in_Form_MGT-7.pdf",
+  destination: "/",
+  permanent: true,
+},
+
+{
+  source: "/loans/vyapar-loan/features",
+  destination: "/secured-business-loan",
+  permanent: true,
+},
+
+{
+  source: "/docs/list%20of%20branches%20163%20on%2008th%20Jan.pdf",
+  destination: "/secured-business-loan",
+  permanent: true,
+},
+{
+  source: "/docs/list of branches 163 on 08th Jan.pdf",
+  destination: "/secured-business-loan",
+  permanent: true,
+},
+      {
+  source: "/business-loan-emi-calculator",
+  destination: "/unsecured-business-loan",
+  permanent: true,
+},
+{
+  source: "/sme-finance",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/List%20of%20Branches.pdf",
+  destination: "/",
+  permanent: true,
+},
+{
+  source: "/docs/List of Branches.pdf",
+  destination: "/",
+  permanent: true,
+},
           {
           source: "/docs/publication%20english%20-1.pdf",
           destination: "/",
