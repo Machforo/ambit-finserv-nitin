@@ -4,22 +4,6 @@ Disallow: /admin
 Disallow: /business-loan-emi-calculator
 Disallow: /sme-finance
 Disallow: /docs/List of Branches.pdf
-Disallow: /docs/publication english -1.pdf
-Disallow: /docs/Policy - Corporate Social Responsibility - 29-05-2023.pdf
-Disallow: /docs/BSE - AU NCDs disclosure - 57(4)_March_2023.pdf
-Disallow: /loans/udyam-loan/overv
-Disallow: /docs/Certificate under Reg 61.pdf
-Disallow: /docs/Annual Report FY 23.pdf
-Disallow: /docs/Grievance_Redressal_Policy_with_NO_details-April_2021.pdf
-Disallow: /docs/Policy-Interest_Rate.pdf
-Disallow: /docs/Grievance_Redressal_Policy_with_NO_details-March_2021.pdf
-Disallow: /commercial-vehicle-loans
-Disallow: /loans
-Disallow: /blog/business-loans-types-eligibili
-Disallow: /docs/List of Branches as on 12 Feb 2024 165 branch.pdf
-Disallow: /user/login
-Disallow: /docs/Reg 50(1) - Operations committee meetingintimation.pdf
-Disallow: /docs/BSE Intimation - Board meeting -10.11.2021.pdf
 Disallow: /docs/22 June 2024 Ambit Finvest Business StandardaHindi Delhi 14x9.pdf
 Disallow: /docs/List of Branches as on 16 Feb 2024 167branch.docx.pdf
 Disallow: /docs/BSE-AU NCDs-August 2022_signed.pdf
