@@ -37,7 +37,6 @@ const nextConfig = {
   },
   webpack: (config, { isServer, dev }) => {
     config.resolve.alias.canvas = false;
-    
     // Memory optimizations for build
     if (!dev) {
       config.optimization = {
@@ -88,7 +87,6 @@ const nextConfig = {
         net: false,
         tls: false,
       };
-      
       // Reduce memory by limiting parallel processing
       config.parallelism = 1;
     }
@@ -98,6 +96,146 @@ const nextConfig = {
 
   async redirects() {
     return [
+          {
+          source: "/docs/publication%20english%20-1.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/publication english -1.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Policy%20-%20Corporate%20Social%20Responsibility%20-%2029-05-2023.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Policy - Corporate Social Responsibility - 29-05-2023.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/BSE__%20-%20AU%20NCDs%20disclosure%20-%2057(4)_March_2023.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/BSE__ - AU NCDs disclosure - 57(4)_March_2023.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/loans/udyam-loan/overv__",
+          destination: "/secured-business-loan",
+          permanent: true,
+          },
+          {
+          source: "/docs/Certificate__%20under%20Reg%2061.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Certificate__ under Reg 61.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Annual%20Report%20FY%2023.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Annual Report FY 23.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Grievance_Redressal_Policy_with_NO_details-April_2021.pdf__",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Grievance_Redressal_Policy_with_NO_details-April_2021.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Policy-Interest_Rate.pdf__",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Policy-Interest_Rate.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Grievance_Redressal_Policy_with_NO_details-March_2021.pdf__",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Grievance_Redressal_Policy_with_NO_details-March_2021.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/commercial-vehicle-loans__",
+          destination: "/used-commercial-vehicle-loan",
+          permanent: true,
+          },
+          {
+          source: "/commercial-vehicle-loans",
+          destination: "/used-commercial-vehicle-loan",
+          permanent: true,
+          },
+          {
+          source: "/loans__",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/blog/business-loans-types-eligibili__",
+          destination: "/blog/new-year-business-expansion-plan",
+          permanent: true,
+          },
+          {
+          source: "/docs/List%20of%20Branches%20as%20on%2012%20Feb%202024%20165%20branch.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/List of Branches as on 12 Feb 2024 165 branch.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/user/login__",
+          destination: "/contact-us",
+          permanent: true,
+          },
+          {
+          source: "/docs/Reg%2050(1)%20-%20Operations%20committee%20meeting%20intimation.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/Reg 50(1) - Operations committee meeting intimation.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/BSE%20Intimation%20-%20Board%20meeting%20-%2010.11.2021.pdf",
+          destination: "/",
+          permanent: true,
+          },
+          {
+          source: "/docs/BSE Intimation - Board meeting - 10.11.2021.pdf",
+          destination: "/",
+          permanent: true,
+          },
       {
         source: "/contact-us/",
         has: [
