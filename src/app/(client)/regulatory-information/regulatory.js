@@ -37,22 +37,26 @@ function RegulatoryInformation() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [filteredData, setFilteredData] = useState(complienceData);
   const [filteredAData, setFilteredAData] = useState(annualReportsData);
-  const [selectedYear, setSelectedYear] = useState(2025); // Initial selected year
+  const [selectedYear, setSelectedYear] = useState(2025); // Initial selected year for compliances
+  const [selectedAnnualYear, setSelectedAnnualYear] = useState(2025); // Initial selected year for annual reports
 
   const filteredComplianceData = complienceData.filter(
-    (item) => item.year == selectedYear
+    (item) => Number(item.year) === Number(selectedYear)
   );
   const handleYearChange = (year) => {
     let Year = parseInt(year.split("-")[0]);
     setSelectedYear(Year);
     // setFilteredData(filteredComplianceData);
   };
-  const filteredAnnualData = annualReportsData.filter(
-    (item) => item.year == selectedYear
-  );
+  const filteredAnnualData = annualReportsData.filter((item) => {
+    if (!item || item.year === undefined || item.year === null) return false;
+    const itemYear = Number(item.year);
+    const selectedYear = Number(selectedAnnualYear);
+    return itemYear === selectedYear;
+  });
   const handleYearChange1 = (year) => {
     let Year = parseInt(year.split("-")[0]);
-    setSelectedYear(Year + 1);
+    setSelectedAnnualYear(Year + 1);
     // setFilteredAData(filteredAnnualData);
   };
   const data = [
@@ -549,8 +553,9 @@ function RegulatoryInformation() {
         paragraph: (
           <>
             <YearSelector
-              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25"]}
+              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25", "2025-26"]}
               onYearChange={handleYearChange1}
+              selectedY="2024-25"
             />
             <div
               style={{ backgroundColor: "rgba(255,244,220)" }}
@@ -569,12 +574,18 @@ function RegulatoryInformation() {
                     <div className="font-regular text-lg capitalize mb-0 ml-3">
                       {heading?.title}
                     </div>
+                    <MdDownloadForOffline
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                    />
                   </div>
                   <MdOpenInNew
                     className="ml-4 text-3xl text-red-700 mr-2"
                   />
                 </div>
-              ))}
+              )}
             </div>
           </>
         ),
