@@ -242,21 +242,25 @@ const EligibilityCalculator = ({
                   Date of Birth (DD/MM/YYYY):
                   <span style={{ color: "red" }}>*</span>
                   <input
-                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-gray-100 cursor-not-allowed"
+                    className={`shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline ${
+                      prefilledDob ? "bg-gray-100 cursor-not-allowed" : "bg-white"
+                    }`}
                     type="date"
                     name="dob"
                     value={formData.dob}
                     onChange={handleChange}
-                    readOnly
-                    disabled
+                    readOnly={!!prefilledDob}
+                    disabled={!!prefilledDob}
                   />
                 </label>
                 {errors.dob && (
                   <p className="text-red-500 text-xs italic">{errors.dob}</p>
                 )}
-                <p className="text-xs text-gray-500 mt-1">
-                  Date of birth is automatically filled from your profile
-                </p>
+                {prefilledDob && (
+                  <p className="text-xs text-gray-500 mt-1">
+                    Date of birth is automatically filled from your profile
+                  </p>
+                )}
               </div>
 
               <div className="mb-4">

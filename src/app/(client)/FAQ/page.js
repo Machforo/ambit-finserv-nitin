@@ -250,7 +250,7 @@ export default function FAQ() {
       title: "What are Ambit Finvest Private Limited’s Schedule of Charges",
       description: (
         <Link
-          href="https://ambittestbuckets.s3.ap-south-1.amazonaws.com/SOC-+Annexure+A.pdf"
+          href="https://ambittestbuckets.s3.ap-south-1.amazonaws.com/Schedule+of+charges.pdf"
           className="text-red-500"
         >
           Schedule Of Charges

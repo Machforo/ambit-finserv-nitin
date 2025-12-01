@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { BiSolidFilePdf } from "react-icons/bi";
 import {
-  MdDownloadForOffline,
+  MdOpenInNew,
   MdKeyboardArrowLeft,
   MdKeyboardArrowRight,
 } from "react-icons/md";
@@ -180,51 +180,30 @@ function RegulatoryInformation() {
 
   useEffect(() => {
     getPolicies({
-      url: apiUrls?.policiesV2?.getAllPolicies({ page: 1, limit: 100 }),
+      url: apiUrls?.policies?.getOurPolicies,
       onSuccess: (result) => {
-        // Response structure: { success: true, data: { policies: [...], pagination: {...} } }
-        const data = result?.data?.data?.policies || result?.data?.policies || [];
-        setPoliciesData(data);
+        setPoliciesData(result?.data);
       },
     });
 
     getDisclosure({
-      url: apiUrls?.disclosuresV2?.getAllDisclosures({ page: 1, limit: 100 }),
+      url: apiUrls?.disclosure?.getDisclosure,
       onSuccess: (result) => {
-        // Response structure: { success: true, data: { disclosures: [...], pagination: {...} } }
-        const data = result?.data?.data?.disclosures || result?.data?.disclosures || [];
-        setDisclosureData(data);
+        setDisclosureData(result?.data);
       },
     });
 
     getComplience({
-      url: apiUrls?.listingCompliancesV2?.getAllListingCompliances({ page: 1, limit: 100 }),
+      url: apiUrls?.listingComplience?.getComplience,
       onSuccess: (result) => {
-        // Response structure: { success: true, data: { compliances: [...], pagination: {...} } }
-        const data = result?.data?.data?.compliances || result?.data?.compliances || [];
-        setComplienceData(data);
+        setComplienceData(result?.data);
       },
     });
 
     getAnnualReports({
-      url: apiUrls?.annualReportsV2?.getAllAnnualReports({ page: 1, limit: 100 }),
+      url: apiUrls?.annualReports?.getAnnualReports,
       onSuccess: (result) => {
-        // Response structure from API: { success: true, data: { reports: [...], pagination: {...} } }
-        // getQuery hook passes the axios response.data, so result = { success: true, data: { reports: [...] } }
-        const data = result?.data?.reports || result?.data?.data?.reports || result?.data?.annualReports || result?.data?.data?.annualReports || [];
-        const reportsArray = Array.isArray(data) ? data : [];
-        setAnnualReportsData(reportsArray);
-        
-        // If we have data, ensure the selected year matches one of the available years
-        if (reportsArray.length > 0) {
-          const availableYears = [...new Set(reportsArray.map(item => Number(item.year)))].sort((a, b) => b - a);
-          if (availableYears.length > 0) {
-            // Set to the most recent year available in the data if current selection doesn't match
-            setSelectedAnnualYear(prevYear => {
-              return availableYears.includes(prevYear) ? prevYear : availableYears[0];
-            });
-          }
-        }
+        setAnnualReportsData(result?.data);
       },
     });
   }, []);
@@ -250,7 +229,10 @@ function RegulatoryInformation() {
           >
             {policiesData?.map((heading, index) => (
               <div
-                className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                onClick={() => {
+                  downloadPDF(heading?.upload_document);
+                }}
+                className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                 key={index}
               >
                 <div className="flex justify-between w-[100%] item-center">
@@ -260,11 +242,8 @@ function RegulatoryInformation() {
                       {heading?.title}
                     </div>
                   </div>
-                  <MdDownloadForOffline
-                    onClick={() => {
-                      downloadPDF(heading?.upload_document);
-                    }}
-                    className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                  <MdOpenInNew
+                    className="ml-4 text-3xl text-red-700 mr-2"
                   />
                 </div>
               </div>
@@ -345,11 +324,14 @@ function RegulatoryInformation() {
                 disclosureData
                   ?.filter(
                     (item) =>
-                      item?.type === "Liquidity Risk Management Framework"
+                      item?.type === "liquidity-risk-management-framework"
                   )
                   ?.map((heading, index) => (
                     <div
-                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
                     >
                       <div className="flex justify-between w-[100%] item-center">
@@ -359,11 +341,8 @@ function RegulatoryInformation() {
                             {heading?.title}
                           </div>
                         </div>
-                        <MdDownloadForOffline
-                          onClick={() => {
-                            downloadPDF(heading?.upload_document);
-                          }}
-                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        <MdOpenInNew
+                          className="ml-4 text-3xl text-red-700 mr-2"
                         />
                       </div>
                     </div>
@@ -373,11 +352,14 @@ function RegulatoryInformation() {
                   ?.filter(
                     (item) =>
                       item?.type ===
-                      "Secured assets possessed under the SARFAESI Act, 2002"
+                      "secured-assets-possessed-under-the-sarfaesi-act-2002"
                   )
                   ?.map((heading, index) => (
                     <div
-                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
                     >
                       <div className="flex justify-between w-[100%] item-center">
@@ -387,11 +369,8 @@ function RegulatoryInformation() {
                             {heading?.title}
                           </div>
                         </div>
-                        <MdDownloadForOffline
-                          onClick={() => {
-                            downloadPDF(heading?.upload_document);
-                          }}
-                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        <MdOpenInNew
+                          className="ml-4 text-3xl text-red-700 mr-2"
                         />
                       </div>
                     </div>
@@ -399,11 +378,14 @@ function RegulatoryInformation() {
               {disclosure == 3 &&
                 disclosureData
                   ?.filter(
-                    (item) => item?.type === "Public Notice for Branch Closure"
+                    (item) => item?.type === "public-notice-for-branch-closure"
                   )
                   ?.map((heading, index) => (
                     <div
-                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
                     >
                       <div className="flex justify-between w-[100%] item-center">
@@ -413,11 +395,8 @@ function RegulatoryInformation() {
                             {heading?.title}
                           </div>
                         </div>
-                        <MdDownloadForOffline
-                          onClick={() => {
-                            downloadPDF(heading?.upload_document);
-                          }}
-                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        <MdOpenInNew
+                          className="ml-4 text-3xl text-red-700 mr-2"
                         />
                       </div>
                     </div>
@@ -425,11 +404,14 @@ function RegulatoryInformation() {
               {disclosure == 4 &&
                 disclosureData
                   ?.filter(
-                    (item) => item?.type === "Notice of General Meetings"
+                    (item) => item?.type === "notice-of-general-meetings"
                   )
                   ?.map((heading, index) => (
                     <div
-                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
                     >
                       <div className="flex justify-between w-[100%] item-center">
@@ -439,21 +421,21 @@ function RegulatoryInformation() {
                             {heading?.title}
                           </div>
                         </div>
-                        <MdDownloadForOffline
-                          onClick={() => {
-                            downloadPDF(heading?.upload_document);
-                          }}
-                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        <MdOpenInNew
+                          className="ml-4 text-3xl text-red-700 mr-2"
                         />
                       </div>
                     </div>
                   ))}
               {disclosure == 5 &&
                 disclosureData
-                  ?.filter((item) => item?.type === "Other Disclosures")
+                  ?.filter((item) => item?.type === "other-disclosures")
                   ?.map((heading, index) => (
                     <div
-                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
                     >
                       <div className="flex justify-between w-[100%] item-center">
@@ -463,11 +445,8 @@ function RegulatoryInformation() {
                             {heading?.title}
                           </div>
                         </div>
-                        <MdDownloadForOffline
-                          onClick={() => {
-                            downloadPDF(heading?.upload_document);
-                          }}
-                          className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                        <MdOpenInNew
+                          className="ml-4 text-3xl text-red-700 mr-2"
                         />
                       </div>
                     </div>
@@ -535,7 +514,10 @@ function RegulatoryInformation() {
             >
               {filteredComplianceData.map((heading, index) => (
                 <div
-                  className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md"
+                  onClick={() => {
+                    downloadPDF(heading?.upload_document);
+                  }}
+                  className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                   key={index}
                 >
                   {/* {console.log(heading)} */}
@@ -545,11 +527,8 @@ function RegulatoryInformation() {
                       {heading?.title}
                     </div>
                   </div>
-                  <MdDownloadForOffline
-                    onClick={() => {
-                      downloadPDF(heading?.upload_document);
-                    }}
-                    className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                  <MdOpenInNew
+                    className="ml-4 text-3xl text-red-700 mr-2"
                   />
                 </div>
               ))}
@@ -582,17 +561,18 @@ function RegulatoryInformation() {
               style={{ backgroundColor: "rgba(255,244,220)" }}
               className="flex flex-col gap-7 mx-6"
             >
-              {filteredAnnualData && filteredAnnualData.length > 0 ? (
-                filteredAnnualData.map((heading, index) => (
-                  <div
-                    key={heading?.id || index}
-                    className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md"
-                  >
-                    <div className="flex items-center ">
-                      <BiSolidFilePdf className="ml-2 text-3xl text-red-700" />
-                      <div className="font-regular text-lg capitalize mb-0 ml-3">
-                        {heading?.title}
-                      </div>
+              {filteredAnnualData?.map((heading, index) => (
+                <div
+                  onClick={() => {
+                    downloadPDF(heading?.upload_document);
+                  }}
+                  className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
+                  key={index}
+                >
+                  <div className="flex items-center ">
+                    <BiSolidFilePdf className="ml-2 text-3xl text-red-700" />
+                    <div className="font-regular text-lg capitalize mb-0 ml-3">
+                      {heading?.title}
                     </div>
                     <MdDownloadForOffline
                       onClick={() => {
@@ -601,10 +581,9 @@ function RegulatoryInformation() {
                       className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
                     />
                   </div>
-                ))
-              ) : (
-                <div className="text-center py-8 text-gray-500">
-                  No annual reports found for the selected year.
+                  <MdOpenInNew
+                    className="ml-4 text-3xl text-red-700 mr-2"
+                  />
                 </div>
               )}
             </div>

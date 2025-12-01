@@ -149,23 +149,34 @@ export default function Footer() {
                   <ul className="space-y-2 text-md">
                     <li className="flex items-center space-x-2">
                       <FaPhone fill="black" />
-                      <span className="hover:text-[#F30402] duration-600">
+                      <a 
+                        href="tel:+919115998000"
+                        className="hover:text-[#F30402] duration-600 cursor-pointer"
+                      >
                         +91 9115998000
-                      </span>
+                      </a>
                     </li>
                     <li className="flex items-center space-x-2">
                       <CiMail fill="black" />
-                      <span className="hover:text-[#F30402] duration-600">
-                      customercare@ambit.co
-                      </span>
+                      <a 
+                        href="mailto:customercare@ambit.co"
+                        className="hover:text-[#F30402] duration-600 cursor-pointer"
+                      >
+                        customercare@ambit.co
+                      </a>
                     </li>
                     <li className="flex items-center space-x-2">
                       <IoLocationOutline fill="black" />
-                      <span className="hover:text-[#F30402] text-left duration-600">
+                      <a 
+                        href="https://www.google.com/maps/search/?api=1&query=Kanakia+Wall+Street+5th+floor+A+506-510+Andheri-Kurla+Road+Andheri+East+Mumbai+400093"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#F30402] text-left duration-600 cursor-pointer"
+                      >
                         Kanakia Wall Street - 5th floor, A <br />
                         506-510, Andheri-Kurla Road, Andheri <br />
                         East, Mumbai-400093
-                      </span>
+                      </a>
                     </li>
                   </ul>
                 </div>
@@ -178,23 +189,34 @@ export default function Footer() {
               <ul className="space-y-2 text-md">
                 <li className="flex items-center space-x-2">
                   <FaPhone fill="black" />
-                  <span className="hover:text-[#F30402] duration-600">
+                  <a 
+                    href="tel:+919115998000"
+                    className="hover:text-[#F30402] duration-600 cursor-pointer"
+                  >
                     +91 9115998000
-                  </span>
+                  </a>
                 </li>
                 <li className="flex items-center space-x-2">
                   <CiMail fill="black" />
-                  <span className="hover:text-[#F30402] duration-600">
-                  customercare@ambit.co
-                  </span>
+                  <a 
+                    href="mailto:customercare@ambit.co"
+                    className="hover:text-[#F30402] duration-600 cursor-pointer"
+                  >
+                    customercare@ambit.co
+                  </a>
                 </li>
                 <li className="flex items-center space-x-2">
                   <IoLocationOutline fill="black" />
-                  <span className="hover:text-[#F30402] text-left duration-600">
+                  <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Kanakia+Wall+Street+5th+floor+A+506-510+Andheri-Kurla+Road+Andheri+East+Mumbai+400093"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#F30402] text-left duration-600 cursor-pointer"
+                  >
                     Kanakia Wall Street - 5th floor, A <br />
                     506-510, Andheri-Kurla Road, Andheri <br />
                     East, Mumbai-400093
-                  </span>
+                  </a>
                 </li>
               </ul>
             </div>

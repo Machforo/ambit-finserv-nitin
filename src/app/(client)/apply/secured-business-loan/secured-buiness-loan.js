@@ -311,7 +311,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       };
 
         postQuery({
-          url: apiUrls?.loanApplicationsV2?.createLoanApplication,
+          url: apiUrls?.loanApplications?.addLoanApplications,
         postData: apiData,
         onSuccess: () => {
           localStorage.setItem("thankyou", "form");
@@ -735,8 +735,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
       return;
     }
+    // Only request OTP if we haven't already requested it for this mobile number
+    if (otpSessionRef.current.mobile === trimmed && otpSessionRef.current.requested) {
+      return;
+    }
+    // Only request if not currently sending
+    if (isSendingOtp) {
+      return;
+    }
     handleRequestOtp(trimmed, { showValidation: false });
-  }, [formData.mobile_number, handleRequestOtp]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formData.mobile_number]);
 
   useEffect(() => {
     const trimmedOtp = enteredOtp.trim();

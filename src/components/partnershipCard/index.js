@@ -32,16 +32,21 @@ export default function PartnershipCard({ props }) {
           </Link>
         )}
       </div>
+      {(props?.heading?.trim() || props?.subHeading?.trim() || props?.description || props?.privacyPolicy || props?.web || props?.playStore || props?.appStore || props?.grievance_redressal_officer || props?.email) && (
       <div className="w-[290px] border rounded-md pt-10 pb-3 text-sm">
-        <h1 className="text-center text-lg">{props?.heading}</h1>
+        {props?.heading?.trim() && (
+          <h1 className="text-center text-lg">{props?.heading}</h1>
+        )}
         {props?.description && (
           <h1 className="text-center text-md text-gray-500">
             {props?.description}
           </h1>
         )}
-        <p className="text-regular pl-2 text-md text-left mt-1 text-gray-500 ">
-          {props?.subHeading}
-        </p>
+        {props?.subHeading?.trim() && (
+          <p className="text-regular pl-2 text-md text-left mt-1 text-gray-500 ">
+            {props?.subHeading}
+          </p>
+        )}
         {props?.privacyPolicy && (
           <Link
             href={props?.privacyPolicy}
@@ -140,6 +145,7 @@ export default function PartnershipCard({ props }) {
           </p>
         )}
       </div>
+      )}
     </div>
   );
 }

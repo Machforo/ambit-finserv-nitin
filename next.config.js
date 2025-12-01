@@ -259,6 +259,28 @@ const nextConfig = {
       permanent: true, // 308 redirect
     },
       {
+        source: "/contact-us/",
+        has: [
+          {
+            type: "query",
+            key: "page_id",
+          },
+        ],
+        destination: "/contact-us",
+        permanent: true,
+      },
+      {
+      source: "/privacy-policy/",
+      has: [
+        {
+          type: "query",
+          key: "page_id",
+        },
+      ],
+      destination: "/privacy-policy",
+      permanent: true, // 308 redirect
+    },
+      {
         source: "/RegulatoryInformation",
         destination: "/regulatory-information",
         permanent: true,
