@@ -37,22 +37,26 @@ function RegulatoryInformation() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [filteredData, setFilteredData] = useState(complienceData);
   const [filteredAData, setFilteredAData] = useState(annualReportsData);
-  const [selectedYear, setSelectedYear] = useState(2025); // Initial selected year
+  const [selectedYear, setSelectedYear] = useState(2025); // Initial selected year for compliances
+  const [selectedAnnualYear, setSelectedAnnualYear] = useState(2025); // Initial selected year for annual reports
 
   const filteredComplianceData = complienceData.filter(
-    (item) => item.year == selectedYear
+    (item) => Number(item.year) === Number(selectedYear)
   );
   const handleYearChange = (year) => {
     let Year = parseInt(year.split("-")[0]);
     setSelectedYear(Year);
     // setFilteredData(filteredComplianceData);
   };
-  const filteredAnnualData = annualReportsData.filter(
-    (item) => item.year == selectedYear
-  );
+  const filteredAnnualData = annualReportsData.filter((item) => {
+    if (!item || item.year === undefined || item.year === null) return false;
+    const itemYear = Number(item.year);
+    const selectedYear = Number(selectedAnnualYear);
+    return itemYear === selectedYear;
+  });
   const handleYearChange1 = (year) => {
     let Year = parseInt(year.split("-")[0]);
-    setSelectedYear(Year + 1);
+    setSelectedAnnualYear(Year + 1);
     // setFilteredAData(filteredAnnualData);
   };
   const data = [
@@ -176,30 +180,51 @@ function RegulatoryInformation() {
 
   useEffect(() => {
     getPolicies({
-      url: apiUrls?.policies?.getOurPolicies,
+      url: apiUrls?.policiesV2?.getAllPolicies({ page: 1, limit: 100 }),
       onSuccess: (result) => {
-        setPoliciesData(result?.data);
+        // Response structure: { success: true, data: { policies: [...], pagination: {...} } }
+        const data = result?.data?.data?.policies || result?.data?.policies || [];
+        setPoliciesData(data);
       },
     });
 
     getDisclosure({
-      url: apiUrls?.disclosure?.getDisclosure,
+      url: apiUrls?.disclosuresV2?.getAllDisclosures({ page: 1, limit: 100 }),
       onSuccess: (result) => {
-        setDisclosureData(result?.data);
+        // Response structure: { success: true, data: { disclosures: [...], pagination: {...} } }
+        const data = result?.data?.data?.disclosures || result?.data?.disclosures || [];
+        setDisclosureData(data);
       },
     });
 
     getComplience({
-      url: apiUrls?.listingComplience?.getComplience,
+      url: apiUrls?.listingCompliancesV2?.getAllListingCompliances({ page: 1, limit: 100 }),
       onSuccess: (result) => {
-        setComplienceData(result?.data);
+        // Response structure: { success: true, data: { compliances: [...], pagination: {...} } }
+        const data = result?.data?.data?.compliances || result?.data?.compliances || [];
+        setComplienceData(data);
       },
     });
 
     getAnnualReports({
-      url: apiUrls?.annualReports?.getAnnualReports,
+      url: apiUrls?.annualReportsV2?.getAllAnnualReports({ page: 1, limit: 100 }),
       onSuccess: (result) => {
-        setAnnualReportsData(result?.data);
+        // Response structure from API: { success: true, data: { reports: [...], pagination: {...} } }
+        // getQuery hook passes the axios response.data, so result = { success: true, data: { reports: [...] } }
+        const data = result?.data?.reports || result?.data?.data?.reports || result?.data?.annualReports || result?.data?.data?.annualReports || [];
+        const reportsArray = Array.isArray(data) ? data : [];
+        setAnnualReportsData(reportsArray);
+        
+        // If we have data, ensure the selected year matches one of the available years
+        if (reportsArray.length > 0) {
+          const availableYears = [...new Set(reportsArray.map(item => Number(item.year)))].sort((a, b) => b - a);
+          if (availableYears.length > 0) {
+            // Set to the most recent year available in the data if current selection doesn't match
+            setSelectedAnnualYear(prevYear => {
+              return availableYears.includes(prevYear) ? prevYear : availableYears[0];
+            });
+          }
+        }
       },
     });
   }, []);
@@ -320,7 +345,7 @@ function RegulatoryInformation() {
                 disclosureData
                   ?.filter(
                     (item) =>
-                      item?.type === "liquidity-risk-management-framework"
+                      item?.type === "Liquidity Risk Management Framework"
                   )
                   ?.map((heading, index) => (
                     <div
@@ -348,7 +373,7 @@ function RegulatoryInformation() {
                   ?.filter(
                     (item) =>
                       item?.type ===
-                      "secured-assets-possessed-under-the-sarfaesi-act-2002"
+                      "Secured assets possessed under the SARFAESI Act, 2002"
                   )
                   ?.map((heading, index) => (
                     <div
@@ -374,7 +399,7 @@ function RegulatoryInformation() {
               {disclosure == 3 &&
                 disclosureData
                   ?.filter(
-                    (item) => item?.type === "public-notice-for-branch-closure"
+                    (item) => item?.type === "Public Notice for Branch Closure"
                   )
                   ?.map((heading, index) => (
                     <div
@@ -400,7 +425,7 @@ function RegulatoryInformation() {
               {disclosure == 4 &&
                 disclosureData
                   ?.filter(
-                    (item) => item?.type === "notice-of-general-meetings"
+                    (item) => item?.type === "Notice of General Meetings"
                   )
                   ?.map((heading, index) => (
                     <div
@@ -425,7 +450,7 @@ function RegulatoryInformation() {
                   ))}
               {disclosure == 5 &&
                 disclosureData
-                  ?.filter((item) => item?.type === "other-disclosures")
+                  ?.filter((item) => item?.type === "Other Disclosures")
                   ?.map((heading, index) => (
                     <div
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md"
@@ -549,32 +574,39 @@ function RegulatoryInformation() {
         paragraph: (
           <>
             <YearSelector
-              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25"]}
+              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25", "2025-26"]}
               onYearChange={handleYearChange1}
+              selectedY="2024-25"
             />
             <div
               style={{ backgroundColor: "rgba(255,244,220)" }}
               className="flex flex-col gap-7 mx-6"
             >
-              {filteredAnnualData?.map((heading, index) => (
-                <div
-                  className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md"
-                  key={index}
-                >
-                  <div className="flex items-center ">
-                    <BiSolidFilePdf className="ml-2 text-3xl text-red-700" />
-                    <div className="font-regular text-lg capitalize mb-0 ml-3">
-                      {heading?.title}
+              {filteredAnnualData && filteredAnnualData.length > 0 ? (
+                filteredAnnualData.map((heading, index) => (
+                  <div
+                    key={heading?.id || index}
+                    className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md"
+                  >
+                    <div className="flex items-center ">
+                      <BiSolidFilePdf className="ml-2 text-3xl text-red-700" />
+                      <div className="font-regular text-lg capitalize mb-0 ml-3">
+                        {heading?.title}
+                      </div>
                     </div>
+                    <MdDownloadForOffline
+                      onClick={() => {
+                        downloadPDF(heading?.upload_document);
+                      }}
+                      className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
+                    />
                   </div>
-                  <MdDownloadForOffline
-                    onClick={() => {
-                      downloadPDF(heading?.upload_document);
-                    }}
-                    className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
-                  />
+                ))
+              ) : (
+                <div className="text-center py-8 text-gray-500">
+                  No annual reports found for the selected year.
                 </div>
-              ))}
+              )}
             </div>
           </>
         ),

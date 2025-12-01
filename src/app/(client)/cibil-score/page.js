@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import CibilBanner from "../../../../public/cibil-score-banner.png";
 import CibilLogo from "../../../../public/cibil-logo.png";
@@ -61,6 +61,7 @@ const CibilScore = () => {
   const [partnerCustomerId, setPartnerCustomerId] = useState("");
   const [selectedDate, setSelectedDate] = useState();
   const router = useRouter();
+  const loanApplicationCreatedRef = useRef(false); // Track if loan application has been created
   const [formData, setFormData] = useState({
     gender: "Male",
     firstName: "",
@@ -115,6 +116,83 @@ const CibilScore = () => {
     setSelectedDate(event.target.value);
   };
 
+  // Function to create loan application entry
+  const createLoanApplication = async (cibilData, calculatedData) => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const utmSource = params.get("utm_source") || "";
+      const utmMedium = params.get("utm_medium") || "";
+      const utmCampaign = params.get("utm_campaign") || "";
+
+      // Extract CIBIL score from response
+      const cibilScore = cibilData?.data?.GetCustomerAssetsResponse?.GetCustomerAssetsSuccess?.Asset
+        ?.TrueLinkCreditReport?.Borrower?.CreditScore?.riskScore || 0;
+
+      const loanApplicationData = {
+        first_name: formData.firstName || "",
+        last_name: formData.lastName || "",
+        email: formData.email || "",
+        mobile_number: formData.mobileNumber || "",
+        dob: formData.dateOfBirth || "",
+        pan_number: selectedIdType === "TaxId" ? formData.idNumber : "",
+        aadhar_number: selectedIdType === "AadharId" ? formData.idNumber : "",
+        loan_type: "Udyam Loan", // Default loan type for CIBIL score pages
+        loan_amount: "",
+        loan_duration: "",
+        city_name: "",
+        state_name: "",
+        pin_code: "",
+        business_name: "",
+        income: "",
+        cibil_score: cibilScore || calculatedData?.cibil_score || 0,
+        PartnerCustomerId: partnerCustomerId || "",
+        IdentifierId: formData.idNumber || "",
+        IdentifierName: selectedIdType || "",
+        gender: formData.gender || "",
+        population_rank: calculatedData?.population_rank || 0,
+        score_model: calculatedData?.score_model || "",
+        IVStatus: "Active",
+        clientKey: clientKey || "",
+        bounces_last_3_months: calculatedData?.bounces_last_3_months || 0,
+        bounces_last_6_months: calculatedData?.bounces_last_6_months || 0,
+        bounces_last_12_months: calculatedData?.bounces_last_12_months || 0,
+        inquiries_last_1_month: calculatedData?.inquiries_last_1_month || 0,
+        inquiries_last_3_months: calculatedData?.inquiries_last_3_months || 0,
+        inquiries_last_6_months: calculatedData?.inquiries_last_6_months || 0,
+        maximum_delay_emi_payment: calculatedData?.maximum_delay_emi_payment || 0,
+        timely_emi_payment_percentage: calculatedData?.timely_emi_payment_percentage || 100,
+        npa_tagging: calculatedData?.npa_tagging || "NO",
+        sma_tagging: calculatedData?.sma_tagging || "NO",
+        write_off_tagging_last_12_months: calculatedData?.write_off_tagging_last_12_months || "NO",
+        high_credit_all_loans: calculatedData?.high_credit_all_loans || 0,
+        total_liabilities: calculatedData?.total_liabilities || 0,
+        total_secured_loans: calculatedData?.total_secured_loans || 0,
+        total_unsecured_loans: calculatedData?.total_unsecured_loans || 0,
+        credit_accounts_count: calculatedData?.credit_accounts_count || 0,
+        inquiries_count: calculatedData?.inquiries_count || 0,
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+      };
+
+      console.log("Creating loan application with data:", loanApplicationData);
+
+      const response = await apiClient.post(
+        apiUrls?.loanApplicationsV2?.createLoanApplication,
+        loanApplicationData
+      );
+
+      if (response?.data?.success) {
+        console.log("Loan application created successfully:", response.data);
+      } else {
+        console.error("Failed to create loan application:", response?.data);
+      }
+    } catch (error) {
+      console.error("Error creating loan application:", error);
+      // Don't show error to user as this is a background operation
+    }
+  };
+
   // Common function to handle successful authentication and get CIBIL data
   const handleSuccessfulAuthentication = async () => {
 
@@ -129,6 +207,27 @@ const CibilScore = () => {
       );
       
       console.log(verifyResponse);
+      
+      // Calculate CIBIL analysis if data is available
+      let calculatedData = null;
+      if (verifyResponse?.data?.data) {
+        try {
+          calculatedData = calculateCibilAnalysis(verifyResponse.data.data);
+        } catch (error) {
+          console.error("Error calculating CIBIL analysis:", error);
+        }
+      }
+
+      // Create loan application entry (only once)
+      if (!loanApplicationCreatedRef.current) {
+        try {
+          loanApplicationCreatedRef.current = true; // Mark as created to prevent duplicate calls
+          await createLoanApplication(verifyResponse, calculatedData);
+        } catch (error) {
+          console.error("Error creating loan application:", error);
+          loanApplicationCreatedRef.current = false; // Reset on error to allow retry
+        }
+      }
       
       // CIBIL data retrieved successfully, redirect to results page
       message.success("CIBIL data retrieved successfully! Redirecting to your score...");

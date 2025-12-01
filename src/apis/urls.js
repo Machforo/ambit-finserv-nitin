@@ -1,9 +1,9 @@
 import { add } from "date-fns";
 
-export const apiBaseUrl = "https://ambit-finserv-backend.vercel.app";
+// export const apiBaseUrl = "https://ambit-finserv-backend.vercel.app";
 // export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
 // export const apiBaseUrl = "http://localhost:8000";
-// export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
+export const apiBaseUrl = "https://main.d1dq0tgcmdwyvd.amplifyapp.com";
 
 const apiUrls = {
   auth: {
@@ -221,6 +221,125 @@ const apiUrls = {
     addCibilScore: "/api/v1/cibil-score",
     getCibilScore: "/api/v1/cibil-score",
     checkExistingUser:"/api/v1/cibil-score/check-existing",
+  },
+  // New API endpoints from Postman collection
+  loanApplicationsV2: {
+    getAllLoanApplications: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.loan_type) queryParams.append("loan_type", params.loan_type);
+      if (params.city) queryParams.append("city", params.city);
+      if (params.state) queryParams.append("state", params.state);
+      if (params.device_type) queryParams.append("device_type", params.device_type);
+      if (params.start_date) queryParams.append("start_date", params.start_date);
+      if (params.end_date) queryParams.append("end_date", params.end_date);
+      if (params.search) queryParams.append("search", params.search);
+      const queryString = queryParams.toString();
+      return `/api/loan-applications${queryString ? `?${queryString}` : ""}`;
+    },
+    createLoanApplication: "/api/loan-applications",
+    getLoanApplicationById: (id) => `/api/loan-applications/${id}`,
+    updateLoanApplication: (id) => `/api/loan-applications/${id}`,
+    deleteLoanApplication: (id) => `/api/loan-applications/${id}`,
+  },
+  policiesV2: {
+    getAllPolicies: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.year) queryParams.append("year", params.year);
+      const queryString = queryParams.toString();
+      return `/api/policies${queryString ? `?${queryString}` : ""}`;
+    },
+    createPolicy: "/api/policies",
+    getPolicyById: (id) => `/api/policies/${id}`,
+    updatePolicy: (id) => `/api/policies/${id}`,
+    deletePolicy: (id) => `/api/policies/${id}`,
+  },
+  disclosuresV2: {
+    getAllDisclosures: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.year) queryParams.append("year", params.year);
+      if (params.type) queryParams.append("type", params.type);
+      const queryString = queryParams.toString();
+      return `/api/disclosures${queryString ? `?${queryString}` : ""}`;
+    },
+    createDisclosure: "/api/disclosures",
+    getDisclosureById: (id) => `/api/disclosures/${id}`,
+    updateDisclosure: (id) => `/api/disclosures/${id}`,
+    deleteDisclosure: (id) => `/api/disclosures/${id}`,
+  },
+  listingCompliancesV2: {
+    getAllListingCompliances: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.year) queryParams.append("year", params.year);
+      const queryString = queryParams.toString();
+      return `/api/listing-compliances${queryString ? `?${queryString}` : ""}`;
+    },
+    createListingCompliance: "/api/listing-compliances",
+    getListingComplianceById: (id) => `/api/listing-compliances/${id}`,
+    updateListingCompliance: (id) => `/api/listing-compliances/${id}`,
+    deleteListingCompliance: (id) => `/api/listing-compliances/${id}`,
+  },
+  // Additional API endpoints from Postman collection
+  annualReportsV2: {
+    getAllAnnualReports: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.year) queryParams.append("year", params.year);
+      const queryString = queryParams.toString();
+      return `/api/annual-reports${queryString ? `?${queryString}` : ""}`;
+    },
+    createAnnualReport: "/api/annual-reports",
+    getAnnualReportById: (id) => `/api/annual-reports/${id}`,
+    updateAnnualReport: (id) => `/api/annual-reports/${id}`,
+    deleteAnnualReport: (id) => `/api/annual-reports/${id}`,
+  },
+  banners: {
+    getAllBanners: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.screen_name) queryParams.append("screen_name", params.screen_name);
+      if (params.device_type) queryParams.append("device_type", params.device_type);
+      const queryString = queryParams.toString();
+      return `/api/banners${queryString ? `?${queryString}` : ""}`;
+    },
+    createBanner: "/api/banners",
+    getBannerById: (id) => `/api/banners/${id}`,
+    updateBanner: (id) => `/api/banners/${id}`,
+    deleteBanner: (id) => `/api/banners/${id}`,
+  },
+  addressesV2: {
+    getAllAddresses: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      const queryString = queryParams.toString();
+      return `/api/addresses${queryString ? `?${queryString}` : ""}`;
+    },
+    createAddress: "/api/addresses",
+    getAddressById: (id) => `/api/addresses/${id}`,
+    updateAddress: (id) => `/api/addresses/${id}`,
+    deleteAddress: (id) => `/api/addresses/${id}`,
+  },
+  newsV2: {
+    getAllNews: (params = {}) => {
+      const queryParams = new URLSearchParams();
+      if (params.page) queryParams.append("page", params.page);
+      if (params.limit) queryParams.append("limit", params.limit);
+      if (params.news_type) queryParams.append("news_type", params.news_type);
+      const queryString = queryParams.toString();
+      return `/api/news${queryString ? `?${queryString}` : ""}`;
+    },
+    createNews: "/api/news",
+    getNewsById: (id) => `/api/news/${id}`,
+    updateNews: (id) => `/api/news/${id}`,
+    deleteNews: (id) => `/api/news/${id}`,
   },
 
 };
