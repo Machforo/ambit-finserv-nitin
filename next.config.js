@@ -493,6 +493,11 @@ const nextConfig = {
   permanent: true,
 },
 {
+  source: "/'",
+  destination: "/",
+  permanent: true,
+},
+{
   source: "/docs/Letter to BSE - Outcome of meeting - May 12, 2023.pdf",
   destination: "/",
   permanent: true,
@@ -578,27 +583,27 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/docs/BSE__%20-%20AU%20NCDs%20disclosure%20-%2057(4)_March_2023.pdf",
+          source: "/docs/BSE%20-%20AU%20NCDs%20disclosure%20-%2057(4)_March_2023.pdf",
           destination: "/",
           permanent: true,
           },
           {
-          source: "/docs/BSE__ - AU NCDs disclosure - 57(4)_March_2023.pdf",
+          source: "/docs/BSE - AU NCDs disclosure - 57(4)_March_2023.pdf",
           destination: "/",
           permanent: true,
           },
           {
-          source: "/loans/udyam-loan/overv__",
+          source: "/loans/udyam-loan/overv",
           destination: "/secured-business-loan",
           permanent: true,
           },
           {
-          source: "/docs/Certificate__%20under%20Reg%2061.pdf",
+          source: "/docs/Certificate%20under%20Reg%2061.pdf",
           destination: "/",
           permanent: true,
           },
           {
-          source: "/docs/Certificate__ under Reg 61.pdf",
+          source: "/docs/Certificate under Reg 61.pdf",
           destination: "/",
           permanent: true,
           },
@@ -613,7 +618,7 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/docs/Grievance_Redressal_Policy_with_NO_details-April_2021.pdf__",
+          source: "/docs/Grievance_Redressal_Policy_with_NO_details-April_2021.pdf",
           destination: "/",
           permanent: true,
           },
@@ -623,7 +628,7 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/docs/Policy-Interest_Rate.pdf__",
+          source: "/docs/Policy-Interest_Rate.pdf",
           destination: "/",
           permanent: true,
           },
@@ -633,7 +638,7 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/docs/Grievance_Redressal_Policy_with_NO_details-March_2021.pdf__",
+          source: "/docs/Grievance_Redressal_Policy_with_NO_details-March_2021.pdf",
           destination: "/",
           permanent: true,
           },
@@ -643,7 +648,7 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/commercial-vehicle-loans__",
+          source: "/commercial-vehicle-loans",
           destination: "/used-commercial-vehicle-loan",
           permanent: true,
           },
@@ -653,12 +658,12 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/loans__",
+          source: "/loans",
           destination: "/",
           permanent: true,
           },
           {
-          source: "/blog/business-loans-types-eligibili__",
+          source: "/blog/business-loans-types-eligibili",
           destination: "/blog/new-year-business-expansion-plan",
           permanent: true,
           },
@@ -673,7 +678,7 @@ const nextConfig = {
           permanent: true,
           },
           {
-          source: "/user/login__",
+          source: "/user/login",
           destination: "/contact-us",
           permanent: true,
           },
