@@ -1108,26 +1108,32 @@ const CibilScore = () => {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 mt-3 mb-1">
-              <input
-                type="checkbox"
-                name="termsAccepted"
-                checked={formData.termsAccepted}
-                onChange={handleChange}
-              />
-              I agree to the 
-              <span
-                onClick={() => setIsCibilTermsModalOpen(true)}
-                className="text-blue-600 underline cursor-pointer hover:text-blue-800"
-              >
-                Terms & Conditions
-              </span>
-              <span
-            
-              >
-               of TU CIBIL and hereby provide explicit consent to share my Credit Information with Ambit Finvest.
-              </span>
-            </label>
+<label className="flex items-center gap-2 mt-3 mb-1 cursor-pointer">
+  {/* Add shrink-0 so the checkbox doesn't get squashed if text is long */}
+  <input
+    type="checkbox"
+    name="termsAccepted"
+    className="shrink-0" 
+    checked={formData.termsAccepted}
+    onChange={handleChange}
+  />
+  
+  {/* Group text in a div/p tag so it flows as one sentence */}
+  <div className="text-sm">
+    I agree to the{' '}
+    <span
+      onClick={(e) => {
+        e.preventDefault(); // Prevents clicking the link from toggling the checkbox
+        setIsCibilTermsModalOpen(true);
+      }}
+      className="text-blue-600 underline hover:text-blue-800"
+    >
+      Terms & Conditions
+    </span>{' '}
+    of TU CIBIL and hereby provide explicit consent to share my Credit Information with Ambit Finvest.
+  </div>
+</label>
+
             <label className="flex items-center gap-2 mb-6">
               <input
                 type="checkbox"
