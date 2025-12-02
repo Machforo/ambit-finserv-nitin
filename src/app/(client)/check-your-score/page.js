@@ -20,6 +20,8 @@ import { calculateCibilAnalysis } from "@/src/utils/cibilCalculations";
 import { debugCibilData } from "./debug-cibil";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import apiUrls from "@/src/apis/urls";
+import apiClient from "@/src/apis/apiClient";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -53,6 +55,7 @@ const CibilScorePage = () => {
     useState(100);
   const [tradelineData, setTradelineData] = useState([]);
   const [userId, setUserId] = useState("");
+  const loanApplicationCreatedRef = useRef(false); // Track if loan application has been created
 
   // Function to check existing user and get their _id
   const checkExistingUser = useCallback(
@@ -116,6 +119,82 @@ const CibilScorePage = () => {
       } catch (error) {
         console.error("Error checking existing user:", error);
         return null;
+      }
+    },
+    []
+  );
+
+  // Function to create loan application entry
+  const createLoanApplication = useCallback(
+    async (calculatedData, cibilScore, userFirstName, userLastName, userMobileNumber, userIdentifierId, userClientKey, userPartnerCustomerId) => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = params.get("utm_source") || "";
+        const utmMedium = params.get("utm_medium") || "";
+        const utmCampaign = params.get("utm_campaign") || "";
+
+        const loanApplicationData = {
+          first_name: userFirstName || "",
+          last_name: userLastName || "",
+          email: "", // Not available on check-your-score page
+          mobile_number: userMobileNumber || "",
+          dob: "", // Not available on check-your-score page
+          pan_number: "", // Not available on check-your-score page
+          aadhar_number: "", // Not available on check-your-score page
+          loan_type: "Udyam Loan", // Default loan type for CIBIL score pages
+          loan_amount: "", // Not available on check-your-score page
+          loan_duration: "", // Not available on check-your-score page
+          city_name: "", // Not available on check-your-score page
+          state_name: "", // Not available on check-your-score page
+          pin_code: "", // Not available on check-your-score page
+          business_name: "", // Not available on check-your-score page
+          income: "", // Not available on check-your-score page
+          cibil_score: cibilScore || calculatedData?.cibil_score || 0,
+          PartnerCustomerId: userPartnerCustomerId || "",
+          IdentifierId: userIdentifierId || "",
+          IdentifierName: "", // Not available on check-your-score page
+          gender: "", // Not available on check-your-score page
+          population_rank: calculatedData?.population_rank || 0,
+          score_model: calculatedData?.score_model || "",
+          IVStatus: "Active",
+          clientKey: userClientKey || "",
+          bounces_last_3_months: calculatedData?.bounces_last_3_months || 0,
+          bounces_last_6_months: calculatedData?.bounces_last_6_months || 0,
+          bounces_last_12_months: calculatedData?.bounces_last_12_months || 0,
+          inquiries_last_1_month: calculatedData?.inquiries_last_1_month || 0,
+          inquiries_last_3_months: calculatedData?.inquiries_last_3_months || 0,
+          inquiries_last_6_months: calculatedData?.inquiries_last_6_months || 0,
+          maximum_delay_emi_payment: calculatedData?.maximum_delay_emi_payment || 0,
+          timely_emi_payment_percentage: calculatedData?.timely_emi_payment_percentage || 100,
+          npa_tagging: calculatedData?.npa_tagging || "NO",
+          sma_tagging: calculatedData?.sma_tagging || "NO",
+          write_off_tagging_last_12_months: calculatedData?.write_off_tagging_last_12_months || "NO",
+          high_credit_all_loans: calculatedData?.high_credit_all_loans || 0,
+          total_liabilities: calculatedData?.total_liabilities || 0,
+          total_secured_loans: calculatedData?.total_secured_loans || 0,
+          total_unsecured_loans: calculatedData?.total_unsecured_loans || 0,
+          credit_accounts_count: calculatedData?.credit_accounts_count || 0,
+          inquiries_count: calculatedData?.inquiries_count || 0,
+          utm_source: utmSource,
+          utm_medium: utmMedium,
+          utm_campaign: utmCampaign,
+        };
+
+        console.log("Creating loan application with data:", loanApplicationData);
+
+        const response = await apiClient.post(
+          apiUrls?.loanApplicationsV2?.createLoanApplication,
+          loanApplicationData
+        );
+
+        if (response?.data?.success) {
+          console.log("Loan application created successfully:", response.data);
+        } else {
+          console.error("Failed to create loan application:", response?.data);
+        }
+      } catch (error) {
+        console.error("Error creating loan application:", error);
+        // Don't show error to user as this is a background operation
       }
     },
     []
@@ -395,6 +474,26 @@ const CibilScorePage = () => {
                 "Fallback update also failed after error:",
                 fallbackError
               );
+            }
+          }
+
+          // Create loan application entry after CIBIL data is successfully fetched (only once)
+          if (calculatedData && fetchedScore && !loanApplicationCreatedRef.current) {
+            try {
+              loanApplicationCreatedRef.current = true; // Mark as created to prevent duplicate calls
+              await createLoanApplication(
+                calculatedData,
+                Number(fetchedScore),
+                userFirstName,
+                userLastName,
+                userMobileNumber,
+                userIdentifierId,
+                clientKeyParam,
+                partnerCustomerIds
+              );
+            } catch (error) {
+              console.error("Error creating loan application:", error);
+              loanApplicationCreatedRef.current = false; // Reset on error to allow retry
             }
           }
         }
@@ -788,7 +887,7 @@ const CibilScorePage = () => {
     handleResize();
 
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [createLoanApplication]);
 
   const getScoreCategory = (score) => {
     if (score >= 850) return "Excellent";
