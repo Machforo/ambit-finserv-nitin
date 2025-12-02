@@ -587,7 +587,7 @@ function RegulatoryInformation() {
                     className="ml-4 text-3xl text-red-700 mr-2"
                   />
                 </div>
-              )}
+              ))}
             </div>
           </>
         ),
