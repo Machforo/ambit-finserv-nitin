@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation"; // ADD THIS LINE
+// import { useRouter } from "next/navigation"; // ADD THIS LINE
 import { BiSolidFilePdf } from "react-icons/bi";
 import {
   MdOpenInNew,
@@ -20,7 +20,7 @@ import { Loading } from "@/src/components/shared/Loading";
 import Link from "next/link";
 import YearSelector from "@/src/components/yearSelector";
 function RegulatoryInformation() {
-  const router = useRouter(); // ADD THIS LINE
+  // const router = useRouter(); // ADD THIS LINE
   const [disclosure, setDisclosure] = useState(1);
   const onClickSubmit = () => {
     router.push("/apply");
