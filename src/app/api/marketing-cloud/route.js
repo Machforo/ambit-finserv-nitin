@@ -79,7 +79,7 @@ export async function POST(request) {
       clientSecret: "BWxwXblOXFxNnInQbxxuOsph",
       accountId: "542000870",
       authUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.auth.marketingcloudapis.com/v2/token",
-      dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_Entry_Audience_UAT/rowset",
+      dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_DE/rowset",
     };
 
     console.log('Starting Marketing Cloud authentication...');
