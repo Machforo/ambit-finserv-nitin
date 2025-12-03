@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 // import { useRouter } from "next/navigation"; // ADD THIS LINE
 import { BiSolidFilePdf } from "react-icons/bi";
 import {
+  MdDownloadForOffline,
   MdOpenInNew,
   MdKeyboardArrowLeft,
   MdKeyboardArrowRight,
