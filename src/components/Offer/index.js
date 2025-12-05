@@ -146,6 +146,7 @@ const Offer = () => {
   const bg2 = "/OfferingsBg.jpeg";
   return (
     <div
+      id="ourofferings" // Added ID here to enable anchor linking
       // data-aos="fade-up"
       // data-aos-duration="700"
       className="offering text-center pt-0  bg-cover bg-no-repeat "

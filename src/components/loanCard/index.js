@@ -226,7 +226,7 @@ const LoanCard = () => {
 
   return (
     <div
-      id="loanCalculator"
+      id="loancalculator" // Updated ID to match the URL hash exactly
       className="relative   bg-cover bg-no-repeat my-4 md:my-0 md:mt-2 "
     >
       <h1 className="font-medium text-2xl text-center mb-1 ">
