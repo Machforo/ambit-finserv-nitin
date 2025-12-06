@@ -34,9 +34,38 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={jost.className}>
+        {/* ✅ CORRECT PLACE: GTM NoScript must be the VERY FIRST thing in the body */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
+
         {children}
 
-        {/* Google Analytics */}
+        {/* --- GLOBAL SCRIPTS BELOW --- */}
+
+        {/* 1. Google Tag Manager (Main Script) */}
+        <Script
+          id="googleTagManager"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){
+                w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                    j=d.createElement(s), dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-W47BH9V8');
+            `,
+          }}
+        />
+
+        {/* 2. Google Analytics (GA4) */}
         <Script
           id="custom-external-script"
           src="https://af661eb2-pm-assets-cdn.s3.amazonaws.com/resource736948.7786346602.js"
@@ -58,20 +87,15 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
-        <Script
-          id="conversion-tracking"
-          dangerouslySetInnerHTML={{
-            __html: `
-              gtag('event', 'conversion', {
-                'send_to': 'AW-11050235143/WFRPCILUnccZEIfqlJUp',
-                'value': 1.0,
-                'currency': 'INR'
-              });
-            `,
-          }}
-        />
 
-        {/* Microsoft Clarity */}
+        {/* 
+           ❌ REMOVED: "conversion-tracking" script.
+           REASON: If you leave this here, it will count a "Sale/Conversion" 
+           every single time someone visits ANY page (Home, About, etc.). 
+           Only put that specific code on a "Thank You" page.
+        */}
+
+        {/* 3. Microsoft Clarity */}
         <Script
           id="clarity-script"
           strategy="afterInteractive"
@@ -86,33 +110,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        {/* Google Tag Manager */}
-        <Script
-          id="googleTagManager"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){
-                w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-                var f=d.getElementsByTagName(s)[0],
-                    j=d.createElement(s), dl=l!='dataLayer'?'&l='+l:'';
-                j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-                f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-W47BH9V8');
-            `,
-          }}
-        />
-
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-W47BH9V8"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          ></iframe>
-        </noscript>
-
-        {/* Facebook Pixel */}
+        {/* 4. Facebook Pixel */}
         <Script
           id="facebook-pixel"
           dangerouslySetInnerHTML={{
@@ -131,9 +129,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-
-
-        {/* JSON-LD Schema */}
+        {/* 5. JSON-LD Schema */}
         <Script
           id="schema"
           type="application/ld+json"
@@ -195,6 +191,6 @@ export default function RootLayout({ children }) {
           }}
         />
       </body>
-    </html>
-  );
+    </html>
+  );
 }
