@@ -20,6 +20,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
+import useSubmitButton from "@/src/hooks/useSubmitButton";
 
 // Microsoft Clarity tracking functions
 const trackClarityEvent = (eventName, additionalData = {}) => {
@@ -187,6 +188,9 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
   });
   const [isSubmitClicked, setIsSubmitClicked] = useState(false);
   const [showCamera, setShowCamera] = useState(false);
+  
+  // Hook to prevent multiple form submissions
+  const { isSubmitting, handleSubmit: wrapSubmit } = useSubmitButton();
   const [currentDocument, setCurrentDocument] = useState(null);
   const [cameraStream, setCameraStream] = useState(null);
   const videoRef = useRef(null);
@@ -571,7 +575,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const originalHandleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitClicked(true);
 
@@ -671,6 +675,9 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     }
     setSubmitting(false); // Reset submitting to false after submission
   };
+
+  // Wrap handleSubmit with submit button protection
+  const handleSubmit = wrapSubmit(originalHandleSubmit);
 
   // Helper to check if all required fields are filled and valid, including OTP
   const isFormValid = () => {
@@ -1140,8 +1147,8 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                   <div className="flex justify-center hidden md:flex">
                     <MaterialButton
                       type="submit"
-                      loading={loading}
-                      disabled={loading}
+                      loading={loading || isSubmitting}
+                      disabled={loading || isSubmitting}
                       buttonVariant="large"
                       className="px-12 py-4 text-lg font-semibold"
                     >
@@ -1153,8 +1160,8 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                   <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 md:hidden z-50 shadow-lg">
                     <MaterialButton
                       type="submit"
-                      loading={loading}
-                      disabled={loading}
+                      loading={loading || isSubmitting}
+                      disabled={loading || isSubmitting}
                       buttonVariant="large"
                       className="w-full py-4 text-lg font-semibold"
                     >

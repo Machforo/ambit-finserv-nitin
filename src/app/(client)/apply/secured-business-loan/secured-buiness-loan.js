@@ -15,6 +15,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import Script from "next/script";
+import useSubmitButton from "@/src/hooks/useSubmitButton";
 
 const Vyapar = ({ setNextClicked, prefilledData }) => {
   const router = useRouter();
@@ -63,6 +64,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     setEnteredOtp(sanitized);
   };
   const [verifiedMobile, setVerifiedMobile] = useState("");
+
+  // Hook to prevent multiple form submissions
+  const { isSubmitting, handleSubmit: wrapSubmit } = useSubmitButton();
 
   const customStyles = {
     content: {
@@ -258,7 +262,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     return pinRegex.test(pin_code);
   };
 
-  const handleSubmit = async (e) => {
+  const originalHandleSubmit = async (e) => {
     e.preventDefault();
 
     const currentMobile = formData.mobile_number?.trim();
@@ -379,6 +383,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       }
   };
 
+  // Wrap handleSubmit with submit button protection
+  const handleSubmit = wrapSubmit(originalHandleSubmit);
 
   const entityOptions = [
     { value: "proprietorship_firm", label: "Proprietorship Firm" },
@@ -1096,8 +1102,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               </>
 
               <div className="flex justify-center">
-                <div className="submit" onClick={handleSubmit}>
-                  Submit
+                <div 
+                  className={`submit ${isSubmitting ? 'disabled' : ''}`} 
+                  onClick={handleSubmit}
+                  style={{ 
+                    opacity: isSubmitting ? 0.6 : 1, 
+                    cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                    pointerEvents: isSubmitting ? 'none' : 'auto'
+                  }}
+                >
+                  {isSubmitting ? 'Submitting...' : 'Submit'}
                 </div>
               </div>
               <ToastContainer />
@@ -1414,9 +1428,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                           </div>
 
                   <div className="flex justify-center">
-                    <div className="submit" onClick={handleSubmit}>
-                                Submit
-                            </div>
+                    <div 
+                      className={`submit ${isSubmitting ? 'disabled' : ''}`} 
+                      onClick={handleSubmit}
+                      style={{ 
+                        opacity: isSubmitting ? 0.6 : 1, 
+                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                        pointerEvents: isSubmitting ? 'none' : 'auto'
+                      }}
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Submit'}
+                    </div>
                           </div>
                   <ToastContainer />
                       </div>
