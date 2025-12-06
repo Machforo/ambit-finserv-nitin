@@ -1,5 +1,48 @@
 import { NextResponse } from 'next/server';
 
+// Helper function to get lead_id from backend if not provided
+async function getLeadIdFromBackend(mobileNumber) {
+  try {
+    // Normalize phone number (remove +91 prefix if present)
+    const normalizedPhone = mobileNumber.replace(/^\+91/, '').replace(/\s+/g, '').trim();
+    
+    // Get backend URL from environment variables
+    // In production, set NEXT_PUBLIC_BACKEND_URL or BACKEND_URL environment variable
+    const backendUrl = process.env.BACKEND_URL || 
+                       process.env.NEXT_PUBLIC_BACKEND_URL || 
+                       (process.env.NODE_ENV === 'production' 
+                         ? 'https://ambit-finserv-backend.vercel.app' 
+                         : 'http://localhost:8000');
+    
+    console.log('Fetching lead_id from backend for phone:', normalizedPhone);
+    console.log('Backend URL:', backendUrl);
+    
+    const response = await fetch(`${backendUrl}/api/v1/loanApplications/getLeadIdByPhone`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        mobile_number: normalizedPhone,
+      }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log('Successfully retrieved lead_id from backend:', data.lead_id);
+      return data.lead_id;
+    } else {
+      const errorText = await response.text();
+      console.error('Backend API error:', response.status, errorText);
+    }
+    
+    return null;
+  } catch (error) {
+    console.error('Error getting lead_id from backend:', error);
+    return null;
+  }
+}
+
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -111,11 +154,24 @@ export async function POST(request) {
       throw new Error('No access token received from Marketing Cloud');
     }
 
-    // Step 2: Use lead_id from frontend or generate a new one if not provided
-    const leadId = lead_id || Math.floor(100000 + Math.random() * 900000).toString();
+    // Step 2: Get lead_id - ensure one phone number = one lead_id
+    // Priority: 1. Use provided lead_id, 2. Get from backend mapping, 3. Generate new (shouldn't happen)
+    let leadId = lead_id;
+    
+    if (!leadId && mobile_number) {
+      // If lead_id not provided, get it from backend (ensures phone-to-lead mapping)
+      console.log('Lead_ID not provided, fetching from backend for phone:', mobile_number);
+      leadId = await getLeadIdFromBackend(mobile_number);
+    }
+    
+    // Fallback: generate new lead_id only if backend call failed (shouldn't happen in normal flow)
+    if (!leadId) {
+      console.warn('Warning: Could not get lead_id from backend, generating temporary one');
+      leadId = Math.floor(100000 + Math.random() * 900000).toString();
+    }
     
     console.log('Lead_ID being used:', leadId);
-    console.log('Lead_ID source:', lead_id ? 'from frontend' : 'generated');
+    console.log('Lead_ID source:', lead_id ? 'from frontend' : (leadId ? 'from backend mapping' : 'generated (fallback)'));
     
     // Log All_Docs_Collected value for debugging
     console.log('All_Docs_Collected value from formData:', All_Docs_Collected);

@@ -300,25 +300,30 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         });
       }
 
-      // Generate lead_id before submission
-      const leadId = Math.floor(100000 + Math.random() * 900000).toString();
-      
-      // Remove terms_and_conditions and privacy_policy from API payload, then add lead_id
+      // Remove terms_and_conditions and privacy_policy from API payload
+      // lead_id will be generated/retrieved by backend based on phone number
       const { terms_and_conditions, privacy_policy, ...formDataWithoutTnc } = formData;
       const apiData = {
         ...formDataWithoutTnc,
-        lead_id: leadId,
       };
 
         postQuery({
           url: apiUrls?.loanApplications?.addLoanApplications,
         postData: apiData,
-        onSuccess: () => {
+        onSuccess: (response) => {
           localStorage.setItem("thankyou", "form");
+
+          // Get lead_id from backend response (backend ensures one phone = one lead_id)
+          const leadId = response?.data?.lead_id || response?.lead_id || response?.data?.data?.lead_id;
 
           // Marketing Cloud integration
           const sendToMarketingCloud = async () => {
             try {
+              if (!leadId) {
+                console.error("Lead ID not received from backend");
+                return;
+              }
+
               const nameParts = formData.first_name.trim().split(' ');
               const firstName = nameParts[0] || '';
               const lastName = nameParts.slice(1).join(' ') || '';
@@ -329,7 +334,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                   firstName,
                   lastName,
                   mobile_number: `+91${formData.mobile_number}`,
-                  lead_id: leadId,
+                  lead_id: leadId, // Use lead_id from backend
             utm_source: source,
             utm_medium: medium,
             utm_campaign: campaign,

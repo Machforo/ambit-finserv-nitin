@@ -275,6 +275,7 @@ const DocumentUploadForm = () => {
           otp: userData.otp || "",
           eligibility: "No", // Keep default eligibility
           All_Docs_Collected: "Yes", // Update this field to Yes
+          lead_id: userData.lead_id || null, // Pass lead_id if available (ensures phone-to-lead mapping)
           utm_source: source,
           utm_medium: medium,
           utm_campaign: campaign,
