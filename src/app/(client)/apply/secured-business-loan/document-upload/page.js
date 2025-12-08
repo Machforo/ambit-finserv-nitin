@@ -23,6 +23,7 @@ import useGetQuery from "@/src/hooks/getQuery.hook";
 import dynamic from "next/dynamic";
 import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
 import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
+import useSubmitButton from "@/src/hooks/useSubmitButton";
 
 // Dynamically import PDF handling functions
 const PDFHandler = dynamic(() => import("@/src/utils/helpers"), {
@@ -80,6 +81,9 @@ const DocumentUploadForm = () => {
   const [ownershipOptions, setOwnershipOptions] = useState([]);
   const params = useSearchParams();
   const [message, setMessage] = useState("");
+  
+  // Hook to prevent multiple form submissions
+  const { isSubmitting, handleSubmit: wrapSubmit } = useSubmitButton();
 
   const askPassword = async (wrong = false) => {
     return prompt(
@@ -355,7 +359,7 @@ const DocumentUploadForm = () => {
     toast.success("Password saved successfully!");
   };
 
-  const handleSubmit = async (e) => {
+  const originalHandleSubmit = async (e) => {
     e.preventDefault();
 
     // Check if both checkboxes are checked
@@ -478,6 +482,9 @@ const DocumentUploadForm = () => {
       toast.error("Unique ID not found. Please try again.");
     }
   };
+
+  // Wrap handleSubmit with submit button protection
+  const handleSubmit = wrapSubmit(originalHandleSubmit);
 
   const openUploadModal = (documentName) => {
     setCurrentDocument(documentName);
@@ -1039,8 +1046,9 @@ const DocumentUploadForm = () => {
                         <button
                           type="submit"
                           onClick={handleSubmit}
+                          disabled={isSubmitting || loading || !isFormValid()}
                           className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
-                            loading || !isFormValid()
+                            loading || isSubmitting || !isFormValid()
                               ? "opacity-50 cursor-not-allowed"
                               : "hover:bg-[#d40302]"
                           }`}
