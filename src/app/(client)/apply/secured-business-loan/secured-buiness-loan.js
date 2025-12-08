@@ -1427,19 +1427,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                             </div>
                           </div>
 
-                  <div className="flex justify-center">
-                    <div 
-                      className={`submit ${isSubmitting ? 'disabled' : ''}`} 
-                      onClick={handleSubmit}
-                      style={{ 
-                        opacity: isSubmitting ? 0.6 : 1, 
-                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                        pointerEvents: isSubmitting ? 'none' : 'auto'
-                      }}
-                    >
-                      {isSubmitting ? 'Submitting...' : 'Submit'}
+                    <div className="flex justify-center">
+                     <div 
+                       className={`submit ${isSubmitting ? 'disabled' : ''}`} 
+                       onClick={handleSubmit}
+                       style={{ 
+                         opacity: isSubmitting ? 0.6 : 1, 
+                         cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                         pointerEvents: isSubmitting ? 'none' : 'auto'
+                       }}
+                     >
+                       {isSubmitting ? 'Submitting...' : 'Submit'}
+                     </div>
                     </div>
-                          </div>
                   <ToastContainer />
                       </div>
                     </div>
