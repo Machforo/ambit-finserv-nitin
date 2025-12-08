@@ -8,7 +8,7 @@ const apiInstance = () => {
   const api = axios.create({
     baseURL: apiBaseUrl,
   });
-  axiosRetry(api, { retries: 1 });
+  axiosRetry(api, { retries: 3 });
 
   api.interceptors.request.use(async (config) => {
     config.baseURL = apiBaseUrl;
