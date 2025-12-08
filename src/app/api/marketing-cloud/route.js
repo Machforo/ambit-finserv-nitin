@@ -178,7 +178,7 @@ export async function POST(request) {
     }
 
     // Step 2: Get or create deterministic lead_id - CRITICAL: No data sent without lead_id
-    // Priority: 1. Use provided lead_id, 2. Get/create from backend (deterministic - ensures no duplicates)
+    // Priority: 1. Use provided lead_id (from frontend), 2. Try backend, 3. Generate in frontend (fallback)
     // IMPORTANT: We NEVER send data to Marketing Cloud without a valid lead_id
     
     console.log('=== LEAD ID VALIDATION START ===');
@@ -187,9 +187,9 @@ export async function POST(request) {
     console.log('📞 Mobile number:', mobile_number);
     
     let leadId = lead_id;
-    let leadIdSource = 'from frontend';
+    let leadIdSource = 'from frontend request';
     
-    // If lead_id not provided, MUST get it from backend (deterministic generation)
+    // If lead_id not provided, try to get it from backend first, then fallback to frontend generation
     if (!leadId) {
       if (!mobile_number) {
         console.error('❌ CRITICAL: Cannot generate lead_id - mobile_number is missing');
@@ -203,30 +203,40 @@ export async function POST(request) {
         );
       }
       
-      console.log('⚠️  Lead_ID not provided - fetching/generating deterministic lead_id from backend');
+      console.log('⚠️  Lead_ID not provided - attempting to fetch from backend first');
       console.log('🔄 This ensures one phone number = one lead_id (prevents duplicates)');
       
+      // Try backend first (if available)
       try {
         leadId = await getLeadIdFromBackend(mobile_number);
-        leadIdSource = 'from backend (deterministic)';
-        
-        if (!leadId) {
-          throw new Error('Backend returned null lead_id');
+        if (leadId) {
+          leadIdSource = 'from backend API';
+          console.log('✅ Successfully retrieved lead_id from backend:', leadId);
         }
       } catch (error) {
-        console.error('❌ CRITICAL ERROR: Failed to get/create lead_id from backend');
-        console.error('❌ Error:', error.message);
+        console.warn('⚠️  Backend API unavailable or failed:', error.message);
+        console.log('🔄 Falling back to frontend generation (should have been done already)');
+        // Don't throw error here - we'll generate in frontend
+      }
+      
+      // If still no lead_id after trying backend, frontend should have generated it
+      // This is a fallback - frontend should always provide lead_id
+      if (!leadId) {
+        console.error('❌ CRITICAL: No lead_id available');
+        console.log('⚠️  Frontend should have generated lead_id deterministically');
         console.log('🛑 BLOCKING: Cannot send data to Marketing Cloud without lead_id');
         console.log('=== LEAD ID VALIDATION FAILED ===');
         return NextResponse.json(
           { 
             success: false, 
-            error: 'Failed to generate lead_id. Cannot send data to Marketing Cloud without lead_id.',
-            details: error.message 
+            error: 'Lead ID is required. Frontend should generate it deterministically if backend is unavailable.',
+            details: 'No lead_id provided and backend API unavailable'
           },
-          { status: 500 }
+          { status: 400 }
         );
       }
+    } else {
+      console.log('✅ Using lead_id provided by frontend:', leadId);
     }
     
     // Final validation: Ensure we have a valid lead_id before proceeding
