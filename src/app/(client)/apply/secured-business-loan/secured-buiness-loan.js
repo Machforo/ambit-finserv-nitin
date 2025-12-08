@@ -16,6 +16,7 @@ import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import Script from "next/script";
 import useSubmitButton from "@/src/hooks/useSubmitButton";
+import { getOrCreateLeadIdForPhone } from "@/src/utils/leadIdGenerator";
 
 const Vyapar = ({ setNextClicked, prefilledData }) => {
   const router = useRouter();
@@ -320,24 +321,46 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           // Get lead_id from backend response (backend ensures one phone = one lead_id)
           // Check multiple possible locations in response structure
           const responseData = response?.data || response;
-          const leadId = responseData?.lead_id || responseData?.data?.lead_id || response?.lead_id;
+          let leadId = responseData?.lead_id || responseData?.data?.lead_id || response?.lead_id;
           
           // Log for debugging
           console.log('📥 Full API Response:', response);
           console.log('📋 Response Data:', responseData);
-          console.log('🆔 Lead ID extracted:', leadId);
+          console.log('🆔 Lead ID from backend:', leadId);
           console.log('🔍 Lead ID check - root:', responseData?.lead_id);
           console.log('🔍 Lead ID check - data.lead_id:', responseData?.data?.lead_id);
+
+          // If lead_id not received from backend, generate deterministically in frontend
+          if (!leadId) {
+            console.warn("⚠️ Lead ID not received from backend");
+            console.log("🔄 Generating deterministic lead_id in frontend...");
+            leadId = getOrCreateLeadIdForPhone(formData.mobile_number);
+            console.log("✅ Generated lead_id in frontend:", leadId);
+            console.log("📱 Phone number used:", formData.mobile_number);
+          } else {
+            console.log("✅ Lead ID received from backend:", leadId);
+            // Also store it in frontend mapping for consistency
+            const frontendLeadId = getOrCreateLeadIdForPhone(formData.mobile_number);
+            if (frontendLeadId !== leadId) {
+              console.log("⚠️ Frontend and backend lead_ids differ. Using backend lead_id:", leadId);
+              // Update frontend mapping to match backend
+              const mapping = JSON.parse(localStorage.getItem('ambit_phone_lead_mapping') || '{}');
+              mapping[formData.mobile_number.replace(/^\+91/, '').replace(/\s+/g, '').trim()] = leadId;
+              localStorage.setItem('ambit_phone_lead_mapping', JSON.stringify(mapping));
+            }
+          }
 
           // Marketing Cloud integration
           const sendToMarketingCloud = async () => {
             try {
               if (!leadId) {
-                console.error("❌ Lead ID not received from backend");
+                console.error("❌ CRITICAL: Lead ID is still missing after all attempts");
                 console.error("❌ Response structure:", JSON.stringify(response, null, 2));
-                console.log("⚠️ Proceeding without lead_id - Marketing Cloud API will generate one deterministically");
+                // Generate as last resort
+                leadId = getOrCreateLeadIdForPhone(formData.mobile_number);
+                console.log("🔄 Generated lead_id as last resort:", leadId);
               } else {
-                console.log("✅ Lead ID received from backend:", leadId);
+                console.log("✅ Using lead_id for Marketing Cloud:", leadId);
               }
 
               const nameParts = formData.first_name.trim().split(' ');
