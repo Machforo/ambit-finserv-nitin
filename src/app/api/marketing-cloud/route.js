@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 
-// Helper function to get lead_id from backend if not provided
+// Helper function to get or create deterministic lead_id from backend
+// This ensures one phone number always maps to one lead_id (prevents duplicates)
 async function getLeadIdFromBackend(mobileNumber) {
   try {
     // Normalize phone number (remove +91 prefix if present)
     const normalizedPhone = mobileNumber.replace(/^\+91/, '').replace(/\s+/g, '').trim();
+    
+    console.log('=== LEAD ID GENERATION START ===');
+    console.log('📞 Normalized phone number:', normalizedPhone);
     
     // Get backend URL from environment variables
     // In production, set NEXT_PUBLIC_BACKEND_URL or BACKEND_URL environment variable
@@ -14,8 +18,8 @@ async function getLeadIdFromBackend(mobileNumber) {
                          ? 'https://ambit-finserv-backend.vercel.app' 
                          : 'http://localhost:8000');
     
-    console.log('Fetching lead_id from backend for phone:', normalizedPhone);
-    console.log('Backend URL:', backendUrl);
+    console.log('🔗 Backend URL:', backendUrl);
+    console.log('📡 Calling backend API: /api/v1/loanApplications/getLeadIdByPhone');
     
     const response = await fetch(`${backendUrl}/api/v1/loanApplications/getLeadIdByPhone`, {
       method: 'POST',
@@ -27,19 +31,27 @@ async function getLeadIdFromBackend(mobileNumber) {
       }),
     });
 
+    console.log('📥 Backend API response status:', response.status);
+
     if (response.ok) {
       const data = await response.json();
-      console.log('Successfully retrieved lead_id from backend:', data.lead_id);
+      console.log('✅ Successfully retrieved/generated lead_id from backend:', data.lead_id);
+      console.log('📋 Backend response:', JSON.stringify(data, null, 2));
+      console.log('=== LEAD ID GENERATION SUCCESS ===');
       return data.lead_id;
     } else {
       const errorText = await response.text();
-      console.error('Backend API error:', response.status, errorText);
+      console.error('❌ Backend API error response:', response.status);
+      console.error('❌ Error details:', errorText);
+      console.log('=== LEAD ID GENERATION FAILED ===');
+      throw new Error(`Backend API returned ${response.status}: ${errorText}`);
     }
-    
-    return null;
   } catch (error) {
-    console.error('Error getting lead_id from backend:', error);
-    return null;
+    console.error('❌ CRITICAL ERROR: Failed to get lead_id from backend');
+    console.error('❌ Error message:', error.message);
+    console.error('❌ Error stack:', error.stack);
+    console.log('=== LEAD ID GENERATION ERROR ===');
+    throw error; // Re-throw to prevent sending data without lead_id
   }
 }
 
@@ -48,9 +60,10 @@ export async function POST(request) {
     const body = await request.json();
     const { formData } = body;
 
-    console.log('=== MARKETING CLOUD API REQUEST ===');
-    console.log('Request body:', JSON.stringify(body, null, 2));
-    console.log('Form data:', JSON.stringify(formData, null, 2));
+    console.log('=== MARKETING CLOUD API REQUEST RECEIVED ===');
+    console.log('📥 Request received at:', new Date().toISOString());
+    console.log('📋 Request body:', JSON.stringify(body, null, 2));
+    console.log('📋 Form data:', JSON.stringify(formData, null, 2));
     console.log('=== END REQUEST DATA ===');
 
     if (!formData) {
@@ -125,9 +138,11 @@ export async function POST(request) {
       dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_DE/rowset",
     };
 
-    console.log('Starting Marketing Cloud authentication...');
+    // Step 1: Authenticate with Marketing Cloud
+    console.log('=== MARKETING CLOUD AUTHENTICATION START ===');
+    console.log('🔐 Starting Marketing Cloud authentication...');
+    console.log('🔗 Auth URL:', MARKETING_CLOUD_CONFIG.authUrl);
 
-    // Step 1: Get access token
     const authResponse = await fetch(MARKETING_CLOUD_CONFIG.authUrl, {
       method: 'POST',
       headers: {
@@ -141,37 +156,98 @@ export async function POST(request) {
       }),
     });
 
+    console.log('📥 Authentication response status:', authResponse.status);
+
     if (!authResponse.ok) {
       const errorText = await authResponse.text();
-      console.error('Marketing Cloud authentication failed:', errorText);
+      console.error('❌ Marketing Cloud authentication failed');
+      console.error('❌ Status:', authResponse.status);
+      console.error('❌ Error:', errorText);
+      console.log('=== MARKETING CLOUD AUTHENTICATION FAILED ===');
       throw new Error(`Authentication failed: ${authResponse.status} - ${errorText}`);
     }
 
     const authData = await authResponse.json();
-    console.log('Marketing Cloud authentication successful');
+    console.log('✅ Marketing Cloud authentication successful');
+    console.log('🔑 Access token received:', !!authData.access_token);
+    console.log('=== MARKETING CLOUD AUTHENTICATION SUCCESS ===');
 
     if (!authData.access_token) {
+      console.error('❌ CRITICAL: No access token received from Marketing Cloud');
       throw new Error('No access token received from Marketing Cloud');
     }
 
-    // Step 2: Get lead_id - ensure one phone number = one lead_id
-    // Priority: 1. Use provided lead_id, 2. Get from backend mapping, 3. Generate new (shouldn't happen)
+    // Step 2: Get or create deterministic lead_id - CRITICAL: No data sent without lead_id
+    // Priority: 1. Use provided lead_id, 2. Get/create from backend (deterministic - ensures no duplicates)
+    // IMPORTANT: We NEVER send data to Marketing Cloud without a valid lead_id
+    
+    console.log('=== LEAD ID VALIDATION START ===');
+    console.log('🔍 Checking for lead_id in request...');
+    console.log('📋 Provided lead_id:', lead_id || 'NOT PROVIDED');
+    console.log('📞 Mobile number:', mobile_number);
+    
     let leadId = lead_id;
+    let leadIdSource = 'from frontend';
     
-    if (!leadId && mobile_number) {
-      // If lead_id not provided, get it from backend (ensures phone-to-lead mapping)
-      console.log('Lead_ID not provided, fetching from backend for phone:', mobile_number);
-      leadId = await getLeadIdFromBackend(mobile_number);
-    }
-    
-    // Fallback: generate new lead_id only if backend call failed (shouldn't happen in normal flow)
+    // If lead_id not provided, MUST get it from backend (deterministic generation)
     if (!leadId) {
-      console.warn('Warning: Could not get lead_id from backend, generating temporary one');
-      leadId = Math.floor(100000 + Math.random() * 900000).toString();
+      if (!mobile_number) {
+        console.error('❌ CRITICAL: Cannot generate lead_id - mobile_number is missing');
+        console.log('=== LEAD ID VALIDATION FAILED ===');
+        return NextResponse.json(
+          { 
+            success: false, 
+            error: 'Cannot proceed: mobile_number is required to generate lead_id' 
+          },
+          { status: 400 }
+        );
+      }
+      
+      console.log('⚠️  Lead_ID not provided - fetching/generating deterministic lead_id from backend');
+      console.log('🔄 This ensures one phone number = one lead_id (prevents duplicates)');
+      
+      try {
+        leadId = await getLeadIdFromBackend(mobile_number);
+        leadIdSource = 'from backend (deterministic)';
+        
+        if (!leadId) {
+          throw new Error('Backend returned null lead_id');
+        }
+      } catch (error) {
+        console.error('❌ CRITICAL ERROR: Failed to get/create lead_id from backend');
+        console.error('❌ Error:', error.message);
+        console.log('🛑 BLOCKING: Cannot send data to Marketing Cloud without lead_id');
+        console.log('=== LEAD ID VALIDATION FAILED ===');
+        return NextResponse.json(
+          { 
+            success: false, 
+            error: 'Failed to generate lead_id. Cannot send data to Marketing Cloud without lead_id.',
+            details: error.message 
+          },
+          { status: 500 }
+        );
+      }
     }
     
-    console.log('Lead_ID being used:', leadId);
-    console.log('Lead_ID source:', lead_id ? 'from frontend' : (leadId ? 'from backend mapping' : 'generated (fallback)'));
+    // Final validation: Ensure we have a valid lead_id before proceeding
+    if (!leadId || leadId.trim() === '') {
+      console.error('❌ CRITICAL: Lead_ID is empty or invalid');
+      console.log('🛑 BLOCKING: Cannot send data to Marketing Cloud without valid lead_id');
+      console.log('=== LEAD ID VALIDATION FAILED ===');
+      return NextResponse.json(
+        { 
+          success: false, 
+          error: 'Invalid lead_id. Cannot send data to Marketing Cloud.' 
+        },
+        { status: 400 }
+      );
+    }
+    
+    console.log('✅ Lead_ID validated successfully');
+    console.log('🆔 Lead_ID value:', leadId);
+    console.log('📍 Lead_ID source:', leadIdSource);
+    console.log('✅ Proceeding to Marketing Cloud integration...');
+    console.log('=== LEAD ID VALIDATION SUCCESS ===');
     
     // Log All_Docs_Collected value for debugging
     console.log('All_Docs_Collected value from formData:', All_Docs_Collected);
@@ -278,9 +354,20 @@ export async function POST(request) {
       }
     ];
 
-    console.log('Marketing Cloud Data Extension Payload:', JSON.stringify(dataExtensionPayload, null, 2));
+    console.log('=== MARKETING CLOUD DATA PREPARATION ===');
+    console.log('📦 Data Extension Payload prepared');
+    console.log('🆔 Lead_ID in payload:', leadId);
+    console.log('📋 Full payload:', JSON.stringify(dataExtensionPayload, null, 2));
+    console.log('=== END DATA PREPARATION ===');
 
     // Step 4: Send data to Marketing Cloud Data Extension
+    // CRITICAL: We only reach here if we have a valid lead_id
+    console.log('=== SENDING TO MARKETING CLOUD ===');
+    console.log('🚀 Initiating Marketing Cloud API call...');
+    console.log('🔗 Endpoint:', MARKETING_CLOUD_CONFIG.dataExtensionUrl);
+    console.log('🆔 Lead_ID being sent:', leadId);
+    console.log('✅ Access token available:', !!authData.access_token);
+    
     const apiResponse = await fetch(MARKETING_CLOUD_CONFIG.dataExtensionUrl, {
       method: 'POST',
       headers: {
@@ -290,16 +377,24 @@ export async function POST(request) {
       body: JSON.stringify(dataExtensionPayload),
     });
 
-    console.log('Marketing Cloud API response status:', apiResponse.status);
+    console.log('📥 Marketing Cloud API response status:', apiResponse.status);
+    console.log('📥 Marketing Cloud API response headers:', Object.fromEntries(apiResponse.headers.entries()));
 
     if (!apiResponse.ok) {
       const errorText = await apiResponse.text();
-      console.error('Marketing Cloud API error:', errorText);
+      console.error('❌ Marketing Cloud API error response');
+      console.error('❌ Status:', apiResponse.status);
+      console.error('❌ Error details:', errorText);
+      console.log('=== MARKETING CLOUD SEND FAILED ===');
       throw new Error(`Marketing Cloud API failed: ${apiResponse.status} - ${errorText}`);
     }
 
     const apiData = await apiResponse.json();
-    console.log('Marketing Cloud API success response:', apiData);
+    console.log('✅ Marketing Cloud API success response received');
+    console.log('📋 Response data:', JSON.stringify(apiData, null, 2));
+    console.log('🆔 Lead_ID sent to Marketing Cloud:', leadId);
+    console.log('✅ Data successfully sent to Marketing Cloud');
+    console.log('=== MARKETING CLOUD SEND SUCCESS ===');
 
     return NextResponse.json({
       success: true,
@@ -310,7 +405,11 @@ export async function POST(request) {
     });
 
   } catch (error) {
-    console.error('Marketing Cloud API Error:', error);
+    console.error('=== MARKETING CLOUD API ERROR ===');
+    console.error('❌ Error occurred:', error.message);
+    console.error('❌ Error stack:', error.stack);
+    console.error('❌ Full error object:', error);
+    console.log('=== END ERROR LOG ===');
     return NextResponse.json(
       { 
         success: false, 
