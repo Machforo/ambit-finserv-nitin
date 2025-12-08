@@ -318,14 +318,26 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           localStorage.setItem("thankyou", "form");
 
           // Get lead_id from backend response (backend ensures one phone = one lead_id)
-          const leadId = response?.data?.lead_id || response?.lead_id || response?.data?.data?.lead_id;
+          // Check multiple possible locations in response structure
+          const responseData = response?.data || response;
+          const leadId = responseData?.lead_id || responseData?.data?.lead_id || response?.lead_id;
+          
+          // Log for debugging
+          console.log('📥 Full API Response:', response);
+          console.log('📋 Response Data:', responseData);
+          console.log('🆔 Lead ID extracted:', leadId);
+          console.log('🔍 Lead ID check - root:', responseData?.lead_id);
+          console.log('🔍 Lead ID check - data.lead_id:', responseData?.data?.lead_id);
 
           // Marketing Cloud integration
           const sendToMarketingCloud = async () => {
             try {
               if (!leadId) {
-                console.error("Lead ID not received from backend");
-                return;
+                console.error("❌ Lead ID not received from backend");
+                console.error("❌ Response structure:", JSON.stringify(response, null, 2));
+                console.log("⚠️ Proceeding without lead_id - Marketing Cloud API will generate one deterministically");
+              } else {
+                console.log("✅ Lead ID received from backend:", leadId);
               }
 
               const nameParts = formData.first_name.trim().split(' ');
@@ -334,26 +346,39 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               
               const payload = {
                 formData: {
-            ...formData,
+                  ...formData,
                   firstName,
                   lastName,
                   mobile_number: `+91${formData.mobile_number}`,
-                  lead_id: leadId, // Use lead_id from backend
-            utm_source: source,
-            utm_medium: medium,
-            utm_campaign: campaign,
-          },
+                  lead_id: leadId || null, // Pass lead_id if available, null otherwise (Marketing Cloud will generate)
+                  utm_source: source,
+                  utm_medium: medium,
+                  utm_campaign: campaign,
+                },
               };
               
-              await fetch("/api/marketing-cloud", {
+              console.log("📤 Sending to Marketing Cloud with payload:", {
+                ...payload,
+                formData: { ...payload.formData, mobile_number: payload.formData.mobile_number } // Log without sensitive data
+              });
+              
+              const marketingCloudResponse = await fetch("/api/marketing-cloud", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
                 },
                 body: JSON.stringify(payload),
               });
+
+              if (marketingCloudResponse.ok) {
+                const mcData = await marketingCloudResponse.json();
+                console.log("✅ Marketing Cloud response:", mcData);
+              } else {
+                const errorText = await marketingCloudResponse.text();
+                console.error("❌ Marketing Cloud error:", errorText);
+              }
             } catch (error) {
-              console.error("Marketing Cloud error:", error);
+              console.error("❌ Marketing Cloud error:", error);
             }
           };
 
