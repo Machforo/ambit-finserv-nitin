@@ -323,9 +323,9 @@ function HeroSectionMobile({
               color="red"
               size={25}
               onClick={() => {
-                router.push("/#loanCalculator").then(() => {
+                router.push("/#loancalculator").then(() => {
                   const headerOffset = 220;
-                  const section = document.getElementById("loanCalculator");
+                  const section = document.getElementById("loancalculator");
                   if (section) {
                     const elementPosition = section.getBoundingClientRect().top;
                     const offsetPosition =

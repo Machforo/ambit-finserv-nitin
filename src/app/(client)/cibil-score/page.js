@@ -944,8 +944,8 @@ const CibilScore = () => {
         <div className="flex justify-center items-center">
           <form onSubmit={handleSubmit} className="bg-white w-full ">
             <div className="flex sm:flex-row flex-col py-7 sm:gap-10">
-              <div className="flex gap-4 mb-4">
-                <p>Gender</p>
+              <div className="flex gap-4 mb-4 items-center">
+                <p className="text-black text-[16px]">Gender</p>
                 <label className="flex items-center gap-2 text-gray-700 peer-checked:text-red-500">
                   <input
                     type="radio"
@@ -956,20 +956,20 @@ const CibilScore = () => {
                     className="peer hidden"
                   />
                   <span
-                    className={`w-4 h-4 border-2 border-gray-500 rounded-full flex items-center justify-center ${
+                    className={`w-6 h-6 border-2 border-gray-500 rounded-full flex items-center justify-center ${
                       formData.gender === "Male" ? "border-red-500" : ""
                     }`}
                   >
                     {formData.gender === "Male" && (
-                      <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                      <span className="w-3 h-3 bg-red-500 rounded-full"></span>
                     )}
                   </span>
                   <span
-                    className={
+                    className={`text-[16px] ${
                       formData.gender === "Male"
                         ? "text-red-500"
                         : "text-gray-700"
-                    }
+                    }`}
                   >
                     Male
                   </span>
@@ -985,20 +985,20 @@ const CibilScore = () => {
                     className="peer hidden"
                   />
                   <span
-                    className={`w-4 h-4 border-2 border-gray-500 rounded-full flex items-center justify-center ${
+                    className={`w-6 h-6 border-2 border-gray-500 rounded-full flex items-center justify-center ${
                       formData.gender === "Female" ? "border-red-500" : ""
                     }`}
                   >
                     {formData.gender === "Female" && (
-                      <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                      <span className="w-3 h-3 bg-red-500 rounded-full"></span>
                     )}
                   </span>
                   <span
-                    className={
+                    className={`text-[16px] ${
                       formData.gender === "Female"
                         ? "text-red-500"
                         : "text-gray-700"
-                    }
+                    }`}
                   >
                     Female
                   </span>

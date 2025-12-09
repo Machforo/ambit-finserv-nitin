@@ -9,6 +9,9 @@ const BranchLocator = ({ branchAddress }) => {
   console.log(branchAddress, "branchAddress");
   const [Address, setAddress] = useState(undefined);
   const [cityName, setCityName] = useState(undefined);
+  // NEW: State to hold the specific branch address text
+  const [fullAddress, setFullAddress] = useState(undefined);
+  
   const [isOpen, setOpen] = useState({});
   const [selectedCity, setSelectedCity] = useState({});
   const [locationList, setLocationList] = useState();
@@ -60,11 +63,29 @@ const BranchLocator = ({ branchAddress }) => {
   const uniqueStates = Array.from(
     new Set(branchAddress.map((item) => item.state))
   );
+
   // Function to handle city selection
   const handleCitySelect = (city, state) => {
     setOpen(false);
     setAddress(city);
     setCityName(state);
+
+    // NEW LOGIC: Find the specific address for the selected city and state
+    const matchedBranch = branchAddress.find((item) => {
+      const isStateMatch = item.state === state;
+      const isCityMatch = Array.isArray(item.branch_location)
+        ? item.branch_location.includes(city)
+        : item.branch_location === city;
+      return isStateMatch && isCityMatch;
+    });
+
+    if (matchedBranch) {
+      setFullAddress(matchedBranch.branch_address);
+    } else {
+      setFullAddress("");
+    }
+    // END NEW LOGIC
+
     const Section = document.getElementById("location");
     if (Section) {
       var headerOffset = 150;
@@ -285,14 +306,17 @@ const BranchLocator = ({ branchAddress }) => {
                 id="location"
                 className="md:w-[350px] w-[150px] mt-10 absolute right-0 md:-right-20 top-52 md:top-44   "
               >
-                <h2 class="text-base md:text-2xl font-bold">{cityName}</h2>
-                {cityName && (
-                  <p class="text-sm md:text-lg font-medium mt-1">
-                    Ambit Finvest Pvt. Ltd.
+                {/* SWAPPED: Address (City) is now at the top in H2, cityName (State) is below in P */}
+                <h2 className="text-base md:text-2xl font-bold">{Address}</h2>
+                <p className="text-sm md:text-lg font-medium mt-1">{cityName}</p>
+                
+                {/* Full Address Display */}
+                {fullAddress && (
+                  <p className="text-sm md:text-base text-gray-600 mt-2 whitespace-pre-line">
+                    {fullAddress}
                   </p>
                 )}
 
-                <p class="text-sm md:text-lg font-medium mt-1">{Address}</p>
                 {Address && (
                   <button type="button" className=" mt-4">
                     <a
@@ -306,32 +330,6 @@ const BranchLocator = ({ branchAddress }) => {
                   </button>
                 )}
               </div>
-              {/* <div className="absolute -bottom-24 -right-4 md:bottom-0 md:right-0">
-                <table className="table-auto border-collapse border border-gray-300">
-                  <thead>
-                    <tr>
-                      <th className="border border-gray-300 md:px-2 py-1">
-                        State
-                      </th>
-                      <th className="border border-gray-300 md:px-2 py-1">
-                        No. of Branches
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {locationList?.map((location, index) => (
-                      <tr key={index}>
-                        <td className="border border-gray-300 md:px-2 ">
-                          {location.state}
-                        </td>
-                        <td className="border border-gray-300 md:px-2 ">
-                          {location.count}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div> */}
             </div>
           </div>
         </div>

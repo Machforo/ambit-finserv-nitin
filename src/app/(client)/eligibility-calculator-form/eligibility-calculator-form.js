@@ -918,7 +918,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
           {/* Header Section */}
           <div className="text-center mb-12 mt-12">
             <h4 className="text-2xl md:text-2xl font-bold text-gray-900 mb-4">
-              Check Your Loan
+              Check Your Business Loan
               <span className="block text-red-600">Eligibility</span>
             </h4>
             <p className="text-lg text-gray-600 max-w-xl mx-auto">
