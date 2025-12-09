@@ -1144,17 +1144,13 @@ const CibilScore = () => {
               I have read, understood, and agree to the Terms & Conditions
             </label>
 
-            <div>
-              <Image src={CibilLogo} width={100} height={100} />
-            </div>
-
             {/* Consent Withdrawal Button */}
 
             <div className="flex justify-center mt-5 items-center">
               <button
                 type="submit"
                 disabled={loading}
-                className={`py-2 px-8 rounded text-white font-medium transition-all duration-200 ${
+                className={`py-2 px-20 rounded text-white font-medium transition-all duration-200 ${
                   loading
                     ? "bg-gray-400 cursor-not-allowed"
                     : "bg-red-500 hover:bg-red-600"
@@ -1188,6 +1184,13 @@ const CibilScore = () => {
                 )}
               </button>
             </div>
+
+            <div>
+              <Image src={CibilLogo} width={100} height={100} />
+            </div>
+
+
+
           </form>
         </div>
       </div>
