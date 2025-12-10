@@ -100,21 +100,21 @@ export default function Footer() {
               <div className="text-2xl text-left">Quick Links</div>
               <div>
                 <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
-                  <FooterItem title={"About Us"} link="/about-us" />
-                  <FooterItem title={"Investors"} link="/regulatory-information" />
-                  <FooterItem title={"Leadership Team"} link="/team" />
-                  <FooterItem title={"News"} link="/news" />
-                  <FooterItem title={"Blogs"} link="/blog" />
-                  <FooterItem title={"Careers"} link="/career" />
+                  <FooterItem title={"About Us"} link="/about-us" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem title={"Investors"} link="/regulatory-information" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem title={"Leadership Team"} link="/team" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem title={"News"} link="/news" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem title={"Blogs"} link="/blog" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem title={"Careers"} link="/career" className="hover:text-[#F30402]" disableUnderline />
                   {/* <FooterItem title={"Awards"} link="/awards" /> */}
-                  <FooterItem title={"E-auction"} link="/e-auction" />
-                  <FooterItem title={"Pay EMI"} link="/payment-via-emi" />
+                  <FooterItem title={"E-auction"} link="/e-auction" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem title={"Pay EMI"} link="/payment-via-emi" className="hover:text-[#F30402]" disableUnderline />
                   
                   <li className=" w-52  ">
                     <div className="w-fit relative cursor-pointer">
                       <div
                         onClick={() => router.push("/nach-mandate")}
-                        className="before:absolute before:-bottom-[0px] before:left-0 before:w-[0%] before:h-[2px] before:bg-black before:transition-all before:duration-300 hover:before:w-[100%]"
+                        className="hover:text-[#F30402] transition-colors"
                       >
                         Nach Mandate
                       </div>
@@ -131,14 +131,20 @@ export default function Footer() {
                     <FooterItem
                       title={"Secured Business Loan"}
                       link="/secured-business-loan"
+                      className="hover:text-[#F30402]"
+                      disableUnderline
                     />
                     <FooterItem
                       title={"Unsecured Business Loan"}
                       link="/unsecured-business-loan"
+                      className="hover:text-[#F30402]"
+                      disableUnderline
                     />
                     <FooterItem
                       title={"Used Vehicle Loan"}
                       link="/used-commercial-vehicle-loan"
+                      className="hover:text-[#F30402]"
+                      disableUnderline
                     />
                   </ul>
                 </div>

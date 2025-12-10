@@ -25,8 +25,19 @@ const ThankYouPage = () => {
   const searchParams = useSearchParams();
   const [showTracking, setShowTracking] = useState(false);
   const [trackingData, setTrackingData] = useState(null);
+  const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
+    // Gate access: only allow if a recent form set the flag
+    const flag = typeof window !== "undefined" ? localStorage.getItem("thankyou") : null;
+    if (flag !== "form") {
+      window.location.replace("/");
+      return;
+    }
+    setAuthorized(true);
+    // Clear the flag so direct revisits require a new form submit
+    localStorage.removeItem("thankyou");
+
     setMessage(
       "Thank you for submitting your details! Our representative will reach out shortly from +1409331009. Kindly save this number to recognize the call."
     );
@@ -72,6 +83,10 @@ const ThankYouPage = () => {
   const handleSaveContact = () => {
     window.location.href = "tel:+1409331009";
   };
+
+  if (!authorized) {
+    return null;
+  }
 
   return (
     <div
