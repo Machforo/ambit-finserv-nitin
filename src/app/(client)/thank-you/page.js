@@ -38,6 +38,15 @@ const ThankYouPage = () => {
     // Clear the flag so direct revisits require a new form submit
     localStorage.removeItem("thankyou");
 
+    // --- ADDED: Google Ads Conversion Event ---
+    // We check if 'gtag' exists on the window to prevent errors if adblockers block it
+    if (typeof window !== "undefined" && window.gtag) {
+      window.gtag('event', 'conversion', {
+        'send_to': 'AW-11050235143/fi_LCL7Wk9AbEIfqlJUp'
+      });
+    }
+    // ------------------------------------------
+
     setMessage(
       "Thank you for submitting your details! Our representative will reach out shortly from +1409331009. Kindly save this number to recognize the call."
     );
