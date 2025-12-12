@@ -3,7 +3,7 @@ import banner from "@/src/assets/images/par.png";
 import HeroSection from "@/src/components/heroSection";
 import VyaparLoanComponentCard from "@/src/components/vyaparLoanComponentCard";
 import BackToTop from "@/src/components/BackToTop";
-import Script from "next/script";
+// Removed "import Script" to ensure Server-Side Rendering of Schema
 
 export const metadata = {
   title: "Secured Business Loan Up To 3 Crore | Apply Online",
@@ -39,81 +39,10 @@ const LoanPage = () => {
     },
   ];
 
-  const productSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    name: "Secured Business Loans",
-    image:
-      "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpar.413f33af.png&w=3840&q=75",
-    description:
-      "Ambit Finvest offers secured business loans with competitive interest rates. Perfect for businesses seeking financing secured against property or assets. Quick approval and flexible terms.",
-    brand: {
-      "@type": "Brand",
-      name: "Ambit Finvest",
-      logo: "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
-    },
-    offers: {
-      "@type": "Offer",
-      url: "https://finvest.ambit.co/secured-business-loan",
-      priceCurrency: "INR",
-      price: "0",
-      priceValidUntil: "2024-12-31",
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        name: "Ambit Finvest",
-      },
-    },
-  };
-
-  const articleSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Article",
-    headline: "Secured Business Loans in India",
-    image:
-      "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpar.413f33af.png&w=3840&q=75",
-    author: {
-      "@type": "Person",
-      name: "Preeti",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Ambit Finvest",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
-      },
-    },
-    datePublished: "2024-08-21",
-    description:
-      "Explore how secured business loans from Ambit Finvest can help your business grow. Learn about low secured commercial loan rates, Vyapar loans, and financing options secured against property or assets.",
-    articleBody:
-      "Secured business loans are a reliable way to finance your business, using property or assets as collateral. Ambit Finvest offers competitive secured commercial loan rates and flexible terms to help your business thrive. Whether you're looking for a Vyapar loan or a loan secured against assets, our quick approval process and minimal documentation make it easier for you to get the funding you need.",
-    keywords:
-      "secured business loans, secured loans for business, business loans secured against property, business loans secured against assets, secured commercial loan rates, secured and unsecured business loans, Vyapar Loan",
-  };
-
-  const faqAndBreadcrumbSchema = {
+  // Merged Schema using @graph
+  const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://finvest.ambit.co/",
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Secured Business Loan",
-            "item": "https://finvest.ambit.co/secured-business-loan",
-          },
-        ],
-      },
       {
         "@type": "FAQPage",
         "mainEntity": [
@@ -122,85 +51,82 @@ const LoanPage = () => {
             "name": "What is a secured business loan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "A secured business loan is a type of loan where the borrower provides collateral, such as property or equipment, to secure the loan. If the borrower defaults, the lender can seize the collateral to recover the loan amount.",
-            },
+              "text": "It is a business loan against property, where you pledge an asset as collateral. If you default, the lender can take the collateral to recover the loan."
+            }
           },
           {
             "@type": "Question",
             "name": "How does a secured business loan work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "In a secured business loan, the borrower pledges an asset as collateral. The lender evaluates the collateral's value and approves the loan based on this assessment, often offering lower interest rates due to reduced risk.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "What types of collateral can be used for a secured business loan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text":
-                "Typical collateral for a secured business loan includes real estate, equipment, inventory, and vehicles. Personal assets like houses or land can also be used, depending on the lender's terms.",
-            },
+              "text": "The borrower gives collateral, such as property or equipment, to secure the loan. Then the lender assesses the value of the collateral and approves the secured loan for business based on this, often offering a lower interest rate due to reduced risk."
+            }
           },
           {
             "@type": "Question",
             "name": "Who is eligible for a secured business loan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Established businesses with valuable assets are typically eligible for secured business loans. Startups may also qualify if they can provide sufficient collateral to secure the loan.",
-            },
+              "text": "Typically, established businesses with valuable assets to pledge are eligible. Startups may also be eligible if they have assets to offer as collateral."
+            }
           },
           {
             "@type": "Question",
-            "name": "What is the interest rate for a secured business loan?",
+            "name": "What types of collateral can be used for a secured business loan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Interest rates for secured business loans vary depending on the lender, the value of the collateral, and the borrower's credit profile. Generally, rates range from 8% to 15% annually in India.",
-            },
+              "text": "Common collateral includes real estate, equipment, inventory, vehicles, and other business assets. In some cases, personal assets, houses, flats, lands, etc. can also be used."
+            }
           },
           {
             "@type": "Question",
-            "name": "Can I get a secured business loan for my startup?",
+            "name": "What is the typical interest rate for a secured business loan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Yes, startups can apply for secured business loans if they have valuable assets to offer as collateral. Lenders will evaluate the collateral before approving the loan.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "How can I apply for a secured business loan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text":
-                "You can apply for a secured business loan either online or offline. For online applications, visit the lender's website and fill out the application form. For offline applications, you can visit a branch or contact the lender's customer support.",
-            },
-          },
-        ],
+              "text": "Interest rates vary based on the lender, collateral, and borrower’s credit score but generally range from 8% to 15% annually in India."
+            }
+          }
+        ]
       },
-    ],
+      {
+        "@type": "LocalBusiness",
+        "name": "finvest.ambit",
+        "image": "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmain-ambit.2d6d9591.png&w=1200&q=75",
+        "@id": "",
+        "url": "https://finvest.ambit.co/secured-business-loan",
+        "telephone": "9115998000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East, Mumbai-400093",
+          "addressLocality": "Andheri East",
+          "postalCode": "400093",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "FinancialService",
+        "name": "finvest.ambit",
+        "image": "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmain-ambit.2d6d9591.png&w=1200&q=75",
+        "@id": "",
+        "url": "https://finvest.ambit.co/secured-business-loan",
+        "telephone": "9115998000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East, Mumbai-400093",
+          "addressLocality": "Andheri East",
+          "postalCode": "400093",
+          "addressCountry": "IN"
+        }
+      }
+    ]
   };
 
   return (
     <>
-      <Script
-        id="product-schema-secured-business-loan"
+      {/* Standard HTML Script tag used here to ensure the Schema is present in the initial HTML document */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <Script
-        id="article-schema-secured-business-loan"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <Script
-        id="faq-breadcrumb-schema-secured-business-loan"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqAndBreadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       <BackToTop />
