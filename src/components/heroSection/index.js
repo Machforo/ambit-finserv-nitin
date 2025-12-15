@@ -298,7 +298,13 @@ function HeroSection({
             onMouseLeave={() => setCall(false)}
             className="border-[1px] border-red-500 bg-white rounded-xl z-10  px-2 py-2 "
           >
-            <IoCallOutline color="red" size={25} />
+            <IoCallOutline
+              color="red"
+              size={25}
+              onClick={() => {
+                window.location.href = "tel:+919015790157";
+              }}
+            />
           </div>
         </div>
         <div
@@ -326,7 +332,7 @@ function HeroSection({
               color="red"
               size={25}
               onClick={() => {
-                router.push("/#loancalculator").then(() => {
+                router.push("/eligibility-calculator-form").then(() => {
                   const headerOffset = 220;
                   const section = document.getElementById("loancalculator");
                   if (section) {
@@ -366,7 +372,13 @@ function HeroSection({
             onMouseLeave={() => setContact(false)}
             className="border-[1px] border-red-500 bg-white rounded-xl z-10  px-2 py-2 "
           >
-            <LiaUserCheckSolid color="red" size={25} />
+            <LiaUserCheckSolid
+              color="red"
+              size={25}
+              onClick={() => {
+                window.location.href = "tel:02263108701";
+              }}
+            />
           </div>
         </div>
       </div>
