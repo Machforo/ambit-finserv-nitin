@@ -25,19 +25,8 @@ const ThankYouPage = () => {
   const searchParams = useSearchParams();
   const [showTracking, setShowTracking] = useState(false);
   const [trackingData, setTrackingData] = useState(null);
-  const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    // Gate access: only allow if a recent form set the flag
-    const flag = typeof window !== "undefined" ? localStorage.getItem("thankyou") : null;
-    if (flag !== "form") {
-      window.location.replace("/");
-      return;
-    }
-    setAuthorized(true);
-    // Clear the flag so direct revisits require a new form submit
-    localStorage.removeItem("thankyou");
-
     // --- ADDED: Google Ads Conversion Event ---
     // We check if 'gtag' exists on the window to prevent errors if adblockers block it
     if (typeof window !== "undefined" && window.gtag) {
@@ -92,10 +81,6 @@ const ThankYouPage = () => {
   const handleSaveContact = () => {
     window.location.href = "tel:+1409331009";
   };
-
-  if (!authorized) {
-    return null;
-  }
 
   return (
     <div
