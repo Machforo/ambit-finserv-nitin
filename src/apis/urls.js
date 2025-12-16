@@ -1,8 +1,8 @@
 import { add } from "date-fns";
 
-export const apiBaseUrl = "https://ambit-finserv-backend.vercel.app";
+//export const apiBaseUrl = "https://ambit-finserv-backend.vercel.app";
 // export const apiBaseUrl = "https://dev.3.108.103.172.nip.io";
-// export const apiBaseUrl = "http://localhost:8000";
+export const apiBaseUrl = "http://localhost:8000";
 // export const apiBaseUrl = "https://main.d1dq0tgcmdwyvd.amplifyapp.com";
 
 const apiUrls = {
@@ -346,3 +346,4 @@ const apiUrls = {
 };
 
 export default apiUrls;
+// export { apiBaseUrl };

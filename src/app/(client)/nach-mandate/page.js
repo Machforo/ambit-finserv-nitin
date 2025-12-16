@@ -200,31 +200,11 @@ const NachComponent = () => {
       return;
     }
 
-    const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-    setOtp(generatedOtp);
-    let url;
-    if (nachMandate === "cancel") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is :${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    }
-    if (nachMandate === "stop") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Suspending NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    }
-    if (nachMandate === "amend") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Amend NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    }
-    if (nachMandate === "create") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password to Create NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    }
-
     try {
-      const response = await axios.get(url);
-      console.log("OTP sent successfully:", response);
+      // Request backend to generate & send OTP. Backend enforces rate limits.
+      const { requestOtp } = await import("../../services/otpService");
+      await requestOtp(mobile, "nach-mandate");
       setOtpSent(true);
-    } catch (error) {
-      console.log(error, "nachotp");
-    } finally {
-      setOtpSent(true);
-
       toast.success("OTP Sent Successfully!", {
         position: "top-center",
         autoClose: 6000,
@@ -235,6 +215,9 @@ const NachComponent = () => {
         progress: undefined,
         style: { marginTop: "60px" },
       });
+    } catch (error) {
+      console.error("nachotp error", error);
+      toast.error(error.message || "Failed to send OTP");
     }
   };
 

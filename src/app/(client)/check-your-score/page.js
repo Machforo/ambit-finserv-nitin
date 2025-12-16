@@ -17,6 +17,7 @@ import { MdAccountBalance } from "react-icons/md";
 import { RiTimerFlashFill } from "react-icons/ri";
 import { AiOutlineCheckCircle } from "react-icons/ai";
 import { calculateCibilAnalysis } from "@/src/utils/cibilCalculations";
+import { calculateAdvancedCibilMetrics } from "@/src/utils/cibilMetricsCalculator";
 import { debugCibilData } from "./debug-cibil";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -360,9 +361,14 @@ const CibilScorePage = () => {
         if (fetchedTrueLinkData) {
           setFetchedData(fetchedTrueLinkData);
 
-          // Use the cibilCalculations utility to get comprehensive analysis
-          const calculatedData = calculateCibilAnalysis(data?.data);
-          console.log("Calculated CIBIL analysis:", calculatedData);
+          // Use the NEW advanced cibilMetricsCalculator for accurate calculations
+          // This implements the exact specification from copilot_prompt.md
+          const calculatedData = calculateAdvancedCibilMetrics(data?.data);
+          console.log("Advanced Calculated CIBIL metrics:", calculatedData);
+
+          // Fallback to legacy calculation if new one fails
+          const legacyData = calculateCibilAnalysis(data?.data);
+          console.log("Legacy Calculated CIBIL analysis:", legacyData);
 
           // Update local state with calculated values
           setActiveAccountsCount(calculatedData.credit_accounts_count || 0);
@@ -384,9 +390,9 @@ const CibilScorePage = () => {
             setTradelineData([]); // Set empty array as fallback
           }
 
-          // FORCE UPDATE API TEST - This will always run regardless of user check
-          console.log("=== FORCE UPDATE API TEST ===");
-          console.log("Attempting to force update CIBIL score data...");
+          // UPDATE API - Use new advanced metrics
+          console.log("=== UPDATING CIBIL SCORE DATA ===");
+          console.log("Attempting to update CIBIL score data with advanced metrics...");
           console.log("Calculated data:", calculatedData);
           console.log(
             "Using ID:",

@@ -15,6 +15,7 @@ import EligibilityCalculator from "@/src/components/EligibilityCalculator/Eligib
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import { apiBaseUrl } from "@/src/apis/urls";
 import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
 import Script from "next/script";
@@ -101,10 +102,17 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
   const campaign = searchParams.get("utm_campaign") || " ";
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
+  const [otpToken, setOtpToken] = useState(null);
+  const [otpCountdown, setOtpCountdown] = useState(0);
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [otp, setOtp] = useState();
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
+  const [verifiedMobile, setVerifiedMobile] = useState("");
+  const lastOtpAttemptRef = useRef(null);
+  const otpSessionRef = useRef({ mobile: "", requested: false, lastSentAt: 0 });
   const [isOpenModal, setOpenModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showCalculator, setShowCalculator] = useState(false);
@@ -548,31 +556,8 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
   };
 
   const handleOtpChange = (e) => {
-    const value = e.target.value;
+    const value = e.target.value.replace(/\D/g, "").slice(0, 6);
     setEnteredOtp(value);
-
-    // Auto-verify when 4 digits are entered
-    if (value.length === 4) {
-      if (value == otp) {
-        setOtpVerification(true);
-        // toast.success("OTP Verified Successfully!");
-        // Track successful OTP verification
-        trackClarityEvent("otpVerified", { 
-          loanType: formData.loan_type,
-          verificationMethod: "sms"
-        });
-      } else {
-        setOtpVerification(false);
-        // toast.error("Invalid OTP. Please try again.");
-        // Track failed OTP verification
-        trackClarityEvent("otpVerificationFailed", { 
-          loanType: formData.loan_type,
-          verificationMethod: "sms"
-        });
-      }
-    } else {
-      setOtpVerification(false);
-    }
   };
 
   const originalHandleSubmit = async (e) => {
@@ -698,6 +683,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     if (
       !enteredOtp ||
       enteredOtp.toString().trim() === "" ||
+      enteredOtp.length !== 6 ||
       !otpVerification
     ) {
       return false;
@@ -762,83 +748,68 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
     { value: "Puducherry", label: "Puducherry" },
   ];
 
-  useEffect(() => {
-    const sendOtp = async () => {
-      if (
-        isValidMobile(formData.phone_number) &&
-        !otpSent &&
-        formData.phone_number.length === 10
-      ) {
-        // try {
-        //   postQuery({
-        //     url: apiUrls?.loanApplications?.checkLoanApplications,
-        //     postData: { mobile_number: formData.mobile_number },
-        //     onSuccess: (response) => {
-        //       const expirationDate = new Date(
-        //         Date.now() + 365 * 24 * 60 * 60 * 1000
-        //       ).toUTCString();
-        //       document.cookie = `uniqueID=${response.data}; expires=${expirationDate}; path=/`;
-        //       toast.success("Loan application already exists");
-        //       // Immediate redirect without delay
-        //       // try {
-        //       //   router.push("/apply/loan-already-exists");
-        //       //   console.log("Redirecting to loan-already-exists page");
-        //       // } catch (error) {
-        //       //   console.error("Error redirecting:", error);
-        //       // }
-        //     },
-        //     onFail: async (error) => {
-        //       console.log(error, "seterrorlog");
+  const handleRequestOtp = useCallback(
+    async (rawMobile, { showValidation = true } = {}) => {
+      const mobile = rawMobile?.trim() ?? "";
 
-        //       const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-        //       setOtp(generatedOtp);
+      if (!/^\d{10}$/.test(mobile)) {
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+        return;
+      }
 
-        //       const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
+      if (otpSessionRef.current.mobile !== mobile) {
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+      }
 
-        //       try {
-        //         const response = await axios.get(url);
-        //         setOtpSent(true);
-        //       } catch (error) {
-        //         console.error("Error sending SMS:", error);
-        //       } finally {
-        //         setOtpSent(true); // Always enable OTP field regardless of SMS API success
-        //         toast.success("OTP Sent Successfully!", {
-        //           position: "top-right",
-        //           autoClose: 3000,
-        //           hideProgressBar: false,
-        //           closeOnClick: true,
-        //           pauseOnHover: true,
-        //           draggable: true,
-        //           progress: undefined,
-        //           style: { marginTop: "60px" },
-        //         });
-        //       }
-        //     },
-        //   });
-        // } catch (error) {
-        //   console.error("Error sending OTP:", error);
-        //   toast.error("Error sending OTP. Please try again.", {
-        //     position: "top-right",
-        //     autoClose: 3000,
-        //     hideProgressBar: false,
-        //     closeOnClick: true,
-        //     pauseOnHover: true,
-        //     draggable: true,
-        //     progress: undefined,
-        //     style: { marginTop: "60px" },
-        //   });
-        // }
-        try {
-          const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-          setOtp(generatedOtp);
-          const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.phone_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-          const response = await axios.get(url);
-          setOtpSent(true);
-        } catch (error) {
-          console.error("Error sending SMS:", error);
-        } finally {
-          setOtpSent(true); // Always enable OTP field regardless of SMS API success
-          toast.success("OTP Sent Successfully!", {
+      if (otpSessionRef.current.requested || isSendingOtp) {
+        return;
+      }
+
+      setIsSendingOtp(true);
+      const now = Date.now();
+      try {
+        const { encryptData } = await import("@/src/utils/otpEncryption");
+        const encryptedPhone = await encryptData({ phone: mobile });
+        
+        const response = await fetch(`${apiBaseUrl}/api/v1/otp/request`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            encryptedPhone,
+            context: "eligibility_calculator",
+          }),
+        });
+
+        if (!response.ok) {
+          const payload = await response.json().catch(() => ({}));
+          throw new Error(payload?.message ?? "Failed to send OTP");
+        }
+
+        const payload = await response.json();
+        setOtpToken(payload.token);
+        setOtpCountdown(payload.cooldown ?? 60);
+        setOtpVerification(false);
+        setEnteredOtp("");
+        otpSessionRef.current = { mobile, requested: true, lastSentAt: now };
+        setOtpSent(true);
+
+        toast.success("OTP Sent Successfully!", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      } catch (error) {
+        console.error("Error requesting OTP:", error);
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+        if (showValidation) {
+          toast.error(error.message ?? "Failed to send OTP. Please try again.", {
             position: "top-right",
             autoClose: 3000,
             hideProgressBar: false,
@@ -849,11 +820,112 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
             style: { marginTop: "60px" },
           });
         }
+      } finally {
+        setIsSendingOtp(false);
       }
-    };
+    },
+    [isSendingOtp]
+  );
 
-    sendOtp();
-  }, [formData.phone_number, otpSent]); // Trigger when phone number changes
+  const handleVerifyOtp = useCallback(async ({ quiet = false } = {}) => {
+    const trimmedOtp = enteredOtp.trim();
+    const currentMobile = formData.phone_number?.trim() ?? "";
+
+    if (!otpToken) {
+      return false;
+    }
+
+    if (!/^\d{6}$/.test(trimmedOtp)) {
+      return false;
+    }
+
+    setIsVerifyingOtp(true);
+    try {
+      const { encryptData } = await import("@/src/utils/otpEncryption");
+      const encryptedOtp = await encryptData({ otp: trimmedOtp });
+      const encryptedPhone = await encryptData({ phone: currentMobile });
+      
+      const response = await fetch(`${apiBaseUrl}/api/v1/otp/verify`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          encryptedToken: otpToken,
+          encryptedOtp,
+          encryptedPhone,
+          context: "eligibility_calculator",
+        }),
+      });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => ({}));
+        throw new Error(payload?.message ?? "OTP verification failed");
+      }
+
+      setOtpVerification(true);
+      setVerifiedMobile(currentMobile);
+      lastOtpAttemptRef.current = trimmedOtp;
+      trackClarityEvent("otpVerified", { 
+        loanType: formData.loan_type,
+        verificationMethod: "sms"
+      });
+      return true;
+    } catch (error) {
+      console.error("Error verifying OTP:", error);
+      setOtpVerification(false);
+      setVerifiedMobile("");
+      lastOtpAttemptRef.current = trimmedOtp;
+      trackClarityEvent("otpVerificationFailed", { 
+        phoneNumber: formData.phone_number,
+        loanType: formData.loan_type 
+      });
+      return false;
+    } finally {
+      setIsVerifyingOtp(false);
+    }
+  }, [enteredOtp, otpToken, formData.phone_number, formData.loan_type]);
+
+  useEffect(() => {
+    const trimmed = formData.phone_number?.trim() ?? "";
+    if (trimmed.length !== 10) {
+      otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
+      return;
+    }
+    if (otpSessionRef.current.mobile === trimmed && otpSessionRef.current.requested) {
+      return;
+    }
+    if (isSendingOtp) {
+      return;
+    }
+    handleRequestOtp(trimmed, { showValidation: false });
+  }, [formData.phone_number, handleRequestOtp, isSendingOtp]);
+
+  useEffect(() => {
+    const trimmedOtp = enteredOtp.trim();
+    
+    if (!trimmedOtp || trimmedOtp.length !== 6) {
+      if (trimmedOtp.length === 0) {
+        lastOtpAttemptRef.current = null;
+      }
+      return;
+    }
+    
+    if (!otpToken) {
+      return;
+    }
+    
+    if (otpVerification || isVerifyingOtp) {
+      return;
+    }
+    
+    if (lastOtpAttemptRef.current === trimmedOtp) {
+      return;
+    }
+    
+    lastOtpAttemptRef.current = trimmedOtp;
+    handleVerifyOtp({ quiet: false });
+  }, [enteredOtp, otpToken, otpVerification, isVerifyingOtp, handleVerifyOtp]);
 
   const handleCapturePhoto = () => {
     // This function is referenced but not implemented
@@ -1031,7 +1103,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                         label="OTP"
                         type="text"
                         name="OTP"
-                        placeholder="Enter 4-digit OTP"
+                        placeholder="Enter 6-digit OTP"
                         value={enteredOtp}
                         onChange={handleOtpChange}
                         disabled={!formData.phone_number || formData.phone_number.length !== 10}
@@ -1042,7 +1114,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                           Enter 10-digit phone number first to receive OTP
                         </p>
                       )}
-                      {otpSent && enteredOtp.length === 4 && (
+                      {otpSent && enteredOtp.length === 6 && (
                         <div className="flex items-center space-x-2">
                           {otpVerification ? (
                             <div className="flex items-center text-green-600 text-sm">

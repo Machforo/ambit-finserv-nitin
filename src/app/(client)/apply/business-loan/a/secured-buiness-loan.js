@@ -600,13 +600,13 @@ const Vyapar = ({ setNextClicked }) => {
             url: apiUrls?.affiliateMarketing?.checkAffiliateMarketing,
             postData: { mobile_number: formData.mobile_number },
             onSuccess: (response) => {
-              // Mobile exists, but still send OTP
+              // Mobile exists — request backend to send OTP
               setMobileExists(true);
-              // Send OTP anyway
-              const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-              setOtp(generatedOtp);
-              const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-              axios.get(url).then(() => setOtpSent(true));
+              import("../../../../services/otpService").then(({ requestOtp }) => {
+                requestOtp(formData.mobile_number, "business_loan").then(() => {
+                  setOtpSent(true);
+                }).catch(() => {});
+              });
               toast.success("OTP Sent Successfully!", {
                 position: "top-right",
                 autoClose: 3000,
@@ -620,11 +620,12 @@ const Vyapar = ({ setNextClicked }) => {
             },
             onFail: async (error) => {
               setMobileExists(false); // Not existing
-              // Send OTP as usual
-              const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-              setOtp(generatedOtp);
-              const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-              axios.get(url).then(() => setOtpSent(true));
+              // Request backend to send OTP
+              import("../../../../services/otpService").then(({ requestOtp }) => {
+                requestOtp(formData.mobile_number, "business_loan").then(() => {
+                  setOtpSent(true);
+                }).catch(() => {});
+              });
               toast.success("OTP Sent Successfully!", {
                 position: "top-right",
                 autoClose: 3000,

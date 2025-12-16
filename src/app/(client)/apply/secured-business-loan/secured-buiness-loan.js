@@ -573,23 +573,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       setIsSendingOtp(true);
       const now = Date.now();
       try {
-        const response = await fetch("/api/otp/request", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            mobile,
-            context: "secured_business_loan",
-          }),
-        });
+        const { requestOtp } = await import("../../../../services/otpService");
+        const payload = await requestOtp(mobile, "secured_business_loan");
 
-        if (!response.ok) {
-          const payload = await response.json().catch(() => ({}));
-          throw new Error(payload?.message ?? "Failed to send OTP");
-        }
-
-        const payload = await response.json();
         setOtpToken(payload.token);
         setOtpCountdown(payload.cooldown ?? 60);
         setOtpVerification(false);
@@ -674,24 +660,18 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
     setIsVerifyingOtp(true);
     try {
-      const response = await fetch("/api/otp/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token: otpToken,
-          otp: trimmedOtp,
-          mobile: currentMobile,
-          context: "secured_business_loan",
-        }),
-      });
+      console.log('🟡 [VERIFY OTP] Frontend calling backend verify endpoint');
+      console.log('   Token:', otpToken ? otpToken.substring(0, 20) + '...' : 'MISSING');
+      console.log('   OTP: ****' + trimmedOtp.substring(4));
+      console.log('   Mobile:', currentMobile);
+      console.log('   Context: secured_business_loan');
 
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
-      }
+      const { verifyOtp } = await import("../../../../services/otpService");
+      const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "secured_business_loan");
 
+      console.log('🟢 [VERIFY OTP] Backend returned success');
+      console.log('   Verified:', result.verified);
+      
       setOtpVerification(true);
       setVerifiedMobile(currentMobile);
       lastOtpAttemptRef.current = trimmedOtp;
@@ -713,7 +693,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       }
       return true;
     } catch (error) {
-      console.error("Error verifying OTP:", error);
+      console.error('🔴 [VERIFY OTP] Error:', error.message);
+      if (error.attemptsRemaining !== undefined) {
+        console.log('   Attempts Remaining:', error.attemptsRemaining);
+      }
+      if (error.retryAfter !== undefined) {
+        console.log('   Retry After:', error.retryAfter, 'seconds');
+      }
+      
       setOtpVerification(false);
       setVerifiedMobile("");
       // Keep the failed attempt in lastOtpAttemptRef to prevent loop
