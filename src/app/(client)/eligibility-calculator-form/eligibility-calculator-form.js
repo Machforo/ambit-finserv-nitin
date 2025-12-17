@@ -768,26 +768,9 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
       setIsSendingOtp(true);
       const now = Date.now();
       try {
-        const { encryptData } = await import("@/src/utils/otpEncryption");
-        const encryptedPhone = await encryptData({ phone: mobile });
-        
-        const response = await fetch(`${apiBaseUrl}/api/v1/otp/request`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            encryptedPhone,
-            context: "eligibility_calculator",
-          }),
-        });
+        const { requestOtp } = await import("@/src/services/otpService");
+        const payload = await requestOtp(mobile, "eligibility_calculator");
 
-        if (!response.ok) {
-          const payload = await response.json().catch(() => ({}));
-          throw new Error(payload?.message ?? "Failed to send OTP");
-        }
-
-        const payload = await response.json();
         setOtpToken(payload.token);
         setOtpCountdown(payload.cooldown ?? 60);
         setOtpVerification(false);
@@ -841,27 +824,8 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
 
     setIsVerifyingOtp(true);
     try {
-      const { encryptData } = await import("@/src/utils/otpEncryption");
-      const encryptedOtp = await encryptData({ otp: trimmedOtp });
-      const encryptedPhone = await encryptData({ phone: currentMobile });
-      
-      const response = await fetch(`${apiBaseUrl}/api/v1/otp/verify`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          encryptedToken: otpToken,
-          encryptedOtp,
-          encryptedPhone,
-          context: "eligibility_calculator",
-        }),
-      });
-
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
-      }
+      const { verifyOtp } = await import("@/src/services/otpService");
+      const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "eligibility_calculator");
 
       setOtpVerification(true);
       setVerifiedMobile(currentMobile);
@@ -1107,7 +1071,7 @@ const EligibilityCalculatorForm = ({ setNextClicked, prefilledData }) => {
                         value={enteredOtp}
                         onChange={handleOtpChange}
                         disabled={!formData.phone_number || formData.phone_number.length !== 10}
-                        maxLength={4}
+                        maxLength={6}
                       />
                       {(!formData.phone_number || formData.phone_number.length !== 10) && (
                         <p className="text-xs text-gray-500">
