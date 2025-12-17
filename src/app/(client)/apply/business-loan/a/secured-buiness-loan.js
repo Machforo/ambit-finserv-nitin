@@ -602,7 +602,7 @@ const Vyapar = ({ setNextClicked }) => {
             onSuccess: (response) => {
               // Mobile exists — request backend to send OTP
               setMobileExists(true);
-              import("src/services/otpService").then(({ requestOtp }) => {
+              import("@/src/services/otpService").then(({ requestOtp }) => {
                 requestOtp(formData.mobile_number, "business_loan").then(() => {
                   setOtpSent(true);
                 }).catch(() => {});
@@ -621,7 +621,7 @@ const Vyapar = ({ setNextClicked }) => {
             onFail: async (error) => {
               setMobileExists(false); // Not existing
               // Request backend to send OTP
-              import("src/services/otpService").then(({ requestOtp }) => {
+              import("@/src/services/otpService").then(({ requestOtp }) => {
                 requestOtp(formData.mobile_number, "business_loan").then(() => {
                   setOtpSent(true);
                 }).catch(() => {});
