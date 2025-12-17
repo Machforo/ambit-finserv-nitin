@@ -442,26 +442,9 @@ const UsedCarLoan = () => {
       setIsSendingOtp(true);
       const now = Date.now();
       try {
-        const { encryptData } = await import("@/src/utils/otpEncryption");
-        const encryptedPhone = await encryptData({ phone: mobile });
-        
-        const response = await fetch(`${apiBaseUrl}/api/v1/otp/request`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            encryptedPhone,
-            context: "used_car_loan",
-          }),
-        });
+        const { requestOtp } = await import("@/src/services/otpService");
+        const payload = await requestOtp(mobile, "used_car_loan");
 
-        if (!response.ok) {
-          const payload = await response.json().catch(() => ({}));
-          throw new Error(payload?.message ?? "Failed to send OTP");
-        }
-
-        const payload = await response.json();
         setOtpToken(payload.token);
         setOtpCountdown(payload.cooldown ?? 60);
         setOtpVerification(false);
@@ -502,7 +485,7 @@ const UsedCarLoan = () => {
         setIsSendingOtp(false);
       }
     },
-    [isSendingOtp]
+    [isSendingOtp, setInputError]
   );
 
   const handleVerifyOtp = useCallback(async ({ quiet = false } = {}) => {
@@ -547,27 +530,8 @@ const UsedCarLoan = () => {
 
     setIsVerifyingOtp(true);
     try {
-      const { encryptData } = await import("@/src/utils/otpEncryption");
-      const encryptedOtp = await encryptData({ otp: trimmedOtp });
-      const encryptedPhone = await encryptData({ phone: currentMobile });
-      
-      const response = await fetch(`${apiBaseUrl}/api/v1/otp/verify`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          encryptedToken: otpToken,
-          encryptedOtp,
-          encryptedPhone,
-          context: "used_car_loan",
-        }),
-      });
-
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
-      }
+      const { verifyOtp } = await import("@/src/services/otpService");
+      const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "used_car_loan");
 
       setOtpVerification(true);
       setVerifiedMobile(currentMobile);
@@ -614,7 +578,7 @@ const UsedCarLoan = () => {
     } finally {
       setIsVerifyingOtp(false);
     }
-  }, [enteredOtp, otpToken, formData.mobile_number]);
+  }, [enteredOtp, otpToken, formData.mobile_number, setInputError]);
 
   useEffect(() => {
     const trimmed = formData.mobile_number?.trim() ?? "";
