@@ -61,6 +61,11 @@ const CibilScore = () => {
   const [partnerCustomerId, setPartnerCustomerId] = useState("");
   const [selectedDate, setSelectedDate] = useState();
   const router = useRouter();
+    const [utmData, setUtmData] = useState({
+    utm_source: "",
+    utm_medium: "",
+    utm_campaign: "",
+  });
   const loanApplicationCreatedRef = useRef(false); // Track if loan application has been created
   const [formData, setFormData] = useState({
     gender: "Male",
@@ -75,6 +80,35 @@ const CibilScore = () => {
   });
 
   // Screen reload functionality when component mounts (only once)
+
+  useEffect(() => {
+    // Check if this is the first visit to prevent infinite reload loop
+    const hasReloaded = sessionStorage.getItem('cibil-score-reloaded');
+    if (!hasReloaded) {
+      sessionStorage.setItem('cibil-score-reloaded', 'true');
+      window.location.reload();
+    }
+
+
+
+    const params = new URLSearchParams(window.location.search);
+    console.log(params.toString(), "params");
+
+    const utmSource = params.get("utm_source") || "";
+    console.log(utmSource, "utmSource");
+    const utmMedium = params.get("utm_medium") || "";
+    console.log(utmMedium, "utmMedium");
+    const utmCampaign = params.get("utm_campaign") || "";
+    console.log(utmCampaign, "utmCampaign");
+    setUtmData({
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      utm_campaign: utmCampaign,
+    });
+    console.log(utmData, "utmData");
+
+  }, []);
+
   useEffect(() => {
     // Check if this is the first visit to prevent infinite reload loop
     const hasReloaded = sessionStorage.getItem('cibil-score-reloaded');
@@ -205,9 +239,9 @@ const CibilScore = () => {
           PartnerCustomerId: partnerCustomerId,
         }
       );
-      
+
       console.log(verifyResponse);
-      
+
       // Calculate CIBIL analysis if data is available
       let calculatedData = null;
       if (verifyResponse?.data?.data) {
@@ -228,7 +262,7 @@ const CibilScore = () => {
           loanApplicationCreatedRef.current = false; // Reset on error to allow retry
         }
       }
-      
+
       // CIBIL data retrieved successfully, redirect to results page
       message.success("CIBIL data retrieved successfully! Redirecting to your score...");
       router.push(
@@ -263,14 +297,14 @@ const CibilScore = () => {
           const existingUser = checkUserResponse.data.data;
           setCurrentClientKey(existingUser.clientKey);
           setCurrentPartnerCustomerId(existingUser.PartnerCustomerId);
-          
+
           // Update state for UI
           setClientKey(existingUser.clientKey);
           setPartnerCustomerId(existingUser.PartnerCustomerId);
-          
+
           // Show success message and redirect to check score page
           message.success("Welcome back! Redirecting to your CIBIL score...");
-          
+
           // Redirect to check score page with existing user data
           router.push(
             `/check-your-score?clientKey=${existingUser.clientKey}&first_name=${existingUser.first_name}&last_name=${existingUser.last_name}&PartnerCustomerId=${existingUser.PartnerCustomerId}&mobile_number=${formData.mobileNumber}&identifier_id=${formData.idNumber}`
@@ -281,13 +315,13 @@ const CibilScore = () => {
           // Generate new clientKey and PartnerCustomerId for new user
           const newClientKey = `MAN-${Math.floor(100000000 + Math.random() * 900000000)}`;
           const newPartnerCustomerId = `CIB-${Math.floor(100000000 + Math.random() * 900000000)}`;
-          
+
           // Update state for UI and current keys
           setCurrentClientKey(newClientKey);
           setCurrentPartnerCustomerId(newPartnerCustomerId);
           setClientKey(newClientKey);
           setPartnerCustomerId(newPartnerCustomerId);
-          
+
           // Add new user to database first
           const addUserResponse = await apiClient.post(
             `${apiUrls.CibilScore.addCibilScore}/add`,
@@ -302,6 +336,9 @@ const CibilScore = () => {
               gender: formData.gender,
               clientKey: newClientKey,
               PartnerCustomerId: newPartnerCustomerId,
+              utm_source: utmData.utm_source,
+              utm_medium: utmData.utm_medium,
+              utm_campaign: utmData.utm_campaign,
             }
           );
 
@@ -434,7 +471,7 @@ const CibilScore = () => {
                   } else {
                     message.error(
                       authDataResponse.message ||
-                        "Failed to get authentication questions"
+                      "Failed to get authentication questions"
                     );
                   }
                 } else {
@@ -492,7 +529,7 @@ const CibilScore = () => {
   //     return;
   //   }
   //   setLoading(true);
-    
+
   //   try {
   //     // First call getCustomerAssets API to get CIBIL data
   //     const customerAssetsResponse = await fetch(
@@ -505,7 +542,7 @@ const CibilScore = () => {
   //     );
 
   //     const customerAssetsData = await customerAssetsResponse.json();
-      
+
   //     if (customerAssetsResponse.ok) {
   //       const riskScore = customerAssetsData?.data?.GetCustomerAssetsResponse
   //         ?.GetCustomerAssetsSuccess?.Asset?.TrueLinkCreditReport
@@ -520,7 +557,7 @@ const CibilScore = () => {
 
   //                   // Calculate credit analysis from CIBIL data
   //                   const calculatedData = calculateCibilAnalysis(customerAssetsData?.data);
-          
+
   //                   // Prepare data for our backend API
   //                   const requestData = {
   //                     // Basic user information
@@ -532,20 +569,20 @@ const CibilScore = () => {
   //                     mobile_number: formData.mobileNumber,
   //                     email: formData.email,
   //                     gender: formData.gender,
-                      
+
   //                     // Send raw CIBIL data for parsing
   //                     cibilData: customerAssetsData?.data,
-                      
+
   //                     // Frontend calculated fields
   //                     ...calculatedData
   //                   };
-          
+
   //                   // Call our backend API
   //                   const response = await apiClient.post(
   //                     `${apiUrls.CibilScore.addCibilScore}/add`,
   //                     requestData
   //                   );
-                    
+
   //                   if (response.data.success) {
   //                     message.success("CIBIL score request submitted successfully!");
   //                     setFormData({
@@ -559,7 +596,7 @@ const CibilScore = () => {
   //                       termsAccepted: false,
   //                       conditionsAccepted: false,
   //                     });
-                      
+
   //                     // Redirect to check score page
   //                     router.push(
   //                       `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
@@ -567,11 +604,11 @@ const CibilScore = () => {
   //                   } else {
   //                     message.error(response.data.message || "Failed to submit CIBIL score request");
   //                   }
-          
+
   //       } else {
   //         // Calculate credit analysis from CIBIL data
   //         const calculatedData = calculateCibilAnalysis(customerAssetsData?.data);
-          
+
   //         // Prepare data for our backend API
   //         const requestData = {
   //           // Basic user information
@@ -583,10 +620,10 @@ const CibilScore = () => {
   //           mobile_number: formData.mobileNumber,
   //           email: formData.email,
   //           gender: formData.gender,
-            
+
   //           // Send raw CIBIL data for parsing
   //           cibilData: customerAssetsData?.data,
-            
+
   //           // Frontend calculated fields
   //           ...calculatedData
   //         };
@@ -596,7 +633,7 @@ const CibilScore = () => {
   //           `${apiUrls.CibilScore.addCibilScore}/add`,
   //           requestData
   //         );
-          
+
   //         if (response.data.success) {
   //           message.success("CIBIL score request submitted successfully!");
   //           setFormData({
@@ -610,7 +647,7 @@ const CibilScore = () => {
   //             termsAccepted: false,
   //             conditionsAccepted: false,
   //           });
-            
+
   //           // Redirect to check score page
   //           router.push(
   //             `/check-your-score?clientKey=${clientKey}&first_name=${formData.firstName}&last_name=${formData.lastName}`
@@ -657,7 +694,7 @@ const CibilScore = () => {
   // Handle OTP submission
   const handleResendOtp = async () => {
     if (resendOtpTimer > 0) return;
-    
+
     setResendOtpLoading(true);
     try {
       const authResponse = await fetch(
@@ -693,7 +730,7 @@ const CibilScore = () => {
         } else {
           message.error(
             authDataResponse.message ||
-              "Failed to resend OTP"
+            "Failed to resend OTP"
           );
         }
       } else {
@@ -956,9 +993,8 @@ const CibilScore = () => {
                     className="peer hidden"
                   />
                   <span
-                    className={`w-4 h-4 border-2 border-gray-500 rounded-full flex items-center justify-center ${
-                      formData.gender === "Male" ? "border-red-500" : ""
-                    }`}
+                    className={`w-4 h-4 border-2 border-gray-500 rounded-full flex items-center justify-center ${formData.gender === "Male" ? "border-red-500" : ""
+                      }`}
                   >
                     {formData.gender === "Male" && (
                       <span className="w-2 h-2 bg-red-500 rounded-full"></span>
@@ -985,9 +1021,8 @@ const CibilScore = () => {
                     className="peer hidden"
                   />
                   <span
-                    className={`w-4 h-4 border-2 border-gray-500 rounded-full flex items-center justify-center ${
-                      formData.gender === "Female" ? "border-red-500" : ""
-                    }`}
+                    className={`w-4 h-4 border-2 border-gray-500 rounded-full flex items-center justify-center ${formData.gender === "Female" ? "border-red-500" : ""
+                      }`}
                   >
                     {formData.gender === "Female" && (
                       <span className="w-2 h-2 bg-red-500 rounded-full"></span>
@@ -1057,9 +1092,8 @@ const CibilScore = () => {
                   type="text"
                   name="idNumber"
                   value={formData.idNumber}
-                  placeholder={`Enter ${
-                    idTypes.find((id) => id.value === selectedIdType)?.label
-                  }`}
+                  placeholder={`Enter ${idTypes.find((id) => id.value === selectedIdType)?.label
+                    }`}
                   className="w-full border border-[#00000080] p-4 rounded focus:outline-none focus:ring-1 focus:ring-red-500 focus:border-red-500"
                   onChange={handleChange}
                 />
@@ -1108,31 +1142,31 @@ const CibilScore = () => {
               </div>
             </div>
 
-<label className="flex items-center gap-2 mt-3 mb-1 cursor-pointer">
-  {/* Add shrink-0 so the checkbox doesn't get squashed if text is long */}
-  <input
-    type="checkbox"
-    name="termsAccepted"
-    className="shrink-0" 
-    checked={formData.termsAccepted}
-    onChange={handleChange}
-  />
-  
-  {/* Group text in a div/p tag so it flows as one sentence */}
-  <div className="text-sm">
-    I agree to the{' '}
-    <span
-      onClick={(e) => {
-        e.preventDefault(); // Prevents clicking the link from toggling the checkbox
-        setIsCibilTermsModalOpen(true);
-      }}
-      className="text-blue-600 underline hover:text-blue-800"
-    >
-      Terms & Conditions
-    </span>{' '}
-    of TU CIBIL and hereby provide explicit consent to share my Credit Information with Ambit Finvest.
-  </div>
-</label>
+            <label className="flex items-center gap-2 mt-3 mb-1 cursor-pointer">
+              {/* Add shrink-0 so the checkbox doesn't get squashed if text is long */}
+              <input
+                type="checkbox"
+                name="termsAccepted"
+                className="shrink-0"
+                checked={formData.termsAccepted}
+                onChange={handleChange}
+              />
+
+              {/* Group text in a div/p tag so it flows as one sentence */}
+              <div className="text-sm">
+                I agree to the{' '}
+                <span
+                  onClick={(e) => {
+                    e.preventDefault(); // Prevents clicking the link from toggling the checkbox
+                    setIsCibilTermsModalOpen(true);
+                  }}
+                  className="text-blue-600 underline hover:text-blue-800"
+                >
+                  Terms & Conditions
+                </span>{' '}
+                of TU CIBIL and hereby provide explicit consent to share my Credit Information with Ambit Finvest.
+              </div>
+            </label>
 
             <label className="flex items-center gap-2 mb-6">
               <input
@@ -1154,11 +1188,10 @@ const CibilScore = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`py-2 px-8 rounded text-white font-medium transition-all duration-200 ${
-                  loading
+                className={`py-2 px-8 rounded text-white font-medium transition-all duration-200 ${loading
                     ? "bg-gray-400 cursor-not-allowed"
                     : "bg-red-500 hover:bg-red-600"
-                }`}
+                  }`}
               >
                 {loading ? (
                   <div className="flex items-center">
@@ -1201,15 +1234,15 @@ const CibilScore = () => {
       >
         {/* TransUnion CIBIL Logo */}
         <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}>
-          <Image 
-            src={CibilLogo} 
-            width={120} 
-            height={60} 
+          <Image
+            src={CibilLogo}
+            width={120}
+            height={60}
             alt="TransUnion CIBIL"
             style={{ objectFit: "contain" }}
           />
         </div>
-        
+
         <div style={{ display: "flex", justifyContent: "center", gap: "10px" }}>
           {otp.map((digit, index) => (
             <Input
@@ -1223,7 +1256,7 @@ const CibilScore = () => {
             />
           ))}
         </div>
-        
+
         <div style={{ marginTop: "20px", textAlign: "center" }}>
           <button
             onClick={handleOtpSubmit}
@@ -1243,7 +1276,7 @@ const CibilScore = () => {
             Submit
           </button>
         </div>
-        
+
         {/* Resend OTP Button */}
         <div style={{ textAlign: "center", marginTop: "10px" }}>
           <button
@@ -1447,47 +1480,47 @@ const CibilScore = () => {
             <p>
               In connection with submission of the application for receiving my credit information offered by TransUnion CIBIL Limited (TU CIBIL) (&ldquo;Product&rdquo;) through submission of request form (&ldquo;Product Request&rdquo;) through Ambit Finvest and delivery of the Product to the Agent, I hereby acknowledge and agree to the following:
             </p>
-            
+
             <p>
               The Agent is my lawfully appointed agent and he / it has agreed to be my agent for the purposes, including, without limitation, to receive the Product from TU CIBIL on my behalf and use it in the manner consistent with the end-use policy of my Agent (&ldquo;Agent&apos;s End Use Policy&rdquo;) or the understanding between me and my Agent (&ldquo;Terms of Understanding&rdquo;), as the case may be, and the Agent has granted its consent for being appointed for the aforesaid purpose.
             </p>
-            
+
             <p>
               I grant my unconditional consent to the Agent to receive the Product from TU CIBIL on my behalf and use it in the manner consistent with the Agent&apos;s End Use Policy or the Terms of Understanding, as the case may be, and the Agent has granted its consent for being appointed for the aforesaid purpose. I hereby represent and acknowledge that: (a) I have carefully read the terms and conditions of the Agent&apos;s End Use Policy and understood the same; or (b) the Terms of Understanding in relation to the use of the Product has been agreed between me and my Agent.
             </p>
-            
+
             <p>
               I hereby expressly grant unconditional consent to, and direct, TU CIBIL to deliver the Product to the Agent on my behalf.
             </p>
-            
+
             <p>
               I shall not hold TU CIBIL responsible or liable for any loss, claim, liability, or damage of any kind resulting from, arising out of, or in any way related to: (a) delivery of the Product to the Agent; (b) any use, modification or disclosure by the Agent of the contents, in whole or in part, of the Product, whether authorized or not; (c) any breach of confidentiality or privacy in relation to delivery of the Product to the Agent; (d) for any use made by the Agent which is contrary to the Agent&apos;s End Use Policy or Terms of Understanding or otherwise.
             </p>
-            
+
             <p>
               I acknowledge and accept that: (a) TU CIBIL has not made any promises or representations to me in order to induce me to provide the Product Request or seek any consent or authorization in this regard; and (b) the implementation of the Agent&apos;s End Use Policy or Terms of Understanding is solely the responsibility of the Agent.
             </p>
-            
+
             <p>
               I agree that I may be required to record my consent / provide instructions electronically and in all such cases I understand that by clicking on the &ldquo;I Accept&rdquo; button below, I am providing &ldquo;written instructions&rdquo; to [Agent] authorizing [Agent] to obtain my Consumer Credit Information from my personal credit profile from TransUnion CIBIL LIMITED, [formerly known as Credit Information Bureau (India) Limited]]. I further authorize [Agent] to obtain such information solely to confirm my identity and deliver Product to me. Further in all such cases &ldquo;By checking this box and clicking on the &lsquo;Authorize&rsquo; button, I agree to the terms and conditions, acknowledge receipt of TU CIBIL privacy policy and agree to its terms, and confirm my authorization for [COMPANY] to obtain my Consumer Credit Information.
             </p>
-            
+
             <p>
               I understand that in order to deliver the Product to me, I hereby authorize [Agent], to obtain my Consumer Credit Information from TU CIBIL.
             </p>
-            
+
             <p>
               By submitting this registration form, I understand that I am providing express written instructions for [Agent] to request and receive information about me from third parties, including but not limited to a copy of my consumer credit report and score from consumer reporting agencies, at any time for so long as I have an active [Agent] account. I further authorize [Agent] to retain a copy of my information for use in accordance with [Agent&apos;s] Terms of Use and Privacy Policy.
             </p>
-            
+
             <p>
               I UNDERSTAND THAT THE PRODUCT IS PROVIDED ON AN &ldquo;AS-IS&rdquo;, &ldquo;AS AVAILABLE&rdquo; BASIS AND TU CIBIL EXPRESSLY DISCLAIMS ALL WARRANTIES, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
             </p>
-            
+
             <p>
               I shall not sue or otherwise make or present any demand or claim, and I irrevocably, unconditionally and entirely release, waive and forever discharge TU CIBIL, its officers, directors, employees, agents, licensees, affiliates, successors and assigns, jointly and individually (hereinafter &ldquo;Releasee&rdquo;), from any and all manner of liabilities, claims, demands, losses, claims, suits, costs and expenses (including court costs and reasonable attorney fees) (&ldquo;Losses&rdquo;), whatsoever, in law or equity, whether known or unknown, which I ever had, now have, or in the future may have against the Releasee with respect to the submission of the Product Request and / or my decision to provide TU CIBIL with the authority to deliver the Product to the Agent. I agree to defend, indemnify, and hold harmless the Releasee from and against any and all Losses resulting from claims made against TU CIBIL by third parties arising from and in connection with this letter.
             </p>
-            
+
             <p>
               I agree that the terms of this confirmation letter shall be governed by the laws of India and shall be subject to the exclusive jurisdiction of the courts located in Mumbai in regard to any dispute arising hereof. TU CIBIL is entitled to assign its rights hereunder to any third person without taking my prior written consent.
             </p>

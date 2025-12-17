@@ -660,16 +660,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
     setIsVerifyingOtp(true);
     try {
-      console.log('🟡 [VERIFY OTP] Frontend calling backend verify endpoint');
-      console.log('   Token:', otpToken ? otpToken.substring(0, 20) + '...' : 'MISSING');
-      console.log('   OTP: ****' + trimmedOtp.substring(4));
-      console.log('   Mobile:', currentMobile);
-      console.log('   Context: secured_business_loan');
+      // console.log('🟡 [VERIFY OTP] Frontend calling backend verify endpoint');
+      // console.log('   Token:', otpToken ? otpToken.substring(0, 20) + '...' : 'MISSING');
+      // console.log('   OTP: ****' + trimmedOtp.substring(4));
+      // console.log('   Mobile:', currentMobile);
+      // console.log('   Context: secured_business_loan');
 
       const { verifyOtp } = await import("../../../../services/otpService");
       const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "secured_business_loan");
 
-      console.log('🟢 [VERIFY OTP] Backend returned success');
+      // console.log('🟢 [VERIFY OTP] Backend returned success');
       console.log('   Verified:', result.verified);
       
       setOtpVerification(true);
