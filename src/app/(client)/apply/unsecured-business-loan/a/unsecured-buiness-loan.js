@@ -648,7 +648,7 @@ const Vyapar = ({ setNextClicked }) => {
             postData: { mobile_number: formData.mobile_number },
             onSuccess: (response) => {
               setMobileExists(true);
-              import("../../../../services/otpService").then(({ requestOtp }) => {
+              import("@/src/services/otpService").then(({ requestOtp }) => {
                 requestOtp(formData.mobile_number, "business_loan").then(() => {
                   setOtpSent(true);
                 }).catch(() => {});
@@ -666,7 +666,7 @@ const Vyapar = ({ setNextClicked }) => {
             },
             onFail: async (error) => {
               setMobileExists(false);
-              import("../../../../services/otpService").then(({ requestOtp }) => {
+              import("@src/services/otpService").then(({ requestOtp }) => {
                 requestOtp(formData.mobile_number, "business_loan").then(() => {
                   setOtpSent(true);
                 }).catch(() => {});
