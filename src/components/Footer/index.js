@@ -282,12 +282,13 @@ const NachComponent = ({ setOpenModal }) => {
   const [loanAccountNumber, setLoanAccountNumber] = useState("");
   const [verified, setVerified] = useState(false);
   const { postQuery, loading: addFormLoading } = usePostQuery();
-  const [otp, setOtp] = useState();
-  const [otpVerification, setOtpVerification] = useState(false);
+  const [otpToken, setOtpToken] = useState(null);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
   const [mobile, setMobile] = useState("");
   const [userDetail, setUserDetail] = useState(null);
+  const [otpLoading, setOtpLoading] = useState(false);
+
   const handleRadioChange = (e) => {
     setNachMandate(e.target.value);
   };
@@ -297,25 +298,25 @@ const NachComponent = ({ setOpenModal }) => {
     setError(false);
     setLoanAccountNumber(e.target.value);
   };
-  const sendOtp = async () => {
-    const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-    setOtp(generatedOtp);
-    let url;
-    if (nachMandate === "cancel") {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Cancelling NACH Mandate with Ambit Finvest is : ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    } else {
-      url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${mobile}&from=AMBITF&text=DO NOT SHARE! Your one-time password for Stopping NACH Mandate with Ambit Finvest is :  ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-    }
 
+  // Backend handles ALL OTP logic - request, generation, SMS dispatch, rate limiting
+  const sendOtp = async () => {
     try {
-      const response = await axios.get(url);
-      console.log("OTP sent successfully:", response);
-    } catch (error) {
-      console.log(error, "nachotp");
-    } finally {
+      setOtpLoading(true);
+      setOtpSent(false);
+      
+      // Call backend OTP request - backend will handle:
+      // 1. OTP generation (6-digit)
+      // 2. Encryption with token
+      // 3. Rate limiting (3 requests per hour)
+      // 4. SMS gateway dispatch
+      const { requestOtp } = await import("../../services/otpService");
+      const result = await requestOtp(mobile, "nach-mandate");
+      
+      setOtpToken(result.token);
       setOtpSent(true);
 
-      toast.success("OTP Sent Successfully!", {
+      toast.success("OTP Sent Successfully! Check your SMS.", {
         position: "top-right",
         autoClose: 3000,
         hideProgressBar: false,
@@ -325,6 +326,20 @@ const NachComponent = ({ setOpenModal }) => {
         progress: undefined,
         style: { marginTop: "60px" },
       });
+    } catch (error) {
+      console.error("OTP Request Error:", error);
+      toast.error(error.message || "Failed to send OTP. Please try again.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+    } finally {
+      setOtpLoading(false);
     }
   };
   const verifyHandler = () => {
@@ -353,19 +368,54 @@ const NachComponent = ({ setOpenModal }) => {
       onFail: () => {},
     });
   };
-  const submit = () => {
-    if (enteredOtp == otp) {
-      try {
+
+  // Backend handles OTP verification with rate limiting and attempt tracking
+  const submit = async () => {
+    try {
+      setOtpLoading(true);
+
+      if (!otpToken) {
+        toast.error("Please request OTP first", {
+          position: "top-right",
+          autoClose: 3000,
+          style: { marginTop: "60px" },
+        });
+        return;
+      }
+
+      if (!enteredOtp || enteredOtp.length !== 6) {
+        toast.error("Please enter a valid 6-digit OTP", {
+          position: "top-right",
+          autoClose: 3000,
+          style: { marginTop: "60px" },
+        });
+        return;
+      }
+
+      // Call backend OTP verification - backend will handle:
+      // 1. OTP hash verification
+      // 2. Wrong attempt counting
+      // 3. 10-minute block after 5 wrong attempts
+      // 4. Expiration checking (5 minutes)
+      const { verifyOtp } = await import("../../services/otpService");
+      const result = await verifyOtp(otpToken, enteredOtp, mobile, "nach-mandate");
+
+      if (result.verified || result.success) {
+        // OTP verified successfully - now submit the NACH mandate request to backend
         postQuery({
           url: apiUrls?.nachMandate.addNachMandate,
           postData: {
             type_of_request: nachMandate,
             loan_account_number: loanAccountNumber,
             registered_mobile: mobile,
+            verification_token: result.verificationToken, // Send verification token from backend
           },
           onSuccess: () => {
             setOpenModal(false);
-            toast.success("Requested submitted successfully", {
+            setOtpSent(false);
+            setEnteredOtp("");
+            setOtpToken(null);
+            toast.success("Request submitted successfully", {
               position: "top-right",
               autoClose: 3000,
               hideProgressBar: false,
@@ -376,10 +426,31 @@ const NachComponent = ({ setOpenModal }) => {
               style: { marginTop: "60px" },
             });
           },
+          onFail: (error) => {
+            toast.error("Failed to submit request. Please try again.", {
+              position: "top-right",
+              autoClose: 3000,
+              style: { marginTop: "60px" },
+            });
+          },
         });
-      } catch (error) {
-        console.log(error);
       }
+    } catch (error) {
+      console.error("OTP Verification Error:", error);
+      const errorMessage = error.message || "OTP verification failed";
+      
+      toast.error(errorMessage, {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+    } finally {
+      setOtpLoading(false);
     }
   };
   const verifyAccount = async () => {

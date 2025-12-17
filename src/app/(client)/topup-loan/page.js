@@ -106,27 +106,16 @@ export default function TopupLoan() {
     }
     setIsSendingOtp(true);
     try {
-      const response = await fetch("/api/otp/request", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          mobile,
-          context: "topup_loan",
-        }),
-      });
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "Failed to send OTP");
-      }
-      const payload = await response.json();
-      setOtpToken(payload.token);
-      setOtpCountdown(payload.cooldown ?? 60);
+      // Import from backend OTP service - backend handles all OTP logic
+      const { requestOtp: backendRequestOtp } = await import("../../../services/otpService");
+      const result = await backendRequestOtp(mobile, "topup-loan");
+      
+      setOtpToken(result.token);
+      setOtpCountdown(result.cooldown ?? 60);
       setOtpVerified(false);
       setValue("otp", "");
       clearErrors("otp");
-      toast.success("OTP sent successfully");
+      toast.success("OTP sent successfully to your mobile");
     } catch (error) {
       console.error("Error requesting OTP:", error);
       toast.error(error.message ?? "Failed to send OTP. Please try again.");
@@ -166,29 +155,21 @@ export default function TopupLoan() {
 
     setIsVerifyingOtp(true);
     try {
-      const response = await fetch("/api/otp/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token: otpToken,
-          otp,
-          mobile,
-          context: "topup_loan",
-        }),
-      });
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
+      // Import from backend OTP service - backend handles all OTP verification
+      const { verifyOtp: backendVerifyOtp } = await import("../../../services/otpService");
+      const result = await backendVerifyOtp(otpToken, otp, mobile, "topup-loan");
+      
+      if (result.verified || result.success) {
+        setOtpVerified(true);
+        lastOtpAttemptRef.current = otp;
+        if (!quiet) {
+          toast.success("OTP verified successfully");
+        }
+        setVerifiedMobile(mobile);
+        return true;
+      } else {
+        throw new Error("OTP verification failed");
       }
-      setOtpVerified(true);
-      lastOtpAttemptRef.current = otp;
-      if (!quiet) {
-        toast.success("OTP verified successfully");
-      }
-      setVerifiedMobile(mobile);
-      return true;
     } catch (error) {
       console.error("Error verifying OTP:", error);
       setOtpVerified(false);

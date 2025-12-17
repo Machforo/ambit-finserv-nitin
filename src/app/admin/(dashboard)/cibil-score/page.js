@@ -63,6 +63,41 @@ const CibilScoreAdmin = () => {
   const [showUserDetails, setShowUserDetails] = useState(false);
   const [downloadingReport, setDownloadingReport] = useState(false);
   const [activeTab, setActiveTab] = useState("high-risk");
+  const [utmData, setUtmData] = useState({
+    utm_source: "",
+    utm_medium: "",
+    utm_campaign: "",
+  });
+
+
+  // Screen reload functionality when component mounts (only once)
+  useEffect(() => {
+    // Check if this is the first visit to prevent infinite reload loop
+    const hasReloaded = sessionStorage.getItem('cibil-score-reloaded');
+    if (!hasReloaded) {
+      sessionStorage.setItem('cibil-score-reloaded', 'true');
+      window.location.reload();
+    }
+
+
+
+    const params = new URLSearchParams(window.location.search);
+    console.log(params.toString(), "params");
+
+    const utmSource = params.get("utm_source") || "";
+    console.log(utmSource, "utmSource");
+    const utmMedium = params.get("utm_medium") || "";
+    console.log(utmMedium, "utmMedium");
+    const utmCampaign = params.get("utm_campaign") || "";
+    console.log(utmCampaign, "utmCampaign");
+    setUtmData({
+      utm_source: utmSource,
+      utm_medium: utmMedium,
+      utm_campaign: utmCampaign,
+    });
+    console.log(utmData, "utmData");
+
+  }, []);
 
   const {
     register,
@@ -71,6 +106,7 @@ const CibilScoreAdmin = () => {
     formState: { errors },
     reset,
   } = useForm();
+
 
   const fetchCibilUsers = async (
     page = 1,
@@ -128,7 +164,7 @@ const CibilScoreAdmin = () => {
             'businessType': 'business_type',
             'loanAmount': 'loan_amount_range'
           };
-          
+
           const backendKey = filterMapping[key] || key;
           params.append(backendKey, value);
         }
@@ -146,13 +182,13 @@ const CibilScoreAdmin = () => {
           result?.data?.users || result?.users || result?.data || [];
         const paginationData = result?.data?.pagination ||
           result?.pagination || {
-            current_page: 1,
-            total_pages: 1,
-            total_users: usersData.length,
-            limit: 10,
-            has_next_page: false,
-            has_prev_page: false,
-          };
+          current_page: 1,
+          total_pages: 1,
+          total_users: usersData.length,
+          limit: 10,
+          has_next_page: false,
+          has_prev_page: false,
+        };
 
         console.log("Processed users data:", usersData);
         console.log("Processed pagination data:", paginationData);
@@ -177,10 +213,10 @@ const CibilScoreAdmin = () => {
   // Re-fetch when search, sort, or filters change
   useEffect(() => {
     // Only trigger if there are actual changes
-    const hasActiveFilters = Object.values(filters).some((v) => 
+    const hasActiveFilters = Object.values(filters).some((v) =>
       v && v !== "" && (Array.isArray(v) ? v.length > 0 : true)
     );
-    
+
     if (searchTerm || sortBy !== "createdAt" || sortOrder !== -1 || hasActiveFilters) {
       console.log("Triggering fetch with filters:", filters);
       fetchCibilUsers(1, searchTerm, sortBy, sortOrder, filters);
@@ -221,7 +257,7 @@ const CibilScoreAdmin = () => {
       const newRiskIndicators = prev.riskIndicators.includes(indicator)
         ? prev.riskIndicators.filter((item) => item !== indicator)
         : [...prev.riskIndicators, indicator];
-      
+
       const newFilters = {
         ...prev,
         riskIndicators: newRiskIndicators,
@@ -326,19 +362,19 @@ const CibilScoreAdmin = () => {
       console.log("Web token response:", data);
 
       const webToken = data?.data?.GetProductWebTokenResponse?.GetProductWebTokenSuccess?.WebToken;
-      
+
       if (!webToken) {
         throw new Error("Web token not found in response");
       }
 
       // Generate the CIBIL report URL
       const reportUrl = `https://myscore.cibil.com/CreditView/webtokenasset.page?enterprise=AmbitFinvest&pcc=${user.clientKey || "DEFAULT_CLIENT_KEY"}&webtoken=${webToken}`;
-      
+
       console.log("Generated report URL:", reportUrl);
 
       // Open the report in a new tab
       window.open(reportUrl, '_blank', 'noopener,noreferrer');
-      
+
       console.log("CIBIL report opened successfully");
     } catch (error) {
       console.error("Error downloading CIBIL report:", error);
@@ -400,10 +436,9 @@ const CibilScoreAdmin = () => {
           `"${user.IdentifierName || ""}"`,
           `"${user.gender || ""}"`,
           `"${user.dob ? moment(user.dob).format("DD/MM/YYYY") : ""}"`,
-          `"${
-            user.created_at
-              ? moment(user.created_at).format("DD/MM/YYYY HH:mm:ss")
-              : ""
+          `"${user.created_at
+            ? moment(user.created_at).format("DD/MM/YYYY HH:mm:ss")
+            : ""
           }"`,
           user.cibil_score || 0,
           user.population_rank || 0,
@@ -426,11 +461,13 @@ const CibilScoreAdmin = () => {
           user.credit_accounts_count || 0,
           user.inquiries_count || 0,
           `"${user.bureau || "CIBIL"}"`,
-          `"${
-            user.report_date
-              ? moment(user.report_date).format("DD/MM/YYYY HH:mm:ss")
-              : ""
+          `"${user.report_date
+            ? moment(user.report_date).format("DD/MM/YYYY HH:mm:ss")
+            : ""
           }"`,
+          user.utm_campaign || "",
+          user.utm_source || "",
+          user.utm_medium || "",
         ].join(",")
       ),
     ].join("\n");
@@ -523,8 +560,7 @@ const CibilScoreAdmin = () => {
 
       console.log("Excel download initiated successfully");
       console.log(
-        `Downloaded ${data.length} records${
-          hasActiveFilters || hasSearch ? " (filtered)" : ""
+        `Downloaded ${data.length} records${hasActiveFilters || hasSearch ? " (filtered)" : ""
         }`
       );
     } catch (error) {
@@ -594,11 +630,11 @@ const CibilScoreAdmin = () => {
               <p className="text-2xl font-bold text-gray-900">
                 {data.length > 0
                   ? Math.round(
-                      data.reduce(
-                        (sum, user) => sum + (user.cibil_score || 0),
-                        0
-                      ) / data.length
-                    )
+                    data.reduce(
+                      (sum, user) => sum + (user.cibil_score || 0),
+                      0
+                    ) / data.length
+                  )
                   : 0}
               </p>
             </div>
@@ -675,7 +711,7 @@ const CibilScoreAdmin = () => {
               <Download className="h-4 w-4" />
               Download All
             </button>
-            
+
             <button
               onClick={downloadHighRiskUsers}
               className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center gap-2"
@@ -684,7 +720,7 @@ const CibilScoreAdmin = () => {
               <Download className="h-4 w-4" />
               CIBIL Score Available
             </button>
-            
+
             <button
               onClick={downloadLowRiskUsers}
               className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2"
@@ -714,11 +750,10 @@ const CibilScoreAdmin = () => {
 
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${
-                getActiveFiltersCount() > 0
-                  ? "bg-red-500 text-white hover:bg-red-600"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
+              className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${getActiveFiltersCount() > 0
+                ? "bg-red-500 text-white hover:bg-red-600"
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
             >
               <FilterIcon className="h-4 w-4" />
               Filters
@@ -929,15 +964,15 @@ const CibilScoreAdmin = () => {
                   <X className="h-4 w-4" />
                   Clear All
                 </button>
-                  <button
-                    onClick={() => {
-                      console.log("Apply Filters clicked with:", filters);
-                      fetchCibilUsers(1, searchTerm, sortBy, sortOrder, filters);
-                    }}
-                    className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
-                  >
-                    Apply Filters
-                  </button>
+                <button
+                  onClick={() => {
+                    console.log("Apply Filters clicked with:", filters);
+                    fetchCibilUsers(1, searchTerm, sortBy, sortOrder, filters);
+                  }}
+                  className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                >
+                  Apply Filters
+                </button>
               </div>
             </div>
           </div>
@@ -951,11 +986,10 @@ const CibilScoreAdmin = () => {
           <nav className="flex space-x-8 px-6" aria-label="Tabs">
             <button
               onClick={() => setActiveTab("high-risk")}
-              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                activeTab === "high-risk"
-                  ? "border-green-500 text-green-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${activeTab === "high-risk"
+                ? "border-green-500 text-green-600"
+                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }`}
             >
               <div className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4" />
@@ -967,11 +1001,10 @@ const CibilScoreAdmin = () => {
             </button>
             <button
               onClick={() => setActiveTab("low-risk")}
-              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                activeTab === "low-risk"
-                  ? "border-red-500 text-red-600"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-              }`}
+              className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${activeTab === "low-risk"
+                ? "border-red-500 text-red-600"
+                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }`}
             >
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4" />
@@ -989,218 +1022,237 @@ const CibilScoreAdmin = () => {
           {/* High Risk Users Table */}
           {activeTab === "high-risk" && (
             <div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  User Info
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  CIBIL Score
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Credit Analysis
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Risk Indicators
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Financial Summary
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Time
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {data.filter(user => (user.cibil_score || 0) > 0).map((user) => (
-                <tr
-                  key={user.id}
-                  className="hover:bg-gray-50 transition-colors"
-                >
-                  {/* User Info */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div>
-                      <div className="text-sm font-medium text-gray-900">
-                        {user.first_name} {user.last_name}
-                      </div>
-                      <div className="text-sm text-gray-500">{user.email}</div>
-                      <div className="text-sm text-gray-500">
-                        {user.mobile_number}
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        ID: {user.IdentifierId || "N/A"}
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Name: {user.IdentifierName || "N/A"}
-                      </div>
-                      <div className="text-xs text-gray-400 mt-1">
-                        {moment(user.created_at).format("DD MMM YYYY, h:mm A")}
-                      </div>
-                    </div>
-                  </td>
-
-                  {/* CIBIL Score */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-center">
-                      <div
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getScoreColor(
-                          user.cibil_score
-                        )}`}
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        User Info
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        CIBIL Score
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Credit Analysis
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Risk Indicators
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Financial Summary
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Actions
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Date
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Time
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        utm_campaign
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        utm_source
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        utm_medium
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {data.filter(user => (user.cibil_score || 0) > 0).map((user) => (
+                      <tr
+                        key={user.id}
+                        className="hover:bg-gray-50 transition-colors"
                       >
-                        {user.cibil_score}
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">
-                        {getScoreLabel(user.cibil_score)}
-                      </div>
-                      <div className="text-xs text-gray-600 mt-1">
-                        Top {user.population_rank}%
-                      </div>
-                    </div>
-                  </td>
+                        {/* User Info */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div>
+                            <div className="text-sm font-medium text-gray-900">
+                              {user.first_name} {user.last_name}
+                            </div>
+                            <div className="text-sm text-gray-500">{user.email}</div>
+                            <div className="text-sm text-gray-500">
+                              {user.mobile_number}
+                            </div>
+                            <div className="text-xs text-gray-500">
+                              ID: {user.IdentifierId || "N/A"}
+                            </div>
+                            <div className="text-xs text-gray-500">
+                              Name: {user.IdentifierName || "N/A"}
+                            </div>
+                            <div className="text-xs text-gray-400 mt-1">
+                              {moment(user.created_at).format("DD MMM YYYY, h:mm A")}
+                            </div>
+                          </div>
+                        </td>
 
-                  {/* Credit Analysis */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">
-                          Bounces (3M/6M/12M):
-                        </span>
-                        <span className="font-medium">
-                          {user.bounces_last_3_months || 0}/
-                          {user.bounces_last_6_months || 0}/
-                          {user.bounces_last_12_months || 0}
-                        </span>
-                      </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">
-                          Inquiries (1M/3M/6M):
-                        </span>
-                        <span className="font-medium">
-                          {user.inquiries_last_1_month || 0}/
-                          {user.inquiries_last_3_months || 0}/
-                          {user.inquiries_last_6_months || 0}
-                        </span>
-                      </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Max Delay:</span>
-                        <span className="font-medium">
-                          {user.maximum_delay_emi_payment || 0} days
-                        </span>
-                      </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Timely Payment:</span>
-                        <span className="font-medium">
-                          {user.timely_emi_payment_percentage?.toFixed(2) ||
-                            100}
-                          %
-                        </span>
-                      </div>
-                    </div>
-                  </td>
+                        {/* CIBIL Score */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-center">
+                            <div
+                              className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getScoreColor(
+                                user.cibil_score
+                              )}`}
+                            >
+                              {user.cibil_score}
+                            </div>
+                            <div className="text-xs text-gray-500 mt-1">
+                              {getScoreLabel(user.cibil_score)}
+                            </div>
+                            <div className="text-xs text-gray-600 mt-1">
+                              Top {user.population_rank}%
+                            </div>
+                          </div>
+                        </td>
 
-                  {/* Risk Indicators */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        {user.npa_tagging === "YES" && (
-                          <span className="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full font-medium">
-                            NPA
-                          </span>
-                        )}
-                        {user.sma_tagging === "YES" && (
-                          <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">
-                            SMA
-                          </span>
-                        )}
-                        {user.write_off_tagging_last_12_months === "YES" && (
-                          <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full font-medium">
-                            Write-off
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-xs text-gray-600">
-                        Credit Accounts: {user.credit_accounts_count || 0}
-                      </div>
-                      <div className="text-xs text-gray-600">
-                        Total Inquiries: {user.inquiries_count || 0}
-                      </div>
-                    </div>
-                  </td>
+                        {/* Credit Analysis */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">
+                                Bounces (3M/6M/12M):
+                              </span>
+                              <span className="font-medium">
+                                {user.bounces_last_3_months || 0}/
+                                {user.bounces_last_6_months || 0}/
+                                {user.bounces_last_12_months || 0}
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">
+                                Inquiries (1M/3M/6M):
+                              </span>
+                              <span className="font-medium">
+                                {user.inquiries_last_1_month || 0}/
+                                {user.inquiries_last_3_months || 0}/
+                                {user.inquiries_last_6_months || 0}
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Max Delay:</span>
+                              <span className="font-medium">
+                                {user.maximum_delay_emi_payment || 0} days
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-600">Timely Payment:</span>
+                              <span className="font-medium">
+                                {user.timely_emi_payment_percentage?.toFixed(2) ||
+                                  100}
+                                %
+                              </span>
+                            </div>
+                          </div>
+                        </td>
 
-                  {/* Financial Summary */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">High Credit:</span>
-                        <span className="font-medium">
-                          {formatCurrency(user.high_credit_all_loans || 0)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">
-                          Total Liabilities:
-                        </span>
-                        <span className="font-medium">
-                          {formatCurrency(user.total_liabilities || 0)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Secured:</span>
-                        <span className="font-medium">
-                          {formatCurrency(user.total_secured_loans || 0)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Unsecured:</span>
-                        <span className="font-medium">
-                          {formatCurrency(user.total_unsecured_loans || 0)}
-                        </span>
-                      </div>
-                    </div>
-                  </td>
+                        {/* Risk Indicators */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              {user.npa_tagging === "YES" && (
+                                <span className="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full font-medium">
+                                  NPA
+                                </span>
+                              )}
+                              {user.sma_tagging === "YES" && (
+                                <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">
+                                  SMA
+                                </span>
+                              )}
+                              {user.write_off_tagging_last_12_months === "YES" && (
+                                <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full font-medium">
+                                  Write-off
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              Credit Accounts: {user.credit_accounts_count || 0}
+                            </div>
+                            <div className="text-xs text-gray-600">
+                              Total Inquiries: {user.inquiries_count || 0}
+                            </div>
+                          </div>
+                        </td>
 
-                  {/* Actions */}
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => {
-                          setSelectedUser(user);
-                          setShowUserDetails(true);
-                        }}
-                        className="text-blue-600 hover:text-blue-900 hover:bg-blue-50 p-2 rounded-lg transition-colors"
-                        title="View Details"
-                      >
-                        <Eye className="h-4 w-4" />
-                      </button>
-                      <button
-                        onClick={() => downloadCibilReport(user)}
-                        disabled={downloadingReport}
-                        className="text-green-600 hover:text-green-900 hover:bg-green-50 p-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        title="Download CIBIL Report"
-                      >
-                        <Download className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {moment(user.created_at).format("DD MMM YYYY")}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {moment(user.created_at).format("h:mm A")}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                        {/* Financial Summary */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">High Credit:</span>
+                              <span className="font-medium">
+                                {formatCurrency(user.high_credit_all_loans || 0)}
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">
+                                Total Liabilities:
+                              </span>
+                              <span className="font-medium">
+                                {formatCurrency(user.total_liabilities || 0)}
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Secured:</span>
+                              <span className="font-medium">
+                                {formatCurrency(user.total_secured_loans || 0)}
+                              </span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Unsecured:</span>
+                              <span className="font-medium">
+                                {formatCurrency(user.total_unsecured_loans || 0)}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Actions */}
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => {
+                                setSelectedUser(user);
+                                setShowUserDetails(true);
+                              }}
+                              className="text-blue-600 hover:text-blue-900 hover:bg-blue-50 p-2 rounded-lg transition-colors"
+                              title="View Details"
+                            >
+                              <Eye className="h-4 w-4" />
+                            </button>
+                            <button
+                              onClick={() => downloadCibilReport(user)}
+                              disabled={downloadingReport}
+                              className="text-green-600 hover:text-green-900 hover:bg-green-50 p-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              title="Download CIBIL Report"
+                            >
+                              <Download className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {moment(user.created_at).format("DD MMM YYYY")}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {moment(user.created_at).format("h:mm A")}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {user.utm_campaign || "-"}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">    
+                          {user.utm_source || "-"}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {user.utm_medium || "-"}
+                        </td>
+                        
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               {/* Empty State for Cibil Score Available */}
               {data.filter(user => (user.cibil_score || 0) > 0).length === 0 && !loading && (
@@ -1222,168 +1274,188 @@ const CibilScoreAdmin = () => {
           {/* Low Risk Users Table */}
           {activeTab === "low-risk" && (
             <div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  User Info
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  CIBIL Score
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Credit Analysis
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Risk Indicators
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Financial Summary
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Time
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {data.filter(user => (user.cibil_score || 0) <= 0).map((user) => (
-                <tr
-                  key={user.id}
-                  className="hover:bg-gray-50 transition-colors"
-                >
-                  {/* User Info */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div>
-                      <div className="text-sm font-medium text-gray-900">
-                        {user.first_name} {user.last_name}
-                      </div>
-                      <div className="text-sm text-gray-500">{user.email}</div>
-                      <div className="text-sm text-gray-500">
-                        {user.mobile_number}
-                      </div>
-                    </div>
-                  </td>
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        User Info
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        CIBIL Score
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Credit Analysis
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Risk Indicators
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Financial Summary
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Actions
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Date
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Time
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        utm_campaign
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        utm_source  
 
-                  {/* CIBIL Score */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0">
-                        <div
-                          className={`w-3 h-3 rounded-full ${
-                            getScoreColor(user.cibil_score || 0)
-                          }`}
-                        ></div>
-                      </div>
-                      <div className="ml-3">
-                        <div className="text-sm font-medium text-gray-900">
-                          {user.cibil_score || 0}
-                        </div>
-                        <div className="text-sm text-gray-500">
-                          {getScoreCategory(user.cibil_score || 0)}
-                        </div>
-                      </div>
-                    </div>
-                  </td>
+                      </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        utm_medium
+                      </th>
 
-                  {/* Credit Analysis */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">
-                      {user.credit_accounts_count || 0} accounts
-                    </div>
-                    <div className="text-sm text-gray-500">
-                      {user.inquiries_count || 0} inquiries
-                    </div>
-                  </td>
-
-                  {/* Risk Indicators */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex flex-col space-y-1">
-                      {user.npa_tagging === "YES" && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                          NPA
-                        </span>
-                      )}
-                      {user.sma_tagging === "YES" && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                          SMA
-                        </span>
-                      )}
-                      {user.write_off_tagging_last_12_months === "YES" && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
-                          Write Off
-                        </span>
-                      )}
-                      {user.npa_tagging !== "YES" &&
-                        user.sma_tagging !== "YES" &&
-                        user.write_off_tagging_last_12_months !== "YES" && (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                            Clean
-                          </span>
-                        )}
-                    </div>
-                  </td>
-
-                  {/* Financial Summary */}
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">
-                      ₹{(user.total_liabilities || 0).toLocaleString()}
-                    </div>
-                    <div className="text-sm text-gray-500">
-                      {user.timely_emi_payment_percentage || 100}% timely
-                    </div>
-                  </td>
-
-                  {/* Actions */}
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <div className="flex items-center space-x-2">
-                      <button
-                        onClick={() => {
-                          setSelectedUser(user);
-                          setShowUserDetails(true);
-                        }}
-                        className="text-blue-600 hover:text-blue-900 transition-colors"
-                        title="View Details"
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {data.filter(user => (user.cibil_score || 0) <= 0).map((user) => (
+                      <tr
+                        key={user.id}
+                        className="hover:bg-gray-50 transition-colors"
                       >
-                        <Eye className="h-4 w-4" />
-                      </button>
-                      <button
-                        onClick={() => {
-                          setDeleteId(user.id);
-                          onOpen();
-                        }}
-                        className="text-red-600 hover:text-red-900 transition-colors"
-                        title="Delete User"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
-                      <button
-                        onClick={() => downloadCibilReport(user)}
-                        disabled={downloadingReport}
-                        className="text-green-600 hover:text-green-900 transition-colors disabled:opacity-50"
-                        title="Download CIBIL Report"
-                      >
-                        <Download className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {moment(user.created_at).format("DD MMM YYYY")}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {moment(user.created_at).format("h:mm A")}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                        {/* User Info */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div>
+                            <div className="text-sm font-medium text-gray-900">
+                              {user.first_name} {user.last_name}
+                            </div>
+                            <div className="text-sm text-gray-500">{user.email}</div>
+                            <div className="text-sm text-gray-500">
+                              {user.mobile_number}
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* CIBIL Score */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex items-center">
+                            <div className="flex-shrink-0">
+                              <div
+                                className={`w-3 h-3 rounded-full ${getScoreColor(user.cibil_score || 0)
+                                  }`}
+                              ></div>
+                            </div>
+                            <div className="ml-3">
+                              <div className="text-sm font-medium text-gray-900">
+                                {user.cibil_score || 0}
+                              </div>
+
+                              <div className="text-sm text-gray-500">
+                                {getScoreCategory(user.cibil_score || 0)}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* Credit Analysis */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">
+                            {user.credit_accounts_count || 0} accounts
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            {user.inquiries_count || 0} inquiries
+                          </div>
+                        </td>
+
+                        {/* Risk Indicators */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex flex-col space-y-1">
+                            {user.npa_tagging === "YES" && (
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                NPA
+                              </span>
+                            )}
+                            {user.sma_tagging === "YES" && (
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                SMA
+                              </span>
+                            )}
+                            {user.write_off_tagging_last_12_months === "YES" && (
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                Write Off
+                              </span>
+                            )}
+                            {user.npa_tagging !== "YES" &&
+                              user.sma_tagging !== "YES" &&
+                              user.write_off_tagging_last_12_months !== "YES" && (
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                  Clean
+                                </span>
+                              )}
+                          </div>
+                        </td>
+
+                        {/* Financial Summary */}
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm text-gray-900">
+                            ₹{(user.total_liabilities || 0).toLocaleString()}
+                          </div>
+                          <div className="text-sm text-gray-500">
+                            {user.timely_emi_payment_percentage || 100}% timely
+                          </div>
+                        </td>
+
+                        {/* Actions */}
+                        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                          <div className="flex items-center space-x-2">
+                            <button
+                              onClick={() => {
+                                setSelectedUser(user);
+                                setShowUserDetails(true);
+                              }}
+                              className="text-blue-600 hover:text-blue-900 transition-colors"
+                              title="View Details"
+                            >
+                              <Eye className="h-4 w-4" />
+                            </button>
+                            <button
+                              onClick={() => {
+                                setDeleteId(user.id);
+                                onOpen();
+                              }}
+                              className="text-red-600 hover:text-red-900 transition-colors"
+                              title="Delete User"
+                            >
+                              <X className="h-4 w-4" />
+                            </button>
+                            <button
+                              onClick={() => downloadCibilReport(user)}
+                              disabled={downloadingReport}
+                              className="text-green-600 hover:text-green-900 transition-colors disabled:opacity-50"
+                              title="Download CIBIL Report"
+                            >
+                              <Download className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {moment(user.created_at).format("DD MMM YYYY")}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {moment(user.created_at).format("h:mm A")}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {user.utm_campaign || "-"}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {user.utm_source || "-"}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                          {user.utm_medium || "-"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               {/* Empty State for Cibil Score Unavailable */}
               {data.filter(user => (user.cibil_score || 0) <= 0).length === 0 && !loading && (
@@ -1425,11 +1497,10 @@ const CibilScoreAdmin = () => {
                   <button
                     key={page}
                     onClick={() => handlePageChange(page)}
-                    className={`px-3 py-2 rounded-lg transition-colors ${
-                      page === pagination.current_page
-                        ? "bg-red-500 text-white"
-                        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                    }`}
+                    className={`px-3 py-2 rounded-lg transition-colors ${page === pagination.current_page
+                      ? "bg-red-500 text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                      }`}
                   >
                     {page}
                   </button>
@@ -1645,11 +1716,10 @@ const CibilScoreAdmin = () => {
                         NPA Tagging:
                       </span>
                       <span
-                        className={`font-medium ${
-                          selectedUser.npa_tagging === "YES"
-                            ? "text-red-600"
-                            : "text-green-600"
-                        }`}
+                        className={`font-medium ${selectedUser.npa_tagging === "YES"
+                          ? "text-red-600"
+                          : "text-green-600"
+                          }`}
                       >
                         {selectedUser.npa_tagging || "NO"}
                       </span>
@@ -1659,11 +1729,10 @@ const CibilScoreAdmin = () => {
                         SMA Tagging:
                       </span>
                       <span
-                        className={`font-medium ${
-                          selectedUser.sma_tagging === "YES"
-                            ? "text-yellow-600"
-                            : "text-green-600"
-                        }`}
+                        className={`font-medium ${selectedUser.sma_tagging === "YES"
+                          ? "text-yellow-600"
+                          : "text-green-600"
+                          }`}
                       >
                         {selectedUser.sma_tagging || "NO"}
                       </span>
@@ -1673,12 +1742,11 @@ const CibilScoreAdmin = () => {
                         Write-off (12M):
                       </span>
                       <span
-                        className={`font-medium ${
-                          selectedUser.write_off_tagging_last_12_months ===
+                        className={`font-medium ${selectedUser.write_off_tagging_last_12_months ===
                           "YES"
-                            ? "text-orange-600"
-                            : "text-green-600"
-                        }`}
+                          ? "text-orange-600"
+                          : "text-green-600"
+                          }`}
                       >
                         {selectedUser.write_off_tagging_last_12_months || "NO"}
                       </span>

@@ -88,25 +88,12 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        {/* ✅ NEW ADDITION: Google Ads Tag (AW-17793926745) */}
-        <Script
-          id="google-ads-script"
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17793926745"
-          strategy="afterInteractive"
-        />
-        <Script
-          id="google-ads-config"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-17793926745');
-            `,
-          }}
-        />
+        {/* 
+           ❌ REMOVED: "conversion-tracking" script.
+           REASON: If you leave this here, it will count a "Sale/Conversion" 
+           every single time someone visits ANY page (Home, About, etc.). 
+           Only put that specific code on a "Thank You" page.
+        */}
 
         {/* 3. Microsoft Clarity */}
         <Script
@@ -204,6 +191,6 @@ export default function RootLayout({ children }) {
           }}
         />
       </body>
-    </html>
-  );
+    </html>
+  );
 }
