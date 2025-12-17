@@ -666,7 +666,7 @@ const Vyapar = ({ setNextClicked }) => {
             },
             onFail: async (error) => {
               setMobileExists(false);
-              import("@src/services/otpService").then(({ requestOtp }) => {
+              import("@/src/services/otpService").then(({ requestOtp }) => {
                 requestOtp(formData.mobile_number, "business_loan").then(() => {
                   setOtpSent(true);
                 }).catch(() => {});
