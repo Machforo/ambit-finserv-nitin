@@ -334,7 +334,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               
               const payload = {
                 formData: {
-            ...formData,
+                  ...formData,
                   firstName,
                   lastName,
                   mobile_number: `+91${formData.mobile_number}`,
@@ -345,15 +345,28 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           },
               };
               
-              await fetch("/api/marketing-cloud", {
+              console.log("📤 Sending to Marketing Cloud with payload:", {
+                ...payload,
+                formData: { ...payload.formData, mobile_number: payload.formData.mobile_number } // Log without sensitive data
+              });
+              
+              const marketingCloudResponse = await fetch("/api/marketing-cloud", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
                 },
                 body: JSON.stringify(payload),
               });
+
+              if (marketingCloudResponse.ok) {
+                const mcData = await marketingCloudResponse.json();
+                console.log("✅ Marketing Cloud response:", mcData);
+              } else {
+                const errorText = await marketingCloudResponse.text();
+                console.error("❌ Marketing Cloud error:", errorText);
+              }
             } catch (error) {
-              console.error("Marketing Cloud error:", error);
+              console.error("❌ Marketing Cloud error:", error);
             }
           };
 

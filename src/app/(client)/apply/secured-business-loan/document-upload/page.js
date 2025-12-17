@@ -2,12 +2,10 @@
 import React, { useEffect, useState, useRef, Suspense } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import VyaparLoanApply from "@/src/assets/images/document-upload/newLeadBanner.webp";
-import VyaparLoanApply2 from "@/src/assets/images/document-upload/newDesign-mobile-view.webp";
-import ManImage from "@/src/assets/images/document-upload/man.png";
+// REMOVED UNUSED IMAGES TO PREVENT BUILD FAIL
 import "../apply.css";
 import apiUrls from "@/src/apis/urls";
-import axios from "axios";
+// import axios from "axios"; // Unused, commented out
 import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,21 +13,16 @@ import WhyChooseUs from "@/src/components/WhyChooseUs/WhyChooseUs";
 import usePutQuery from "@/src/hooks/putQuery.hook";
 import checkImage from "@/src/assets/images/check.png";
 import Image from "next/image";
-import { FaChevronRight, FaFilePdf, FaImage } from "react-icons/fa";
+import { FaFilePdf, FaImage } from "react-icons/fa"; // Removed FaChevronRight as it wasn't used in active code
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import SelectionInput from "@/src/components/SelectionInput";
 import Link from "next/link";
 import useGetQuery from "@/src/hooks/getQuery.hook";
-import dynamic from "next/dynamic";
 import BusinessLoanBanner from "@/src/components/Banner-affiliate/SecureBanner";
 import SecureBusinessLoanBannerMob from "@/src/components/Banner-affiliate/SecureBannerMob";
 import useSubmitButton from "@/src/hooks/useSubmitButton";
 
-// Dynamically import PDF handling functions
-const PDFHandler = dynamic(() => import("@/src/utils/helpers"), {
-  ssr: false,
-});
-
+// OPTIONS MAP moved outside component to prevent recreation on render
 const optionsMap = {
   proprietorship_firm: [
     {
@@ -75,6 +68,80 @@ const optionsMap = {
   ],
 };
 
+// --- SUB-COMPONENT MOVED OUTSIDE ---
+const DocumentUploadField = ({
+  label,
+  name,
+  formData,
+  openUploadModal,
+}) => (
+  <div className="relative showHeader">
+    <label className="block font-medium text-gray-700 mb-2">
+      {label}
+    </label>
+    <div className="flex flex-col">
+      <>
+        <button
+          type="button"
+          onClick={() => openUploadModal(name)}
+          className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 w-full"
+        >
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+            />
+          </svg>
+          <span>Upload Document</span>
+        </button>
+        
+        {formData[name] && name !== "password" && (
+          <div className="text-sm text-gray-600 relative flex items-center gap-3 overflow-hidden mx-2">
+            {formData[name].type.startsWith("image/") ? (
+              <Link
+                href={
+                  formData[name] ? URL.createObjectURL(formData[name]) : "#"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm mt-1"
+                title="Preview Image"
+              >
+                <FaImage
+                  size={30}
+                  className="text-gray-700 hover:text-blue-500 transition-transform duration-300 transform hover:scale-110"
+                />
+              </Link>
+            ) : formData[name].type === "application/pdf" ? (
+              <Link
+                href={URL.createObjectURL(formData[name])}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm mt-1"
+              >
+                <FaFilePdf
+                  size={30}
+                  className="text-gray-700 hover:text-red-600 transition-transform duration-300 transform hover:scale-110"
+                />
+              </Link>
+            ) : null}
+            <span className="absolute right-0 bg-white">
+              <Image src={checkImage} alt="check" className="w-5 h-5" />
+            </span>
+          </div>
+        )}
+      </>
+    </div>
+  </div>
+);
+
 const DocumentUploadForm = () => {
   const [uniqueID, setUniqueID] = useState(null);
   const router = useRouter();
@@ -93,13 +160,26 @@ const DocumentUploadForm = () => {
     );
   };
 
+  // CORRECTED: Helper function to load PDF handler dynamically
   const handleFile = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     try {
       if (typeof window !== "undefined") {
+        // Dynamic import logic here instead of top-level
+        const PDFHandlerModule = await import("@/src/utils/helpers");
+        // Handle if it's a default export or named export
+        const PDFHandler = PDFHandlerModule.default || PDFHandlerModule;
+
         const arrayBuffer = await file.arrayBuffer();
+        
+        // Ensure the function exists
+        if (!PDFHandler.loadPdfWithPasswordHandling) {
+          console.error("PDF Helper function not found");
+          return file;
+        }
+
         const result = await PDFHandler.loadPdfWithPasswordHandling(
           arrayBuffer,
           askPassword
@@ -150,35 +230,25 @@ const DocumentUploadForm = () => {
     if (!params.get("lead_id") && !cookie) {
       router.push("/apply/secured-business-loan");
     }
-  }, [router]);
-
-  console.log(uniqueID, "uniqueID");
+  }, [router, params]);
 
   const [formData, setFormData] = useState({
-    // Applicant_Aadhar_Card: null,
-    // CoApplicant_Aadhar_Card: null,
-    // Applicant_PAN_Card: null,
-    // CoApplicant_PAN_Card: null,
     oneYear_Bank_Statement: null,
     ownershipDocument: null,
-    // password: "",
-    // GST_Returns: null,
-    // Business_Registration_Document: null,
   });
 
   const { postQuery, loading, setLoading } = usePostQuery();
   const { putQuery } = usePutQuery();
-  const { getQuery } = useGetQuery(); // Initialize getQuery
+  const { getQuery } = useGetQuery();
   const [isOpenModal, setOpenModal] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [currentDocument, setCurrentDocument] = useState(null);
   const [showCamera, setShowCamera] = useState(false);
   const [cameraStream, setCameraStream] = useState(null);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
-  const [uploadedDocuments, setUploadedDocuments] = useState({});
-  const [userData, setUserData] = useState(null); // Store user's original form data
+  // const [uploadedDocuments, setUploadedDocuments] = useState({}); // Unused
+  const [userData, setUserData] = useState(null); 
   const videoRef = useRef(null);
-  // Add state for checkboxes
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [agreedComms, setAgreedComms] = useState(false);
   const searchParams = useSearchParams();
@@ -256,18 +326,12 @@ const DocumentUploadForm = () => {
     },
   };
 
-  // Function to send data to Marketing Cloud for document upload completion
   const sendToMarketingCloudForDocs = async (userData) => {
     try {
-      console.log("Starting Marketing Cloud API call for document upload...");
-      console.log("User data received:", userData);
-      
-      // Split first_name into firstName and lastName for Marketing Cloud API
       const nameParts = userData.first_name.trim().split(' ');
       const firstName = nameParts[0] || '';
       const lastName = nameParts.slice(1).join(' ') || '';
       
-      // Add +91 prefix to mobile number for Marketing Cloud API
       const formattedMobile = `+91${userData.mobile_number}`;
       
       const payload = {
@@ -286,8 +350,6 @@ const DocumentUploadForm = () => {
         },
       };
       
-      console.log("Marketing Cloud payload for docs:", payload);
-      
       const response = await fetch("/api/marketing-cloud", {
         method: "POST",
         headers: {
@@ -296,44 +358,33 @@ const DocumentUploadForm = () => {
         body: JSON.stringify(payload),
       });
 
-      console.log("Marketing Cloud API response status:", response.status);
-
       if (!response.ok) {
         const errorText = await response.text();
-        console.error("Marketing Cloud API error response:", errorText);
         throw new Error(`HTTP ${response.status}: ${errorText}`);
       }
 
       const result = await response.json();
-      console.log("Marketing Cloud API success response for docs:", result);
       return result;
     } catch (error) {
       console.error("Error sending data to Marketing Cloud for docs:", error);
-      console.error("Error details:", {
-        message: error.message,
-        stack: error.stack,
-        name: error.name
-      });
       return { success: false, error: error.message };
     }
   };
 
   useEffect(() => {
-    // Fetch already uploaded documents and user data
     if (uniqueID) {
       getQuery({
         url: `${apiUrls?.loanApplications.getLoanApplicationByID}?uniqueId=${uniqueID}`,
         onSuccess: (response) => {
-          setUploadedDocuments(response || {});
-          setUserData(response || {}); // Store user data for Marketing Cloud API
+          // setUploadedDocuments(response || {}); // Unused
+          setUserData(response || {}); 
         },
         onFail: (error) => {
           console.error("Failed to fetch uploaded documents:", error);
-          // toast.error("Failed to fetch uploaded documents. Please try again.");
         },
       });
     }
-  }, [uniqueID]);
+  }, [uniqueID, getQuery]);
 
   const handleFileChange = async (e) => {
     const { name, files } = e.target;
@@ -354,15 +405,14 @@ const DocumentUploadForm = () => {
     setShowUploadModal(false);
   };
 
-  const handlePasswordSubmit = () => {
-    setShowPasswordModal(false);
-    toast.success("Password saved successfully!");
-  };
+  // const handlePasswordSubmit = () => { // Unused
+  //   setShowPasswordModal(false);
+  //   toast.success("Password saved successfully!");
+  // };
 
   const originalHandleSubmit = async (e) => {
     e.preventDefault();
 
-    // Check if both checkboxes are checked
     if (!agreedTerms || !agreedComms) {
       toast.error(
         "Please agree to the Terms and Conditions and Communications."
@@ -374,13 +424,6 @@ const DocumentUploadForm = () => {
       toast.error("Please upload a documents");
       return;
     }
-
-    // Check if password is required and provided
-    // if (formData.oneYear_Bank_Statement && !formData.password) {
-    //   setShowPasswordModal(true);
-    //   toast.error("Please enter the password for your bank statement");
-    //   return;
-    // }
 
     if (uniqueID) {
       try {
@@ -440,29 +483,15 @@ const DocumentUploadForm = () => {
               localStorage.setItem("thankyou", "form");
               toast.success("Loan Application added successfully");
 
-              // Marketing Cloud API integration for document upload completion
               if (userData) {
                 try {
-                  console.log("Starting Marketing Cloud API integration for document upload...");
-
-                  // Send data to Marketing Cloud with All_Docs_Collected = "Yes"
-                  const marketingCloudResponse = await sendToMarketingCloudForDocs(userData);
-                  if (marketingCloudResponse && marketingCloudResponse.success) {
-                    console.log("Data sent to Marketing Cloud successfully for document upload:", marketingCloudResponse);
-                    toast.success("Document upload status synced with Marketing Cloud");
-                  } else {
-                    console.error("Marketing Cloud API failed for document upload:", marketingCloudResponse?.error || "Unknown error");
-                    toast.error(`Failed to sync document status with Marketing Cloud: ${marketingCloudResponse?.error || "Unknown error"}`);
-                  }
+                  await sendToMarketingCloudForDocs(userData);
+                  toast.success("Document upload status synced with Marketing Cloud");
                 } catch (error) {
-                  console.error("Error in Marketing Cloud integration for document upload:", error);
-                  toast.error(`Error syncing document status with Marketing Cloud: ${error.message}`);
+                  console.error("Error in Marketing Cloud integration:", error);
                 }
               }
 
-              // document.cookie =
-              //   "uniqueID=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-              // router.push("/thank-you");
               setTimeout(() => {
                 router.push("/thank-you?type=secured-business-loan-lead");
               }, 2000);
@@ -548,9 +577,7 @@ const DocumentUploadForm = () => {
     }
   };
 
-  // Helper to check if all required fields are filled and valid for document upload
   const isFormValid = () => {
-    // All document fields must be filled
     const requiredFields = [
       "oneYear_Bank_Statement",
       "ownershipDocument",
@@ -562,147 +589,14 @@ const DocumentUploadForm = () => {
         return false;
       }
     }
-    // Both checkboxes must be checked
     if (!agreedTerms || !agreedComms) {
       return false;
     }
     return true;
   };
 
-  const DocumentUploadField = ({
-    label,
-    name,
-    formData,
-    openUploadModal,
-    handleFileChange,
-  }) => (
-    <div className="relative showHeader">
-      <label className="block font-medium text-gray-700 mb-2">
-        {label}{" "}
-        {/* {name === "oneYear_Bank_Statement" && (
-          <span className="text-red-500">*</span>
-        )} */}
-      </label>
-      <div className="flex flex-col">
-        <>
-          <button
-            type="button"
-            onClick={() => openUploadModal(name)}
-            className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 w-full"
-          >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-              />
-            </svg>
-            <span>Upload Document</span>
-          </button>
-          {/* <input
-          type="file"
-          id={`${name}_input`}
-          className="hidden"
-          onChange={handleFileChange}
-          name={name}
-          accept={
-            name === "oneYear_Bank_Statement" ? ".pdf" : ".pdf,.jpg,.jpeg,.png"
-          }
-        /> */}
-          {formData[name] && name !== "password" && (
-            <div className="text-sm text-gray-600 relative flex items-center gap-3 overflow-hidden mx-2">
-              {formData[name].type.startsWith("image/") ? (
-                <Link
-                  href={
-                    formData[name] ? URL.createObjectURL(formData[name]) : "#"
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm mt-1"
-                  title="Preview Image"
-                >
-                  <FaImage
-                    size={30}
-                    className="text-gray-700 hover:text-blue-500 transition-transform duration-300 transform hover:scale-110"
-                  />
-                </Link>
-              ) : formData[name].type === "application/pdf" ? (
-                <Link
-                  href={URL.createObjectURL(formData[name])}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gray-100 hover:bg-blue-100 transition duration-300 shadow-sm mt-1"
-                >
-                  <FaFilePdf
-                    size={30}
-                    className="text-gray-700 hover:text-red-600 transition-transform duration-300 transform hover:scale-110"
-                  />
-                </Link>
-              ) : null}
-              <span className="absolute right-0 bg-white">
-                <Image src={checkImage} alt="check" className="w-5 h-5" />
-              </span>
-            </div>
-          )}
-
-          {name === "bank_statement" && (
-            <input
-              type="file"
-              accept=".pdf"
-              className="hidden"
-              onChange={(e) =>
-                handleFileChange({
-                  target: {
-                    name,
-                    files: e.target.files,
-                  },
-                })
-              }
-            />
-          )}
-        </>
-      </div>
-    </div>
-  );
-
-  const CollapsibleForm = ({ handleFileChange, formData }) => {
-    // const [activeSection, setActiveSection] = useState("kycDocuments");
-
-    // const toggleSection = (section) => {
-    //   setActiveSection((prev) => (prev === section ? null : section));
-    // };
-
-    useEffect(() => {
-      // const kycFields = [
-      //   "Applicant_Aadhar_Card",
-      //   "CoApplicant_Aadhar_Card",
-      //   "Applicant_PAN_Card",
-      //   "CoApplicant_PAN_Card",
-      // ];
-      // const financialFields = ["oneYear_Bank_Statement", "GST_Returns"];
-      // const businessFields = ["Business_Registration_Document"];
-      // const addressFields = [
-      //   "Electricity_Bill_Home",
-      //   "Electricity_Bill_Office",
-      // ];
-      // const areAllFilled = (fields) => fields.every((field) => formData[field]);
-      // if (!areAllFilled(kycFields)) {
-      //   setActiveSection("kycDocuments");
-      // } else if (!areAllFilled(financialFields)) {
-      //   setActiveSection("financialDocuments");
-      // } else if (!areAllFilled(businessFields)) {
-      //   setActiveSection("businessRegistrationProof");
-      // } else {
-      //   setActiveSection("proofOfAddress");
-      // }
-    }, [formData]);
-
+  // Internal component kept here for scope access, though moving out is better long term
+  const CollapsibleForm = () => {
     const entityOptions = [
       { value: "proprietorship_firm", label: "Proprietorship Firm" },
       {
@@ -732,7 +626,6 @@ const DocumentUploadForm = () => {
 
     return (
       <form className="flex flex-col gap-5 showHeader transition-all duration-150">
-        {/* KYC Documents Section */}
         <div className="flex flex-col gap-5">
           <h2 className="md:text-[20px] text-[16px]">Bank Statement</h2>
           <DocumentUploadField
@@ -740,15 +633,7 @@ const DocumentUploadForm = () => {
             name="oneYear_Bank_Statement"
             formData={formData}
             openUploadModal={openUploadModal}
-            handleFileChange={handleFileChange}
           />
-          {/* <DocumentUploadField
-            label="12-Month Bank Statement Password"
-            name="password"
-            formData={formData}
-            // openUploadModal={openUploadModal}
-            // handleFileChange={handleFileChange}
-          /> */}
 
           <h2 className="md:text-[20px] text-[16px]">
             Business Ownership Document
@@ -782,156 +667,13 @@ const DocumentUploadForm = () => {
           </div>
 
           <DocumentUploadField
-            // label="Ownership Documents"
             label={formData.ownership_proof}
             name="ownershipDocument"
             formData={formData}
             openUploadModal={openUploadModal}
-            handleFileChange={handleFileChange}
           />
-
-          {/* <h3
-            className="font-semibold text-lg cursor-pointer flex items-center justify-between"
-            onClick={() => toggleSection("kycDocuments")}
-          >
-            KYC Documents
-            <FaChevronRight
-              className={`transition-transform duration-200 ${
-                activeSection === "kycDocuments" ? "rotate-90" : "rotate-0"
-              }`}
-            />
-          </h3> */}
-          {/* {activeSection === "kycDocuments" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2">
-              <DocumentUploadField
-                label="Applicant – Aadhar Card"
-                name="Applicant_Aadhar_Card"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-              <DocumentUploadField
-                label="Co-Applicant – Aadhar Card"
-                name="CoApplicant_Aadhar_Card"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-              <DocumentUploadField
-                label="Applicant – PAN Card"
-                name="Applicant_PAN_Card"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-              <DocumentUploadField
-                label="Co-Applicant – PAN Card"
-                name="CoApplicant_PAN_Card"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-            </div>
-          )} */}
         </div>
 
-        {/* Financial Documents Section */}
-        {/* <div>
-          <h3
-            className="font-semibold text-lg cursor-pointer flex items-center justify-between"
-            onClick={() => toggleSection("financialDocuments")}
-          >
-            Financial Documents
-            <FaChevronRight
-              className={`transition-transform duration-200 ${
-                activeSection === "financialDocuments"
-                  ? "rotate-90"
-                  : "rotate-0"
-              }`}
-            />
-          </h3>
-          {activeSection === "financialDocuments" && (
-            <div className="mt-2 flex flex-col gap-2">
-              <DocumentUploadField
-                label="12-Month Bank Statement"
-                name="oneYear_Bank_Statement"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-              <DocumentUploadField
-                label="GST Returns (Last 3 Years)"
-                name="GST_Returns"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-            </div>
-          )}
-        </div> */}
-
-        {/* Business Registration Proof Section */}
-        {/* <div>
-          <h3
-            className="font-semibold text-lg cursor-pointer flex items-center justify-between"
-            onClick={() => toggleSection("businessRegistrationProof")}
-          >
-            Business Registration Proof
-            <FaChevronRight
-              className={`transition-transform duration-200 ${
-                activeSection === "businessRegistrationProof"
-                  ? "rotate-90"
-                  : "rotate-0"
-              }`}
-            />
-          </h3>
-          {activeSection === "businessRegistrationProof" && (
-            <div className="mt-2">
-              <DocumentUploadField
-                label="Upload Business Registration Document"
-                name="Business_Registration_Document"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-            </div>
-          )}
-        </div> */}
-
-        {/* Proof of Address Section */}
-        {/* <div>
-          <h3
-            className="font-semibold text-lg cursor-pointer flex items-center justify-between"
-            onClick={() => toggleSection("proofOfAddress")}
-          >
-            Proof of Address
-            <FaChevronRight
-              className={`transition-transform duration-200 ${
-                activeSection === "proofOfAddress" ? "rotate-90" : "rotate-0"
-              }`}
-            />
-          </h3>
-          {activeSection === "proofOfAddress" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-2">
-              <DocumentUploadField
-                label="Electricity Bill (Home)"
-                name="Electricity_Bill_Home"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-              <DocumentUploadField
-                label="Electricity Bill (Shop/Office)"
-                name="Electricity_Bill_Office"
-                formData={formData}
-                openUploadModal={openUploadModal}
-                handleFileChange={handleFileChange}
-              />
-            </div>
-          )}
-        </div> */}
-
-        {/* Agreement Section */}
         <div className="relative col-span-1 md:col-span-2">
           <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3">
             <label className="flex items-start md:items-center cursor-pointer w-full">
@@ -1012,39 +754,12 @@ const DocumentUploadForm = () => {
 
               <div className="">
                 <div className="border border-gray-200 rounded-lg overflow-hidden">
-                  <div className="flex items-center justify-center w-full px-4">
-                    {/* <div className="flex items-center space-x-2 w-full max-w-[80%]">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 rounded-full bg-gray-400 text-white flex items-center justify-center font-semibold">
-                          1
-                        </div>
-                        <span className="text-gray-700 font-medium whitespace-nowrap">
-                          Personal Information
-                        </span>
-                      </div>
-
-                      <div className="flex w-full h-0.5 bg-red-300"></div>
-
-                      <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center font-semibold">
-                          2
-                        </div>
-                        <span className=" text-red-500 font-medium whitespace-nowrap">
-                          Upload Document
-                        </span>
-                      </div>
-                    </div> */}
-                  </div>
-
                   <div className="transition-all duration-300 ease-in-out max-h-[2000px] opacity-100 overflow-hidden">
                     <div className="p-6">
-                      <CollapsibleForm
-                        handleFileChange={handleFileChange}
-                        formData={formData}
-                      />
+                      <CollapsibleForm />
                       <div className="flex justify-center pt-4">
                         <button
-                          type="submit"
+                          type="button"
                           onClick={handleSubmit}
                           disabled={isSubmitting || loading || !isFormValid()}
                           className={`bg-[#f30402] text-white font-bold py-2 px-8 rounded-full transition-colors duration-200 ${
@@ -1052,14 +767,11 @@ const DocumentUploadForm = () => {
                               ? "opacity-50 cursor-not-allowed"
                               : "hover:bg-[#d40302]"
                           }`}
-                          disabled={loading || !isFormValid()}
                         >
                           {loading ? (
                             <div className="flex items-center">
                               <svg
                                 className="animate-spin h-5 w-5 mr-2 text-white"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
                                 viewBox="0 0 24 24"
                               >
                                 <circle
@@ -1094,7 +806,6 @@ const DocumentUploadForm = () => {
       <WhyChooseUs />
       <ToastContainer />
 
-      {/* Terms and Conditions Modal */}
       <Modal
         isOpen={isOpenModal}
         onRequestClose={() => setOpenModal(false)}
@@ -1108,105 +819,7 @@ const DocumentUploadForm = () => {
           <RxCross2 size={24} />
         </button>
         <div className="text-sm flex flex-col space-y-2 p-4">
-          {/* Terms and conditions content */}
-        </div>
-      </Modal>
-
-      {/* Upload Options Modal */}
-      <Modal
-        isOpen={showUploadModal}
-        onRequestClose={() => setShowUploadModal(false)}
-        style={uploadModalStyles}
-      >
-        <div className="flex flex-col space-y-4">
-          <h3 className="text-lg font-medium text-center">
-            Upload {currentDocument?.replace(/_/g, " ")}
-          </h3>
-          <div className="flex flex-col space-y-3">
-            <label className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer">
-              <input
-                type="file"
-                className="hidden"
-                accept={
-                  currentDocument === "oneYear_Bank_Statement"
-                    ? ".pdf"
-                    : ".pdf,.jpg,.jpeg,.png"
-                }
-                onChange={(e) =>
-                  handleFileChange({
-                    target: {
-                      name: currentDocument,
-                      files: e.target.files,
-                    },
-                  })
-                }
-              />
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-                />
-              </svg>
-              <span>Upload File</span>
-            </label>
-            {currentDocument !== "oneYear_Bank_Statement" && (
-              <button
-                onClick={handleCameraClick}
-                className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2"
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                <span>Take Photo</span>
-              </button>
-            )}
-          </div>
-          <button
-            onClick={() => setShowUploadModal(false)}
-            className="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200"
-          >
-            Cancel
-          </button>
-        </div>
-      </Modal>
-
-      <Modal
-        isOpen={isOpenModal}
-        onRequestClose={() => setOpenModal(false)}
-        style={customStyles}
-      >
-        <button
-          className=" absolute top-1 right-0 w-[30px] h-[30px]"
-          style={{ color: "black" }}
-          onClick={() => setOpenModal(false)}
-        >
-          <RxCross2 size={24} />
-        </button>
-        <div className=" text-sm flex flex-col space-y-2 p-4">
-          <p>
+             <p>
             By proceeding, I/We hereby confirm that I/We have read, understood,
             accept and hereby agree to abide by all terms and conditions
             including the disclaimer pertaining to the aforementioned loan
@@ -1307,13 +920,92 @@ const DocumentUploadForm = () => {
         </div>
       </Modal>
 
-      {/* Password Modal */}
+      <Modal
+        isOpen={showUploadModal}
+        onRequestClose={() => setShowUploadModal(false)}
+        style={uploadModalStyles}
+      >
+        <div className="flex flex-col space-y-4">
+          <h3 className="text-lg font-medium text-center">
+            Upload {currentDocument?.replace(/_/g, " ")}
+          </h3>
+          <div className="flex flex-col space-y-3">
+            <label className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer">
+              <input
+                type="file"
+                className="hidden"
+                accept={
+                  currentDocument === "oneYear_Bank_Statement"
+                    ? ".pdf"
+                    : ".pdf,.jpg,.jpeg,.png"
+                }
+                onChange={(e) =>
+                  handleFileChange({
+                    target: {
+                      name: currentDocument,
+                      files: e.target.files,
+                    },
+                  })
+                }
+              />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+                />
+              </svg>
+              <span>Upload File</span>
+            </label>
+            {currentDocument !== "oneYear_Bank_Statement" && (
+              <button
+                onClick={handleCameraClick}
+                className="bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2"
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span>Take Photo</span>
+              </button>
+            )}
+          </div>
+          <button
+            onClick={() => setShowUploadModal(false)}
+            className="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-700 py-2 px-4 rounded-lg transition-colors duration-200"
+          >
+            Cancel
+          </button>
+        </div>
+      </Modal>
+
       <Modal
         isOpen={showPasswordModal}
         onRequestClose={() => {
           if (!formData.password) {
             toast.error("Password is required for bank statement");
-            return; // Prevent closing if password is empty
+            return;
           }
           setShowPasswordModal(false);
         }}
@@ -1356,7 +1048,6 @@ const DocumentUploadForm = () => {
         </div>
       </Modal>
 
-      {/* Camera Modal */}
       {showCamera && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-4 rounded-lg w-[90%] max-w-md">

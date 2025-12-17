@@ -981,8 +981,8 @@ const CibilScore = () => {
         <div className="flex justify-center items-center">
           <form onSubmit={handleSubmit} className="bg-white w-full ">
             <div className="flex sm:flex-row flex-col py-7 sm:gap-10">
-              <div className="flex gap-4 mb-4">
-                <p>Gender</p>
+              <div className="flex gap-4 mb-4 items-center">
+                <p className="text-black text-[16px]">Gender</p>
                 <label className="flex items-center gap-2 text-gray-700 peer-checked:text-red-500">
                   <input
                     type="radio"
@@ -997,15 +997,15 @@ const CibilScore = () => {
                       }`}
                   >
                     {formData.gender === "Male" && (
-                      <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                      <span className="w-3 h-3 bg-red-500 rounded-full"></span>
                     )}
                   </span>
                   <span
-                    className={
+                    className={`text-[16px] ${
                       formData.gender === "Male"
                         ? "text-red-500"
                         : "text-gray-700"
-                    }
+                    }`}
                   >
                     Male
                   </span>
@@ -1025,15 +1025,15 @@ const CibilScore = () => {
                       }`}
                   >
                     {formData.gender === "Female" && (
-                      <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                      <span className="w-3 h-3 bg-red-500 rounded-full"></span>
                     )}
                   </span>
                   <span
-                    className={
+                    className={`text-[16px] ${
                       formData.gender === "Female"
                         ? "text-red-500"
                         : "text-gray-700"
-                    }
+                    }`}
                   >
                     Female
                   </span>
@@ -1178,10 +1178,6 @@ const CibilScore = () => {
               I have read, understood, and agree to the Terms & Conditions
             </label>
 
-            <div>
-              <Image src={CibilLogo} width={100} height={100} />
-            </div>
-
             {/* Consent Withdrawal Button */}
 
             <div className="flex justify-center mt-5 items-center">
@@ -1221,6 +1217,13 @@ const CibilScore = () => {
                 )}
               </button>
             </div>
+
+            <div>
+              <Image src={CibilLogo} width={100} height={100} />
+            </div>
+
+
+
           </form>
         </div>
       </div>

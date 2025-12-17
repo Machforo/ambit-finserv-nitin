@@ -29,11 +29,11 @@ const News = () => {
   };
   useEffect(() => {
     getNewsQuery({
-      url: apiUrls?.newsV2?.getAllNews({ page: 1, limit: 100 }),
+      // Using v1 endpoint until v2 REST route is available
+      url: apiUrls?.news?.getNews,
       onSuccess: (result) => {
-        // Response structure: { success: true, data: { news: [...], pagination: {...} } }
-        // or might be { success: true, data: { data: { news: [...] }, pagination: {...} } }
-        const data = result?.data?.data?.news || result?.data?.news || result?.data?.data || result?.data || [];
+        // v1 returns { success, message, data: [...] }
+        const data = result?.data || [];
         setNewsData(data);
       },
     });

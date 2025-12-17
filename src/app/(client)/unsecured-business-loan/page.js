@@ -3,7 +3,7 @@ import banner from "@/src/assets/images/p.png";
 import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
 import LoanCompontCard from "@/src/components/loanComponentCard";
-import Script from "next/script";
+// Removed "import Script" to ensure Server-Side Rendering of Schema
 
 export const metadata = {
   title: "Unsecured Business Loans up to ₹50 Lakhs | Apply Now",
@@ -12,7 +12,7 @@ export const metadata = {
   keywords:
     "udyam loan apply online, udyam loans, unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
   alternates: {
-    canonical: "https://finvest.ambit.co/unsecured-business-loan", 
+    canonical: "https://finvest.ambit.co/unsecured-business-loan",
   },
   openGraph: {
     title: "Apply Udyam Loan Online | Unsecured Loans up to ₹50 Lakh",
@@ -38,201 +38,97 @@ const Loan = () => {
     },
   ];
 
-  const productSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    name: "Unsecured Business Loans",
-    image:
-      "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fp.ca98ca1c.png&w=3840&q=75",
-    description:
-      "Ambit Finvest offers unsecured business loans with competitive interest rates. Perfect for small businesses looking for unsecured finance without collateral, with quick approval and minimal documentation.",
-    brand: {
-      "@type": "Brand",
-      name: "Ambit Finvest",
-      logo: "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
-    },
-    offers: {
-      "@type": "Offer",
-      url: "https://finvest.ambit.co/unsecured-business-loan",
-      priceCurrency: "INR",
-      price: "0",
-      priceValidUntil: "2024-12-31",
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        name: "Ambit Finvest",
-      },
-    },
-  };
-
-  const articleSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Article",
-    headline: "Unsecured Business Loan in India: Get Funds Without Collateral",
-    image:
-      "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fp.ca98ca1c.png&w=3840&q=75",
-    author: {
-      "@type": "Person",
-      name: "Preeti",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Ambit Finvest",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlogoHF.bd0b2e49.png&w=384&q=75",
-      },
-    },
-    datePublished: "2024-08-21",
-    description:
-      "Explore how to secure an unsecured business loan in India with Ambit Finvest. Benefit from low interest rates, quick approval, and minimal documentation, all without collateral.",
-    articleBody:
-      "Unsecured business loans are essential for small businesses needing finance without collateral. Ambit Finvest provides unsecured loans with competitive interest rates and quick approval. Whether you're looking for unsecured finance for expansion or working capital, our loans offer flexible repayment options and a seamless application process.",
-    keywords:
-      "unsecured business loans, unsecured business loan nbfc, unsecured business loan interest rate, unsecured business loan india, unsecured business loan online, unsecured loans for small business, business loan without collateral, unsecured finance, business loans without collateral",
-  };
-
-  const breadcrumbAndFAQSchema = {
+  // Merged Schema using @graph
+  const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://finvest.ambit.co/",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Unsecured Business Loan",
-            item: "https://finvest.ambit.co/unsecured-business-loan",
-          },
-        ],
-      },
-      {
         "@type": "FAQPage",
-        mainEntity: [
+        "mainEntity": [
           {
             "@type": "Question",
-            name: "What is an unsecured business loan?",
-            acceptedAnswer: {
+            "name": "What is an unsecured business loan?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "An unsecured business loan is a loan provided without the need for collateral. The approval is based on the borrower’s creditworthiness, financial situation, and business performance.",
-            },
+              "text": "An unsecured business loan is a loan provided without the need for collateral. It is based primarily on the borrower’s creditworthiness and financial situation."
+            }
           },
           {
             "@type": "Question",
-            name: "How does a business loan without collateral work?",
-            acceptedAnswer: {
+            "name": "How does a business loan without collateral work?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "In an unsecured loan, the lender evaluates your business's financial health, credit score, and repayment capacity. Without collateral, interest rates are typically higher to compensate for the lender’s risk.",
-            },
+              "text": "In a loan without collateral, lenders evaluate your business financials, credit score, and repayment capacity. Since no assets are pledged, interest rates are usually higher to offset the lender's risk."
+            }
           },
           {
             "@type": "Question",
-            name: "What are the eligibility criteria for an unsecured business loan?",
-            acceptedAnswer: {
+            "name": "What are the eligibility criteria for an unsecured business loan?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Eligibility criteria include a good credit score, stable revenue, and an operational history of 1-3 years. Startups may have difficulty qualifying without collateral, but well-established businesses with a strong credit history usually qualify.",
-            },
+              "text": "Eligibility varies by lender, but generally, businesses need a good credit score, stable revenue, and operational history of 1-3 years or more than 3 years. Startups may find it harder to qualify without collateral."
+            }
           },
           {
             "@type": "Question",
-            name: "What is the interest rate for an unsecured business loan?",
-            acceptedAnswer: {
+            "name": "What documents are required to apply for an unsecured business loan?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Interest rates for unsecured business loans typically range from 14% to 24% annually, depending on factors like the borrower’s credit score and business performance.",
-            },
+              "text": "Common documents include financial statements, bank account details, income tax returns, business registration proof, and identity/address proof of the owner."
+            }
           },
           {
             "@type": "Question",
-            name: "What documents are required to apply for an unsecured business loan?",
-            acceptedAnswer: {
+            "name": "Are there any prepayment charges for unsecured business loans?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Documents required generally include financial statements, income tax returns, bank account details, business registration proof, and identity/address proof of the owner.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How does my CIBIL score affect my eligibility for an unsecured loan?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "A higher CIBIL score (above 650) improves your chances of getting approved and securing better interest rates. A lower score may result in higher interest rates or even rejection of your loan application.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How can I apply for an unsecured business loan from Ambit Finvest?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "You can apply online by visiting https://finvest.ambit.co/apply/unsecured-business-loan and submitting the required details. Alternatively, you can apply offline by visiting a branch or contacting customer support at 9015790157.",
-            },
-          },
-        ],
-      },
-    ],
-  };
-
-  const reviewSchema = {
-    "@context": "https://schema.org/",
-    "@type": "Review",
-    itemReviewed: {
-      "@type": "Product",
-      name: "Unsecured Business Loans",
-      description:
-        "Ambit Finvest provides unsecured business loans with flexible terms, competitive interest rates, and no collateral required. Ideal for small businesses seeking quick finance.",
-      image:
-        "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fp.ca98ca1c.png&w=3840&q=75",
-    },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: "4.8",
-      bestRating: "5",
-    },
-    author: [
-      {
-        "@type": "Person",
-        name: "Atul Yadav",
+              "text": "Many lenders charge a prepayment fee, typically between 2% to 5% of the loan amount that is outstanding. It's best to check with your lender."
+            }
+          }
+        ]
       },
       {
-        "@type": "Person",
-        name: "Vimal Shukla",
+        "@type": "LocalBusiness",
+        "name": "finvest.ambit",
+        "image": "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmain-ambit.2d6d9591.png&w=1200&q=75",
+        "@id": "",
+        "url": "https://finvest.ambit.co/unsecured-business-loan",
+        "telephone": "9115998000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East, Mumbai-400093",
+          "addressLocality": "Andheri East",
+          "postalCode": "400093",
+          "addressCountry": "IN"
+        }
       },
       {
-        "@type": "Person",
-        name: "Sneha Verma",
-      },
-    ],
+        "@type": "FinancialService",
+        "name": "finvest.ambit",
+        "image": "https://finvest.ambit.co/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fmain-ambit.2d6d9591.png&w=1200&q=75",
+        "@id": "",
+        "url": "https://finvest.ambit.co/unsecured-business-loan",
+        "telephone": "9115998000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kanakia Wall Street - 5th floor, A 506-510, Andheri-Kurla Road, Andheri East, Mumbai-400093",
+          "addressLocality": "Andheri East",
+          "postalCode": "400093",
+          "addressCountry": "IN"
+        }
+      }
+    ]
   };
 
   return (
     <>
-      <Script
-        id="productSchema"
+      {/* Standard HTML Script tag used here to ensure the Schema is present in the initial HTML document */}
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <Script
-        id="articleSchema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <Script
-        id="breadcrumbAndFAQSchema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbAndFAQSchema) }}
-      />
-      <Script
-        id="reviewSchema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <HeroSection sliderImages={sliderImages} link="/apply/unsecured-business-loan"/>
+      <HeroSection sliderImages={sliderImages} link="/apply/unsecured-business-loan" />
       <LoanCompontCard />
       <BackToTop />
     </>
