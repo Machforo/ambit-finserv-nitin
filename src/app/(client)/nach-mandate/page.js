@@ -202,7 +202,7 @@ const NachComponent = () => {
 
     try {
       // Request backend to generate & send OTP. Backend enforces rate limits.
-      const { requestOtp } = await import("../../services/otpService");
+      const { requestOtp } = await import("@/src/services/otpService");
       await requestOtp(mobile, "nach-mandate");
       setOtpSent(true);
       toast.success("OTP Sent Successfully!", {
