@@ -12,7 +12,7 @@ import {
 import React from "react";
 
 // ============ CONFIGURATION ============
-const BACKEND_BASE_URL = "http://localhost:8000/api/v1"; // ALWAYS use backend URL, not frontend
+const BACKEND_BASE_URL = "https://dev.3.108.103.172.nip.io/api/v1"; // ALWAYS use backend URL, not frontend
 const OTP_REQUEST_ENDPOINT = "/otp/request";
 const OTP_VERIFY_ENDPOINT = "/otp/verify";
 
