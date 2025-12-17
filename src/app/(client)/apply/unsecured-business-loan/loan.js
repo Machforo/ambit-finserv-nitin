@@ -35,6 +35,10 @@ const Udyam = () => {
   const [verifiedMobile, setVerifiedMobile] = useState("");
   const lastOtpAttemptRef = useRef(null);
   const otpSessionRef = useRef({ mobile: "", requested: false, lastSentAt: 0 });
+  const updateEnteredOtp = (value) => {
+    const sanitized = value.replace(/\D/g, "").slice(0, 6);
+    setEnteredOtp(sanitized);
+  };
   const [isOpenModal, setOpenModal] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(false);
   const [agreedComms, setAgreedComms] = useState(false);
@@ -654,26 +658,9 @@ const Udyam = () => {
       setIsSendingOtp(true);
       const now = Date.now();
       try {
-        const { encryptData } = await import("@/src/utils/otpEncryption");
-        const encryptedPhone = await encryptData({ phone: mobile });
-        
-        const response = await fetch(`${apiBaseUrl}/api/v1/otp/request`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            encryptedPhone,
-            context: "unsecured_business_loan",
-          }),
-        });
+        const { requestOtp } = await import("@/src/services/otpService");
+        const payload = await requestOtp(mobile, "unsecured_business_loan");
 
-        if (!response.ok) {
-          const payload = await response.json().catch(() => ({}));
-          throw new Error(payload?.message ?? "Failed to send OTP");
-        }
-
-        const payload = await response.json();
         setOtpToken(payload.token);
         setOtpCountdown(payload.cooldown ?? 60);
         setOtpVerification(false);
@@ -759,27 +746,8 @@ const Udyam = () => {
 
     setIsVerifyingOtp(true);
     try {
-      const { encryptData } = await import("@/src/utils/otpEncryption");
-      const encryptedOtp = await encryptData({ otp: trimmedOtp });
-      const encryptedPhone = await encryptData({ phone: currentMobile });
-      
-      const response = await fetch(`${apiBaseUrl}/api/v1/otp/verify`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          encryptedToken: otpToken,
-          encryptedOtp,
-          encryptedPhone,
-          context: "unsecured_business_loan",
-        }),
-      });
-
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
-      }
+      const { verifyOtp } = await import("@/src/services/otpService");
+      const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "unsecured_business_loan");
 
       setOtpVerification(true);
       setVerifiedMobile(currentMobile);
@@ -948,11 +916,12 @@ const Udyam = () => {
                       <div className="relative mt-4">
                     <SimpleInput
                       label="One Time Password"
-                      type="number"
+                      type="text"
                       name="OTP"
-                          placeholder="OTP*"
+                          placeholder="Enter 6-digit OTP*"
                       value={enteredOtp}
-                      onChange={(e) => setEnteredOtp(e.target.value)}
+                      onChange={(e) => updateEnteredOtp(e.target.value)}
+                      maxLength={6}
                     />
                     <p className="error absolute text-[10px]"></p>
                   </div>
