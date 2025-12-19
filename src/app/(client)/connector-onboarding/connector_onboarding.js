@@ -385,7 +385,7 @@ export default function ConnectorProgram() {
               </div>
             </div>
             <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
-              <input type="checkbox" required />
+              <input type="checkbox" required defaultChecked />
               <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                 I agree to{" "}
                 <span
@@ -399,7 +399,7 @@ export default function ConnectorProgram() {
             </div>
 
             <div className="flex items-start md:items-center">
-              <input type="checkbox" required />
+              <input type="checkbox" required defaultChecked />
 
               <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                 I agree to receive communications and authorize Ambit Finvest to

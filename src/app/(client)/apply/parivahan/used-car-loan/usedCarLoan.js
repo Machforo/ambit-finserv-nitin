@@ -984,7 +984,7 @@ const UsedCarLoan = () => {
               {page === 2 && (
                 <>
                   <div className="flex mb-2">
-                    <input type="checkbox" required />
+                    <input type="checkbox" required defaultChecked />
                     <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                       I agree to{" "}
                       <span
@@ -998,7 +998,7 @@ const UsedCarLoan = () => {
                   </div>
 
                   <div className="flex">
-                    <input type="checkbox" required />
+                    <input type="checkbox" required defaultChecked />
 
                     <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                       I agree to receive communications and authorize Ambit
@@ -1346,7 +1346,7 @@ const UsedCarLoan = () => {
                 {page === 2 && (
                   <>
                     <div className="flex mb-2">
-                      <input type="checkbox" required />
+                      <input type="checkbox" required defaultChecked />
                       <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                         I agree to{" "}
                         <span
@@ -1360,7 +1360,7 @@ const UsedCarLoan = () => {
                     </div>
 
                     <div className="flex">
-                      <input type="checkbox" required />
+                      <input type="checkbox" required defaultChecked />
                       <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                         I agree to receive communications and authorize Ambit
                         Finvest to contact me through SMS, Mail and Whatsapp.

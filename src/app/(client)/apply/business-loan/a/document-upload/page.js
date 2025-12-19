@@ -164,8 +164,8 @@ const DocumentUpload = () => {
   const [cameraStream, setCameraStream] = useState(null);
   const videoRef = useRef(null);
   // Add state for checkboxes
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedComms, setAgreedComms] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [agreedComms, setAgreedComms] = useState(true);
   const [hasCamera, setHasCamera] = useState(false);
   const [pendingBankStatementFile, setPendingBankStatementFile] =
     useState(null);

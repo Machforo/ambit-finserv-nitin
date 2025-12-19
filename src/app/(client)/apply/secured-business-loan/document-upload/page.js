@@ -249,8 +249,8 @@ const DocumentUploadForm = () => {
   // const [uploadedDocuments, setUploadedDocuments] = useState({}); // Unused
   const [userData, setUserData] = useState(null); 
   const videoRef = useRef(null);
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedComms, setAgreedComms] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [agreedComms, setAgreedComms] = useState(true);
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source") || " ";
   const medium = searchParams.get("utm_medium") || " ";

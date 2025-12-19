@@ -40,8 +40,8 @@ const Udyam = () => {
     setEnteredOtp(sanitized);
   };
   const [isOpenModal, setOpenModal] = useState(false);
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedComms, setAgreedComms] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [agreedComms, setAgreedComms] = useState(true);
   const customStyles = {
     content: {
       top: "50%",
@@ -76,8 +76,8 @@ const Udyam = () => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "No",
-    terms_and_conditions: false,
-    privacy_policy: false,
+    terms_and_conditions: true,
+    privacy_policy: true,
     loan_type: "Udyam Loan",
     utm_source: source ? source : " ",
     utm_medium: medium ? medium : " ",
@@ -1158,23 +1158,49 @@ const Udyam = () => {
                   </form>
                 </>
               )}
-              {page === 2 && (
-                 <>
-                  <div className="flex mb-2">
-                    <input type="checkbox" required />
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
-                    </h1>
-                  </div>
-
-                  <div className="flex">
-                    <input type="checkbox" required />
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to Terms and Conditions and authorize Ambit Finvest to contact me.
-                    </h1>
-                  </div>
-                </> 
-              )}
+              <>
+                <div className="flex items-start gap-2 mb-3">
+                  <input
+                    type="checkbox"
+                    id="terms1-mobile"
+                    checked={formData.terms_and_conditions}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        terms_and_conditions: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms1-mobile" className="text-sm text-gray-700">
+                    I agree to{" "}
+                    <span
+                      className="text-red-600 cursor-pointer underline"
+                      onClick={() => setOpenModal(true)}
+                    >
+                      Terms and Conditions
+                    </span>{" "}
+                    and authorize Ambit Finvest to contact me.
+                  </label>
+                </div>
+                <div className="flex items-start gap-2">
+                  <input
+                    type="checkbox"
+                    id="terms2-mobile"
+                    checked={formData.privacy_policy}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        privacy_policy: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms2-mobile" className="text-sm text-gray-700">
+                    I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
+                  </label>
+                </div>
+              </>
 
               <div className="flex justify-center">
                 <div className="submit" onClick={handleSubmit}>
