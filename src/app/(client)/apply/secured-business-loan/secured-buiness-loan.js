@@ -106,12 +106,27 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     otp: "",
   });
 
+  const getLoanAmountError = useCallback((rawValue) => {
+    const value = String(rawValue ?? "").trim();
+    if (!value) return "";
+
+    const numericValue = Number(value);
+    if (!Number.isFinite(numericValue)) return "";
+
+    if (numericValue < 300000) return "Minimum loan amount should be more than ₹300000";
+    if (numericValue > 30000000) return "Maximum loan amount is ₹30000000";
+    return "";
+  }, []);
+
   const InputValue = (e) => {
     const { name } = e.target;
     let { value } = e.target;
 
     if (name === "mobile_number") {
       value = value.replace(/\D/g, "").slice(0, 10);
+    }
+    if (name === "loan_amount") {
+      value = value.replace(/\D/g, "").slice(0, 8);
     }
 
     // Update form data
@@ -120,10 +135,18 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       [name]: value,
     }));
 
-    setInputError((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
+    setInputError((prev) => {
+      if (name === "loan_amount") {
+        return {
+          ...prev,
+          loan_amount: getLoanAmountError(value),
+        };
+      }
+      return {
+        ...prev,
+        [name]: "",
+      };
+    });
 
     if (name === "mobile_number") {
       setOtpVerification(false);
@@ -229,6 +252,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       errors.pin_code = "Invalid pin code";
     }
 
+    if (!formData.loan_amount?.trim()) {
+      errors.loan_amount = "Loan Amount is required";
+    } else {
+      const loanAmountError = getLoanAmountError(formData.loan_amount);
+      if (loanAmountError) errors.loan_amount = loanAmountError;
+    }
+
     setInputError(errors);
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
@@ -268,6 +298,56 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     const currentMobile = formData.mobile_number?.trim();
     if (!otpVerification || !currentMobile || currentMobile !== verifiedMobile) {
       toast.error("Please verify the OTP for this mobile number before submitting.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+      return;
+    }
+
+    const loanAmountError = getLoanAmountError(formData.loan_amount);
+    if (!formData.loan_amount?.trim() || loanAmountError) {
+      setInputError((prev) => ({
+        ...prev,
+        loan_amount: loanAmountError || prev.loan_amount || "Loan Amount is required",
+      }));
+      toast.error("Check the loan amount entered.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+      return;
+    }
+
+    const requiredFields = [
+      "first_name",
+      "email",
+      "dob",
+      "mobile_number",
+      "pin_code",
+      "city_name",
+      "state_name",
+      "constitution",
+      "ownership_proof",
+      "number_of_years_in_business",
+      "business_annual_turnover",
+      "is_gst_registered",
+    ];
+    const hasMissingRequiredField = requiredFields.some((field) => !String(formData[field] ?? "").trim());
+    if (hasMissingRequiredField) {
+      validate();
+      verify();
+      toast.error("Please fill all the details in the form", {
         position: "top-right",
         autoClose: 3000,
         hideProgressBar: false,
