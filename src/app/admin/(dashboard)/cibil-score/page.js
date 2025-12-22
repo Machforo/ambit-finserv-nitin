@@ -70,6 +70,18 @@ const CibilScoreAdmin = () => {
   });
 
 
+  const getCorrectUtm = (utm = "") => {
+    const value = utm.toLowerCase();
+
+    if (value.includes("google")) {
+      return "GOOGLE";
+    } else if (value.includes("ban") || value.includes("meta") || value.includes("facebook")) {
+      return "META";
+    } else {
+      return utm.toUpperCase();
+    }
+  };
+
   // Screen reload functionality when component mounts (only once)
   useEffect(() => {
     // Check if this is the first visit to prevent infinite reload loop
@@ -84,7 +96,9 @@ const CibilScoreAdmin = () => {
     const params = new URLSearchParams(window.location.search);
     console.log(params.toString(), "params");
 
-    const utmSource = params.get("utm_source") || "";
+    const utmContent = params.get("utm_content") || "";
+    const utmSource = getCorrectUtm(utmContent);
+
     console.log(utmSource, "utmSource");
     const utmMedium = params.get("utm_medium") || "";
     console.log(utmMedium, "utmMedium");
@@ -1241,13 +1255,13 @@ const CibilScoreAdmin = () => {
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                           {user.utm_campaign || "-"}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">    
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                           {user.utm_source || "-"}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                           {user.utm_medium || "-"}
                         </td>
-                        
+
                       </tr>
                     ))}
                   </tbody>
@@ -1306,7 +1320,7 @@ const CibilScoreAdmin = () => {
                         utm_campaign
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        utm_source  
+                        utm_source
 
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
