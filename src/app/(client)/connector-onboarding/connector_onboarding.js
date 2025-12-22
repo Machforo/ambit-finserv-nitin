@@ -106,21 +106,8 @@ export default function ConnectorProgram() {
     }
     setIsSendingOtp(true);
     try {
-      const response = await fetch("/api/otp/request", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          mobile,
-          context: "connector_onboarding",
-        }),
-      });
-      if (!response.ok) {
-        const errorPayload = await response.json().catch(() => ({}));
-        throw new Error(errorPayload?.message ?? "Failed to send OTP");
-      }
-      const payload = await response.json();
+      const { requestOtp } = await import("@/src/services/otpService");
+      const payload = await requestOtp(mobile, "connector_onboarding");
       setOtpToken(payload.token);
       setOtpCountdown(payload.cooldown ?? 60);
       setOtpVerified(false);
@@ -164,22 +151,9 @@ export default function ConnectorProgram() {
     }
     setIsVerifyingOtp(true);
     try {
-      const response = await fetch("/api/otp/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token: otpToken,
-          otp,
-          mobile,
-          context: "connector_onboarding",
-        }),
-      });
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
-      }
+      const { verifyOtp } = await import("@/src/services/otpService");
+      const result = await verifyOtp(otpToken, otp, mobile, "connector_onboarding");
+
       setOtpVerified(true);
       lastOtpAttemptRef.current = otp;
       if (!quiet) {
@@ -190,7 +164,7 @@ export default function ConnectorProgram() {
     } catch (error) {
       console.error("Error verifying OTP:", error);
       setOtpVerified(false);
-      lastOtpAttemptRef.current = null;
+      lastOtpAttemptRef.current = otp;
       setVerifiedMobile("");
       if (!quiet) {
         toast.error(error.message ?? "Failed to verify OTP");
@@ -411,7 +385,7 @@ export default function ConnectorProgram() {
               </div>
             </div>
             <div className="flex items-start md:items-center mt-4 pt-1 md:mt-0 md:mb-2 mb-3 ">
-              <input type="checkbox" required />
+              <input type="checkbox" required defaultChecked />
               <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                 I agree to{" "}
                 <span
@@ -425,7 +399,7 @@ export default function ConnectorProgram() {
             </div>
 
             <div className="flex items-start md:items-center">
-              <input type="checkbox" required />
+              <input type="checkbox" required defaultChecked />
 
               <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
                 I agree to receive communications and authorize Ambit Finvest to
@@ -803,13 +777,13 @@ export default function ConnectorProgram() {
             executed by both the Parties.
           </p>
           <p className="mb-4">
-            30. I / We, the
-            CONNECTOR, hereby declare that we are not required to obtain registration under GST Act as
+            30. I / We, the
+            CONNECTOR, hereby declare that we are not required to obtain registration under GST Act as
             per the latest applicable provisions of said Act. Accordingly, we
             have not obtained registration under the said act. We understand
             that being non- registered under GST, we will not be able to claim
             GST credit. We
-            request you to take our status as ‘Unregistered’ for GST purpose. We also undertake that, if in future we
+            request you to take our status as ‘Unregistered’ for GST purpose. We also undertake that, if in future we
             obtain GST registration, we shall inform you in writing along with a
             copy of our registration certificate. For the purpose execution and
             commencement, the date and place of Registration in Mobile App shall
@@ -881,7 +855,7 @@ export default function ConnectorProgram() {
 
           <p className="mb-4">
             • The CONNECTOR must revert in writing to AFPL within 30 days of the
-            date of payment of Referral fees for any reconciliation relating to
+            date of payment of Referral fees for any reconciliation relating to
             short payment of Referral fees, failing which any representation
             from the CONNECTOR in this regard will not be entertained.
           </p>
@@ -956,7 +930,7 @@ export default function ConnectorProgram() {
             the financial products and schemes as issued by AFPL.
           </p>
           <p className="mb-4">
-            10. If the CONNECTOR makes any false promises or gives any
+            10. If the CONNECTOR makes any false promises or gives any
             assurances or makes any representation which is not otherwise
             contained in the schemes circulated by AFPL, and on account of such
             representation if AFPL suffers any damage, loss or is made to

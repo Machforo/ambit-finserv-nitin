@@ -147,7 +147,7 @@ const DocumentUploadForm = () => {
   const router = useRouter();
   const [ownershipOptions, setOwnershipOptions] = useState([]);
   const params = useSearchParams();
-  // const [message, setMessage] = useState(""); // Unused
+  const [message, setMessage] = useState("");
   
   // Hook to prevent multiple form submissions
   const { isSubmitting, handleSubmit: wrapSubmit } = useSubmitButton();
@@ -249,8 +249,8 @@ const DocumentUploadForm = () => {
   // const [uploadedDocuments, setUploadedDocuments] = useState({}); // Unused
   const [userData, setUserData] = useState(null); 
   const videoRef = useRef(null);
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedComms, setAgreedComms] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [agreedComms, setAgreedComms] = useState(true);
   const searchParams = useSearchParams();
   const source = searchParams.get("utm_source") || " ";
   const medium = searchParams.get("utm_medium") || " ";
@@ -341,9 +341,9 @@ const DocumentUploadForm = () => {
           lastName,
           mobile_number: formattedMobile,
           otp: userData.otp || "",
-          eligibility: "No", 
-          All_Docs_Collected: "Yes",
-          lead_id: userData.lead_id || null, 
+          eligibility: "No", // Keep default eligibility
+          All_Docs_Collected: "Yes", // Update this field to Yes
+          lead_id: userData.lead_id || null, // Pass lead_id if available (ensures phone-to-lead mapping)
           utm_source: source,
           utm_medium: medium,
           utm_campaign: campaign,
@@ -512,6 +512,7 @@ const DocumentUploadForm = () => {
     }
   };
 
+  // Wrap handleSubmit with submit button protection
   const handleSubmit = wrapSubmit(originalHandleSubmit);
 
   const openUploadModal = (documentName) => {

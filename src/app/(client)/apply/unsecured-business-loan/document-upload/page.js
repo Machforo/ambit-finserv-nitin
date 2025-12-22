@@ -178,8 +178,8 @@ const UnsecuredDocumentUploadForm = () => {
   const [uploadedDocuments, setUploadedDocuments] = useState({});
   const videoRef = useRef(null);
   // Add state for checkboxes
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedComms, setAgreedComms] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [agreedComms, setAgreedComms] = useState(true);
 
   useEffect(() => {
     const constitution = searchParams.get("constitution");

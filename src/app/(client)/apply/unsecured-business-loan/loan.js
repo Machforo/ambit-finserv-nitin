@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import SimpleInput from "@/src/components/simpleInput";
@@ -11,6 +11,7 @@ import VyaparLoanApply2 from "@/src/assets/images/mobile/2.png";
 import "./apply.css";
 import usePostQuery from "@/src/hooks/postQuery.hook";
 import apiUrls from "@/src/apis/urls";
+import { apiBaseUrl } from "@/src/apis/urls";
 import axios from "axios";
 import { useRouter, useSearchParams } from "next/navigation";
 import Modal from "react-modal";
@@ -24,13 +25,23 @@ const Udyam = () => {
   const campaign = searchParams.get("utm_campaign") || " ";
   // const { postQuery, loading: addFormLoading } = usePostQuery();
   const { postQuery, loading, setLoading } = usePostQuery();
-  const [otp, setOtp] = useState();
+  const [otpToken, setOtpToken] = useState(null);
+  const [otpCountdown, setOtpCountdown] = useState(0);
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [otpVerification, setOtpVerification] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [enteredOtp, setEnteredOtp] = useState("");
+  const [verifiedMobile, setVerifiedMobile] = useState("");
+  const lastOtpAttemptRef = useRef(null);
+  const otpSessionRef = useRef({ mobile: "", requested: false, lastSentAt: 0 });
+  const updateEnteredOtp = (value) => {
+    const sanitized = value.replace(/\D/g, "").slice(0, 6);
+    setEnteredOtp(sanitized);
+  };
   const [isOpenModal, setOpenModal] = useState(false);
-  const [agreedTerms, setAgreedTerms] = useState(false);
-  const [agreedComms, setAgreedComms] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [agreedComms, setAgreedComms] = useState(true);
   const customStyles = {
     content: {
       top: "50%",
@@ -65,8 +76,8 @@ const Udyam = () => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "No",
-    terms_and_conditions: false,
-    privacy_policy: false,
+    terms_and_conditions: true,
+    privacy_policy: true,
     loan_type: "Udyam Loan",
     utm_source: source ? source : " ",
     utm_medium: medium ? medium : " ",
@@ -611,21 +622,18 @@ const Udyam = () => {
     { value: "No", label: "No" },
   ];
 
-  useEffect(() => {
-    const sendOtp = async () => {
-      if (isValidMobile(formData.mobile_number)) {
-        const generatedOtp = Math.floor(1000 + Math.random() * 9000);
-        setOtp(generatedOtp);
+  const handleRequestOtp = useCallback(
+    async (rawMobile, { showValidation = true } = {}) => {
+      const mobile = rawMobile?.trim() ?? "";
 
-        const url = `https://http.myvfirst.com/smpp/sendsms?username=volitnltdhttp&to=${formData.mobile_number}&from=AMBITF&text=DO NOT SHARE! Your one time password to apply for business loan with Ambit Finvest is ${generatedOtp}&dlr-mask=19&password=tion8922&dlr-url=null`;
-
-        try {
-          const response = await axios.get(url);
-          console.log("OTP sent successfully:", response);
-          setOtpSent(true);
-        } catch (error) {
-        } finally {
-          toast.success("OTP Sent Successfully!", {
+      if (!/^\d{10}$/.test(mobile)) {
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+        if (showValidation) {
+          setInputError((prev) => ({
+            ...prev,
+            mobile_number: "Invalid Mobile Number",
+          }));
+          toast.error("Enter a valid 10 digit mobile number before requesting OTP", {
             position: "top-right",
             autoClose: 3000,
             hideProgressBar: false,
@@ -636,35 +644,198 @@ const Udyam = () => {
             style: { marginTop: "60px" },
           });
         }
+        return;
       }
-    };
 
-    sendOtp();
-  }, [formData.mobile_number]);
-  useEffect(() => {
-    if (enteredOtp == otp) {
+      if (otpSessionRef.current.mobile !== mobile) {
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+      }
+
+      if (otpSessionRef.current.requested || isSendingOtp) {
+        return;
+      }
+
+      setIsSendingOtp(true);
+      const now = Date.now();
+      try {
+        const { requestOtp } = await import("@/src/services/otpService");
+        const payload = await requestOtp(mobile, "unsecured_business_loan");
+
+        setOtpToken(payload.token);
+        setOtpCountdown(payload.cooldown ?? 60);
+        setOtpVerification(false);
+        setEnteredOtp("");
+        setInputError((prev) => ({
+          ...prev,
+          otp: "",
+        }));
+        otpSessionRef.current = { mobile, requested: true, lastSentAt: now };
+        setOtpSent(true);
+
+        toast.success("OTP Sent Successfully!", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      } catch (error) {
+        console.error("Error requesting OTP:", error);
+        otpSessionRef.current = { mobile, requested: false, lastSentAt: 0 };
+        if (showValidation) {
+          toast.error(error.message ?? "Failed to send OTP. Please try again.", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            style: { marginTop: "60px" },
+          });
+        }
+      } finally {
+        setIsSendingOtp(false);
+      }
+    },
+    [isSendingOtp]
+  );
+
+  const handleVerifyOtp = useCallback(async ({ quiet = false } = {}) => {
+    const trimmedOtp = enteredOtp.trim();
+    const currentMobile = formData.mobile_number?.trim() ?? "";
+
+    if (!otpToken) {
+      if (!quiet) {
+        toast.error("Please request an OTP before verifying.", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return false;
+    }
+
+    if (!/^\d{6}$/.test(trimmedOtp)) {
+      setInputError((prev) => ({
+        ...prev,
+        otp: "OTP must be 6 digits",
+      }));
+      if (!quiet) {
+        toast.error("Enter the 6 digit OTP received on your mobile.", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return false;
+    }
+
+    setIsVerifyingOtp(true);
+    try {
+      const { verifyOtp } = await import("@/src/services/otpService");
+      const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "unsecured_business_loan");
+
       setOtpVerification(true);
-      
-      // Clear OTP error when verification is successful
+      setVerifiedMobile(currentMobile);
+      lastOtpAttemptRef.current = trimmedOtp;
       setInputError((prev) => ({
         ...prev,
         otp: "",
       }));
-      
-      toast.success("OTP Verified Successfully!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        style: { marginTop: "60px" },
-      });
-    } else {
+      if (!quiet) {
+        toast.success("OTP Verified Successfully!", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return true;
+    } catch (error) {
+      console.error("Error verifying OTP:", error);
       setOtpVerification(false);
+      setVerifiedMobile("");
+      lastOtpAttemptRef.current = trimmedOtp;
+      setInputError((prev) => ({
+        ...prev,
+        otp: error.message ?? "Invalid OTP",
+      }));
+      if (!quiet) {
+        toast.error(error.message ?? "Failed to verify OTP", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: { marginTop: "60px" },
+        });
+      }
+      return false;
+    } finally {
+      setIsVerifyingOtp(false);
     }
-  }, [enteredOtp]);
+  }, [enteredOtp, otpToken, formData.mobile_number]);
+
+  useEffect(() => {
+    const trimmed = formData.mobile_number?.trim() ?? "";
+    if (trimmed.length !== 10) {
+      otpSessionRef.current = { mobile: trimmed, requested: false, lastSentAt: 0 };
+      return;
+    }
+    if (otpSessionRef.current.mobile === trimmed && otpSessionRef.current.requested) {
+      return;
+    }
+    if (isSendingOtp) {
+      return;
+    }
+    handleRequestOtp(trimmed, { showValidation: false });
+  }, [formData.mobile_number, handleRequestOtp, isSendingOtp]);
+
+  useEffect(() => {
+    const trimmedOtp = enteredOtp.trim();
+    
+    if (!trimmedOtp || trimmedOtp.length !== 6) {
+      if (trimmedOtp.length === 0) {
+        lastOtpAttemptRef.current = null;
+      }
+      return;
+    }
+    
+    if (!otpToken) {
+      return;
+    }
+    
+    if (otpVerification || isVerifyingOtp) {
+      return;
+    }
+    
+    if (lastOtpAttemptRef.current === trimmedOtp) {
+      return;
+    }
+    
+    lastOtpAttemptRef.current = trimmedOtp;
+    handleVerifyOtp({ quiet: false });
+  }, [enteredOtp, otpToken, otpVerification, isVerifyingOtp, handleVerifyOtp]);
 
   return (
       <div className="pt-[65px]">
@@ -745,11 +916,12 @@ const Udyam = () => {
                       <div className="relative mt-4">
                     <SimpleInput
                       label="One Time Password"
-                      type="number"
+                      type="text"
                       name="OTP"
-                          placeholder="OTP*"
+                          placeholder="Enter 6-digit OTP*"
                       value={enteredOtp}
-                      onChange={(e) => setEnteredOtp(e.target.value)}
+                      onChange={(e) => updateEnteredOtp(e.target.value)}
+                      maxLength={6}
                     />
                     <p className="error absolute text-[10px]"></p>
                   </div>
@@ -986,23 +1158,49 @@ const Udyam = () => {
                   </form>
                 </>
               )}
-              {page === 2 && (
-                 <>
-                  <div className="flex mb-2">
-                    <input type="checkbox" required />
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
-                    </h1>
-                  </div>
-
-                  <div className="flex">
-                    <input type="checkbox" required />
-                    <h1 className="md:text-[0.65rem] text-base italic text-center ml-2">
-                      I agree to Terms and Conditions and authorize Ambit Finvest to contact me.
-                    </h1>
-                  </div>
-                </> 
-              )}
+              <>
+                <div className="flex items-start gap-2 mb-3">
+                  <input
+                    type="checkbox"
+                    id="terms1-mobile"
+                    checked={formData.terms_and_conditions}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        terms_and_conditions: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms1-mobile" className="text-sm text-gray-700">
+                    I agree to{" "}
+                    <span
+                      className="text-red-600 cursor-pointer underline"
+                      onClick={() => setOpenModal(true)}
+                    >
+                      Terms and Conditions
+                    </span>{" "}
+                    and authorize Ambit Finvest to contact me.
+                  </label>
+                </div>
+                <div className="flex items-start gap-2">
+                  <input
+                    type="checkbox"
+                    id="terms2-mobile"
+                    checked={formData.privacy_policy}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        privacy_policy: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms2-mobile" className="text-sm text-gray-700">
+                    I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
+                  </label>
+                </div>
+              </>
 
               <div className="flex justify-center">
                 <div className="submit" onClick={handleSubmit}>

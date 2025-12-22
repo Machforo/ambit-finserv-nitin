@@ -16,7 +16,6 @@ import Modal from "react-modal";
 import { RxCross2 } from "react-icons/rx";
 import Script from "next/script";
 import useSubmitButton from "@/src/hooks/useSubmitButton";
-import { getOrCreateLeadIdForPhone } from "@/src/utils/leadIdGenerator";
 
 const Vyapar = ({ setNextClicked, prefilledData }) => {
   const router = useRouter();
@@ -39,8 +38,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     business_annual_turnover: "",
     ownership_proof: "",
     is_gst_registered: "",
-    terms_and_conditions: false,
-    privacy_policy: false,
+    terms_and_conditions: true,
+    privacy_policy: true,
     loan_type: "Vyapar Loan",
     utm_source: source ? source : " ",
     utm_medium: medium ? medium : " ",
@@ -107,12 +106,27 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
     otp: "",
   });
 
+  const getLoanAmountError = useCallback((rawValue) => {
+    const value = String(rawValue ?? "").trim();
+    if (!value) return "";
+
+    const numericValue = Number(value);
+    if (!Number.isFinite(numericValue)) return "";
+
+    if (numericValue < 300000) return "Minimum loan amount should be more than ₹300000";
+    if (numericValue > 30000000) return "Maximum loan amount is ₹30000000";
+    return "";
+  }, []);
+
   const InputValue = (e) => {
     const { name } = e.target;
     let { value } = e.target;
 
     if (name === "mobile_number") {
       value = value.replace(/\D/g, "").slice(0, 10);
+    }
+    if (name === "loan_amount") {
+      value = value.replace(/\D/g, "").slice(0, 8);
     }
 
     // Update form data
@@ -121,10 +135,18 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       [name]: value,
     }));
 
-    setInputError((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
+    setInputError((prev) => {
+      if (name === "loan_amount") {
+        return {
+          ...prev,
+          loan_amount: getLoanAmountError(value),
+        };
+      }
+      return {
+        ...prev,
+        [name]: "",
+      };
+    });
 
     if (name === "mobile_number") {
       setOtpVerification(false);
@@ -230,6 +252,13 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       errors.pin_code = "Invalid pin code";
     }
 
+    if (!formData.loan_amount?.trim()) {
+      errors.loan_amount = "Loan Amount is required";
+    } else {
+      const loanAmountError = getLoanAmountError(formData.loan_amount);
+      if (loanAmountError) errors.loan_amount = loanAmountError;
+    }
+
     setInputError(errors);
     console.log(Object.keys(errors), "error");
     return Object.keys(errors).length === 0;
@@ -281,6 +310,56 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       return;
     }
 
+    const loanAmountError = getLoanAmountError(formData.loan_amount);
+    if (!formData.loan_amount?.trim() || loanAmountError) {
+      setInputError((prev) => ({
+        ...prev,
+        loan_amount: loanAmountError || prev.loan_amount || "Loan Amount is required",
+      }));
+      toast.error("Check the loan amount entered.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+      return;
+    }
+
+    const requiredFields = [
+      "first_name",
+      "email",
+      "dob",
+      "mobile_number",
+      "pin_code",
+      "city_name",
+      "state_name",
+      "constitution",
+      "ownership_proof",
+      "number_of_years_in_business",
+      "business_annual_turnover",
+      "is_gst_registered",
+    ];
+    const hasMissingRequiredField = requiredFields.some((field) => !String(formData[field] ?? "").trim());
+    if (hasMissingRequiredField) {
+      validate();
+      verify();
+      toast.error("Please fill all the details in the form", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: { marginTop: "60px" },
+      });
+      return;
+    }
+
     if (!validate()) {
       return;
     }
@@ -319,48 +398,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           localStorage.setItem("thankyou", "form");
 
           // Get lead_id from backend response (backend ensures one phone = one lead_id)
-          // Check multiple possible locations in response structure
-          const responseData = response?.data || response;
-          let leadId = responseData?.lead_id || responseData?.data?.lead_id || response?.lead_id;
-          
-          // Log for debugging
-          console.log('📥 Full API Response:', response);
-          console.log('📋 Response Data:', responseData);
-          console.log('🆔 Lead ID from backend:', leadId);
-          console.log('🔍 Lead ID check - root:', responseData?.lead_id);
-          console.log('🔍 Lead ID check - data.lead_id:', responseData?.data?.lead_id);
-
-          // If lead_id not received from backend, generate deterministically in frontend
-          if (!leadId) {
-            console.warn("⚠️ Lead ID not received from backend");
-            console.log("🔄 Generating deterministic lead_id in frontend...");
-            leadId = getOrCreateLeadIdForPhone(formData.mobile_number);
-            console.log("✅ Generated lead_id in frontend:", leadId);
-            console.log("📱 Phone number used:", formData.mobile_number);
-          } else {
-            console.log("✅ Lead ID received from backend:", leadId);
-            // Also store it in frontend mapping for consistency
-            const frontendLeadId = getOrCreateLeadIdForPhone(formData.mobile_number);
-            if (frontendLeadId !== leadId) {
-              console.log("⚠️ Frontend and backend lead_ids differ. Using backend lead_id:", leadId);
-              // Update frontend mapping to match backend
-              const mapping = JSON.parse(localStorage.getItem('ambit_phone_lead_mapping') || '{}');
-              mapping[formData.mobile_number.replace(/^\+91/, '').replace(/\s+/g, '').trim()] = leadId;
-              localStorage.setItem('ambit_phone_lead_mapping', JSON.stringify(mapping));
-            }
-          }
+          const leadId = response?.data?.lead_id || response?.lead_id || response?.data?.data?.lead_id;
 
           // Marketing Cloud integration
           const sendToMarketingCloud = async () => {
             try {
               if (!leadId) {
-                console.error("❌ CRITICAL: Lead ID is still missing after all attempts");
-                console.error("❌ Response structure:", JSON.stringify(response, null, 2));
-                // Generate as last resort
-                leadId = getOrCreateLeadIdForPhone(formData.mobile_number);
-                console.log("🔄 Generated lead_id as last resort:", leadId);
-              } else {
-                console.log("✅ Using lead_id for Marketing Cloud:", leadId);
+                console.error("Lead ID not received from backend");
+                return;
               }
 
               const nameParts = formData.first_name.trim().split(' ');
@@ -373,11 +418,11 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                   firstName,
                   lastName,
                   mobile_number: `+91${formData.mobile_number}`,
-                  lead_id: leadId || null, // Pass lead_id if available, null otherwise (Marketing Cloud will generate)
-                  utm_source: source,
-                  utm_medium: medium,
-                  utm_campaign: campaign,
-                },
+                  lead_id: leadId, // Use lead_id from backend
+            utm_source: source,
+            utm_medium: medium,
+            utm_campaign: campaign,
+          },
               };
               
               console.log("📤 Sending to Marketing Cloud with payload:", {
@@ -621,23 +666,9 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       setIsSendingOtp(true);
       const now = Date.now();
       try {
-        const response = await fetch("/api/otp/request", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            mobile,
-            context: "secured_business_loan",
-          }),
-        });
+        const { requestOtp } = await import("../../../../services/otpService");
+        const payload = await requestOtp(mobile, "secured_business_loan");
 
-        if (!response.ok) {
-          const payload = await response.json().catch(() => ({}));
-          throw new Error(payload?.message ?? "Failed to send OTP");
-        }
-
-        const payload = await response.json();
         setOtpToken(payload.token);
         setOtpCountdown(payload.cooldown ?? 60);
         setOtpVerification(false);
@@ -722,24 +753,18 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
     setIsVerifyingOtp(true);
     try {
-      const response = await fetch("/api/otp/verify", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token: otpToken,
-          otp: trimmedOtp,
-          mobile: currentMobile,
-          context: "secured_business_loan",
-        }),
-      });
+      // console.log('🟡 [VERIFY OTP] Frontend calling backend verify endpoint');
+      // console.log('   Token:', otpToken ? otpToken.substring(0, 20) + '...' : 'MISSING');
+      // console.log('   OTP: ****' + trimmedOtp.substring(4));
+      // console.log('   Mobile:', currentMobile);
+      // console.log('   Context: secured_business_loan');
 
-      if (!response.ok) {
-        const payload = await response.json().catch(() => ({}));
-        throw new Error(payload?.message ?? "OTP verification failed");
-      }
+      const { verifyOtp } = await import("../../../../services/otpService");
+      const result = await verifyOtp(otpToken, trimmedOtp, currentMobile, "secured_business_loan");
 
+      // console.log('🟢 [VERIFY OTP] Backend returned success');
+      console.log('   Verified:', result.verified);
+      
       setOtpVerification(true);
       setVerifiedMobile(currentMobile);
       lastOtpAttemptRef.current = trimmedOtp;
@@ -761,7 +786,14 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       }
       return true;
     } catch (error) {
-      console.error("Error verifying OTP:", error);
+      console.error('🔴 [VERIFY OTP] Error:', error.message);
+      if (error.attemptsRemaining !== undefined) {
+        console.log('   Attempts Remaining:', error.attemptsRemaining);
+      }
+      if (error.retryAfter !== undefined) {
+        console.log('   Retry After:', error.retryAfter, 'seconds');
+      }
+      
       setOtpVerification(false);
       setVerifiedMobile("");
       // Keep the failed attempt in lastOtpAttemptRef to prevent loop
