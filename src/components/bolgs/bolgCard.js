@@ -1,17 +1,13 @@
 "use client";
 import React from "react";
 import { useRouter } from "next/navigation";
-import { IoPersonOutline } from "react-icons/io5";
 import Image from "next/image";
 const BlogCard = ({ image, title, desc, date, id }) => {
   const router = useRouter();
 
   let route = "union-budget-2025-msme-updates-reforms-benefits";
 
-  if (
-    title ===
-    "Seasonal Business Loans: Smart Funding Tips for Indian SMEs"
-  ) {
+  if (title === "Seasonal Business Loans: Smart Funding Tips for Indian SMEs") {
     route = "seasonal-business-loans-smart-funding-tips-indian-smes";
   }
 
@@ -21,8 +17,6 @@ const BlogCard = ({ image, title, desc, date, id }) => {
   ) {
     route = "common-myths-about-business-loans";
   }
-
-
 
   if (
     title ===
@@ -185,10 +179,7 @@ const BlogCard = ({ image, title, desc, date, id }) => {
 
         <div className=" p-5 px-8" style={{ backgroundColor: "#f5f5f5" }}>
           <div className="flex items-center justify-between mb-2  ">
-            <div className="flex space-x-2 items-center  font-medium text-sm">
-              <IoPersonOutline />
-              <span>By Admin</span>
-            </div>
+            <div className="flex space-x-2 items-center  font-medium text-sm" />
           </div>
           <h2 className="text-[#3d3d3d] capitalize font-medium text-3xl md:text-xl">
             {title}
