@@ -61,7 +61,7 @@ const CibilScore = () => {
   const [partnerCustomerId, setPartnerCustomerId] = useState("");
   const [selectedDate, setSelectedDate] = useState();
   const router = useRouter();
-    const [utmData, setUtmData] = useState({
+  const [utmData, setUtmData] = useState({
     utm_source: "",
     utm_medium: "",
     utm_campaign: "",
@@ -79,6 +79,20 @@ const CibilScore = () => {
     conditionsAccepted: true,
   });
 
+  const getCorrectUtm = (utm = "") => {
+    const value = utm.toLowerCase();
+
+    if (value.includes("google")) {
+      console.log("setting GOOGLE when writing")
+      return "GOOGLE";
+    } else if (value.includes("ban") || value.includes("meta") || value.includes("facebook")) {
+      return "META";
+    } else {
+      return utm.toUpperCase();
+    }
+  };
+
+
   // Screen reload functionality when component mounts (only once)
 
   useEffect(() => {
@@ -94,7 +108,10 @@ const CibilScore = () => {
     const params = new URLSearchParams(window.location.search);
     console.log(params.toString(), "params");
 
-    const utmSource = params.get("utm_source") || "";
+    const utmContent = params.get("utm_content") || "";
+    const utmSource = getCorrectUtm(utmContent);
+
+
     console.log(utmSource, "utmSource");
     const utmMedium = params.get("utm_medium") || "";
     console.log(utmMedium, "utmMedium");
@@ -108,6 +125,7 @@ const CibilScore = () => {
     console.log(utmData, "utmData");
 
   }, []);
+
 
   useEffect(() => {
     // Check if this is the first visit to prevent infinite reload loop
@@ -1001,11 +1019,10 @@ const CibilScore = () => {
                     )}
                   </span>
                   <span
-                    className={`text-[16px] ${
-                      formData.gender === "Male"
+                    className={`text-[16px] ${formData.gender === "Male"
                         ? "text-red-500"
                         : "text-gray-700"
-                    }`}
+                      }`}
                   >
                     Male
                   </span>
@@ -1029,11 +1046,10 @@ const CibilScore = () => {
                     )}
                   </span>
                   <span
-                    className={`text-[16px] ${
-                      formData.gender === "Female"
+                    className={`text-[16px] ${formData.gender === "Female"
                         ? "text-red-500"
                         : "text-gray-700"
-                    }`}
+                      }`}
                   >
                     Female
                   </span>
@@ -1185,8 +1201,8 @@ const CibilScore = () => {
                 type="submit"
                 disabled={loading}
                 className={`py-2 px-8 rounded text-white font-medium transition-all duration-200 ${loading
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-red-500 hover:bg-red-600"
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-red-500 hover:bg-red-600"
                   }`}
               >
                 {loading ? (
