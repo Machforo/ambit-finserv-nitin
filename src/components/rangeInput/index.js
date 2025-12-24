@@ -10,8 +10,9 @@ const RangeInput = ({
   value = 0,
   step = 1,
   name = "",
-  error = () => {},
-  onChange = () => {},
+  error = () => { },
+  onChange = () => { },
+  disabled = false,
 }) => {
   const [rangeValue, setRangeValue] = useState(value);
   useEffect(() => {
@@ -35,7 +36,9 @@ const RangeInput = ({
         max={max}
         value={rangeValue}
         step={step}
-        className="appearance-none  "
+        disabled={disabled}
+        style={disabled ? { cursor: 'not-allowed' } : { cursor: 'pointer' }}
+        className={`appearance-none ${disabled ? 'opacity-50' : ''}`}
       />
       <div className="flex justify-between px-2">
         <p className="text-[#bbbbbb] font-normal text-base">{minTitle}</p>

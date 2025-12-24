@@ -61,13 +61,13 @@ function HeroSection({
     console.log('item.module:', item?.module);
     console.log('item.link:', item?.link);
     console.log('default link:', link);
-    
+
     // Check for module first, then link, then default
     const redirectUrl = item?.module || item?.link || link;
-    
+
     if (redirectUrl) {
       console.log('Redirecting to:', redirectUrl);
-      
+
       // If it's an external URL (starts with http/https), open in new tab
       if (redirectUrl.startsWith('http://') || redirectUrl.startsWith('https://')) {
         window.open(redirectUrl, '_blank');
@@ -82,7 +82,7 @@ function HeroSection({
     <div className="overflow-y-visible relative md:pt-[115px] pt-[100px]">
       <Swiper
         autoplay={{
-          delay: 10000,
+          delay: 5000,
           disableOnInteraction: true,
         }}
         loop={true}
@@ -99,18 +99,14 @@ function HeroSection({
         {sliderImages?.map((item, index) => (
           <SwiperSlide key={index}>
             <div
-              onClick={() => item?.link && onClickSubmit(item)}
-              className={`pt-20 sm:pb-10 pb-4  ${
-                visible && "h-48 md:h-96"
-              }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && "md:h-96 h-48"
-              } ${item?.link ? 'cursor-pointer' : ''}`}
+              className={`pt-20 sm:pb-10 pb-4  ${visible && "h-48 md:h-96"
+                }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${!visible && "md:h-96 h-48"
+                }`}
             >
               <div className="absolute top-0 left-0 w-full">
                 <img
-                  className={` w-screen object-center  ${
-                    !visible && "md:h-96 h-48"
-                  } ${visible && "h-48 md:h-96"} `}
+                  className={` w-screen object-center  ${!visible && "md:h-96 h-48"
+                    } ${visible && "h-48 md:h-96"} `}
                   src={item?.image?.src}
                   alt={item.alt || "Image"}
                   title={item.title || ""}
@@ -138,8 +134,8 @@ function HeroSection({
                       <span dangerouslySetInnerHTML={{ __html: item.heading1 }} />
                     ) : (
                       <>
-                        {item.heading1} <br /> 
-                        {item.heading2 && <>{item.heading2} <br/></>}
+                        {item.heading1} <br />
+                        {item.heading2 && <>{item.heading2} <br /></>}
                         {item?.heading3}
                       </>
                     )}
@@ -193,13 +189,13 @@ function HeroSection({
                           </span>
                         </div>
                       </div>
-                      {buttonVisible && !parivahan && (
+                      {buttonVisible && !parivahan && !item.parivahan && (
                         <Button
                           onClick={() => onClickSubmit(item)}
                           classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
                         />
                       )}
-                      {parivahan && (
+                      {(parivahan || item.parivahan) && (
                         <Button
                           onClick={() => setOpenModal((prev) => !prev)}
                           classNames="hover:scale-110 scale-110 !px-6 !py-2  md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] "
@@ -225,11 +221,10 @@ function HeroSection({
                     <Button
                       title={item.button}
                       onClick={() => onClickSubmit(item)}
-                      classNames={`hover:scale-110 scale-110 !px-6 !py-2 md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] ${
-                        item.textColor === 'black' 
-                          ? 'bg-[#722e3e] !text-white border-[#722e3e]' 
-                          : 'bg-white !text-[#722e3e] border-white'
-                      }`}
+                      classNames={`hover:scale-110 scale-110 !px-6 !py-2 md:scale-100 md:hover:scale-105 mt-4 sm:mt-[1.5rem] ${item.textColor === 'black'
+                        ? 'bg-[#722e3e] !text-white border-[#722e3e]'
+                        : 'bg-white !text-[#722e3e] border-white'
+                        }`}
                     />
                   )}
                 </div>
@@ -274,16 +269,14 @@ function HeroSection({
 
       <div className="hidden fixed top-[50%] -translate-y-[30%] right-1 z-[2] lg:flex lg:flex-col items-end gap-y-3 text-black">
         <div
-          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${
-            call && " "
-          } `}
+          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${call && " "
+            } `}
         >
           <div
-            className={`relative -right-[50px] text-md font-bold  pr-6     pl-3 ${
-              call
-                ? "-translate-x-[40px] duration-700 bg-white w-56 h-[40px] bg-opacity-70 rounded-xl "
-                : ""
-            }`}
+            className={`relative -right-[50px] text-md font-bold  pr-6     pl-3 ${call
+              ? "-translate-x-[40px] duration-700 bg-white w-56 h-[40px] bg-opacity-70 rounded-xl "
+              : ""
+              }`}
           >
             <div
               className={`${!call && "hidden"} flex flex-col justify-center   `}
@@ -308,16 +301,14 @@ function HeroSection({
           </div>
         </div>
         <div
-          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${
-            eligibility && ""
-          } `}
+          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${eligibility && ""
+            } `}
         >
           <div
-            className={`relative -right-[50px] text-md font-bold py-1 flex items-center    pl-3 ${
-              eligibility
-                ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
-                : ""
-            }`}
+            className={`relative -right-[50px] text-md font-bold py-1 flex items-center    pl-3 ${eligibility
+              ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
+              : ""
+              }`}
           >
             <div className={`${!eligibility && "hidden"}  text-sm `}>
               Check Your Loan Eligibility
@@ -350,16 +341,14 @@ function HeroSection({
           </div>
         </div>
         <div
-          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${
-            contact && " "
-          } `}
+          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${contact && " "
+            } `}
         >
           <div
-            className={`relative -right-[50px] text-md font-bold py-1 flex  items-center    pl-3 ${
-              contact
-                ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
-                : ""
-            }`}
+            className={`relative -right-[50px] text-md font-bold py-1 flex  items-center    pl-3 ${contact
+              ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
+              : ""
+              }`}
           >
             <div className={`${!contact && "hidden"} flex flex-col  `}>
               <div className="flex items-center text-sm ">Customer Service</div>
@@ -386,7 +375,7 @@ function HeroSection({
       <div className="hidden fixed top-[50%] right-1 z-[2]  items-end gap-y-1 text-black">
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between gap-1">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
-          02263108701
+            02263108701
           </div>
           <div className="border-[1px] border-red-500 bg-white rounded-xl  px-2 py-2 ">
             <IoCallOutline color="red" size={20} />
@@ -402,7 +391,7 @@ function HeroSection({
         </div>
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
-          customercare@ambit.co
+            customercare@ambit.co
           </div>
           <div className="border-[1px] border-red-500 bg-white rounded-xl px-2 py-2 ">
             <LiaUserCheckSolid color="red" size={20} />

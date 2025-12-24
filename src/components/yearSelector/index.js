@@ -26,9 +26,8 @@ const YearSelector = ({ data, onYearChange, selectedY = "2024-25" }) => {
             key={index}
             onClick={() => handleYearClick(year)} // Use handleYearClick for consistency
             id={year}
-            className={`mx-2 sm:text-lg cursor-pointer ${
-              selected === year && "underline underline-offset-1"
-            }`}
+            className={`mx-2 sm:text-lg cursor-pointer ${selected === year && "underline underline-offset-1 text-red-700 decoration-black font-bold"
+              }`}
           >
             F.Y.{year}
           </div>

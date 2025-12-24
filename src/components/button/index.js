@@ -3,18 +3,23 @@ import React from "react";
 
 const Button = ({
   title = "Apply Now",
-  onClick = () => {},
+  onClick = () => { },
   containerStyle,
-  renderIcon = () => {},
+  renderIcon = () => { },
   classNames = "",
   type = "button",
+  disabled = false,
 }) => {
   return (
     <button
       type={type}
-      style={containerStyle}
+      style={{
+        ...containerStyle,
+        cursor: disabled ? 'not-allowed' : 'pointer'
+      }}
       onClick={onClick}
-      className={`bg-[#f30402]  rounded-md px-4 py-1.5 text-white font-semibold flex items-center gap-2 ${classNames}`}
+      disabled={disabled}
+      className={`bg-[#f30402] rounded-md px-4 py-1.5 text-white font-semibold flex items-center gap-2 ${disabled ? 'opacity-50' : ''} ${classNames}`}
     >
       {title}
       {renderIcon()}

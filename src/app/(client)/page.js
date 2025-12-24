@@ -62,18 +62,21 @@ export default function Home() {
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
       heading1: "Achieve Your Milestones ",
       heading2: "with Our Business Loans",
+      link: "https://finvest.ambit.co/apply/secured-business-loan",
     },
     {
       image: banner2,
       alt: "Smiling woman standing in a store, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
       heading1: "Grow Your Business ",
       heading2: "and Maximize Profits",
+      link: "https://finvest.ambit.co/apply/unsecured-business-loan",
     },
     {
       image: banner3,
       alt: "Happy couple standing in front of a car, representing individuals who can benefit from used car loans and second hand commercial vehicle finance options with Ambit Finvest.",
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
+      parivahan: true,
     },
     // {
     //   image: banner4,
@@ -98,6 +101,7 @@ export default function Home() {
       alt: "Happy man standing in a textile shop, representing small business owners in India who can benefit from fast, unsecured business loans without collateral with Ambit Finvest.",
       heading1: "Achieve Your Milestones",
       heading2: "with Our Business Loans",
+      link: "https://finvest.ambit.co/apply/secured-business-loan",
     },
     {
       image: bannerForMobile2,
@@ -105,12 +109,14 @@ export default function Home() {
 
       heading1: "Grow Your Business ",
       heading2: "and Maximize Profits",
+      link: "https://finvest.ambit.co/apply/unsecured-business-loan",
     },
     {
       alt: "Happy couple standing in front of a car, representing individuals who can benefit from used car loans and second hand commercial vehicle finance options with Ambit Finvest.",
       image: bannerForMobile3,
       heading1: "Chase Your Dreams ",
       heading2: "with Confidence",
+      parivahan: true,
     },
     // {
     //   image: bannerForMobile4,

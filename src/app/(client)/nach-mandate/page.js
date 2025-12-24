@@ -1326,11 +1326,19 @@ const NachComponent = () => {
                 >
                   Validate
                 </button>
-                {error && (
-                  <p className="text-red-500 text-sm text-center">{error}</p>
-                )}
               </div>
             </div>
+            {error &&
+              (typeof error === "string" &&
+              error.trim().toLowerCase() === "loan account number is required" ? (
+                <div className="mx-auto w-full max-w-md">
+                  <p className="text-red-500 text-sm text-center mt-4">
+                    {error}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-red-500 text-sm mt-4">{error}</p>
+              ))}
             {verified && (
               <>
                 <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
