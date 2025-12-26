@@ -103,7 +103,7 @@ const Navbar = () => {
     { name: "About Us", link: "/about-us" },
     { name: "Investors", link: "/regulatory-information" },
     { name: "News and Media", link: "/news" },
-    { name: "Career", link: "/career" },
+    { name: "Free Cibil Score", link: "/cibil-score" },
     { name: "Blogs", link: "/blog" },
     { name: "Contact Us", link: "/contact-us" },
     { name: "Pay EMI", link: "/payment-via-emi" },
@@ -124,7 +124,7 @@ const Navbar = () => {
     // { name: "Top-Up Loan", link: "/topup-loan" },
     { name: "Awards", link: "/awards" },
     { name: "FAQs", link: "/FAQ" },
-    { name: "Free Cibil Score", link: "/cibil-score" },
+    { name: "Career", link: "/career" },
     { name: "1 Min Eligibility Test", link: "/eligibility-calculator-form" },
     // { name: "Pay EMI using QR", link: "/payment-via-emi" },
   ];
@@ -259,11 +259,11 @@ const Navbar = () => {
 
       <div
         style={{ width: "100vw" }}
-        className="bg-gray-600 px-2 md:px-10 py-1 sm:py-0 fixed top-[75px] z-40   w-full flex items-center justify-between md:justify-end  text-white"
+        className="bg-gray-600 px-2 md:px-10 py-2 md:py-1 fixed top-[75px] z-40   w-full flex items-center justify-center md:justify-end  text-white"
         ref={headerRef}
       >
         <div className="flex justify-center h-full items-center lg:mr-8 xl:mr-8">
-          <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex h-full items-center text-[8px]  sm:text-sm md:text-lg sm:font-semibold space-x-3 md:space-x-4 ">
+          <div className="md:gap-x-6 md:ml-5 md:px-5 md:py-5 lg:py-2 flex flex-wrap md:flex-nowrap justify-center md:justify-start h-full items-center text-[10px] sm:text-sm md:text-lg sm:font-semibold space-x-2 sm:space-x-3 md:space-x-4 ">
             <div className="md:ml-2  md:mb-0 hover:scale-110  ">
               <Link href="/secured-business-loan">Secured Business Loan</Link>
             </div>
@@ -277,10 +277,12 @@ const Navbar = () => {
                 Used Vehicle Loan{" "}
               </Link>
             </div>
-            <div className=" md:mb-0 hover:scale-110 ">
-              <Link href="/cibil-score">
-                Free Cibil Score{" "}
-              </Link>
+            <div className="md:hidden md:mb-0 hover:scale-110">
+              <Button
+                title="Free Cibil Score"
+                onClick={() => router.push("/cibil-score")}
+                classNames="px-2 mt-0.5 text-sm"
+              />
             </div>
           </div>
         </div>
@@ -288,11 +290,16 @@ const Navbar = () => {
         {/* <!-- Second Line --> */}
         <div
           style={{ display: "flex", justifyContent: "space-evenly" }}
-          className="flex items-center text-sm md:text-lg space-x-2 md:space-x-4 md:text-center md:ml-2"
+          className="hidden md:flex items-center text-sm md:text-lg space-x-2 md:space-x-4 md:text-center md:ml-2"
         >
+          {/* <Button
+            title="Free Cibil Score"
+            onClick={() => router.push("/cibil-score")}
+            classNames="px-2 mt-0.5 text-sm hover:scale-110"
+          /> */}
           <a
-            //className="hidden md:inline-flex"
-            className="hidden md:inline-flex text-[#1877F2] hover:scale-110 transition-all duration-150"
+            className="hidden md:inline-flex"
+            //className="hidden md:inline-flex text-[#1877F2] hover:scale-110 transition-all duration-150"
             target="_blank"
             href="https://www.facebook.com/ambitfinvest"
           >
@@ -306,8 +313,8 @@ const Navbar = () => {
             </svg>
           </a>
           <a
-            //className="hidden md:inline-flex"
-            className="hidden md:inline-flex text-[#E4405F] hover:scale-110 transition-all duration-150"
+            className="hidden md:inline-flex"
+            //className="hidden md:inline-flex text-[#E4405F] hover:scale-110 transition-all duration-150"
             target="_blank"
             href="https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA%3D%3D"
           >
@@ -322,8 +329,8 @@ const Navbar = () => {
           </a>
 
           <a
-            //className="hidden md:inline-flex"
-            className="hidden md:inline-flex text-[#0A66C2] hover:scale-110 transition-all duration-150"
+            className="hidden md:inline-flex"
+            //className="hidden md:inline-flex text-[#0A66C2] hover:scale-110 transition-all duration-150"
             target="_blank"
             href="https://www.linkedin.com/showcase/ambitfinvest/"
           >
@@ -338,8 +345,8 @@ const Navbar = () => {
           </a>
 
           <a
-            //className="hidden md:inline-flex"
-            className="hidden md:inline-flex text-[#FF0000] hover:scale-110 transition-all duration-150"
+            className="hidden md:inline-flex"
+            //className="hidden md:inline-flex text-[#FF0000] hover:scale-110 transition-all duration-150"
             target="_blank"
             href="https://www.youtube.com/@AmbitFinvest"
           >
@@ -359,10 +366,17 @@ const Navbar = () => {
             title="Pay EMI"
           /> */}
 
-          <Button
+          {/* <Button
             onClick={onClickSubmit}
             classNames="px-2 mt-0.5 text-sm hover:scale-110"
-          />
+          /> */}
+          <div className="hidden md:block">
+            <Button
+              title="Free Cibil Score"
+              onClick={() => router.push("/cibil-score")}
+              classNames="px-2 mt-0.5 text-sm hover:scale-110"
+            />
+          </div>
         </div>
 
         {/* </div> */}
