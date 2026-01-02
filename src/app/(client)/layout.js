@@ -36,6 +36,25 @@ const ClientLayout = ({ children }) => {
 
   return (
     <>
+      {/* Google Tag (gtag.js) - Conversion Tracking AW-17793926745 */}
+      <Script
+        async
+        src="https://www.googletagmanager.com/gtag/js?id=AW-17793926745"
+        strategy="afterInteractive"
+      />
+      <Script
+        id="google-ads-conversion"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-17793926745');
+          `,
+        }}
+      />
+
       {/* Google Analytics (gtag.js) */}
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-Q4K8R8QL3W"
