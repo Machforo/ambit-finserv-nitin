@@ -64,7 +64,6 @@ export default function BlogPage() {
             ) {
               route = "common-myths-about-business-loans";
             }
-          
 
             if (
               item?.title ===
@@ -291,20 +290,14 @@ export default function BlogPage() {
                     className=" pt-2 pb-5 px-8"
                     style={{ backgroundColor: "#f5f5f5" }}
                   >
-                    <div className="flex items-center justify-between mb-2  ">
-                    <div className="flex space-x-2 items-center  font-medium text-sm">
-                        <IoPersonOutline />
-                        <span>By admin</span>
+                    <div className="flex items-start justify-between mb-2 gap-3">
+                      <h2 className="text-[#3d3d3d] font-medium text-[1.2rem] md:text-xl line-clamp-2 flex-1 min-w-0">
+                        {item.title}
+                      </h2>
+                      <div className="text-sm whitespace-nowrap">
+                        {item.date}
                       </div>
-                      <div className="text-sm">{item.date}</div>
                     </div>
-                    <h2
-                      className={`text-[#3d3d3d] font-medium text-[1.2rem] md:text-xl line-clamp-1 ${
-                        index === 1 ? "md:mr-12 mr-8" : ""
-                      }`}
-                    >
-                      {item.title}
-                    </h2>
 
                     <div className="w-full  flex items-center justify-between mt-2 ">
                       <div className="bg-gray-400 h-0.5 w-[200px] sm:w-[150px] "></div>
@@ -344,18 +337,18 @@ export default function BlogPage() {
           </button>
         )}
       </div>
-      
+
       {/* Pagination Controls */}
       {blogs.length > blogsPerPage && (
         <div className="flex justify-center items-center gap-4 py-8">
           <button
-            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
             className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
             Previous
           </button>
-          
+
           <div className="flex gap-2">
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
@@ -363,17 +356,19 @@ export default function BlogPage() {
                 onClick={() => setCurrentPage(page)}
                 className={`px-4 py-2 rounded-lg transition-colors ${
                   currentPage === page
-                    ? 'bg-red-600 text-white'
-                    : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+                    ? "bg-red-600 text-white"
+                    : "bg-gray-200 text-gray-800 hover:bg-gray-300"
                 }`}
               >
                 {page}
               </button>
             ))}
           </div>
-          
+
           <button
-            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            onClick={() =>
+              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+            }
             disabled={currentPage === totalPages}
             className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
@@ -381,7 +376,7 @@ export default function BlogPage() {
           </button>
         </div>
       )}
-      
+
       <NewsLetter />
     </div>
   );

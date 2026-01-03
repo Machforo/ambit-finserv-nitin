@@ -19,7 +19,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 
 export default function Footer() {
-  const router = useRouter()
+  const router = useRouter();
   const [isOpenModal, setOpenModal] = useState(false);
   const customStyles = {
     content: {
@@ -48,37 +48,46 @@ export default function Footer() {
       <div className="h-full md:h-[80%] w-full m-auto space-y-4 md:space-y-0 md:flex justify-center p-5 pt-10 pb-4">
         <div className="space-y-10 md:mr-28 md:mt-0 text-center md:text-left">
           <Link aria-label="ambit-logo" href="https://www.ambit.co.">
-            <Image alt="ambit-logo" className="w-48" src={logo} style={{ width: "" }} />
+            <Image
+              alt="ambit-logo"
+              className="w-48"
+              src={logo}
+              style={{ width: "" }}
+            />
           </Link>
 
           <div className="flex md:justify-start space-x-5 md:pl-8">
-            <a aria-label="facebook" target="_blank" href="https://www.facebook.com/ambitfinvest">
+            <a
+              aria-label="facebook"
+              target="_blank"
+              href="https://www.facebook.com/ambitfinvest"
+            >
               <FaFacebook
                 size={30}
-                className="hover:scale-110 transition-all duration-150 cursor-pointer"
+                className="text-[#1877F2] hover:scale-110 transition-all duration-150 cursor-pointer"
               />
             </a>
-            <a aria-label="instagram"
+            <a
+              aria-label="instagram"
               target="_blank"
               href="https://www.instagram.com/ambitfinvestofficial?igshid=MzRlODBiNWFlZA%3D%3D"
             >
               <FaInstagramSquare
                 size={30}
-                className="hover:scale-110 transition-all duration-150 cursor-pointer"
+                className="text-[#E4405F] hover:scale-110 transition-all duration-150 cursor-pointer"
               />
             </a>
-            <a 
+            <a
               aria-label="linkedin"
               target="_blank"
               href="https://www.linkedin.com/showcase/ambitfinvest/"
             >
               <FaLinkedin
-                fill="black"
                 size={30}
-                className="hover:scale-110 transition-all duration-150 cursor-pointer"
+                className="text-[#0A66C2] hover:scale-110 transition-all duration-150 cursor-pointer"
               />
             </a>
-            <a 
+            <a
               aria-label="youtube"
               target="_blank"
               href="https://www.youtube.com/@AmbitFinvest"
@@ -86,10 +95,10 @@ export default function Footer() {
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
-                className="w-[30px] h-[30px] hover:scale-110 transition-all duration-150 cursor-pointer"
+                className="w-[30px] h-[30px] text-[#FF0000] hover:scale-110 transition-all duration-150 cursor-pointer"
                 viewBox="0 0 16 16"
               >
-                <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.2.408L6.4 5.209z"/>
+                <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.2.408L6.4 5.209z" />
               </svg>
             </a>
           </div>
@@ -100,16 +109,56 @@ export default function Footer() {
               <div className="text-2xl text-left">Quick Links</div>
               <div>
                 <ul className="text-md ml-0 md:ml-5 space-y-2.5 md:list-disc">
-                  <FooterItem title={"About Us"} link="/about-us" className="hover:text-[#F30402]" disableUnderline />
-                  <FooterItem title={"Investors"} link="/regulatory-information" className="hover:text-[#F30402]" disableUnderline />
-                  <FooterItem title={"Leadership Team"} link="/team" className="hover:text-[#F30402]" disableUnderline />
-                  <FooterItem title={"News"} link="/news" className="hover:text-[#F30402]" disableUnderline />
-                  <FooterItem title={"Blogs"} link="/blog" className="hover:text-[#F30402]" disableUnderline />
-                  <FooterItem title={"Careers"} link="/career" className="hover:text-[#F30402]" disableUnderline />
+                  <FooterItem
+                    title={"About Us"}
+                    link="/about-us"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+                  <FooterItem
+                    title={"Investors"}
+                    link="/regulatory-information"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+                  <FooterItem
+                    title={"Leadership Team"}
+                    link="/team"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+                  <FooterItem
+                    title={"News"}
+                    link="/news"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+                  <FooterItem
+                    title={"Blogs"}
+                    link="/blog"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+                  <FooterItem
+                    title={"Careers"}
+                    link="/career"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
                   {/* <FooterItem title={"Awards"} link="/awards" /> */}
-                  <FooterItem title={"E-auction"} link="/e-auction" className="hover:text-[#F30402]" disableUnderline />
-                  <FooterItem title={"Pay EMI"} link="/payment-via-emi" className="hover:text-[#F30402]" disableUnderline />
-                  
+                  <FooterItem
+                    title={"E-auction"}
+                    link="/e-auction"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+                  <FooterItem
+                    title={"Pay EMI"}
+                    link="/payment-via-emi"
+                    className="hover:text-[#F30402]"
+                    disableUnderline
+                  />
+
                   <li className=" w-52  ">
                     <div className="w-fit relative cursor-pointer">
                       <div
@@ -155,7 +204,7 @@ export default function Footer() {
                   <ul className="space-y-2 text-md">
                     <li className="flex items-center space-x-2">
                       <FaPhone fill="black" />
-                      <a 
+                      <a
                         href="tel:+919115998000"
                         className="hover:text-[#F30402] duration-600 cursor-pointer"
                       >
@@ -164,7 +213,7 @@ export default function Footer() {
                     </li>
                     <li className="flex items-center space-x-2">
                       <CiMail fill="black" />
-                      <a 
+                      <a
                         href="mailto:customercare@ambit.co"
                         className="hover:text-[#F30402] duration-600 cursor-pointer"
                       >
@@ -173,7 +222,7 @@ export default function Footer() {
                     </li>
                     <li className="flex items-center space-x-2">
                       <IoLocationOutline fill="black" />
-                      <a 
+                      <a
                         href="https://www.google.com/maps/search/?api=1&query=Kanakia+Wall+Street+5th+floor+A+506-510+Andheri-Kurla+Road+Andheri+East+Mumbai+400093"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -195,7 +244,7 @@ export default function Footer() {
               <ul className="space-y-2 text-md">
                 <li className="flex items-center space-x-2">
                   <FaPhone fill="black" />
-                  <a 
+                  <a
                     href="tel:+919115998000"
                     className="hover:text-[#F30402] duration-600 cursor-pointer"
                   >
@@ -204,7 +253,7 @@ export default function Footer() {
                 </li>
                 <li className="flex items-center space-x-2">
                   <CiMail fill="black" />
-                  <a 
+                  <a
                     href="mailto:customercare@ambit.co"
                     className="hover:text-[#F30402] duration-600 cursor-pointer"
                   >
@@ -213,7 +262,7 @@ export default function Footer() {
                 </li>
                 <li className="flex items-center space-x-2">
                   <IoLocationOutline fill="black" />
-                  <a 
+                  <a
                     href="https://www.google.com/maps/search/?api=1&query=Kanakia+Wall+Street+5th+floor+A+506-510+Andheri-Kurla+Road+Andheri+East+Mumbai+400093"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -304,7 +353,7 @@ const NachComponent = ({ setOpenModal }) => {
     try {
       setOtpLoading(true);
       setOtpSent(false);
-      
+
       // Call backend OTP request - backend will handle:
       // 1. OTP generation (6-digit)
       // 2. Encryption with token
@@ -312,7 +361,7 @@ const NachComponent = ({ setOpenModal }) => {
       // 4. SMS gateway dispatch
       const { requestOtp } = await import("../../services/otpService");
       const result = await requestOtp(mobile, "nach-mandate");
-      
+
       setOtpToken(result.token);
       setOtpSent(true);
 
@@ -398,7 +447,12 @@ const NachComponent = ({ setOpenModal }) => {
       // 3. 10-minute block after 5 wrong attempts
       // 4. Expiration checking (5 minutes)
       const { verifyOtp } = await import("../../services/otpService");
-      const result = await verifyOtp(otpToken, enteredOtp, mobile, "nach-mandate");
+      const result = await verifyOtp(
+        otpToken,
+        enteredOtp,
+        mobile,
+        "nach-mandate"
+      );
 
       if (result.verified || result.success) {
         // OTP verified successfully - now submit the NACH mandate request to backend
@@ -438,7 +492,7 @@ const NachComponent = ({ setOpenModal }) => {
     } catch (error) {
       console.error("OTP Verification Error:", error);
       const errorMessage = error.message || "OTP verification failed";
-      
+
       toast.error(errorMessage, {
         position: "top-right",
         autoClose: 3000,

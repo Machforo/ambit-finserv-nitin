@@ -81,17 +81,18 @@ function RegulatoryInformation() {
     setCurrentSlide((currentSlide - 1 + (data.length - 4)) % (data.length - 4)); // Decrement current slide index
   };
 
-  const downloadPDF = (pdfPath) => {
+  const downloadPDF = (pdfPath, filename = 'document.pdf', docType = 'policies') => {
+    // Create a clean slug from the filename
+    const slug = filename.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9.-]/g, '');
+
+    // Create a clean URL based on document type - backend will fetch the S3 URL
+    const proxyUrl = `/api/documents/${docType}/${slug}`;
+
     const link = document.createElement("a");
-
-    link.href = pdfPath;
-
-    link.target = "_blank"; // Open in a new tab
-
+    link.href = proxyUrl;
+    link.target = "_blank";
     document.body.appendChild(link);
-
     link.click();
-
     document.body.removeChild(link);
   };
 
@@ -233,7 +234,7 @@ function RegulatoryInformation() {
             {policiesData?.map((heading, index) => (
               <div
                 onClick={() => {
-                  downloadPDF(heading?.upload_document);
+                  downloadPDF(heading?.upload_document, `${heading?.title}.pdf`);
                 }}
                 className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                 key={index}
@@ -273,48 +274,43 @@ function RegulatoryInformation() {
             <div className="flex justify-center item-center gap-8 flex-wrap mx-2">
               <div
                 onClick={() => setDisclosure(1)}
-                className={`${
-                  disclosure == 1 &&
+                className={`${disclosure == 1 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer h-[100px] w-72 md:w-60 flex flex-col items-center justify-center`}
+                  } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer h-[100px] w-72 md:w-60 flex flex-col items-center justify-center`}
               >
                 <h2 className="text-lg ">Liquidity Risk </h2>
                 <h2 className="text-lg ">Management Framework </h2>
               </div>
               <div
                 onClick={() => setDisclosure(2)}
-                className={`${
-                  disclosure == 2 &&
+                className={`${disclosure == 2 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72  md:w-60 h-[100px] text-center flex flex-col items-center justify-center  cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72  md:w-60 h-[100px] text-center flex flex-col items-center justify-center  cursor-pointer`}
               >
                 <h2 className="text-xl ">Secured assets possessed under the</h2>
                 <h2 className="text-lg ">SARFAESI Act, 2002</h2>
               </div>
               <div
                 onClick={() => setDisclosure(3)}
-                className={`${
-                  disclosure == 3 &&
+                className={`${disclosure == 3 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] text-center flex items-center justify-center  cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] text-center flex items-center justify-center  cursor-pointer`}
               >
                 <h2 className="text-lg ">Public Notice for Branch Closure</h2>
               </div>
               <div
                 onClick={() => setDisclosure(4)}
-                className={`${
-                  disclosure == 4 &&
+                className={`${disclosure == 4 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
               >
                 <h2 className="text-lg ">Notice of General Meetings</h2>
               </div>
               <div
                 onClick={() => setDisclosure(5)}
-                className={`${
-                  disclosure == 5 &&
+                className={`${disclosure == 5 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
               >
                 <h2 className="text-lg ">Other Disclosures</h2>
               </div>
@@ -332,7 +328,7 @@ function RegulatoryInformation() {
                   ?.map((heading, index) => (
                     <div
                       onClick={() => {
-                        downloadPDF(heading?.upload_document);
+                        downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'disclosures');
                       }}
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
@@ -360,7 +356,7 @@ function RegulatoryInformation() {
                   ?.map((heading, index) => (
                     <div
                       onClick={() => {
-                        downloadPDF(heading?.upload_document);
+                        downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'disclosures');
                       }}
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
@@ -386,7 +382,7 @@ function RegulatoryInformation() {
                   ?.map((heading, index) => (
                     <div
                       onClick={() => {
-                        downloadPDF(heading?.upload_document);
+                        downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'disclosures');
                       }}
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
@@ -412,7 +408,7 @@ function RegulatoryInformation() {
                   ?.map((heading, index) => (
                     <div
                       onClick={() => {
-                        downloadPDF(heading?.upload_document);
+                        downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'disclosures');
                       }}
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
@@ -436,7 +432,7 @@ function RegulatoryInformation() {
                   ?.map((heading, index) => (
                     <div
                       onClick={() => {
-                        downloadPDF(heading?.upload_document);
+                        downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'disclosures');
                       }}
                       className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[900px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                       key={index}
@@ -485,6 +481,7 @@ function RegulatoryInformation() {
                 "2025-26"
               ]}
               onYearChange={handleYearChange}
+              selectedY="2025-26"
             />
             {/* <div className="px-4 py-4 mt-6 mb-10 flex items-center justify-between max-w-[1000px] w-full mx-auto">
               <MdKeyboardArrowLeft
@@ -518,7 +515,7 @@ function RegulatoryInformation() {
               {filteredComplianceData.map((heading, index) => (
                 <div
                   onClick={() => {
-                    downloadPDF(heading?.upload_document);
+                    downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'compliances');
                   }}
                   className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                   key={index}
@@ -556,9 +553,9 @@ function RegulatoryInformation() {
         paragraph: (
           <>
             <YearSelector
-              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25", "2025-26"]}
+              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]}
               onYearChange={handleYearChange1}
-              selectedY="2024-25"
+              selectedY="2025-26"
             />
             <div
               style={{ backgroundColor: "rgba(255,244,220)" }}
@@ -567,7 +564,7 @@ function RegulatoryInformation() {
               {filteredAnnualData?.map((heading, index) => (
                 <div
                   onClick={() => {
-                    downloadPDF(heading?.upload_document);
+                    downloadPDF(heading?.upload_document, `${heading?.title}.pdf`, 'annual-reports');
                   }}
                   className="px-4 py-4 flex items-center justify-between bg-gray-100 max-w-[1000px] w-full my-0 mx-auto shadow-md rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                   key={index}
@@ -577,12 +574,6 @@ function RegulatoryInformation() {
                     <div className="font-regular text-lg capitalize mb-0 ml-3">
                       {heading?.title}
                     </div>
-                    <MdDownloadForOffline
-                      onClick={() => {
-                        downloadPDF(heading?.upload_document);
-                      }}
-                      className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
-                    />
                   </div>
                   <MdOpenInNew
                     className="ml-4 text-3xl text-red-700 mr-2"
@@ -626,10 +617,9 @@ function RegulatoryInformation() {
               key={item.title}
               onClick={item.onClick}
               title={item.title}
-              className={`!rounded-full text-black px-2 bg-gray-300 ${
-                selected === item.title &&
+              className={`!rounded-full text-black px-2 bg-gray-300 ${selected === item.title &&
                 "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-              }`}
+                }`}
             >
               <button className="rounded-md px-2 md:px-6 py-1 font-semibold flex items-center gap-2 text-large whitespace-nowrap">
                 {item.title}

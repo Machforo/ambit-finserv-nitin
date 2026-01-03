@@ -1,31 +1,37 @@
 "use client";
 import React, { useState } from "react";
 
-const ButtonGroup = ({ active, setActive }) => {
+const ButtonGroup = ({ active, setActive, disabled = false }) => {
   return (
-    <div className="border-[#e9e9e9] border-2 rounded-lg relative">
+    <div
+      className={`border-[#e9e9e9] border-2 rounded-lg relative ${disabled ? 'opacity-50' : ''}`}
+      style={disabled ? { cursor: 'not-allowed' } : {}}
+    >
       <button
         onClick={() => {
-          setActive("year");
+          if (!disabled) setActive("year");
         }}
-        className={`px-3 py-1 ${
-          active === "year" ? "text-white" : "text-[#9e9e9e]"
-        } relative z-[1] font-semibold`}
+        disabled={disabled}
+        style={disabled ? { cursor: 'not-allowed' } : { cursor: 'pointer' }}
+        className={`px-3 py-1 ${active === "year" ? "text-white" : "text-[#9e9e9e]"
+          } relative z-[1] font-semibold`}
       >
         Yr
       </button>
       <button
-        onClick={() => setActive("month")}
-        className={`px-3 py-1  ${
-          active === "month" ? "text-white" : "text-[#9e9e9e]"
-        }  relative z-[1] font-semibold`}
+        onClick={() => {
+          if (!disabled) setActive("month");
+        }}
+        disabled={disabled}
+        style={disabled ? { cursor: 'not-allowed' } : { cursor: 'pointer' }}
+        className={`px-3 py-1  ${active === "month" ? "text-white" : "text-[#9e9e9e]"
+          }  relative z-[1] font-semibold`}
       >
         Mo
       </button>
       <div
-        className={` bg-[#e72831] w-1/2 h-full absolute top-0  ${
-          active === "year" ? "left-0" : "left-1/2"
-        } rounded-lg duration-300 `}
+        className={` bg-[#e72831] w-1/2 h-full absolute top-0  ${active === "year" ? "left-0" : "left-1/2"
+          } rounded-lg duration-300 `}
       ></div>
     </div>
   );
