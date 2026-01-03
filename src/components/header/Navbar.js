@@ -155,7 +155,7 @@ const Navbar = () => {
               <Button
                 title="Free Cibil Score"
                 onClick={() => router.push("/cibil-score")}
-                classNames="px-3 py-1 text-xs sm:text-sm"
+                classNames="px-4 py-2 text-sm sm:text-base font-semibold"
               />
             </div>
 
