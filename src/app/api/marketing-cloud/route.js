@@ -44,7 +44,6 @@ async function getLeadIdFromBackend(mobileNumber) {
 
     if (response.ok) {
       const data = await response.json();
-@@ -41,15 +50,15 @@ async function getLeadIdFromBackend(mobileNumber) {
       return data.lead_id;
     } else {
       const errorText = await response.text();
@@ -60,7 +59,7 @@ async function getLeadIdFromBackend(mobileNumber) {
     // console.log('=== LEAD ID GENERATION ERROR ===');
     throw error; // Re-throw to prevent sending data without lead_id
   }
-@@ -68,7 +77,7 @@ export async function POST(request) {
+
 
     if (!formData) {
       return NextResponse.json(
@@ -68,7 +67,7 @@ async function getLeadIdFromBackend(mobileNumber) {
         { status: 400 }
       );
     }
-@@ -106,25 +115,28 @@ export async function POST(request) {
+
       finalFirstName = firstName;
       finalLastName = lastName;
     } else if (first_name) {
@@ -97,7 +96,7 @@ async function getLeadIdFromBackend(mobileNumber) {
         { status: 400 }
       );
     }
-@@ -134,8 +146,10 @@ export async function POST(request) {
+
       clientId: "kgu1aolnkua7bc8owxjsfm3q",
       clientSecret: "BWxwXblOXFxNnInQbxxuOsph",
       accountId: "542000870",
@@ -108,7 +107,7 @@ async function getLeadIdFromBackend(mobileNumber) {
     };
 
     // Step 1: Authenticate with Marketing Cloud
-@@ -144,9 +158,9 @@ export async function POST(request) {
+
     // console.log('🔗 Auth URL:', MARKETING_CLOUD_CONFIG.authUrl);
 
     const authResponse = await fetch(MARKETING_CLOUD_CONFIG.authUrl, {
@@ -118,7 +117,7 @@ async function getLeadIdFromBackend(mobileNumber) {
       },
       body: JSON.stringify({
         grant_type: "client_credentials",
-@@ -160,11 +174,13 @@ export async function POST(request) {
+
 
     if (!authResponse.ok) {
       const errorText = await authResponse.text();
@@ -132,7 +131,7 @@ async function getLeadIdFromBackend(mobileNumber) {
     }
 
     const authData = await authResponse.json();
-@@ -173,185 +189,203 @@ export async function POST(request) {
+
     // console.log('=== MARKETING CLOUD AUTHENTICATION SUCCESS ===');
 
     if (!authData.access_token) {
@@ -336,7 +335,6 @@ async function getLeadIdFromBackend(mobileNumber) {
     ];
 
     // console.log('=== MARKETING CLOUD DATA PREPARATION ===');
-@@ -367,12 +401,12 @@ export async function POST(request) {
     // console.log('🔗 Endpoint:', MARKETING_CLOUD_CONFIG.dataExtensionUrl);
     // console.log('🆔 Lead_ID being sent:', leadId);
     // console.log('✅ Access token available:', !!authData.access_token);
@@ -349,7 +347,6 @@ async function getLeadIdFromBackend(mobileNumber) {
       },
       body: JSON.stringify(dataExtensionPayload),
     });
-@@ -386,7 +420,9 @@ export async function POST(request) {
       // console.error('❌ Status:', apiResponse.status);
       // console.error('❌ Error details:', errorText);
       // console.log('=== MARKETING CLOUD SEND FAILED ===');
@@ -359,7 +356,6 @@ async function getLeadIdFromBackend(mobileNumber) {
     }
 
     const apiData = await apiResponse.json();
-@@ -398,23 +434,22 @@ export async function POST(request) {
 
     return NextResponse.json({
       success: true,
@@ -383,7 +379,7 @@ async function getLeadIdFromBackend(mobileNumber) {
       },
       { status: 500 }
     );
-@@ -424,9 +459,9 @@ export async function POST(request) {
+
 export async function OPTIONS() {
   return new NextResponse(null, {
     headers: {
