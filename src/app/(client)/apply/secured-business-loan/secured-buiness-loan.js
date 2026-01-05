@@ -23,7 +23,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const source = searchParams.get("utm_source");
   const medium = searchParams.get("utm_medium");
   const campaign = searchParams.get("utm_campaign");
-  
+
   const [formData, setFormData] = useState({
     first_name: "",
     email: "",
@@ -204,19 +204,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
   const validate = () => {
     const errors = {};
 
-      const dob = new Date(formData.dob);
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const monthDiff = today.getMonth() - dob.getMonth();
-      const dayDiff = today.getDate() - dob.getDate();
+    const dob = new Date(formData.dob);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const monthDiff = today.getMonth() - dob.getMonth();
+    const dayDiff = today.getDate() - dob.getDate();
 
-      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-        age--;
-      }
+    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+      age--;
+    }
 
-      if (age < 21 || age > 60) {
-        errors.dob = "Age should be between 21 and 60";
-      }
+    if (age < 21 || age > 60) {
+      errors.dob = "Age should be between 21 and 60";
+    }
 
     if (!formData.first_name.trim()) {
       errors.first_name = "Name is required";
@@ -391,8 +391,8 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
         ...formDataWithoutTnc,
       };
 
-        postQuery({
-          url: apiUrls?.loanApplications?.addLoanApplications,
+      postQuery({
+        url: apiUrls?.loanApplications?.addLoanApplications,
         postData: apiData,
         onSuccess: (response) => {
           localStorage.setItem("thankyou", "form");
@@ -411,7 +411,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               const nameParts = formData.first_name.trim().split(' ');
               const firstName = nameParts[0] || '';
               const lastName = nameParts.slice(1).join(' ') || '';
-              
+
               const payload = {
                 formData: {
                   ...formData,
@@ -419,17 +419,17 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                   lastName,
                   mobile_number: `+91${formData.mobile_number}`,
                   lead_id: leadId, // Use lead_id from backend
-            utm_source: source,
-            utm_medium: medium,
-            utm_campaign: campaign,
-          },
+                  utm_source: source,
+                  utm_medium: medium,
+                  utm_campaign: campaign,
+                },
               };
-              
+
               console.log("📤 Sending to Marketing Cloud with payload:", {
                 ...payload,
                 formData: { ...payload.formData, mobile_number: payload.formData.mobile_number } // Log without sensitive data
               });
-              
+
               const marketingCloudResponse = await fetch("/api/marketing-cloud", {
                 method: "POST",
                 headers: {
@@ -461,19 +461,19 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
           toast.error(
             "A loan application with this mobile number already exists",
             {
-                  position: "top-right",
-                  autoClose: 3000,
-                  hideProgressBar: false,
-                  closeOnClick: true,
-                  pauseOnHover: true,
-                  draggable: true,
-                  progress: undefined,
-                  style: { marginTop: "60px" },
+              position: "top-right",
+              autoClose: 3000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              style: { marginTop: "60px" },
             }
           );
-          },
-        });
-      }
+        },
+      });
+    }
   };
 
   // Wrap handleSubmit with submit button protection
@@ -764,7 +764,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
       // console.log('🟢 [VERIFY OTP] Backend returned success');
       console.log('   Verified:', result.verified);
-      
+
       setOtpVerification(true);
       setVerifiedMobile(currentMobile);
       lastOtpAttemptRef.current = trimmedOtp;
@@ -793,7 +793,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
       if (error.retryAfter !== undefined) {
         console.log('   Retry After:', error.retryAfter, 'seconds');
       }
-      
+
       setOtpVerification(false);
       setVerifiedMobile("");
       // Keep the failed attempt in lastOtpAttemptRef to prevent loop
@@ -840,82 +840,408 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
   useEffect(() => {
     const trimmedOtp = enteredOtp.trim();
-    
+
     if (!trimmedOtp || trimmedOtp.length !== 6) {
       if (trimmedOtp.length === 0) {
         lastOtpAttemptRef.current = null;
       }
       return;
     }
-    
+
     if (!otpToken) {
       return;
     }
-    
+
     if (otpVerification || isVerifyingOtp) {
       return;
     }
-    
+
     if (lastOtpAttemptRef.current === trimmedOtp) {
       return;
     }
-    
+
     lastOtpAttemptRef.current = trimmedOtp;
     handleVerifyOtp({ quiet: false });
   }, [enteredOtp, otpToken, otpVerification, isVerifyingOtp, handleVerifyOtp]);
 
   return (
-      <div className="pt-[65px]">
-        {/* Mobile Layout */}
-        <div className="block md:hidden">
-          {/* Mobile Banner - Top */}
-          <div className="w-full relative pt-12">
-            <img
-              src={VyaparLoanApply2.src}
-              className="w-full h-auto object-contain" 
-              alt="Secured Business Loan Banner Mobile"
-            />
-            {/* Text positioned on top of banner - mobile */}
-            <div className="absolute top-0 left-0 w-full h-full flex items-center justify-start px-4 pt-12">
-              <div className="text-white text-left">
-                <p className="text-sm md:text-base font-medium mb-2">
-                  Ambit Finvest is a RBI registered NBFC
-                </p>
-                <p className="text-xl md:text-2xl font-extrabold">
-                  Get a Business<br />
-                  <span className="whitespace-nowrap">Loan upto 3 crore</span>
-                </p>
-              </div>
+    <div className="pt-[65px]">
+      {/* Mobile Layout */}
+      <div className="block md:hidden">
+        {/* Mobile Banner - Top */}
+        <div className="w-full relative pt-12">
+          <img
+            src={VyaparLoanApply2.src}
+            className="w-full h-auto object-contain"
+            alt="Secured Business Loan Banner Mobile"
+          />
+          {/* Text positioned on top of banner - mobile */}
+          <div className="absolute top-0 left-0 w-full h-full flex items-center justify-start px-4 pt-12">
+            <div className="text-white text-left">
+              <p className="text-sm md:text-base font-medium mb-2">
+                Ambit Finvest is a RBI registered NBFC
+              </p>
+              <p className="text-xl md:text-2xl font-extrabold">
+                Get a Business<br />
+                <span className="whitespace-nowrap">Loan upto 3 crore</span>
+              </p>
             </div>
           </div>
+        </div>
 
-          {/* Mobile Form - In Between */}
-          <div className="px-4 py-6 bg-white">
-            <div className="form-container bg-white rounded-lg p-4 mt-8">
+        {/* Mobile Form - In Between */}
+        <div className="px-4 py-6 bg-white">
+          <div className="form-container bg-white rounded-lg p-4 mt-8">
+            <>
+              <h1 className="uppercase text-md font-semibold text-center my-1">
+                Secured Business Loan (Vyapar Loan)
+              </h1>
+              <h2 className="uppercase text-sm font-normal text-[#000] mb-2  whitespace-nowrap text-center">
+                <span className="text-[#000] font-normal">
+                  Loan Application Form
+                </span>
+              </h2>
+              <form className="flex-container">
+                <div className="flex-item">
+                  <div className="relative mb-7">
+                    <SimpleInput
+                      label="Name"
+                      type="text"
+                      name="first_name"
+                      placeholder="Name*"
+                      value={formData.first_name}
+                      onChange={InputValue}
+                      onInput={preventInput}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.first_name}</p>
+                  </div>
+                  <div className="relative">
+                    <SimpleInput
+                      label="Mobile"
+                      type="tel"
+                      name="mobile_number"
+                      placeholder="Mobile Number*"
+                      value={formData.mobile_number}
+                      onChange={InputValue}
+                      inputProps={{
+                        inputMode: "numeric",
+                        maxLength: 10,
+                        pattern: "[0-9]*",
+                        readOnly: otpVerification,
+                      }}
+                    />
+                    <p className="text-[10px] text-gray-600 mt-1">
+                      OTP will be sent automatically once you enter a valid mobile number.
+                    </p>
+                    <p className="error absolute text-[10px]">{inputError.mobile_number}</p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7">
+                    <SimpleInput
+                      label="One Time Password"
+                      type="text"
+                      name="OTP"
+                      placeholder="OTP*"
+                      value={enteredOtp}
+                      onChange={(e) => {
+                        updateEnteredOtp(e.target.value);
+                        if (otpVerification) {
+                          setOtpVerification(false);
+                        }
+                        setInputError((prev) => ({
+                          ...prev,
+                          otp: "",
+                        }));
+                      }}
+                      inputProps={{
+                        inputMode: "numeric",
+                        maxLength: 6,
+                        pattern: "[0-9]*",
+                      }}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.otp}</p>
+                  </div>
+                  <div className="relative">
+                    <EnhancedDatePicker
+                      name="dob"
+                      placeholder="DD/MM/YYYY"
+                      value={formData.dob}
+                      onChange={handleDateChange}
+                      label=""
+                    />
+                    <p className="error absolute text-[10px]">{inputError.dob}</p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7 mt-4">
+                    <SimpleInput
+                      label="Email"
+                      type="email"
+                      name="email"
+                      placeholder="Email*"
+                      value={formData.email}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.email}</p>
+                  </div>
+                  <div className="relative">
+                    <SimpleInput
+                      label="Pin Code"
+                      type="number"
+                      name="pin_code"
+                      placeholder="Pin Code*"
+                      value={formData.pin_code}
+                      onChange={InputValue}
+                      onInput={preventInput}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.pin_code}</p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7 mt-4">
+                    <SimpleInput
+                      label="City"
+                      type="text"
+                      name="city_name"
+                      placeholder="City Name*"
+                      value={formData.city_name}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.city_name}</p>
+                  </div>
+                  <div className="relative">
+                    <SelectionInput
+                      label="State"
+                      type="text"
+                      options={indianStates}
+                      name="state_name"
+                      placeholder="State name*"
+                      value={formData.state_name}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.state_name}</p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7 mt-4">
+                    <SelectionInput
+                      label="Select Constitution"
+                      type="text"
+                      options={entityOptions}
+                      name="constitution"
+                      placeholder="Select Constitution*"
+                      value={formData.constitution}
+                      onChange={handleConstitutionChange}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.constitution}</p>
+                  </div>
+                  <div className="relative">
+                    <SelectionInput
+                      label="Proof Of Business Ownership Proof"
+                      type="text"
+                      options={ownershipOptions}
+                      name="ownership_proof"
+                      placeholder="Ownership Proof*"
+                      value={formData.ownership_proof}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">
+                      {inputError.ownership_proof}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7 mt-4">
+                    <SimpleInput
+                      label="Loan Amount"
+                      type="text"
+                      name="loan_amount"
+                      placeholder="Enter Loan Amount*"
+                      value={formData.loan_amount}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">
+                      {inputError.loan_amount}
+                    </p>
+                  </div>
+                  <div className="relative">
+                    <SelectionInput
+                      label="No of Years in Business"
+                      type="number"
+                      name="number_of_years_in_business"
+                      options={numbers}
+                      placeholder="Years in Business*"
+                      value={formData.number_of_years_in_business}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">{inputError.number_of_years_in_business}</p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7 mt-4">
+                    <SelectionInput
+                      label="Business Annual Turnover"
+                      type="number"
+                      name="business_annual_turnover"
+                      options={turnoverValue}
+                      placeholder="Business Annual Turnover*"
+                      value={formData.business_annual_turnover}
+                      onChange={InputValue}
+                    />
+                    <p className="error absolute text-[10px]">
+                      {inputError.business_annual_turnover}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex-item">
+                  <div className="relative mb-7 mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Is Your Business Registered On the GST Portal?*
+                    </label>
+                    <div className="flex gap-4">
+                      <label className="flex items-center">
+                        <input
+                          type="radio"
+                          name="is_gst_registered"
+                          value="Yes"
+                          checked={formData.is_gst_registered === "Yes"}
+                          onChange={InputValue}
+                          className="mr-2"
+                        />
+                        Yes
+                      </label>
+                      <label className="flex items-center">
+                        <input
+                          type="radio"
+                          name="is_gst_registered"
+                          value="No"
+                          checked={formData.is_gst_registered === "No"}
+                          onChange={InputValue}
+                          className="mr-2"
+                        />
+                        No
+                      </label>
+                    </div>
+                    <p className="error absolute text-[10px]">{inputError.is_gst_registered}</p>
+                  </div>
+                </div>
+              </form>
+
+              {/* Terms and Conditions - Mobile */}
+              <div className="mt-4">
+                <div className="flex items-start gap-2 mb-3">
+                  <input
+                    type="checkbox"
+                    id="terms1-mobile"
+                    checked={formData.terms_and_conditions}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        terms_and_conditions: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms1-mobile" className="text-sm text-gray-700">
+                    I agree to{" "}
+                    <span
+                      className="text-red-600 cursor-pointer underline"
+                      onClick={() => setOpenModal(true)}
+                    >
+                      Terms and Conditions
+                    </span>{" "}
+                    and authorize Ambit Finvest to contact me.
+                  </label>
+                </div>
+                <div className="flex items-start gap-2">
+                  <input
+                    type="checkbox"
+                    id="terms2-mobile"
+                    checked={formData.privacy_policy}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        privacy_policy: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms2-mobile" className="text-sm text-gray-700">
+                    I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
+                  </label>
+                </div>
+              </div>
+            </>
+
+            <div className="flex justify-center">
+              <div
+                className={`submit ${isSubmitting ? 'disabled' : ''}`}
+                onClick={handleSubmit}
+                style={{
+                  opacity: isSubmitting ? 0.6 : 1,
+                  cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                  pointerEvents: isSubmitting ? 'none' : 'auto'
+                }}
+              >
+                {isSubmitting ? 'Submitting...' : 'Submit'}
+              </div>
+            </div>
+            <ToastContainer />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop Layout */}
+      <div className="hidden md:block">
+        {/* Full width banner */}
+        <div className="w-full relative pt-12 min-h-[600px]">
+          <img
+            src={VyaparLoanApply.src}
+            className="w-full h-auto object-contain"
+            alt="Secured Business Loan Banner Desktop"
+          />
+          {/* Text positioned on top of banner - left side */}
+          <div className="absolute top-0 left-0 w-[47%] h-full flex items-start justify-start pl-8 pt-56">
+            <div className="text-white">
+              <p className="text-lg md:text-xl font-medium mb-3">
+                Ambit Finvest is a RBI registered NBFC
+              </p>
+              <p className="text-3xl md:text-4xl lg:text-5xl font-extrabold">
+                Get a Business<br />
+                <span className="whitespace-nowrap">Loan upto 3 crore</span>
+              </p>
+            </div>
+          </div>
+          {/* Form positioned on top of banner - right side */}
+          <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-12">
+            <div className="form-container bg-white rounded-lg p-4">
               <>
                 <h1 className="uppercase text-md font-semibold text-center my-1">
                   Secured Business Loan (Vyapar Loan)
                 </h1>
-                <h2 className="uppercase text-sm font-normal text-[#000] mb-2  whitespace-nowrap text-center">
-                  <span className="text-[#000] font-normal">
-                    Loan Application Form
-                  </span>
-                </h2>
                 <form className="flex-container">
                   <div className="flex-item">
                     <div className="relative mb-7">
                       <SimpleInput
-                              label="Name"
-                              type="text"
-                              name="first_name"
+                        label="Name"
+                        type="text"
+                        name="first_name"
                         placeholder="Name*"
-                              value={formData.first_name}
-                              onChange={InputValue}
-                              onInput={preventInput}
-                            />
+                        value={formData.first_name}
+                        onChange={InputValue}
+                        onInput={preventInput}
+                      />
                       <p className="error absolute text-[10px]">{inputError.first_name}</p>
-                          </div>
-                        <div className="relative">
+                    </div>
+                    <div className="relative">
                       <SimpleInput
                         label="Mobile"
                         type="tel"
@@ -939,6 +1265,16 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
 
                   <div className="flex-item">
                     <div className="relative mb-7">
+                      <EnhancedDatePicker
+                        name="dob"
+                        placeholder="DD/MM/YYYY"
+                        value={formData.dob}
+                        onChange={handleDateChange}
+                        label=""
+                      />
+                      <p className="error absolute text-[10px]">{inputError.dob}</p>
+                    </div>
+                    <div className="relative mt-7">
                       <SimpleInput
                         label="One Time Password"
                         type="text"
@@ -963,16 +1299,6 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       />
                       <p className="error absolute text-[10px]">{inputError.otp}</p>
                     </div>
-                    <div className="relative">
-                      <EnhancedDatePicker
-                        name="dob"
-                        placeholder="DD/MM/YYYY"
-                        value={formData.dob}
-                        onChange={handleDateChange}
-                        label=""
-                      />
-                      <p className="error absolute text-[10px]">{inputError.dob}</p>
-                    </div>
                   </div>
 
                   <div className="flex-item">
@@ -986,20 +1312,20 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                         onChange={InputValue}
                       />
                       <p className="error absolute text-[10px]">{inputError.email}</p>
-                          </div>
-                          <div className="relative">
+                    </div>
+                    <div className="relative">
                       <SimpleInput
                         label="Pin Code"
                         type="number"
                         name="pin_code"
                         placeholder="Pin Code*"
                         value={formData.pin_code}
-                              onChange={InputValue}
+                        onChange={InputValue}
                         onInput={preventInput}
                       />
                       <p className="error absolute text-[10px]">{inputError.pin_code}</p>
-            </div>
-                          </div>
+                    </div>
+                  </div>
 
                   <div className="flex-item">
                     <div className="relative mb-7 mt-4">
@@ -1013,10 +1339,10 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       />
                       <p className="error absolute text-[10px]">{inputError.city_name}</p>
                     </div>
-                          <div className="relative">
+                    <div className="relative">
                       <SelectionInput
                         label="State"
-                              type="text"
+                        type="text"
                         options={indianStates}
                         name="state_name"
                         placeholder="State name*"
@@ -1025,7 +1351,7 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                       />
                       <p className="error absolute text-[10px]">{inputError.state_name}</p>
                     </div>
-          </div>
+                  </div>
 
                   <div className="flex-item">
                     <div className="relative mb-7 mt-4">
@@ -1134,59 +1460,59 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
                     </div>
                   </div>
                 </form>
-
-                {/* Terms and Conditions - Mobile */}
-                <div className="mt-4">
-                  <div className="flex items-start gap-2 mb-3">
-                    <input
-                      type="checkbox"
-                      id="terms1-mobile"
-                      checked={formData.terms_and_conditions}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          terms_and_conditions: e.target.checked,
-                        })
-                      }
-                      className="mt-1"
-                    />
-                    <label htmlFor="terms1-mobile" className="text-sm text-gray-700">
-                      I agree to{" "}
-                      <span
-                        className="text-red-600 cursor-pointer underline"
-                        onClick={() => setOpenModal(true)}
-                      >
-                        Terms and Conditions
-                      </span>{" "}
-                      and authorize Ambit Finvest to contact me.
-                    </label>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <input
-                      type="checkbox"
-                      id="terms2-mobile"
-                      checked={formData.privacy_policy}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          privacy_policy: e.target.checked,
-                        })
-                      }
-                      className="mt-1"
-                    />
-                    <label htmlFor="terms2-mobile" className="text-sm text-gray-700">
-                      I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
-                    </label>
-                                  </div>
-                </div>
               </>
 
+              {/* Terms and Conditions - Desktop */}
+              <div className="mt-4">
+                <div className="flex items-start gap-2 mb-3">
+                  <input
+                    type="checkbox"
+                    id="terms1-desktop"
+                    checked={formData.terms_and_conditions}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        terms_and_conditions: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms1-desktop" className="text-sm text-gray-700">
+                    I agree to{" "}
+                    <span
+                      className="text-red-600 cursor-pointer underline"
+                      onClick={() => setOpenModal(true)}
+                    >
+                      Terms and Conditions
+                    </span>{" "}
+                    and authorize Ambit Finvest to contact me.
+                  </label>
+                </div>
+                <div className="flex items-start gap-2">
+                  <input
+                    type="checkbox"
+                    id="terms2-desktop"
+                    checked={formData.privacy_policy}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        privacy_policy: e.target.checked,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                  <label htmlFor="terms2-desktop" className="text-sm text-gray-700">
+                    I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
+                  </label>
+                </div>
+              </div>
+
               <div className="flex justify-center">
-                <div 
-                  className={`submit ${isSubmitting ? 'disabled' : ''}`} 
+                <div
+                  className={`submit ${isSubmitting ? 'disabled' : ''}`}
                   onClick={handleSubmit}
-                  style={{ 
-                    opacity: isSubmitting ? 0.6 : 1, 
+                  style={{
+                    opacity: isSubmitting ? 0.6 : 1,
                     cursor: isSubmitting ? 'not-allowed' : 'pointer',
                     pointerEvents: isSubmitting ? 'none' : 'auto'
                   }}
@@ -1197,349 +1523,23 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
               <ToastContainer />
             </div>
           </div>
-                          </div>
+        </div>
+      </div>
+      {/* <Footer /> */}
 
-        {/* Desktop Layout */}
-        <div className="hidden md:block">
-          {/* Full width banner */}
-          <div className="w-full relative pt-12 min-h-[600px]">
-              <img 
-                src={VyaparLoanApply.src} 
-                className="w-full h-auto object-contain" 
-                alt="Secured Business Loan Banner Desktop"
-              />
-              {/* Text positioned on top of banner - left side */}
-              <div className="absolute top-0 left-0 w-[47%] h-full flex items-start justify-start pl-8 pt-56">
-                <div className="text-white">
-                  <p className="text-lg md:text-xl font-medium mb-3">
-                    Ambit Finvest is a RBI registered NBFC
-                  </p>
-                  <p className="text-3xl md:text-4xl lg:text-5xl font-extrabold">
-                    Get a Business<br />
-                    <span className="whitespace-nowrap">Loan upto 3 crore</span>
-                  </p>
-                </div>
-              </div>
-              {/* Form positioned on top of banner - right side */}
-              <div className="absolute top-0 right-0 w-[47%] h-full flex items-start justify-end pr-4 pt-12">
-                <div className="form-container bg-white rounded-lg p-4">
-                  <>
-                    <h1 className="uppercase text-md font-semibold text-center my-1">
-                      Secured Business Loan (Vyapar Loan)
-                    </h1>
-                    <form className="flex-container">
-                        <div className="flex-item">
-                          <div className="relative mb-7">
-                            <SimpleInput
-                              label="Name"
-                              type="text"
-                              name="first_name"
-                              placeholder="Name*"
-                              value={formData.first_name}
-                              onChange={InputValue}
-                              onInput={preventInput}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.first_name}</p>
-                          </div>
-                        <div className="relative">
-                              <SimpleInput
-                                label="Mobile"
-                                type="tel"
-                                name="mobile_number"
-                                placeholder="Mobile Number*"
-                                value={formData.mobile_number}
-                                onChange={InputValue}
-                                inputProps={{
-                                  inputMode: "numeric",
-                                  maxLength: 10,
-                                  pattern: "[0-9]*",
-                                  readOnly: otpVerification,
-                                }}
-                              />
-                              <p className="text-[10px] text-gray-600 mt-1">
-                                OTP will be sent automatically once you enter a valid mobile number.
-                              </p>
-                              <p className="error absolute text-[10px]">{inputError.mobile_number}</p>
-                            </div>
-                          </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7">
-                            <EnhancedDatePicker
-                              name="dob"
-                              placeholder="DD/MM/YYYY"
-                              value={formData.dob}
-                              onChange={handleDateChange}
-                              label=""
-                            />
-                            <p className="error absolute text-[10px]">{inputError.dob}</p>
-                          </div>
-                          <div className="relative mt-7">
-                            <SimpleInput
-                              label="One Time Password"
-                              type="text"
-                              name="OTP"
-                              placeholder="OTP*"
-                              value={enteredOtp}
-                              onChange={(e) => {
-                                updateEnteredOtp(e.target.value);
-                                if (otpVerification) {
-                                  setOtpVerification(false);
-                                }
-                                setInputError((prev) => ({
-                                  ...prev,
-                                  otp: "",
-                                }));
-                              }}
-                              inputProps={{
-                                inputMode: "numeric",
-                                maxLength: 6,
-                                pattern: "[0-9]*",
-                              }}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.otp}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <SimpleInput
-                              label="Email"
-                              type="email"
-                              name="email"
-                              placeholder="Email*"
-                              value={formData.email}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.email}</p>
-                          </div>
-                          <div className="relative">
-                            <SimpleInput
-                              label="Pin Code"
-                              type="number"
-                              name="pin_code"
-                              placeholder="Pin Code*"
-                              value={formData.pin_code}
-                              onChange={InputValue}
-                              onInput={preventInput}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.pin_code}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <SimpleInput
-                              label="City"
-                              type="text"
-                              name="city_name"
-                              placeholder="City Name*"
-                              value={formData.city_name}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.city_name}</p>
-                          </div>
-                          <div className="relative">
-                            <SelectionInput
-                              label="State"
-                              type="text"
-                              options={indianStates}
-                              name="state_name"
-                              placeholder="State name*"
-                              value={formData.state_name}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.state_name}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <SelectionInput
-                              label="Select Constitution"
-                              type="text"
-                              options={entityOptions}
-                              name="constitution"
-                              placeholder="Select Constitution*"
-                              value={formData.constitution}
-                              onChange={handleConstitutionChange}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.constitution}</p>
-                          </div>
-                          <div className="relative">
-                            <SelectionInput
-                              label="Proof Of Business Ownership Proof"
-                              type="text"
-                              options={ownershipOptions}
-                              name="ownership_proof"
-                              placeholder="Ownership Proof*"
-                              value={formData.ownership_proof}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">
-                              {inputError.ownership_proof}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <SimpleInput
-                              label="Loan Amount"
-                              type="text"
-                              name="loan_amount"
-                              placeholder="Enter Loan Amount*"
-                              value={formData.loan_amount}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">
-                              {inputError.loan_amount}
-                            </p>
-                          </div>
-                          <div className="relative">
-                            <SelectionInput
-                              label="No of Years in Business"
-                              type="number"
-                              name="number_of_years_in_business"
-                              options={numbers}
-                              placeholder="Years in Business*"
-                              value={formData.number_of_years_in_business}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">{inputError.number_of_years_in_business}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <SelectionInput
-                              label="Business Annual Turnover"
-                              type="number"
-                              name="business_annual_turnover"
-                              options={turnoverValue}
-                              placeholder="Business Annual Turnover*"
-                              value={formData.business_annual_turnover}
-                              onChange={InputValue}
-                            />
-                            <p className="error absolute text-[10px]">
-                              {inputError.business_annual_turnover}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex-item">
-                          <div className="relative mb-7 mt-4">
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                              Is Your Business Registered On the GST Portal?*
-                            </label>
-                            <div className="flex gap-4">
-                              <label className="flex items-center">
-                                <input
-                                  type="radio"
-                              name="is_gst_registered"
-                                  value="Yes"
-                                  checked={formData.is_gst_registered === "Yes"}
-                                  onChange={InputValue}
-                                  className="mr-2"
-                                />
-                                Yes
-                              </label>
-                              <label className="flex items-center">
-                                <input
-                                  type="radio"
-                                  name="is_gst_registered"
-                                  value="No"
-                                  checked={formData.is_gst_registered === "No"}
-                                  onChange={InputValue}
-                                  className="mr-2"
-                                />
-                                No
-                              </label>
-                          </div>
-                            <p className="error absolute text-[10px]">{inputError.is_gst_registered}</p>
-                          </div>
-                        </div>
-                      </form>
-                    </>
-
-                  {/* Terms and Conditions - Desktop */}
-                            <div className="mt-4">
-                    <div className="flex items-start gap-2 mb-3">
-                      <input
-                        type="checkbox"
-                        id="terms1-desktop"
-                        checked={formData.terms_and_conditions}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            terms_and_conditions: e.target.checked,
-                          })
-                        }
-                        className="mt-1"
-                      />
-                      <label htmlFor="terms1-desktop" className="text-sm text-gray-700">
-                                    I agree to{" "}
-                                    <span
-                          className="text-red-600 cursor-pointer underline"
-                          onClick={() => setOpenModal(true)}
-                                    >
-                                      Terms and Conditions
-                                    </span>{" "}
-                                    and authorize Ambit Finvest to contact me.
-                      </label>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <input
-                        type="checkbox"
-                        id="terms2-desktop"
-                        checked={formData.privacy_policy}
-                                onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            privacy_policy: e.target.checked,
-                          })
-                        }
-                        className="mt-1"
-                      />
-                      <label htmlFor="terms2-desktop" className="text-sm text-gray-700">
-                        I agree to receive communications and authorize Ambit Finvest to contact me through SMS, Mail and Whatsapp.
-                      </label>
-                            </div>
-                          </div>
-
-                    <div className="flex justify-center">
-                     <div 
-                       className={`submit ${isSubmitting ? 'disabled' : ''}`} 
-                       onClick={handleSubmit}
-                       style={{ 
-                         opacity: isSubmitting ? 0.6 : 1, 
-                         cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                         pointerEvents: isSubmitting ? 'none' : 'auto'
-                       }}
-                     >
-                       {isSubmitting ? 'Submitting...' : 'Submit'}
-                     </div>
-                    </div>
-                  <ToastContainer />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-        {/* <Footer /> */}
-        
-        {/* <WhyChooseUs /> */}
-        <Modal
-          isOpen={isOpenModal}
-          onRequestClose={() => setOpenModal(false)}
-          style={customStyles}
-        >
-          <button
+      {/* <WhyChooseUs /> */}
+      <Modal
+        isOpen={isOpenModal}
+        onRequestClose={() => setOpenModal(false)}
+        style={customStyles}
+      >
+        <button
           className=" absolute top-1 right-0 w-[30px] h-[30px]"
-            style={{ color: "black" }}
-            onClick={() => setOpenModal(false)}
-          >
-            <RxCross2 size={24} />
-          </button>
+          style={{ color: "black" }}
+          onClick={() => setOpenModal(false)}
+        >
+          <RxCross2 size={24} />
+        </button>
         <div className=" text-sm flex flex-col space-y-2 p-4">
           <p>
             By proceeding, I/We hereby confirm that I/We have read, understood,
@@ -1556,25 +1556,25 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             bureau and/ or any regulatory authority and/ or any such third party
             regarding my/our PAN, Credit history and/ or for any other
             verification(s).
-            </p>
-            <p>
+          </p>
+          <p>
             I/We have no insolvency proceedings initiated against me/any of us,
             nor have I/We ever been adjudicated as insolvent except for the
             legal proceedings, the particulars whereof are given herein below.
-            </p>
-            <p>
+          </p>
+          <p>
             I hereby confirm that I am not a Politically Exposed Person in terms
             of applicable regulations prescribed by Reserve Bank of India.
-            </p>
-            <p>
+          </p>
+          <p>
             I/We confirm that no amount of the Credit Facility shall be used for
             anti-social purposes or for money laundering activities or for any
             purpose other than the purpose for which the Credit Facility is
             sanctioned and that the Company has the right to recall the entire
             amount of the Credit Facility, if the Credit Facility is used for
             any purpose other than as declared by me/us.
-            </p>
-            <p>
+          </p>
+          <p>
             I/We hereby provide my consent and authorize the Company and/or its
             affiliated partners to download my &#39;Know Your Customer&#39;
             records/information from the Central KYC Registry. I am/We are aware
@@ -1584,40 +1584,40 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             declare that the data/ information on the Central KYC Registry is
             updated and has not been subjected to any change, as on the date of
             making the loan application.
-            </p>
-            <p>
-              I/We hereby also confirm that all the documents submitted and also
-              the information furnished to the Company to process my/our loan
-              application are true, correct and complete and up to date in all
-              respects and I/We have not suppressed and/ or withheld any
+          </p>
+          <p>
+            I/We hereby also confirm that all the documents submitted and also
+            the information furnished to the Company to process my/our loan
+            application are true, correct and complete and up to date in all
+            respects and I/We have not suppressed and/ or withheld any
             information provided otherwise whether in writing or orally for the
             Credit Facility applied for.
-            </p>
-            <p>
+          </p>
+          <p>
             I/ We declare that I/ We have not made any payment in cash, bearer&#39;s
             cheques and/ or by any other mode along with or in connection with
             this Application Form to the person collecting my/our Application
             Form. I/ We shall not hold the Company&#39;s employees/ representatives/
             authorized agents/ service providers liable for any such payment
             made by me/ us to the person collecting this Application Form.
-            </p>
-            <p>
-              I/We acknowledge that the Company does not in any manner make any
+          </p>
+          <p>
+            I/We acknowledge that the Company does not in any manner make any
             representation, promise, statement and/ or endorsement in respect of
             any other product or services, which may be provided by the Company
             and I/ we will not be responsible or liable in any manner whatsoever
             for the same. I/ We understand that the Company is a LENDER,
             registered with the RBI and would be lending in the required Credit
             Facility.
-            </p>
-            <p>
-              I/We hereby also confirm that my/ our consent and declarations as
+          </p>
+          <p>
+            I/We hereby also confirm that my/ our consent and declarations as
             provided herein will remain valid and abiding on me/ us even if any
             of the details mentioned herein above (including my/ our e-mail and/
             or mobile number) changes, in which case, I/we shall forthwith
             inform the Company about such change.
-            </p>
-            <p>
+          </p>
+          <p>
             I/We have no objection to sharing of my name, mobile number, e-mail
             ID, PAN and /or such other information, with the Company and/ or its
             group companies and/ or its agents, representatives for providing
@@ -1625,64 +1625,26 @@ const Vyapar = ({ setNextClicked, prefilledData }) => {
             by the Company and/ or its group companies through any mode
             (including but not limited to telephone calls, SMS/e-mails, letters
             etc.).
-            </p>
-            <p>
+          </p>
+          <p>
             I/ We understand that status of this Application Form will be known
             to me/ us within seven working days, on my e-mail ID and/or mobile
             number specified in this Application Form, from the date of
-              submission of this Application Form along with all necessary
-              documents desired by the Company duly signed by the applicant/
-              co-applicant(s) and guarantor(s), as the case may be.
-            </p>
-            <p>
-              I/We hereby agree that the rate of interest is in accordance with
-              Interest Rate Policy of the Company.
-            </p>
-          </div>
-        </Modal>
+            submission of this Application Form along with all necessary
+            documents desired by the Company duly signed by the applicant/
+            co-applicant(s) and guarantor(s), as the case may be.
+          </p>
+          <p>
+            I/We hereby agree that the rate of interest is in accordance with
+            Interest Rate Policy of the Company.
+          </p>
+        </div>
+      </Modal>
 
-      {/* Tracking Scripts */}
-      <Script
-        id="facebook-pixel"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', 'YOUR_PIXEL_ID');
-            fbq('track', 'PageView');
-          `,
-        }}
-      />
-      
-      <Script
-        id="clarity"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
-          `,
-        }}
-        onLoad={() => {
-          // Ensure clarity is available after script loads
-          if (typeof window !== "undefined" && window.clarity) {
-            console.log("Clarity loaded successfully");
-          }
-        }}
-      />
-      
+
+
       {/* <NewsLetter /> */}
-              </div>
+    </div>
   );
 };
 

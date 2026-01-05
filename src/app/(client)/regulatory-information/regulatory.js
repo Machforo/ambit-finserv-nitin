@@ -20,6 +20,37 @@ import apiUrls from "@/src/apis/urls";
 import { Loading } from "@/src/components/shared/Loading";
 import Link from "next/link";
 import YearSelector from "@/src/components/yearSelector";
+
+const sortByDate = (a, b) => {
+  const months = {
+    january: 0, jan: 0,
+    february: 1, feb: 1,
+    march: 2, mar: 2,
+    april: 3, apr: 3,
+    may: 4,
+    june: 5, jun: 5,
+    july: 6, jul: 6,
+    august: 7, aug: 7,
+    september: 8, sep: 8,
+    october: 9, oct: 9,
+    november: 10, nov: 10,
+    december: 11, dec: 11
+  };
+
+  const parseDate = (title) => {
+    const match = title.match(/([a-zA-Z]+)[\s-]*(\d{4})/);
+    if (match) {
+      const monthStr = match[1].toLowerCase();
+      const year = parseInt(match[2], 10);
+      if (months[monthStr] !== undefined) {
+        return new Date(year, months[monthStr]);
+      }
+    }
+    return new Date(0);
+  };
+
+  return parseDate(b.title) - parseDate(a.title);
+};
 function RegulatoryInformation() {
   // const router = useRouter(); // ADD THIS LINE
   const [disclosure, setDisclosure] = useState(1);
@@ -41,7 +72,7 @@ function RegulatoryInformation() {
   const [filteredData, setFilteredData] = useState(complienceData);
   const [filteredAData, setFilteredAData] = useState(annualReportsData);
   const [selectedYear, setSelectedYear] = useState(2025); // Initial selected year for compliances
-  const [selectedAnnualYear, setSelectedAnnualYear] = useState(2025); // Initial selected year for annual reports
+  const [selectedAnnualYear, setSelectedAnnualYear] = useState(2026); // Initial selected year for annual reports
 
   const filteredComplianceData = complienceData.filter(
     (item) => Number(item.year) === Number(selectedYear)
@@ -277,48 +308,43 @@ function RegulatoryInformation() {
             <div className="flex justify-center item-center gap-8 flex-wrap mx-2">
               <div
                 onClick={() => setDisclosure(1)}
-                className={`${
-                  disclosure == 1 &&
+                className={`${disclosure == 1 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer h-[100px] w-72 md:w-60 flex flex-col items-center justify-center`}
+                  } border-2 rounded-lg shadow-2xl  border-red-700 px-2 py-2 text-center cursor-pointer h-[100px] w-72 md:w-60 flex flex-col items-center justify-center`}
               >
                 <h2 className="text-lg ">Liquidity Risk </h2>
                 <h2 className="text-lg ">Management Framework </h2>
               </div>
               <div
                 onClick={() => setDisclosure(2)}
-                className={`${
-                  disclosure == 2 &&
+                className={`${disclosure == 2 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72  md:w-60 h-[100px] text-center flex flex-col items-center justify-center  cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72  md:w-60 h-[100px] text-center flex flex-col items-center justify-center  cursor-pointer`}
               >
                 <h2 className="text-xl ">Secured assets possessed under the</h2>
                 <h2 className="text-lg ">SARFAESI Act, 2002</h2>
               </div>
               <div
                 onClick={() => setDisclosure(3)}
-                className={`${
-                  disclosure == 3 &&
+                className={`${disclosure == 3 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] text-center flex items-center justify-center  cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] text-center flex items-center justify-center  cursor-pointer`}
               >
                 <h2 className="text-lg ">Public Notice for Branch Closure</h2>
               </div>
               <div
                 onClick={() => setDisclosure(4)}
-                className={`${
-                  disclosure == 4 &&
+                className={`${disclosure == 4 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
               >
                 <h2 className="text-lg ">Notice of General Meetings</h2>
               </div>
               <div
                 onClick={() => setDisclosure(5)}
-                className={`${
-                  disclosure == 5 &&
+                className={`${disclosure == 5 &&
                   "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-                } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
+                  } border-2 rounded-lg shadow-2xl border-red-700 w-72 md:w-60 h-[100px] flex items-center justify-center cursor-pointer`}
               >
                 <h2 className="text-lg ">Other Disclosures</h2>
               </div>
@@ -361,6 +387,7 @@ function RegulatoryInformation() {
                       item?.type ===
                       "secured-assets-possessed-under-the-sarfaesi-act-2002"
                   )
+                  ?.sort(sortByDate)
                   ?.map((heading, index) => (
                     <div
                       onClick={() => {
@@ -489,7 +516,7 @@ function RegulatoryInformation() {
                 "2025-26"
               ]}
               onYearChange={handleYearChange}
-
+              selectedY="2025-26"
             />
             {/* <div className="px-4 py-4 mt-6 mb-10 flex items-center justify-between max-w-[1000px] w-full mx-auto">
               <MdKeyboardArrowLeft
@@ -561,9 +588,9 @@ function RegulatoryInformation() {
         paragraph: (
           <>
             <YearSelector
-              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24","2024-25", "2025-26"]}
+              data={["2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]}
               onYearChange={handleYearChange1}
-              selectedY="2024-25"
+              selectedY="2025-26"
             />
             <div
               style={{ backgroundColor: "rgba(255,244,220)" }}
@@ -582,12 +609,6 @@ function RegulatoryInformation() {
                     <div className="font-regular text-lg capitalize mb-0 ml-3">
                       {heading?.title}
                     </div>
-                    <MdDownloadForOffline
-                      onClick={() => {
-                        downloadPDF(heading?.upload_document);
-                      }}
-                      className=" cursor-pointer ml-4 text-3xl text-red-700 mr-2"
-                    />
                   </div>
                   <MdOpenInNew
                     className="ml-4 text-3xl text-red-700 mr-2"
@@ -602,6 +623,8 @@ function RegulatoryInformation() {
       onClick: () => setSelected("Annual Reports"),
     },
   ];
+
+
 
   if (
     policiesLoading ||
@@ -631,10 +654,9 @@ function RegulatoryInformation() {
               key={item.title}
               onClick={item.onClick}
               title={item.title}
-              className={`!rounded-full text-black px-2 bg-gray-300 ${
-                selected === item.title &&
+              className={`!rounded-full text-black px-2 bg-gray-300 ${selected === item.title &&
                 "bg-gradient-to-r to-[#f68c28] from-[#722e3e] text-white"
-              }`}
+                }`}
             >
               <button className="rounded-md px-2 md:px-6 py-1 font-semibold flex items-center gap-2 text-large whitespace-nowrap">
                 {item.title}
