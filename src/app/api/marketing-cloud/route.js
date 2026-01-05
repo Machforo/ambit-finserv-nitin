@@ -44,9 +44,6 @@ async function getLeadIdFromBackend(mobileNumber) {
 
     if (response.ok) {
       const data = await response.json();
-      // console.log('✅ Successfully retrieved/generated lead_id from backend:', data.lead_id);
-      // console.log('📋 Backend response:', JSON.stringify(data, null, 2));
-      // console.log('=== LEAD ID GENERATION SUCCESS ===');
       return data.lead_id;
     } else {
       const errorText = await response.text();
@@ -62,18 +59,7 @@ async function getLeadIdFromBackend(mobileNumber) {
     // console.log('=== LEAD ID GENERATION ERROR ===');
     throw error; // Re-throw to prevent sending data without lead_id
   }
-}
 
-export async function POST(request) {
-  try {
-    const body = await request.json();
-    const { formData } = body;
-
-    // console.log('=== MARKETING CLOUD API REQUEST RECEIVED ===');
-    // console.log('📥 Request received at:', new Date().toISOString());
-    // console.log('📋 Request body:', JSON.stringify(body, null, 2));
-    // console.log('📋 Form data:', JSON.stringify(formData, null, 2));
-    // console.log('=== END REQUEST DATA ===');
 
     if (!formData) {
       return NextResponse.json(
@@ -82,36 +68,6 @@ export async function POST(request) {
       );
     }
 
-    // Extract required fields
-    const {
-      firstName,
-      lastName,
-      first_name,
-      email,
-      mobile_number,
-      loan_amount,
-      constitution,
-      number_of_years_in_business,
-      business_annual_turnover,
-      is_gst_registered,
-      eligibility = "Pending", // Default eligibility as requested
-      All_Docs_Collected, // Extract All_Docs_Collected field
-      lead_id, // Extract lead_id from frontend
-      utm_source,
-      utm_medium,
-      utm_campaign,
-      otp,
-      dob,
-      pin_code,
-      city_name,
-      state_name,
-      ownership_proof,
-      ...otherFields
-    } = formData;
-
-    // Handle name splitting - use firstName/lastName if available, otherwise split first_name
-    let finalFirstName, finalLastName;
-    if (firstName && lastName) {
       finalFirstName = firstName;
       finalLastName = lastName;
     } else if (first_name) {
@@ -141,20 +97,14 @@ export async function POST(request) {
       );
     }
 
-    // Marketing Cloud API configuration
-    const MARKETING_CLOUD_CONFIG = {
       clientId: "kgu1aolnkua7bc8owxjsfm3q",
       clientSecret: "BWxwXblOXFxNnInQbxxuOsph",
       accountId: "542000870",
-      authUrl:
-        "https://mcdbs97s7cvnmmfhv5knp640-4t8.auth.marketingcloudapis.com/v2/token",
-      dataExtensionUrl:
-        "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_UAT/rowset",
+      authUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.auth.marketingcloudapis.com/v2/token",
+      dataExtensionUrl: "https://mcdbs97s7cvnmmfhv5knp640-4t8.rest.marketingcloudapis.com/hub/v1/dataevents/key:Nudge_Pool_Journey_DE/rowset"
     };
 
     // Step 1: Authenticate with Marketing Cloud
-    // console.log('=== MARKETING CLOUD AUTHENTICATION START ===');
-    // console.log('🔐 Starting Marketing Cloud authentication...');
     // console.log('🔗 Auth URL:', MARKETING_CLOUD_CONFIG.authUrl);
 
     const authResponse = await fetch(MARKETING_CLOUD_CONFIG.authUrl, {
@@ -164,13 +114,7 @@ export async function POST(request) {
       },
       body: JSON.stringify({
         grant_type: "client_credentials",
-        client_id: MARKETING_CLOUD_CONFIG.clientId,
-        client_secret: MARKETING_CLOUD_CONFIG.clientSecret,
-        account_id: MARKETING_CLOUD_CONFIG.accountId,
-      }),
-    });
 
-    // console.log('📥 Authentication response status:', authResponse.status);
 
     if (!authResponse.ok) {
       const errorText = await authResponse.text();
@@ -184,8 +128,7 @@ export async function POST(request) {
     }
 
     const authData = await authResponse.json();
-    // console.log('✅ Marketing Cloud authentication successful');
-    // console.log('🔑 Access token received:', !!authData.access_token);
+{
     // console.log('=== MARKETING CLOUD AUTHENTICATION SUCCESS ===');
 
     if (!authData.access_token) {
@@ -389,15 +332,7 @@ export async function POST(request) {
     ];
 
     // console.log('=== MARKETING CLOUD DATA PREPARATION ===');
-    // console.log('📦 Data Extension Payload prepared');
-    // console.log('🆔 Lead_ID in payload:', leadId);
-    // console.log('📋 Full payload:', JSON.stringify(dataExtensionPayload, null, 2));
-    // console.log('=== END DATA PREPARATION ===');
 
-    // Step 4: Send data to Marketing Cloud Data Extension
-    // CRITICAL: We only reach here if we have a valid lead_id
-    // console.log('=== SENDING TO MARKETING CLOUD ===');
-    // console.log('🚀 Initiating Marketing Cloud API call...');
     // console.log('🔗 Endpoint:', MARKETING_CLOUD_CONFIG.dataExtensionUrl);
     // console.log('🆔 Lead_ID being sent:', leadId);
     // console.log('✅ Access token available:', !!authData.access_token);
@@ -411,12 +346,6 @@ export async function POST(request) {
       body: JSON.stringify(dataExtensionPayload),
     });
 
-    // console.log('📥 Marketing Cloud API response status:', apiResponse.status);
-    // console.log('📥 Marketing Cloud API response headers:', Object.fromEntries(apiResponse.headers.entries()));
-
-    if (!apiResponse.ok) {
-      const errorText = await apiResponse.text();
-      // console.error('❌ Marketing Cloud API error response');
       // console.error('❌ Status:', apiResponse.status);
       // console.error('❌ Error details:', errorText);
       // console.log('=== MARKETING CLOUD SEND FAILED ===');
@@ -426,11 +355,7 @@ export async function POST(request) {
     }
 
     const apiData = await apiResponse.json();
-    // console.log('✅ Marketing Cloud API success response received');
-    // console.log('📋 Response data:', JSON.stringify(apiData, null, 2));
-    // console.log('🆔 Lead_ID sent to Marketing Cloud:', leadId);
-    // console.log('✅ Data successfully sent to Marketing Cloud');
-    // console.log('=== MARKETING CLOUD SEND SUCCESS ===');
+
 
     return NextResponse.json({
       success: true,
@@ -439,6 +364,7 @@ export async function POST(request) {
       timestamp: new Date().toISOString(),
       marketingCloudResponse: apiData,
     });
+
   } catch (error) {
     console.error("=== MARKETING CLOUD API ERROR ===");
     console.error("❌ Error occurred:", error.message);
@@ -453,8 +379,6 @@ export async function POST(request) {
       },
       { status: 500 }
     );
-  }
-}
 
 export async function OPTIONS() {
   return new NextResponse(null, {
