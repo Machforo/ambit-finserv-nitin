@@ -5,16 +5,20 @@ import HeroSection from "@/src/components/heroSection";
 import BackToTop from "@/src/components/BackToTop";
 import useGetQuery from "@/src/hooks/getQuery.hook";
 import apiUrls from "@/src/apis/urls";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import NewsLetter from "@/src/components/newsLetter";
 import { IoPersonOutline } from "react-icons/io5";
 import Image from "next/image";
 
 export default function BlogPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const [blogs, setBlogs] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
+
+  // Get current page from URL or default to 1
+  const currentPage = Number(searchParams.get('page')) || 1;
   const blogsPerPage = 9;
   const { getQuery } = useGetQuery();
 
@@ -23,6 +27,13 @@ export default function BlogPage() {
   const startIndex = (currentPage - 1) * blogsPerPage;
   const endIndex = startIndex + blogsPerPage;
   const currentBlogs = blogs.slice(startIndex, endIndex);
+
+  // Helper to update page in URL
+  const updatePage = (newPage) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', newPage);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   useEffect(() => {
     const fetchedBlogs = async () => {
@@ -342,7 +353,7 @@ export default function BlogPage() {
       {blogs.length > blogsPerPage && (
         <div className="flex justify-center items-center gap-4 py-8">
           <button
-            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+            onClick={() => updatePage(Math.max(currentPage - 1, 1))}
             disabled={currentPage === 1}
             className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
@@ -353,12 +364,11 @@ export default function BlogPage() {
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
                 key={page}
-                onClick={() => setCurrentPage(page)}
-                className={`px-4 py-2 rounded-lg transition-colors ${
-                  currentPage === page
+                onClick={() => updatePage(page)}
+                className={`px-4 py-2 rounded-lg transition-colors ${currentPage === page
                     ? "bg-red-600 text-white"
                     : "bg-gray-200 text-gray-800 hover:bg-gray-300"
-                }`}
+                  }`}
               >
                 {page}
               </button>
@@ -367,7 +377,7 @@ export default function BlogPage() {
 
           <button
             onClick={() =>
-              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+              updatePage(Math.min(currentPage + 1, totalPages))
             }
             disabled={currentPage === totalPages}
             className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
