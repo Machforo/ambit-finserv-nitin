@@ -278,7 +278,7 @@ export default function BlogPage() {
               <div
                 // data-aos="fade-up"
                 // data-aos-duration="700"
-                onClick={() => router.push(`/blog/${route}`)}
+                onClick={() => router.push(`/blog/${route}?page=${currentPage}`)}
                 key={item._id}
                 className="sm:w-96 "
               >
@@ -366,8 +366,8 @@ export default function BlogPage() {
                 key={page}
                 onClick={() => updatePage(page)}
                 className={`px-4 py-2 rounded-lg transition-colors ${currentPage === page
-                    ? "bg-red-600 text-white"
-                    : "bg-gray-200 text-gray-800 hover:bg-gray-300"
+                  ? "bg-red-600 text-white"
+                  : "bg-gray-200 text-gray-800 hover:bg-gray-300"
                   }`}
               >
                 {page}

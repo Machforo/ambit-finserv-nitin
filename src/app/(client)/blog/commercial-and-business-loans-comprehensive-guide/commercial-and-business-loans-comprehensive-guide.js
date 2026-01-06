@@ -1,7 +1,7 @@
 "use client";
 import BackToTop from "@/src/components/BackToTop";
 import NewsLetter from "@/src/components/newsLetter";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import style from "./index.module.css";
 import React, { useEffect, useRef, useState } from "react";
 import useGetQuery from "@/src/hooks/getQuery.hook";
@@ -17,6 +17,8 @@ import image from "../../../../assets/images/home-loan.jpeg";
 
 export default function BlogDetailPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
   const [blogs, setBlogs] = useState([]);
   const { getQuery } = useGetQuery();
 
@@ -154,7 +156,7 @@ export default function BlogDetailPage() {
 
   const crumbs = [
     { label: "Home", path: "/" },
-    { label: "Blog", path: "/blog" },
+    { label: "Blog", path: `/blog?page=${page}` },
     {
       label: "8 Smart Strategies to Grow and Scale Your Enterprise in 2024",
       path: "",
