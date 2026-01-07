@@ -141,7 +141,7 @@ const NachComponent = () => {
     setUserDetail(null);
     setShowUserDetails(false);
     setMakeProceedEnable(false);
-    setOtp("")
+    setOtp("");
   };
 
   const handleInputChange = (e) => {
@@ -288,11 +288,10 @@ const NachComponent = () => {
         setValidationContent(err?.data?.message);
         setVerified(false);
         setMobile("");
-        setOtp("")
+        setOtp("");
       },
     });
   };
-
 
   const header = {
     Authorization:
@@ -328,8 +327,7 @@ const NachComponent = () => {
               },
             },
           ],
-          subject:
-            "Request-NACH updation with Ambit Finvest Private Limited",
+          subject: "Request-NACH updation with Ambit Finvest Private Limited",
           content: [
             {
               type: "text/html",
@@ -383,8 +381,7 @@ const NachComponent = () => {
               },
             },
           ],
-          subject:
-            "Request-NACH updation with Ambit Finvest Private Limited",
+          subject: "Request-NACH updation with Ambit Finvest Private Limited",
           content: [
             {
               type: "text/html",
@@ -410,8 +407,6 @@ const NachComponent = () => {
       ],
     },
   };
-
-
 
   const handleFormOption = (option) => {
     setFormType(option);
@@ -494,7 +489,6 @@ const NachComponent = () => {
                 userDetail?.umrn
               } registered with Ambit Finvest Pvt. Ltd. in your Loan account ${loanAccountNumber} has been received successfully. Our team will reach out to you at the earliest.&dlr-mask=19&password=tion8922&dlr-url=null.`
             );
-
           },
         });
       } catch (error) {
@@ -551,7 +545,7 @@ const NachComponent = () => {
         category_id: 7,
         account_holder_name: accountName,
         customer_name: "Harsh",
-        bank_id:selectedBankId,
+        bank_id: selectedBankId,
         auth_type: formType === "E-mandate" ? "" : "",
         account_type: accountType,
         ifsc_code: ifscCode,
@@ -742,7 +736,6 @@ const NachComponent = () => {
             } catch (e) {
               console.log(e);
             }
-
 
             function removeHttps(url) {
               if (url.startsWith("https://")) {
@@ -1317,23 +1310,35 @@ const NachComponent = () => {
               </label>
             </div>
 
-            <div className="flex items-center mx-auto space-x-4 w-full max-w-md">
-              <input
-                type="text"
-                placeholder="Your Loan Account Number (LAN)"
-                className="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
-                value={loanAccountNumber}
-                onChange={handleInputChange}
-              />
-              <button
-                // onClick={sendMail}
-                onClick={verifyHandler}
-                className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200"
-              >
-                Validate
-              </button>
+            <div className="mx-auto w-full max-w-md">
+              <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 w-full">
+                <input
+                  type="text"
+                  placeholder="Your Loan Account Number (LAN)"
+                  className="w-full p-3 border border-gray-300 rounded-full focus:outline-none focus:border-[#F00402]"
+                  value={loanAccountNumber}
+                  onChange={handleInputChange}
+                />
+                <button
+                  // onClick={sendMail}
+                  onClick={verifyHandler}
+                  className="bg-[#F00402] text-white px-4 py-2 rounded-md hover:bg-red-700 transition duration-200"
+                >
+                  Validate
+                </button>
+              </div>
             </div>
-            {error && <p className="text-red-500 text-sm">{error}</p>}
+            {error &&
+              (typeof error === "string" &&
+              error.trim().toLowerCase() === "loan account number is required" ? (
+                <div className="mx-auto w-full max-w-md">
+                  <p className="text-red-500 text-sm text-center mt-4">
+                    {error}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-red-500 text-sm mt-4">{error}</p>
+              ))}
             {verified && (
               <>
                 <div className="flex items-center mx-auto space-x-4 w-full max-w-md">

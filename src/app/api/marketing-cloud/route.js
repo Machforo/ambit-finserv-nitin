@@ -7,6 +7,9 @@ async function getLeadIdFromBackend(mobileNumber) {
     // Normalize phone number (remove +91 prefix if present)
     const normalizedPhone = mobileNumber.replace(/^\+91/, '').replace(/\s+/g, '').trim();
     
+
+
+
     // console.log('=== LEAD ID GENERATION START ===');
     // console.log('📞 Normalized phone number:', normalizedPhone);
     
@@ -30,6 +33,12 @@ async function getLeadIdFromBackend(mobileNumber) {
         mobile_number: normalizedPhone,
       }),
     });
+
+
+
+
+
+
 
     console.log('📥 Backend API response status:', response.status);
 
@@ -125,6 +134,9 @@ export async function POST(request) {
       });
       return NextResponse.json(
         { success: false, error: 'Missing required fields: firstName, email, mobile_number' },
+
+
+
         { status: 400 }
       );
     }
@@ -165,6 +177,8 @@ export async function POST(request) {
       console.error('❌ Error:', errorText);
       // console.log('=== MARKETING CLOUD AUTHENTICATION FAILED ===');
       throw new Error(`Authentication failed: ${authResponse.status} - ${errorText}`);
+
+
     }
 
     const authData = await authResponse.json();
@@ -175,6 +189,8 @@ export async function POST(request) {
     if (!authData.access_token) {
       console.error('❌ CRITICAL: No access token received from Marketing Cloud');
       throw new Error('No access token received from Marketing Cloud');
+
+
     }
 
     // Step 2: Get or create deterministic lead_id - CRITICAL: No data sent without lead_id
@@ -193,11 +209,14 @@ export async function POST(request) {
     if (!leadId) {
       if (!mobile_number) {
         console.error('❌ CRITICAL: Cannot generate lead_id - mobile_number is missing');
+
+
         // console.log('=== LEAD ID VALIDATION FAILED ===');
         return NextResponse.json(
           { 
             success: false, 
             error: 'Cannot proceed: mobile_number is required to generate lead_id' 
+
           },
           { status: 400 }
         );
@@ -216,6 +235,8 @@ export async function POST(request) {
       } catch (error) {
         console.error('❌ CRITICAL ERROR: Failed to get/create lead_id from backend');
         console.error('❌ Error:', error.message);
+
+
         // console.log('🛑 BLOCKING: Cannot send data to Marketing Cloud without lead_id');
         // console.log('=== LEAD ID VALIDATION FAILED ===');
         return NextResponse.json(
@@ -223,6 +244,7 @@ export async function POST(request) {
             success: false, 
             error: 'Failed to generate lead_id. Cannot send data to Marketing Cloud without lead_id.',
             details: error.message 
+
           },
           { status: 500 }
         );
@@ -300,10 +322,14 @@ export async function POST(request) {
     const eligibilityDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
     const formattedEligibilityDate = formatDateDDMMYYYY(eligibilityDate.toISOString());
     
+
+
     // Format next communication date (9 days from now) as DD-MM-YYYY
     const nextCommDate = new Date(Date.now() + 9 * 24 * 60 * 60 * 1000);
     const formattedNextCommDate = formatDateDDMMYYYY(nextCommDate.toISOString());
     
+
+
     // Step 3: Prepare data extension payload
     const dataExtensionPayload = [
       {
@@ -352,6 +378,12 @@ export async function POST(request) {
           "Eligibility": "Pending" // This will be "No" as requested
         }
       }
+
+
+
+
+
+
     ];
 
     // console.log('=== MARKETING CLOUD DATA PREPARATION ===');
@@ -387,6 +419,8 @@ export async function POST(request) {
       // console.error('❌ Error details:', errorText);
       // console.log('=== MARKETING CLOUD SEND FAILED ===');
       throw new Error(`Marketing Cloud API failed: ${apiResponse.status} - ${errorText}`);
+
+
     }
 
     const apiData = await apiResponse.json();

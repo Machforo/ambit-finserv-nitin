@@ -1,7 +1,7 @@
 "use client";
 import BackToTop from "@/src/components/BackToTop";
 import NewsLetter from "@/src/components/newsLetter";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import style from "./index.module.css";
 import React, { useEffect, useRef, useState } from "react";
 import useGetQuery from "@/src/hooks/getQuery.hook";
@@ -18,6 +18,8 @@ import gstSlabsImage from "../../../../assets/images/gst-2.0.png";
 
 export default function GSTReformsBlog() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
   const [blogs, setBlogs] = useState([]);
   const { getQuery } = useGetQuery();
 
@@ -158,7 +160,7 @@ export default function GSTReformsBlog() {
 
   const crumbs = [
     { label: "Home", path: "/" },
-    { label: "Blog", path: "/blog" },
+    { label: "Blog", path: `/blog?page=${page}` },
     {
       label: "New GST Rates in India 2025",
       path: "",

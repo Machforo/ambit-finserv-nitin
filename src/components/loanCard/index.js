@@ -21,6 +21,7 @@ const LoanCard = () => {
   const [selectedCal, setSelectedCal] = useState("EMI");
   const [active, setActive] = useState("year");
   const [showSubMenu, setShowSubMenu] = useState(false);
+  const isLoanTypeSelected = selectedItem !== "Loan Type";
   const [error, setError] = useState({
     loanAmount: "",
     loanDuration: "",
@@ -107,50 +108,50 @@ const LoanCard = () => {
     selectedItem === "Vyapar Loan"
       ? 100000
       : selectedItem === "Udyam Loan"
-      ? 100000
-      : 100000;
+        ? 100000
+        : 100000;
   const maxLoanAmount =
     selectedItem === "Used Commercial Vehicle Loan"
       ? 3500000
       : selectedItem === "Used Car Loan"
-      ? 3500000
-      : selectedItem === "Udyam Loan"
-      ? 5000000
-      : 30000000;
+        ? 3500000
+        : selectedItem === "Udyam Loan"
+          ? 5000000
+          : 30000000;
   const minLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxLoanTenure =
     selectedItem === "Used Commercial Vehicle Loan"
       ? 6
       : selectedItem === "Used Car Loan"
-      ? 6
-      : selectedItem === "Udyam Loan"
-      ? 3
-      : 15;
+        ? 6
+        : selectedItem === "Udyam Loan"
+          ? 3
+          : 15;
   const minMonLoanTenure =
     selectedItem === "Vyapar Loan" ? 1 : selectedItem === "Udyam Loan" ? 1 : 1;
   const maxMonLoanTenure =
     selectedItem === "Used Commercial Vehicle Loan"
       ? 72
       : selectedItem === "Used Car Loan"
-      ? 72
-      : selectedItem === "Udyam Loan"
-      ? 36
-      : 180;
+        ? 72
+        : selectedItem === "Udyam Loan"
+          ? 36
+          : 180;
   const minLoanRate =
     selectedItem === "Vyapar Loan"
       ? 12
       : selectedItem === "Udyam Loan"
-      ? 16
-      : 12;
+        ? 16
+        : 12;
   const maxLoanRate =
     selectedItem === "Used Commercial Vehicle Loan"
       ? 19
       : selectedItem === "Used Car Loan"
-      ? 19
-      : selectedItem === "Udyam Loan"
-      ? 35
-      : 28;
+        ? 19
+        : selectedItem === "Udyam Loan"
+          ? 35
+          : 28;
 
   const handleItemClick = (item) => {
     if (item === "Vyapar Loan") {
@@ -221,6 +222,20 @@ const LoanCard = () => {
   }, [loanAmount, loanDuration, interestRate, active]);
 
   const onClickSubmit = () => {
+    const applyUrlByLoanType = {
+      "Vyapar Loan": "https://finvest.ambit.co/apply/secured-business-loan",
+      "Udyam Loan": "https://finvest.ambit.co/apply/unsecured-business-loan",
+      "Used Car Loan": "https://finvest.ambit.co/apply/parivahan/used-car-loan",
+      "Used Commercial Vehicle Loan":
+        "https://finvest.ambit.co/apply/parivahan/used-commercial-vehicle-loan",
+    };
+
+    const targetUrl = applyUrlByLoanType[selectedItem];
+    if (targetUrl) {
+      window.location.href = targetUrl;
+      return;
+    }
+
     router.push("/apply");
   };
 
@@ -243,6 +258,9 @@ const LoanCard = () => {
           ref={dropdownRef}
           className="relative cursor-pointer w-fit mx-auto sm:mx-0"
         >
+          <p className="absolute -top-4 left-0 text-xs text-[#e72831] font-semibold whitespace-nowrap">
+            Note: Need to Select
+          </p>
           <input
             type="text"
             value={selectedItem}
@@ -311,9 +329,8 @@ const LoanCard = () => {
           onClick={() => setSelectedCal("EMI")}
           title="EMI Calculator"
           containerStyle={{ color: "#434343" }}
-          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
-            selectedCal == "EMI" && "!bg-black !text-white"
-          }`}
+          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${selectedCal == "EMI" && "!bg-black !text-white"
+            }`}
         />
         <Button
           onClick={() => {
@@ -331,9 +348,8 @@ const LoanCard = () => {
           }}
           title="Eligibility Calculator"
           containerStyle={{ color: "#434343" }}
-          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${
-            selectedCal == "Eligibility" && "!bg-black !text-white"
-          }`}
+          classNames={`!bg-[#f1f3f2] mx-auto sm:mx-0   duration-150 ${selectedCal == "Eligibility" && "!bg-black !text-white"
+            }`}
         />
       </div>
       {selectedCal == "EMI" ? (
@@ -346,10 +362,12 @@ const LoanCard = () => {
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                  style={{ cursor: !isLoanTypeSelected ? 'not-allowed' : 'text' }}
                   value={
                     loanAmount === 0 ? "" : numberToIndianFormat(loanAmount)
                   }
                   placeholder="Enter Amount" // Placeholder added
+                  disabled={!isLoanTypeSelected}
                   onChange={(e) => {
                     let value = e.target.value.replace(/,/g, "");
                     if (value === "") {
@@ -401,6 +419,7 @@ const LoanCard = () => {
                 onChange={setLoanAmount}
                 minTitle={<span>₹{numberToIndianFormat(minLoanAmount)}</span>}
                 maxTitle={<span>₹{numberToIndianFormat(maxLoanAmount)}</span>}
+                disabled={!isLoanTypeSelected}
                 style={{ background: "#f68c28" }}
               />
             </div>
@@ -412,8 +431,10 @@ const LoanCard = () => {
                 {active === "year" && (
                   <input
                     className="w-[120px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                    style={{ cursor: !isLoanTypeSelected ? 'not-allowed' : 'text' }}
                     value={loanDuration === 0 ? "" : loanDuration}
                     placeholder="Enter Tenure" // Placeholder added
+                    disabled={!isLoanTypeSelected}
                     onChange={(e) => {
                       const value = e.target.value.replace(/,/g, "");
                       if (value === "") {
@@ -472,8 +493,10 @@ const LoanCard = () => {
                 {active === "month" && (
                   <input
                     className="w-[100px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-center"
+                    style={{ cursor: !isLoanTypeSelected ? 'not-allowed' : 'text' }}
                     value={loanDuration === 0 ? "" : loanDuration}
                     placeholder="Enter Tenure" // Placeholder added
+                    disabled={!isLoanTypeSelected}
                     onChange={(e) => {
                       const value = e.target.value.replace(/,/g, "");
                       if (value === "") {
@@ -514,7 +537,11 @@ const LoanCard = () => {
                 <p className="text-xs text-red-500 absolute right-0 -bottom-4 ">
                   {error.loanDuration}
                 </p>
-                <ButtonGroup active={active} setActive={setActive} />
+                <ButtonGroup
+                  active={active}
+                  setActive={setActive}
+                  disabled={!isLoanTypeSelected}
+                />
               </div>
               {active === "year" ? (
                 <RangeInput
@@ -526,6 +553,7 @@ const LoanCard = () => {
                   onChange={setLoanDuration}
                   minTitle={`${minLoanTenure} Year`}
                   maxTitle={`${maxLoanTenure} Years`}
+                  disabled={!isLoanTypeSelected}
                 />
               ) : (
                 <RangeInput
@@ -537,6 +565,7 @@ const LoanCard = () => {
                   onChange={setLoanDuration}
                   minTitle={`${minMonLoanTenure} month`}
                   maxTitle={`${maxMonLoanTenure} month`}
+                  disabled={!isLoanTypeSelected}
                 />
               )}
             </div>
@@ -547,8 +576,10 @@ const LoanCard = () => {
                 </p>
                 <input
                   className="w-[200px] px-2 py-1 rounded-xl border-[#e9e9e9] border-2 text-[#9e9e9e] font-semibold flex justify-between items-center"
+                  style={{ cursor: !isLoanTypeSelected ? 'not-allowed' : 'text' }}
                   value={interestRate === 0 ? "" : interestRate}
                   placeholder="Enter Rate" // Placeholder added
+                  disabled={!isLoanTypeSelected}
                   onChange={(e) => {
                     let value = e.target.value.replace(/,/g, "");
                     if (value === "") {
@@ -596,6 +627,7 @@ const LoanCard = () => {
                 onChange={setInterestRate}
                 minTitle={`${minLoanRate}% p.a.`}
                 maxTitle={`${maxLoanRate}% p.a.`}
+                disabled={!isLoanTypeSelected}
               />
             </div>
           </div>
@@ -633,7 +665,7 @@ const LoanCard = () => {
                 </div>
               </div>
             </div>
-            <Button onClick={onClickSubmit} />
+            <Button onClick={onClickSubmit} disabled={!isLoanTypeSelected} />
           </div>
         </div>
       ) : (

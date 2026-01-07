@@ -1,10 +1,216 @@
 // Import React and useState
 import React, { useState, useEffect } from "react";
 import { IoMdCall } from "react-icons/io";
-import { RiDirectionLine } from "react-icons/ri";
+import { RiDirectionLine, RiGlobalLine } from "react-icons/ri";
 import { FaSearch } from "react-icons/fa";
 
 const BranchLocator = ({ branchAddress }) => {
+  const branchWebsiteMap = {
+    BELLARY:
+      "https://branchfinvest.ambit.co/ambit-finvest-bellary-financial-institutions-devi-nagar-bellary-432961/Home",
+    BHIMAVARAM:
+      "https://branchfinvest.ambit.co/ambit-finvest-bhimavaram-financial-institutions-bhimavaram-west-godavari-432962/Home",
+    BHUVANAGIRI:
+      "https://branchfinvest.ambit.co/ambit-finvest-bhuvanagiri-financial-institutions-santosh-nagar-yadadri-bhuvanagiri-432963/Home",
+    BADNAWAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-badnawar-financial-institutions-badnawar-dhar-432964/Home",
+    CHIKKODI:
+      "https://branchfinvest.ambit.co/ambit-finvest-chikkodi-financial-institutions-kore-nagar-chikodi-432966/Home",
+    BANSWARA:
+      "https://branchfinvest.ambit.co/ambit-finvest-banswara-financial-institutions-shyampura-banswara-432967/Home",
+    MACHILIPATNAM:
+      "https://branchfinvest.ambit.co/ambit-finvest-machilipatnam-financial-institutions-rama-naidu-peta-machilipatnam-432968/Home",
+    COIMBATORE:
+      "https://branchfinvest.ambit.co/ambit-finvest-coimbatore-financial-institutions-cross-cut-road-coimbatore-432969/Home",
+    BATHINDA:
+      "https://branchfinvest.ambit.co/ambit-finvest-bathinda-financial-institutions-model-town-bathinda-432970/Home",
+    BAYAD:
+      "https://branchfinvest.ambit.co/ambit-finvest-bayad-financial-institutions-bayad-aravalli-432972/Home",
+    DHAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-dhar-financial-institutions-trimurti-nagar-dhar-432973/Home",
+    BELAGAVI:
+      "https://branchfinvest.ambit.co/ambit-finvest-belagavi-financial-institutions-tilakwadi-belgaum-432974/Home",
+    EDAPPADI:
+      "https://branchfinvest.ambit.co/ambit-finvest-edappadi-financial-institutions-edappadi-salem-432975/Home",
+    BHILWARA:
+      "https://branchfinvest.ambit.co/ambit-finvest-bhilwara-financial-institutions-pur-road-bhilwara-432976/Home",
+    MANDSAUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-mandsaur-financial-institutions-station-road-mandsaur-432977/Home",
+    BIDAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-bidar-financial-institutions-shiva-nagar-bidar-432978/Home",
+    HAVERI:
+      "https://branchfinvest.ambit.co/ambit-finvest-haveri-financial-institutions-vidya-nagar-haveri-432979/Home",
+    CHANNAPATNA:
+      "https://branchfinvest.ambit.co/ambit-finvest-channapatna-financial-institutions-channapatna-ramanagara-432980/Home",
+    HISAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-hisar-financial-institutions-santro-enclave-hisar-432981/Home",
+    CHENNAI:
+      "https://branchfinvest.ambit.co/ambit-finvest-chennai-financial-institutions-nelson-manickam-road-chennai-432982/Home",
+    KARIMNAGAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-karimnagar-financial-institutions-laxmi-nagar-karimnagar-432983/Home",
+    HYDERABAD:
+      "https://branchfinvest.ambit.co/ambit-finvest-hyderabad-financial-institutions-begumpet-hyderabad-432984/Home",
+    DAVANAGERE:
+      "https://branchfinvest.ambit.co/ambit-finvest-davanagere-financial-institutions-pb-road-davanagere-432985/Home",
+    DHAMNOD:
+      "https://branchfinvest.ambit.co/ambit-finvest-dhamnod-financial-institutions-dhamnod-dhar-432986/Home",
+    KATHLAL:
+      "https://branchfinvest.ambit.co/ambit-finvest-kathlal-financial-institutions-kathlal-kheda-432987/Home",
+    KHAMMAM:
+      "https://branchfinvest.ambit.co/ambit-finvest-khammam-financial-institutions-mamata-hospital-road-khammam-432988/Home",
+    JUNAGADH:
+      "https://branchfinvest.ambit.co/ambit-finvest-junagadh-financial-institutions-kalva-chowk-junagadh-432989/Home",
+    "MOTERA CIRCLE, MEHSANA":
+      "https://branchfinvest.ambit.co/ambit-finvest-motera-circle-mehsana-financial-institutions-motera-circle-mehsana-432990/Home",
+    KHARGONE:
+      "https://branchfinvest.ambit.co/ambit-finvest-khargone-financial-institutions-sanawad-road-khargone-432991/Home",
+    "RAJKOT LIMDA CHOWK":
+      "https://branchfinvest.ambit.co/ambit-finvest-rajkot-limda-chowk-financial-institutions-limda-chowk-rajkot-432992/Home",
+    PANIPAT:
+      "https://branchfinvest.ambit.co/ambit-finvest-panipat-financial-institutions-sector-13-panipat-432993/Home",
+    LUDHIANA:
+      "https://branchfinvest.ambit.co/ambit-finvest-ludhiana-financial-institutions-feroze-gandhi-market-ludhiana-432994/Home",
+    LUNAWADA:
+      "https://branchfinvest.ambit.co/ambit-finvest-lunawada-financial-institutions-lunawada-panch-mahals-432996/Home",
+    RAJSAMAND:
+      "https://branchfinvest.ambit.co/ambit-finvest-rajsamand-financial-institutions-dhoinda-road-rajsamand-432997/Home",
+    MADURAI:
+      "https://branchfinvest.ambit.co/ambit-finvest-madurai-financial-institutions-fathima-nagar-madurai-432998/Home",
+    SANAWAD:
+      "https://branchfinvest.ambit.co/ambit-finvest-sanawad-financial-institutions-new-bahety-colony-khargone-432999/Home",
+    "MERTA CITY":
+      "https://branchfinvest.ambit.co/ambit-finvest-merta-city-financial-institutions-karshi-mandi-road-merta-433000/Home",
+    SANGAREDDY:
+      "https://branchfinvest.ambit.co/ambit-finvest-sangareddy-financial-institutions-pothireddypally-cross-road-sangareddy-433001/Home",
+    MUDHOL:
+      "https://branchfinvest.ambit.co/ambit-finvest-mudhol-financial-institutions-mahalingapur-road-mudhol-433002/Home",
+    SIDDIPET:
+      "https://branchfinvest.ambit.co/ambit-finvest-siddipet-financial-institutions-mythri-vanam-colony-siddipet-433003/Home",
+    SINDHANUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-sindhanur-financial-institutions-adarsha-colony-raichur-433004/Home",
+    NASIK:
+      "https://branchfinvest.ambit.co/ambit-finvest-nasik-financial-institutions-tidke-colony-nashik-433005/Home",
+    NASHIK:
+      "https://branchfinvest.ambit.co/ambit-finvest-nasik-financial-institutions-tidke-colony-nashik-433005/Home",
+    PALI:
+      "https://branchfinvest.ambit.co/ambit-finvest-pali-financial-institutions-sumerpur-road-pali-433006/Home",
+    THENI:
+      "https://branchfinvest.ambit.co/ambit-finvest-theni-financial-institutions-nehruji-road-theni-433007/Home",
+    POONAMALLEE:
+      "https://branchfinvest.ambit.co/ambit-finvest-poonamallee-financial-institutions-poonamallee-chennai-433008/Home",
+    "UDAIPUR BACK OFFICE":
+      "https://branchfinvest.ambit.co/ambit-finvest-udaipur-back-office-financial-institutions-residency-road-udaipur-433009/Home",
+    RAICHUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-raichur-financial-institutions-siya-talab-raichur-433010/Home",
+    VADALI:
+      "https://branchfinvest.ambit.co/ambit-finvest-vadali-financial-institutions-vadali-sabarkantha-433011/Home",
+    PRATAPGARH:
+      "https://branchfinvest.ambit.co/ambit-finvest-pratapgarh-financial-institutions-mg-road-pratapgarh-433012/Home",
+    SALEM:
+      "https://branchfinvest.ambit.co/ambit-finvest-salem-financial-institutions-alagapuram-salem-433014/Home",
+    SHAHAPUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-shahapur-financial-institutions-yadgir-gulbarga-433017/Home",
+    SHIMOGA:
+      "https://branchfinvest.ambit.co/ambit-finvest-shimoga-financial-institutions-durgigudi-shimoga-433019/Home",
+    SHIVAMOGGA:
+      "https://branchfinvest.ambit.co/ambit-finvest-shimoga-financial-institutions-durgigudi-shimoga-433019/Home",
+    TUMKUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-tumkur-financial-institutions-batawadi-tumkur-433020/Home",
+    SIKAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-sikar-financial-institutions-station-road-sikar-433021/Home",
+    SURYAPET:
+      "https://branchfinvest.ambit.co/ambit-finvest-suryapet-financial-institutions-mg-road-suryapet-433022/Home",
+    TIPTUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-tiptur-financial-institutions-bh-road-tiptur-433023/Home",
+    ELURU:
+      "https://branchfinvest.ambit.co/ambit-finvest-eluru-financial-institutions-singhpur-zirakpur-436549/Home",
+    WARANGAL:
+      "https://branchfinvest.ambit.co/ambit-finvest-warangal-financial-institutions-rangampet-warangal-436550/Home",
+    VISAKHAPATNAM:
+      "https://branchfinvest.ambit.co/ambit-finvest-visakhapatnam-financial-institutions-srinagar-visakhapatnam-436551/Home",
+    VELLORE:
+      "https://branchfinvest.ambit.co/ambit-finvest-vellore-financial-institutions-sankaranpalayam-vellore-436552/Home",
+    SRIVILLIPUTHUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-srivilliputhur-financial-institutions-srivilliputhur-virudhunagar-436553/Home",
+    HOSAKOTE:
+      "https://branchfinvest.ambit.co/ambit-finvest-hosakote-financial-institutions-hosakote-bengaluru-436554/Home",
+    JODHPUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-jodhpur-financial-institutions-pwd-road-jodhpur-436555/Home",
+    HUMNABAD:
+      "https://branchfinvest.ambit.co/ambit-finvest-humnabad-financial-institutions-humnabad-bidar-436556/Home",
+    "K R NAGAR":
+      "https://branchfinvest.ambit.co/ambit-finvest-k-r-nagar-financial-institutions-krishnarajanagara-mysore-436557/Home",
+    KAITHAL:
+      "https://branchfinvest.ambit.co/ambit-finvest-kaithal-financial-institutions-sector-19-huda-kaithal-436558/Home",
+    DHARMAPURI:
+      "https://branchfinvest.ambit.co/ambit-finvest-dharmapuri-financial-institutions-lakkiampatty-dharmapuri-436559/Home",
+    JAIPUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-jaipur-financial-institutions-ajmer-road-jaipur-436560/Home",
+    CHITRADURGA:
+      "https://branchfinvest.ambit.co/ambit-finvest-chitradurga-financial-institutions-basaveshwara-talkies-road-chitradurga-436561/Home",
+    AJMER:
+      "https://branchfinvest.ambit.co/ambit-finvest-ajmer-financial-institutions-vaishali-nagar-ajmer-436562/Home",
+    HIMMATNAGAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-himmatnagar-financial-institutions-hadiyol-road-himmatnagar-437168/Home",
+    VIJAYAWADA:
+      "https://branchfinvest.ambit.co/ambit-finvest-vijayawada-financial-institutions-kalanagar-vijayawada-437173/Home",
+    MODASA:
+      "https://branchfinvest.ambit.co/ambit-finvest-modasa-financial-institutions-modasa-aravalli-437174/Home",
+    NAWALGARH:
+      "https://branchfinvest.ambit.co/ambit-finvest-nawalgarh-financial-institutions-ghoomchakkar-jhunjhunu-437176/Home",
+    KHEDA:
+      "https://branchfinvest.ambit.co/ambit-finvest-kheda-financial-institutions-sokhda-kheda-437177/Home",
+    MYSORE:
+      "https://branchfinvest.ambit.co/ambit-finvest-mysore-financial-institutions-saraswathipuram-mysore-437178/Home",
+    ATHANI:
+      "https://branchfinvest.ambit.co/ambit-finvest-athani-financial-institutions-athani-belgaum-440445/Home",
+    ELAMPILLAI:
+      "https://branchfinvest.ambit.co/ambit-finvest-elampillai-financial-institutions-elampillai-salem-440446/Home",
+    HUBLI:
+      "https://branchfinvest.ambit.co/ambit-finvest-hubli-financial-institutions-gokul-road-dharward-440447/Home",
+    CHANNARAYAPATNA:
+      "https://branchfinvest.ambit.co/ambit-finvest-channarayapatna-financial-institutions-channarayapatna-hassan-440448/Home",
+    CHIKKABALLAPUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-chikkaballapur-financial-institutions-municipal-layout-kolar-442612/Home",
+    HOSPET:
+      "https://branchfinvest.ambit.co/ambit-finvest-hospet-financial-institutions-ambedkar-circle-hosapete-442613/Home",
+    PERIYAKULAM:
+      "https://branchfinvest.ambit.co/ambit-finvest-periyakulam-financial-institutions-periyakulam-theni-442615/Home",
+    MANSA:
+      "https://branchfinvest.ambit.co/ambit-finvest-mansa-financial-institutions-khurd-mansa-442864/Home",
+    KOTPUTLI:
+      "https://branchfinvest.ambit.co/ambit-finvest-kotputli-financial-institutions-dhada-kotputli-442865/Home",
+    SIRSA:
+      "https://branchfinvest.ambit.co/ambit-finvest-sirsa-financial-institutions-shamshabad-patti-sirsa-442866/Home",
+    KALABURAGI:
+      "https://branchfinvest.ambit.co/ambit-finvest-kalaburagi-financial-institutions-gulbarga-kalaburagi-442867/Home",
+    GOKAK:
+      "https://branchfinvest.ambit.co/ambit-finvest-gokak-financial-institutions-anand-talkies-road-gokak-442868/Home",
+    JAMNAGAR:
+      "https://branchfinvest.ambit.co/ambit-finvest-jamnagar-financial-institutions-chandragadh-jamnagar-442869/Home",
+    BORSAD:
+      "https://branchfinvest.ambit.co/ambit-finvest-borsad-financial-institutions-vahera-borsad-442870/Home",
+    PETLAD:
+      "https://branchfinvest.ambit.co/ambit-finvest-petlad-financial-institutions-petlad-anand-447083/Home",
+    INDORE:
+      "https://branchfinvest.ambit.co/ambit-finvest-indore-financial-institutions-mg-road-indore-447084/Home",
+    JAITARAN:
+      "https://branchfinvest.ambit.co/ambit-finvest-jaitaran-financial-institutions-jaitaran-pali-447085/Home",
+    KADUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-kadur-financial-institutions-kadur-chickmagalur-447086/Home",
+    GANGAVATHI:
+      "https://branchfinvest.ambit.co/ambit-finvest-gangavathi-financial-institutions-gangavathi-koppal-447087/Home",
+    HALOL:
+      "https://branchfinvest.ambit.co/ambit-finvest-halol-financial-institutions-godhra-road-halol-458809/Home",
+    TIRUNELVELI:
+      "https://branchfinvest.ambit.co/ambit-finvest-tirunelveli-financial-institutions-sripuram-tirunelveli-458810/Home",
+    JABALPUR:
+      "https://branchfinvest.ambit.co/ambit-finvest-jabalpur-financial-institutions-napier-town-jabalpur-458811/Home",
+    DEWAS:
+      "https://branchfinvest.ambit.co/ambit-finvest-dewas-financial-institutions-jawahar-nagar-dewas-458812/Home",
+    VILLUPURAM:
+      "https://branchfinvest.ambit.co/ambit-finvest-villupuram-financial-institutions-trichy-road-villupuram-458813/Home",
+  };
   // State for dropdown open/close and selected city
   console.log(branchAddress, "branchAddress");
   const [Address, setAddress] = useState(undefined);
@@ -318,7 +524,7 @@ const BranchLocator = ({ branchAddress }) => {
                 )}
 
                 {Address && (
-                  <button type="button" className=" mt-4">
+                  <div className="flex items-center gap-6 mt-4">
                     <a
                       aria-label="address"
                       href={`https://www.google.com/maps/place/?q=Ambit Finvest Pvt. Ltd. ${Address}`}
@@ -327,7 +533,17 @@ const BranchLocator = ({ branchAddress }) => {
                     >
                       Direction <RiDirectionLine className="ml-1" />
                     </a>
-                  </button>
+                    {branchWebsiteMap[Address?.trim()?.toUpperCase()] && (
+                      <a
+                        aria-label="branch-website"
+                        href={branchWebsiteMap[Address.trim().toUpperCase()]}
+                        target="blank"
+                        className="flex justify-center items-center text-[#f30402] text-sm md:text-xl"
+                      >
+                        Branch Website <RiGlobalLine className="ml-1" />
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
             </div>

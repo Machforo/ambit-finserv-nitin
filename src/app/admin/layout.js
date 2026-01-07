@@ -8,6 +8,9 @@ import { ACCESS_TOKEN } from "@/src/constants/storageConstants";
 
 export const LoginContext = createContext();
 
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 const DashboardLayout = ({ children }) => {
   const [loginState, setLoginState] = useState({
     isLogin: false,
@@ -110,6 +113,7 @@ const DashboardLayout = ({ children }) => {
       <Provider store={store}>
         <LoginContext.Provider value={{ loginState, setLoginState }}>
           {children}
+          <ToastContainer />
         </LoginContext.Provider>
       </Provider>
     </ChakraProvider>

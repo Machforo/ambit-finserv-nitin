@@ -71,9 +71,26 @@ const OfferCard = ({
             </p>
           </div>
         </div>
-        <div className="flex justify-center items-center mb-4">
+        <div className="flex justify-center items-center mb-4 gap-3">
           <Button
-            onClick={onApplyClick}
+            title="Know More"
+            onClick={(e) => {
+              e.stopPropagation();
+              router.push(navigate);
+            }}
+            containerStyle={{
+              backgroundColor: " #f30402",
+              color: "#fff",
+              paddingTop: 5,
+              paddingBottom: 5,
+            }}
+          />
+          <Button
+            title="Apply Now"
+            onClick={(e) => {
+              e.stopPropagation();
+              onApplyClick();
+            }}
             containerStyle={{
               backgroundColor: " #f30402",
               color: "#fff",

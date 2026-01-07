@@ -24,6 +24,9 @@ const LoginPage = () => {
     setLoading(true);
 
     try {
+      // Dismiss any existing toasts to prevent stale errors showing up on dashboard
+      toast.dismiss();
+
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: {
@@ -36,6 +39,20 @@ const LoginPage = () => {
       });
 
       const result = await response.json();
+
+      if (response.status === 429) {
+        toast.error(result?.message || 'Please try again after 10 minutes you have entered incorrect password for maximum number of times');
+        return;
+      }
+
+      if (response.status === 401) {
+        if (result?.attemptsRemaining !== undefined) {
+          toast.error(`Entered incorrect password ${result.attemptsRemaining} attempts remaining`);
+        } else {
+          toast.error(result?.message || 'Invalid username or password');
+        }
+        return;
+      }
 
       if (!response.ok || !result?.success) {
         toast.error(result?.message ?? 'Invalid credentials');

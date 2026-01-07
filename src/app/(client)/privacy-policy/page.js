@@ -9,6 +9,9 @@ import banner2 from "@/src/assets/images/banner/bannerr3.jpeg";
 export const metadata = {
   title: "Privacy Policy - Ambit Finvest",
   description: "Learn about our privacy practices, data collection, usage, and security measures in our comprehensive privacy policy.",
+  alternates: {
+    canonical: "https://finvest.ambit.co/privacy-policy",
+  },
 };
 
 

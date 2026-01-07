@@ -28,7 +28,7 @@ function HeroSectionMobile({
   buttonVisible = true,
   parivahan = false,
   ShowApplyNow = false,
-  onNewClick = () => {},
+  onNewClick = () => { },
 }) {
   const [call, setCall] = useState(false);
   const [eligibility, setEligibility] = useState(false);
@@ -57,13 +57,13 @@ function HeroSectionMobile({
     console.log('item.module:', item?.module);
     console.log('item.link:', item?.link);
     console.log('default link:', link);
-    
+
     // Check for module first, then link, then default
     const redirectUrl = item?.module || item?.link || link;
-    
+
     if (redirectUrl) {
       console.log('Redirecting to:', redirectUrl);
-      
+
       // If it's an external URL (starts with http/https), open in new tab
       if (redirectUrl.startsWith('http://') || redirectUrl.startsWith('https://')) {
         window.open(redirectUrl, '_blank');
@@ -78,7 +78,7 @@ function HeroSectionMobile({
     <div className="overflow-y-visible relative md:pt-[115px] pt-[100px]">
       <Swiper
         autoplay={{
-          delay: 3000,
+          delay: 5000,
           disableOnInteraction: false,
         }}
         loop={true}
@@ -95,20 +95,15 @@ function HeroSectionMobile({
         {sliderImages.map((item, index) => (
           <SwiperSlide key={index}>
             <div
-              onClick={() => item?.link && onClickSubmit(item)}
-              className={`pt-16 sm:pb-10 pb-4  ${
-                visible && (index === 0 ? "h-[360px] md:h-96" : "h-[38rem] md:h-96")
-              }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${
-                !visible && (index === 0 ? "md:h-96 h-[360px]" : "md:h-96 h-[38rem]")
-              } ${item?.link ? 'cursor-pointer' : ''}`}
+              className={`pt-16 sm:pb-10 pb-4  ${visible && (index === 0 ? "h-[360px] md:h-96" : "h-[38rem] md:h-96")
+                }   w-screen flex items-center relative overflow-hidden after:bg-black after:opacity-30 ${!visible && (index === 0 ? "md:h-96 h-[360px]" : "md:h-96 h-[38rem]")
+                }`}
             >
               <div className="absolute top-0 left-0 w-full">
                 <img
-                  className={` w-full ${
-                    item.showOnlyHeading1 ? 'object-contain object-left' : 'object-cover'
-                  }  ${
-                    !visible && (index === 0 ? "md:h-96 h-[360px]" : "md:h-96 h-[38rem]")
-                  } ${visible && (index === 0 ? "h-[360px] md:h-96" : "h-[38rem] md:h-96")} `}
+                  className={` w-full ${item.showOnlyHeading1 ? 'object-contain object-left' : 'object-cover'
+                    }  ${!visible && (index === 0 ? "md:h-96 h-[360px]" : "md:h-96 h-[38rem]")
+                    } ${visible && (index === 0 ? "h-[360px] md:h-96" : "h-[38rem] md:h-96")} `}
                   src={item?.image?.src}
                   alt="image"
                 />
@@ -131,11 +126,10 @@ function HeroSectionMobile({
                     </div>
                   )}
 
-                  <h1 className={`${item?.className} ${
-                    item.showOnlyHeading1 
-                      ? 'text-center w-full mx-auto text-[2.2rem] leading-tight font-bold pl-8' 
-                      : 'w-[240px] text-[1.5rem]'
-                  } sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8`}>
+                  <h1 className={`${item?.className} ${item.showOnlyHeading1
+                    ? 'text-center w-full mx-auto text-[2.2rem] leading-tight font-bold pl-8'
+                    : 'w-[240px] text-[1.5rem]'
+                    } sm:font-bold font-medium md:text-2xl lg:text-3xl xl:text-5xl mt-1 sm:mt-4 mb-1 sm:mb-8`}>
                     {item.showOnlyHeading1 ? (
                       <span dangerouslySetInnerHTML={{ __html: item.heading1 }} />
                     ) : (
@@ -194,13 +188,13 @@ function HeroSectionMobile({
                         </div>
                       </div>
                       <div className="absolute w-[100%] bottom-0 mb-6 self-center justify-center items-center">
-                        {buttonVisible && !parivahan && (
+                        {buttonVisible && !parivahan && !item.parivahan && (
                           <Button
                             onClick={() => onClickSubmit(item)}
                             classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
                           />
                         )}
-                        {parivahan && (
+                        {(parivahan || item.parivahan) && (
                           <Button
                             onClick={() => setOpenModal((prev) => !prev)}
                             classNames="w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8"
@@ -221,11 +215,10 @@ function HeroSectionMobile({
                       <Button
                         title={item.button}
                         onClick={() => onClickSubmit(item)}
-                        classNames={`w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8 ${
-                          item.textColor === 'black' 
-                            ? 'bg-[#722e3e] !text-white border-[#722e3e]' 
-                            : 'bg-white !text-[#722e3e] border-white'
-                        }`}
+                        classNames={`w-[95%] text-[1.8rem] !rounded-full text-center justify-center mt-8 ${item.textColor === 'black'
+                          ? 'bg-[#722e3e] !text-white border-[#722e3e]'
+                          : 'bg-white !text-[#722e3e] border-white'
+                          }`}
                       />
                     </div>
                   )}
@@ -271,16 +264,14 @@ function HeroSectionMobile({
 
       <div className="hidden fixed top-[50%] -translate-y-[30%] right-1 z-[2] lg:flex lg:flex-col items-end gap-y-3 text-black">
         <div
-          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${
-            call && " "
-          } `}
+          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${call && " "
+            } `}
         >
           <div
-            className={`relative -right-[50px] text-md font-bold  pr-6     pl-3 ${
-              call
-                ? "-translate-x-[40px] duration-700 bg-white w-56 h-[40px] bg-opacity-70 rounded-xl "
-                : ""
-            }`}
+            className={`relative -right-[50px] text-md font-bold  pr-6     pl-3 ${call
+              ? "-translate-x-[40px] duration-700 bg-white w-56 h-[40px] bg-opacity-70 rounded-xl "
+              : ""
+              }`}
           >
             <div
               className={`${!call && "hidden"} flex flex-col justify-center   `}
@@ -305,16 +296,14 @@ function HeroSectionMobile({
           </div>
         </div>
         <div
-          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${
-            eligibility && ""
-          } `}
+          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${eligibility && ""
+            } `}
         >
           <div
-            className={`relative -right-[50px] text-md font-bold py-1 flex items-center    pl-3 ${
-              eligibility
-                ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
-                : ""
-            }`}
+            className={`relative -right-[50px] text-md font-bold py-1 flex items-center    pl-3 ${eligibility
+              ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
+              : ""
+              }`}
           >
             <div className={`${!eligibility && "hidden"}  text-sm `}>
               Check Your Loan Eligibility
@@ -347,16 +336,14 @@ function HeroSectionMobile({
           </div>
         </div>
         <div
-          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${
-            contact && " "
-          } `}
+          className={`flex  h-10 items-center justify-between gap-1 cursor-pointer ${contact && " "
+            } `}
         >
           <div
-            className={`relative -right-[50px] text-md font-bold py-1 flex  items-center    pl-3 ${
-              contact
-                ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
-                : ""
-            }`}
+            className={`relative -right-[50px] text-md font-bold py-1 flex  items-center    pl-3 ${contact
+              ? "-translate-x-[40px] duration-700 h-[40px] w-56 bg-white bg-opacity-70 rounded-xl "
+              : ""
+              }`}
           >
             {/* info.retail@ambit.co */}
             <div className={`${!contact && "hidden"} flex flex-col  `}>
@@ -384,7 +371,7 @@ function HeroSectionMobile({
       <div className="hidden fixed top-[50%] right-1 z-[2]  items-end gap-y-1 text-black">
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between gap-1">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
-            02263108701
+            9115998000
           </div>
           <div className="border-[1px] border-red-500 bg-white rounded-xl  px-2 py-2 ">
             <IoCallOutline color="red" size={20} />
@@ -406,7 +393,7 @@ function HeroSectionMobile({
         </div>
         <div className="flex hover:-translate-x-[200px] duration-700 cursor-pointer w-60 h-10 relative -right-[200px] group hover:bg-slate-400 hover:bg-opacity-30 hover:rounded-xl items-center justify-between">
           <div className="hidden group-hover:inline text-md font-bold   pl-1">
-          customercare@ambit.co
+            customercare@ambit.co
           </div>
           <div className="border-[1px] border-red-500 bg-white rounded-xl px-2 py-2 ">
             <LiaUserCheckSolid color="red" size={20} />
