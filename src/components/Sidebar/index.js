@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { images } from "@/src/assets/images";
-import { LoginContext } from "@/src/app/admin/layout";
+import { LoginContext } from "@/src/app/legacy-admin/layout";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdOutlineAssuredWorkload, MdSpaceDashboard } from "react-icons/md";
 import { IoDocuments } from "react-icons/io5";

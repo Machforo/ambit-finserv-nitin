@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { images } from '@/src/assets/images';
 import { useRouter } from 'next/navigation';
-import { LoginContext } from '@/src/app/admin/layout';
+import { LoginContext } from '@/src/app/legacy-admin/layout';
 import { ACCESS_TOKEN } from '@/src/constants/storageConstants';
 import { toast } from 'react-toastify';
 
