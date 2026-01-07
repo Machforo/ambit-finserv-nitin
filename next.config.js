@@ -781,6 +781,16 @@ const nextConfig = {
 
   async rewrites() {
     return [
+      // first two entries are for redirecting user to admin
+      {
+        source: "/admin",
+        destination: "https://main.d1dq0tgcmdwyvd.amplifyapp.com/admin"
+      },
+      {
+        source: "/admin/:path*",
+        
+        destination: "https://main.d1dq0tgcmdwyvd.amplifyapp.com/admin/:path*",
+      },
       {
         source: "/api/getBankList",
         // destination: "https://nupaybiz.com/uat/api/EMandate/getBankList",
